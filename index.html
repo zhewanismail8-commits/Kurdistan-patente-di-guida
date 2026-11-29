@@ -501,3 +501,290 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-patente · پرۆژەی کوردستان بۆ مۆلەتی شۆفیری</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #192232;
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, a.btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary, a.btn.primary {
+      background: var(--gold);
+      color: #0b0f17;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 22px auto;
+      padding: 0 16px 40px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--gold);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .option {
+      width: 100%;
+      text-align: right;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--success);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>K-patente</h1>
+      <p>پرۆژەی کوردستان بۆ مۆلەتی شۆفیری</p>
+    </div>
+    <div class="nav-btns">
+      <button class="primary" onclick="showSection('home')">لاپەڕەی سەرەکی</button>
+      <button onclick="showSection('quiz')">تاقیکردنەوە</button>
+      <button onclick="showSection('admin')">پڕۆفایلی بەڕێوەبەر</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- لاپەڕەی سەرەکی -->
+    <section id="home-section">
+      <div class="hero">
+        <h2>بەخێربێیت بۆ پرۆژەی کوردستان بۆ مۆلەتی شۆفیری (K-patente)</h2>
+        <p>
+          سیستەمی خوێندن و ئامادەکاریی تاقیکردنەوەی تیۆریی مۆڵەتی شۆفێری بە شێوازێکی ڕێکخراو،
+          سادە و فرەزمان بۆ فێرخوازان.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <span class="badge">بەشی خوێندن</span>
+          <h3>یاساکانی هاتوچۆ</h3>
+          <p>خوێندنی بنەما سەرەکییەکانی شۆفێری، پێشینە و ڕێنماییەکانی ڕێگاوبان.</p>
+          <button onclick="showSection('quiz')">دەستپێکردنی مەشق</button>
+        </div>
+
+        <div class="card">
+          <span class="badge">هێماکان</span>
+          <h3>هێماکانی هاتوچۆ</h3>
+          <p>ناسینی هێما ئاگادارکەرەوە، قەدەغەکەر و ڕێنیشاندەرەکان بە کوردی و ئیتاڵی.</p>
+          <button onclick="showSection('quiz')">تاقیکردنەوەی هێماکان</button>
+        </div>
+
+        <div class="card">
+          <span class="badge">پەیوەندی و سەرپەرشتی</span>
+          <h3>پڕۆفایلی بەڕێوەبەر</h3>
+          <p>Ismael Hamadameen — بەڕێوەبەری گشتی K-patente بۆ هاوکاری و کۆدی چالاککردن.</p>
+          <button onclick="showSection('admin')">کردنەوەی پڕۆفایل</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- بەشی تاقیکردنەوە -->
+    <section id="quiz-section" class="hidden">
+      <div class="box">
+        <h2>تاقیکردنەوەی خێرا</h2>
+        <p id="q-text" style="margin-top: 10px;"></p>
+        <button class="option" onclick="checkAns(true)">بەڵێ، ڕاستە</button>
+        <button class="option" onclick="checkAns(false)">نەخێر، هەڵەیە</button>
+        <p id="q-result" class="status"></p>
+      </div>
+    </section>
+
+    <!-- بەشی پڕۆفایلی بەڕێوەبەر -->
+    <section id="admin-section" class="hidden">
+      <div class="box">
+        <h2>پڕۆفایلی بەڕێوەبەر</h2>
+        <p style="margin-top: 8px;"><strong>ناو:</strong> Ismael Hamadameen</p>
+        <p><strong>پلە:</strong> بەڕێوەبەری گشتی — K-patente</p>
+        <p><strong>ئیمەیل:</strong> zhewanismail8@gmail.com</p>
+        <p><strong>واتسئەپ / مۆبایل:</strong> +393347160243</p>
+        <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a class="btn primary" href="https://wa.me/393347160243" target="_blank">پەیوەندی واتسئەپ</a>
+          <a class="btn" href="https://www.facebook.com/share/152" target="_blank">فەیسبووک</a>
+          <button onclick="showSection('home')">← گەڕانەوە بۆ لاپەڕەی سەرەکی</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showSection(name) {
+      document.getElementById("home-section").classList.add("hidden");
+      document.getElementById("quiz-section").classList.add("hidden");
+      document.getElementById("admin-section").classList.add("hidden");
+
+      document.getElementById(name + "-section").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const questions = [
+      "لە کاتی نزیکبوونەوە لە هێڵی پەڕینەوەی پیادە، پێویستە خێرایی کەم بکەیتەوە و پێشینە بدەیت بە پیادە.",
+      "لە ناو شەقامێکی یەکئاراستەدا دەتوانیت بە پێچەوانەی ئاراستەی دیاریکراو لێبخوڕیت."
+    ];
+    const answers = [true, false];
+    let qIndex = 0;
+
+    function loadQuestion() {
+      document.getElementById("q-text").textContent = "پرسیار " + (qIndex + 1) + ": " + questions[qIndex];
+      document.getElementById("q-result").textContent = "";
+    }
+
+    function checkAns(userChoice) {
+      const res = document.getElementById("q-result");
+      if (userChoice === answers[qIndex]) {
+        res.style.color = "#22c55e";
+        res.textContent = "وەڵامەکەت ڕاستە!";
+      } else {
+        res.style.color = "#ef4444";
+        res.textContent = "وەڵامەکەت هەڵەیە، دووبارە سەرنج بدە.";
+      }
+      qIndex = (qIndex + 1) % questions.length;
+      setTimeout(loadQuestion, 1400);
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
