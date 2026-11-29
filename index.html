@@ -1654,5 +1654,973 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="K-patente" />
+  <title>K-patente · پرۆژەی کوردستان بۆ مۆلەتی شۆفیری</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect y='0' width='120' height='40' fill='%23d92626'/><rect y='40' width='120' height='40' fill='%23f8fafc'/><rect y='80' width='120' height='40' fill='%2316a34a'/><circle cx='60' cy='60' r='16' fill='%23eab308'/></svg>" />
+
+  <style>
+    :root {
+      --bg: #070a0f;
+      --card: #0e131d;
+      --card-2: #151c2b;
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --success: #22c55e;
+      --danger: #ef4444;
+      --info: #38bdf8;
+      --menu-width: 310px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #131b2c 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 10, 15, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .lang-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 45;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    aside.drawer {
+      position: fixed;
+      top: 0;
+      right: calc(-1 * var(--menu-width));
+      width: var(--menu-width);
+      max-width: 88vw;
+      height: 100vh;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      z-index: 50;
+      overflow-y: auto;
+      padding: 18px;
+      transition: right 0.25s ease;
+    }
+
+    aside.drawer.open {
+      right: 0;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-section-title {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 14px 0 8px;
+    }
+
+    .menu-item {
+      width: 100%;
+      text-align: right;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .menu-item:hover {
+      border-color: var(--gold);
+    }
+
+    .menu-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      margin-top: 2px;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px 50px;
+    }
+
+    .card, .panel-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card h2, .card h3, .panel-box h3 {
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .card p, .panel-box p.lead {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .item-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .item-card h4 {
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .item-card p {
+      color: var(--muted);
+      font-size: 0.83rem;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .tier-vip {
+      background: rgba(234, 179, 8, 0.18);
+      color: var(--gold);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #070a0f;
+    }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-true {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+    }
+
+    .btn-false {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+    }
+
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .q-it {
+      direction: ltr;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      background: rgba(7, 10, 15, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .q-tr {
+      font-size: 0.95rem;
+      color: var(--gold);
+      background: rgba(234, 179, 8, 0.09);
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .vf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .answer-feedback {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .fb-ok {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .fb-bad {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="file"],
+    textarea {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.9rem;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.86rem;
+      min-height: 20px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <aside id="sideDrawer" class="drawer">
+    <div class="drawer-head">
+      <strong>مینۆی پرسیارەکان</strong>
+      <button type="button" id="closeDrawerBtn" class="icon-btn">×</button>
+    </div>
+
+    <button type="button" class="menu-item" onclick="showPage('dashboardPage')">
+      <span>🏠 لاپەڕەی سەرەکی</span>
+    </button>
+
+    <div class="drawer-section-title">بەشەکانی پرسیار</div>
+
+    <button type="button" class="menu-item" onclick="startQuiz('segnali', '١. Segnali stradali (هێماکان)')">
+      <div>
+        ١. Segnali stradali (هێماکان)
+        <small>Segnali di pericolo, divieto, obbligo...</small>
+      </div>
+      <span>پرسیار</span>
+    </button>
+
+    <button type="button" class="menu-item" onclick="startQuiz('precedenza', '٢. Precedenza (پێشینە)')">
+      <div>
+        ٢. Precedenza (پێشینە)
+        <small>Incroci e diritto di precedenza</small>
+      </div>
+      <span>پرسیار</span>
+    </button>
+
+    <button type="button" class="menu-item" onclick="startQuiz('velocita', '٣. Velocità e Sicurezza (خێرایی و سەلامەتی)')">
+      <div>
+        ٣. Velocità e Sicurezza (خێرایی و سەلامەتی)
+        <small>Limiti di velocità, distanza, sicurezza</small>
+      </div>
+      <span>پرسیار</span>
+    </button>
+
+    <button type="button" class="menu-item" onclick="startQuiz('norme', '٤. Norme sulla circolazione (یاسای هاتوچۆ)')">
+      <div>
+        ٤. Norme sulla circolazione (یاسای هاتوچۆ)
+        <small>Sorpasso, fermata, sosta, patente</small>
+      </div>
+      <span>پرسیار</span>
+    </button>
+
+    <button type="button" class="menu-item" onclick="startQuiz('all', '📚 هەموو بابەتەکان (٤٠ بەش)')">
+      <span>📚 هەموو بابەتەکان (٤٠ بەش)</span>
+      <strong>7,147</strong>
+    </button>
+
+    <button type="button" class="menu-item" onclick="startQuiz('exam', '📝 تاقیکردنەوەی گشتی (٣٠ پرسیار)')">
+      <span>📝 تاقیکردنەوەی گشتی (٣٠ پرسیار)</span>
+      <span>Exam</span>
+    </button>
+
+    <div class="drawer-section-title">بەشەکانی تر</div>
+
+    <button type="button" class="menu-item" onclick="showPage('videosPage')">🎬 فیدیۆکان</button>
+    <button type="button" class="menu-item" onclick="showPage('vipPage')">VIP</button>
+    <button type="button" class="menu-item" onclick="showPage('livePage')">📡 یاری و پەخشی ڕاستەوخۆ</button>
+    <button type="button" class="menu-item" onclick="showPage('tvPage')">📺 تیڤی و ڕادیۆ</button>
+    <button type="button" class="menu-item" onclick="showPage('feedbackPage')">💬 ڕەخنە و پێشنیار</button>
+    <button type="button" class="menu-item" onclick="showPage('contactPage')">📞 پەیوەندی</button>
+  </aside>
+
+  <header>
+    <div class="header-top">
+      <div class="header-left">
+        <button type="button" id="openDrawerBtn" class="icon-btn">مینۆ</button>
+        <div>
+          <div class="brand-title">K-patente</div>
+          <div class="brand-sub">پرۆژەی کوردستان بۆ مۆلەتی شۆفیری</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="meta-pill">ناو: میوان</span>
+        <span class="meta-pill" id="italyClock">🇮🇹 --:--:--</span>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar">
+      <button type="button" class="lang-btn active" data-lang="ckb">کوردی سۆرانی</button>
+      <button type="button" class="lang-btn" data-lang="kmr">کوردی بادینی</button>
+      <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+      <button type="button" class="lang-btn" data-lang="fa">فارسی</button>
+      <button type="button" class="lang-btn" data-lang="it">Italiano</button>
+      <button type="button" class="lang-btn" data-lang="de">Deutsch</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="dashboardPage">
+      <div class="item-card" id="themeCustomizerBox" style="margin-bottom:16px; border-color:rgba(234,179,8,0.4);">
+        <span class="tier-badge tier-vip">🎨 دەستکاری مینیۆ و ڕەنگ</span>
+        <h4>پاشبنەمای گشتی و وێنەی جوڵاو (GIF) لە ژێر هەموو بەشەکاندا</h4>
+        <p>دەتوانیت وێنەی سەرەکی یان GIF بۆ پاشبنەمای سەرەکی هەڵبژێریت و ڕەنگی سەرەکی ڕێکبخەیت.</p>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="bgMediaUpload">بارکردنی وێنە / GIF</label>
+            <input type="file" id="bgMediaUpload" accept="image/*,.gif" />
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="accentColorPicker">پاشبنەمای سەرەکی (ڕەنگی سەرەکی)</label>
+            <input type="color" id="accentColorPicker" value="#eab308" style="height:40px; padding:4px;" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline" style="width:auto; padding:8px 14px;" onclick="resetThemeSettings()">↺ گەڕانەوە بۆ دۆخی بنەڕەتی</button>
+      </div>
+
+      <div class="card">
+        <div class="brand-sub" style="color:var(--gold); font-weight:700; margin-bottom:4px;">K-PATENTE · پرۆژەی کوردستان بۆ مۆلەتی شۆفیری</div>
+        <h2>بەخێربێیت بۆ K-patente</h2>
+        <p>داشبۆردی سەرەکی؛ بەشەکانی پرسیار لە مینۆی تەنیشتدان.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box" onclick="startQuiz('all', '📚 هەموو بابەتەکان (٤٠ بەش)')">
+            <div class="stat-num">7,147</div>
+            <div class="stat-label">کۆی پرسیارەکان</div>
+          </div>
+          <div class="stat-box" onclick="startQuiz('segnali', '١. Segnali stradali (هێماکان)')">
+            <div class="stat-num">3,000</div>
+            <div class="stat-label">پرسیاری Free</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">7 زمان</div>
+            <div class="stat-label">پشتیوانی زمانەکان</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="item-card">
+          <span class="tier-badge tier-vip">STUDENT ACCESS</span>
+          <h4>خوێندکار (ژمارە مۆبایل)</h4>
+          <p>چوونە ژوورەوە و دروستکردنی ئاکاونت بە ژمارە مۆبایل.</p>
+          <button type="button" class="btn btn-gold" onclick="showPage('studentPage')">چوونە ژوورەوەی خوێندکار</button>
+        </div>
+
+        <div class="item-card">
+          <span class="tier-badge tier-vip">ADMIN PANEL</span>
+          <h4>بەڕێوەبەر (مودیر)</h4>
+          <p>پانێڵی بەڕێوەبەر و بینینی زانیاری ئەندامان.</p>
+          <button type="button" class="btn btn-outline" onclick="showPage('adminPage')">چوونە ژوورەوەی بەڕێوەبەر</button>
+        </div>
+      </div>
+
+      <div class="item-card" style="margin-top:16px; border-color:rgba(234,179,8,0.45);">
+        <span class="tier-badge tier-vip">شوێنی تایبەتی ڕیکلام</span>
+        <h4>شوێنی تایبەتی ڕیکلام — K-patente</h4>
+        <p style="margin-bottom:0;">بۆ بڵاوکردنەوەی ڕیکلام و ئاگادارییەکان پەیوەندی بە بەڕێوەبەرەوە بکە (WhatsApp: +393347160243).</p>
+      </div>
+    </section>
+
+    <section id="quizPage" class="hidden">
+      <div class="panel-box">
+        <div class="quiz-topbar">
+          <div>
+            <div id="quizCategoryTitle" style="color:var(--gold); font-weight:700;"></div>
+            <div id="quizProgressText" style="font-size:0.82rem; color:var(--muted);"></div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="meta-pill" id="quizScoreBadge">✓ 0 | ✗ 0</span>
+            <button type="button" class="icon-btn" onclick="showPage('dashboardPage')">← سەرەکی</button>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="q-it" id="quizTextIt"></div>
+          <div class="q-tr" id="quizTextTr"></div>
+          <div class="vf-grid">
+            <button type="button" class="btn btn-true" onclick="submitAnswer(true)">✓ ڕاستە (VERO)</button>
+            <button type="button" class="btn btn-false" onclick="submitAnswer(false)">✗ هەڵەیە (FALSO)</button>
+          </div>
+          <div id="answerFeedback" class="answer-feedback hidden"></div>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="prevQuestion()">→ پرسیاری پێشوو</button>
+          <button type="button" class="btn btn-gold" onclick="nextQuestion()">پرسیاری داهاتوو ←</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="studentPage" class="hidden">
+      <div class="panel-box">
+        <div class="quiz-topbar">
+          <h3>خوێندکار (ژمارە مۆبایل)</h3>
+          <button type="button" class="icon-btn" onclick="showPage('dashboardPage')">← سەرەکی</button>
+        </div>
+        <form id="studentForm">
+          <div class="form-group">
+            <label for="studentName">ناوی خوێندکار</label>
+            <input type="text" id="studentName" required />
+          </div>
+          <div class="form-group">
+            <label for="studentPhone">ژمارە مۆبایل</label>
+            <input type="tel" id="studentPhone" dir="ltr" required />
+          </div>
+          <button type="submit" class="btn btn-gold">چوونە ژوورەوەی خوێندکار</button>
+        </form>
+        <div id="studentStatus" class="status-msg"></div>
+      </div>
+    </section>
+
+    <section id="adminPage" class="hidden">
+      <div class="panel-box">
+        <div class="quiz-topbar">
+          <h3>بەڕێوەبەر (مودیر)</h3>
+          <button type="button" class="icon-btn" onclick="showPage('dashboardPage')">← سەرەکی</button>
+        </div>
+        <p class="lead">پانێڵی بەڕێوەبەر و بینینی زانیاری ئەندامان · WhatsApp: +393347160243</p>
+      </div>
+    </section>
+
+    <section id="videosPage" class="hidden">
+      <div class="panel-box">
+        <div class="quiz-topbar">
+          <h3>🎬 فیدیۆکان</h3>
+          <button type="button" class="icon-btn" onclick="showPage('dashboardPage')">← سەرەکی</button>
+        </div>
+        <p class="lead">فیدیۆی ڕوونکردنەوەی هێماکان و یاساکانی هاتوچۆ.</p>
+      </div>
+    </section>
+
+    <section id="vipPage" class="hidden">
+      <div class="panel-box">
+        <div class="quiz-topbar">
+          <h3>VIP</h3>
+          <button type="button" class="icon-btn" onclick="showPage('dashboardPage')">← سەرەکی</button>
+        </div>
+        <p class="lead">کردنەوەی هەموو پرسیارەکانی K-patente.</p>
+      </div>
+    </section>
+
+    <section id="livePage" class="hidden">
+      <div class="panel-box">
+        <div class="quiz-topbar">
+          <h3>📡 یاری و پەخشی ڕاستەوخۆ</h3>
+          <button type="button" class="icon-btn" onclick="showPage('dashboardPage')">← سەرەکی</button>
+        </div>
+        <p class="lead">پەخشی ڕاستەوخۆ و یارییەکانی فێربوون.</p>
+      </div>
+    </section>
+
+    <section id="tvPage" class="hidden">
+      <div class="panel-box">
+        <div class="quiz-topbar">
+          <h3>📺 تیڤی و ڕادیۆ</h3>
+          <button type="button" class="icon-btn" onclick="showPage('dashboardPage')">← سەرەکی</button>
+        </div>
+        <p class="lead">کەناڵەکانی تیڤی و وێستگەکانی ڕادیۆ.</p>
+      </div>
+    </section>
+
+    <section id="feedbackPage" class="hidden">
+      <div class="panel-box">
+        <div class="quiz-topbar">
+          <h3>💬 ڕەخنە و پێشنیار</h3>
+          <button type="button" class="icon-btn" onclick="showPage('dashboardPage')">← سەرەکی</button>
+        </div>
+        <form id="feedbackForm">
+          <div class="form-group">
+            <label for="feedbackInput">پێشنیار یان تێبینییەکەت بنووسە</label>
+            <textarea id="feedbackInput" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold">ناردن</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="contactPage" class="hidden">
+      <div class="panel-box">
+        <div class="quiz-topbar">
+          <h3>📞 پەیوەندی</h3>
+          <button type="button" class="icon-btn" onclick="showPage('dashboardPage')">← سەرەکی</button>
+        </div>
+        <p class="lead">WhatsApp: +393347160243</p>
+      </div>
+    </section>
+
+    <footer>© K-patente · پرۆژەی کوردستان بۆ مۆلەتی شۆفیری</footer>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        cat: "segnali",
+        it: "Il segnale raffigurato preavvisa un incrocio con precedenza a destra.",
+        tr: {
+          ckb: "ئەم هێمایە ئاگادارکردنەوەیە بۆ چوارڕێیانێک کە پێشینە بۆ لای ڕاستە.",
+          kmr: "ئەڤ هێمایە ئاگەهدارییە بۆ چوارڕێیانەکێ کو پێشینە بۆ لایێ ڕاستێ یە.",
+          ar: "تشير هذه الإشارة إلى تقاطع تكون فيه الأولوية لليمين.",
+          fa: "این تابلو تقاطعی را هشدار می‌دهد که حق تقدم با سمت راست است.",
+          it: "Il segnale indica un incrocio dove vige la precedenza a destra.",
+          de: "Das Zeichen warnt vor einer Kreuzung mit Rechts-vor-links.",
+          en: "The sign warns of an intersection with right-of-way to the right."
+        },
+        ans: true,
+        exp: "ڕاستە؛ لە چوارڕێیانی بێ هێما پێشینە بۆ لای ڕاستە."
+      },
+      {
+        cat: "precedenza",
+        it: "Nei centri abitati, salvo diversa segnalazione, vige la precedenza a destra.",
+        tr: {
+          ckb: "لە ناو شاردا، ئەگەر هێمای تر نەبێت، پێشینە بۆ لای ڕاستە.",
+          kmr: "د ناڤ باژێری دا، ئەگەر هێمایێن دی نەبن، پێشینە بۆ لایێ ڕاستێ یە.",
+          ar: "داخل المناطق السكنية، ما لم توجد إشارة أخرى، تكون الأولوية لليمين.",
+          fa: "در محدوده شهری، در صورت نبود تابلوی دیگر، حق تقدم با سمت راست است.",
+          it: "Nei centri abitati vale la precedenza a destra salvo diversa segnalazione.",
+          de: "Innerorts gilt ohne andere Beschilderung rechts vor links.",
+          en: "In built-up areas, unless signed otherwise, yield to the right."
+        },
+        ans: true,
+        exp: "ڕاستە؛ پێشینەی لای ڕاست یاسای بنەڕەتییە."
+      },
+      {
+        cat: "velocita",
+        it: "In autostrada, in condizioni normali, il limite massimo di velocità per le autovetture è 130 km/h.",
+        tr: {
+          ckb: "لە ئۆتۆسترادا لە دۆخی ئاساییدا زۆرترین خێرایی بۆ ئۆتۆمبێلی تایبەت ١٣٠ کم/کاتژمێرە.",
+          kmr: "ل ئۆتۆسترادێ د رەوشا ئاسایی دا زۆرترین لەزاتی بۆ ترومبێلا تایبەت ١٣٠ کم/دەمژمێرە.",
+          ar: "على الطريق السريع في الظروف العادية، السرعة القصوى للسيارات ١٣٠ كم/ساعة.",
+          fa: "در آزادراه در شرایط عادی، حداکثر سرعت خودروها ۱۳۰ کیلومتر بر ساعت است.",
+          it: "In autostrada il limite ordinario per le autovetture è 130 km/h.",
+          de: "Auf der Autobahn beträgt das normale Tempolimit für Pkw 130 km/h.",
+          en: "On motorways under normal conditions, the car speed limit is 130 km/h."
+        },
+        ans: true,
+        exp: "ڕاستە؛ سنووری ئاسایی ئۆتۆستراد ١٣٠ کم/کاتژمێرە."
+      },
+      {
+        cat: "norme",
+        it: "È consentito usare il telefono cellulare tenendolo con una mano durante la guida.",
+        tr: {
+          ckb: "ڕێگەپێدراوە لە کاتی شۆفێریدا مۆبایل بە یەک دەست بەکاربهێنرێت؟ (هەڵەیە).",
+          kmr: "دروستە د دەمێ شۆفێریێ دا مۆبایل ب ئێک دەست بهێتە بکارئینان؟ (شاشەیە).",
+          ar: "هل يُسمح باستخدام الهاتف المحمول بيد واحدة أثناء القيادة؟ (خطأ).",
+          fa: "آیا استفاده از تلفن همراه با یک دست هنگام رانندگی مجاز است؟ (غلط).",
+          it: "Non è consentito usare il telefono tenendolo in mano alla guida.",
+          de: "Es ist verboten, das Handy während der Fahrt in der Hand zu halten.",
+          en: "Holding a mobile phone in hand while driving is not allowed."
+        },
+        ans: false,
+        exp: "هەڵەیە؛ بەکارهێنانی مۆبایل بە دەست لە کاتی شۆفێریدا قەدەغەیە."
+      }
+    ];
+
+    let currentLang = "ckb";
+    let quizList = [];
+    let qIndex = 0;
+    let rightCount = 0;
+    let wrongCount = 0;
+    let answered = false;
+
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    document.getElementById("openDrawerBtn").addEventListener("click", () => {
+      sideDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+    });
+    const closeDrawer = () => {
+      sideDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    };
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+        this.classList.add("active");
+        currentLang = this.dataset.lang;
+        if (!document.getElementById("quizPage").classList.contains("hidden")) {
+          renderQuestion();
+        }
+      });
+    });
+
+    const ALL_PAGES = [
+      "dashboardPage", "quizPage", "studentPage", "adminPage",
+      "videosPage", "vipPage", "livePage", "tvPage", "feedbackPage", "contactPage"
+    ];
+
+    function showPage(id) {
+      ALL_PAGES.forEach((p) => document.getElementById(p)?.classList.add("hidden"));
+      document.getElementById(id)?.classList.remove("hidden");
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz(cat, title) {
+      quizList = (cat === "all" || cat === "exam")
+        ? QUESTIONS
+        : QUESTIONS.filter((q) => q.cat === cat);
+      qIndex = 0;
+      rightCount = 0;
+      wrongCount = 0;
+      document.getElementById("quizCategoryTitle").textContent = title;
+      updateScore();
+      showPage("quizPage");
+      renderQuestion();
+    }
+
+    function updateScore() {
+      document.getElementById("quizScoreBadge").textContent = `✓ ${rightCount} | ✗ ${wrongCount}`;
+    }
+
+    function renderQuestion() {
+      const q = quizList[qIndex];
+      if (!q) return;
+      answered = false;
+      document.getElementById("quizProgressText").textContent = `پرسیاری ${qIndex + 1} لە ${quizList.length}`;
+      document.getElementById("quizTextIt").textContent = q.it;
+      document.getElementById("quizTextTr").textContent = q.tr[currentLang] || q.tr.ckb;
+      const fb = document.getElementById("answerFeedback");
+      fb.className = "answer-feedback hidden";
+      fb.textContent = "";
+    }
+
+    function submitAnswer(val) {
+      const q = quizList[qIndex];
+      if (!q) return;
+      const ok = val === q.ans;
+      if (!answered) {
+        answered = true;
+        if (ok) rightCount++; else wrongCount++;
+        updateScore();
+      }
+      const fb = document.getElementById("answerFeedback");
+      fb.className = ok ? "answer-feedback fb-ok" : "answer-feedback fb-bad";
+      fb.textContent = (ok ? "✓ ڕاستە — " : "✗ هەڵەیە — ") + q.exp;
+    }
+
+    function nextQuestion() {
+      if (qIndex < quizList.length - 1) { qIndex++; renderQuestion(); }
+    }
+
+    function prevQuestion() {
+      if (qIndex > 0) { qIndex--; renderQuestion(); }
+    }
+
+    function updateClock() {
+      try {
+        const t = new Intl.DateTimeFormat("it-IT", {
+          timeZone: "Europe/Rome",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).format(new Date());
+        document.getElementById("italyClock").textContent = "🇮🇹 " + t;
+      } catch (e) {}
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const THEME_KEY = "kpatente_theme_v1";
+    function applyTheme() {
+      try {
+        const s = JSON.parse(localStorage.getItem(THEME_KEY) || "null");
+        if (!s) return;
+        if (s.accent) {
+          document.documentElement.style.setProperty("--gold", s.accent);
+          const pk = document.getElementById("accentColorPicker");
+          if (pk) pk.value = s.accent;
+        }
+        if (s.bg) {
+          document.body.style.backgroundImage = `linear-gradient(rgba(7,10,15,0.78), rgba(7,10,15,0.88)), url('${s.bg}')`;
+        }
+      } catch (e) {}
+    }
+
+    function resetThemeSettings() {
+      localStorage.removeItem(THEME_KEY);
+      document.documentElement.style.setProperty("--gold", "#eab308");
+      document.body.style.backgroundImage = "";
+      const pk = document.getElementById("accentColorPicker");
+      if (pk) pk.value = "#eab308";
+    }
+
+    document.getElementById("bgMediaUpload")?.addEventListener("change", function () {
+      const f = this.files && this.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const cur = JSON.parse(localStorage.getItem(THEME_KEY) || "{}");
+        cur.bg = ev.target.result;
+        try { localStorage.setItem(THEME_KEY, JSON.stringify(cur)); } catch (e) {}
+        applyTheme();
+      };
+      r.readAsDataURL(f);
+    });
+
+    document.getElementById("accentColorPicker")?.addEventListener("input", function () {
+      const cur = JSON.parse(localStorage.getItem(THEME_KEY) || "{}");
+      cur.accent = this.value;
+      try { localStorage.setItem(THEME_KEY, JSON.stringify(cur)); } catch (e) {}
+      applyTheme();
+    });
+
+    applyTheme();
+
+    document.getElementById("studentForm")?.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const st = document.getElementById("studentStatus");
+      st.style.color = "var(--success)";
+      st.textContent = `✓ بەخێربێیت ${name}؛ هەژمارەکەت تۆمار کرا.`;
+    });
+
+    document.getElementById("feedbackForm")?.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const txt = encodeURIComponent(document.getElementById("feedbackInput").value.trim());
+      window.open(`https://wa.me/393347160243?text=${txt}`, "_blank");
+    });
+  </script>
+</body>
+</html>
 
 
