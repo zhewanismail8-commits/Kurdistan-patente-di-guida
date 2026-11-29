@@ -787,4 +787,57 @@
     loadQuestion();
   </script>
 </body>
+</html><!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لابردنی دووبارەیی</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      max-width: 700px;
+      margin: auto;
+    }
+    textarea {
+      width: 100%;
+      height: 180px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    button {
+      background: #eab308;
+      color: #0f172a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h3>سڕینەوەی دێڕە دووبارەکان</h3>
+  <textarea id="inputText" placeholder="دەق یان کۆدەکە لێرە دابنێ..."></textarea>
+  <button onclick="cleanDuplicates()">پاککردنەوەی دووبارەکان</button>
+  <textarea id="outputText" placeholder="ئەنجام بەبێ دووبارەیی..."></textarea>
+
+  <script>
+    function cleanDuplicates() {
+      const lines = document.getElementById("inputText").value.split("\n");
+      const uniqueLines = [...new Set(lines)];
+      document.getElementById("outputText").value = uniqueLines.join("\n");
+    }
+  </script>
+</body>
 </html>
+
