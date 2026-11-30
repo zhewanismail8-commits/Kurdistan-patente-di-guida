@@ -527,3 +527,51 @@ app.get('/api/health', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Kurdistan patente server running on port ${PORT}`);
 });
+
+{
+  "name": "kurdistan-patente-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kurdistan patente admin security API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0"
+  }
+}
+
+services:
+  - type: web
+    name: kurdistan-patente-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: ADMIN_LOGIN_CODE
+        sync: false
+      - key: ADMIN_SECURITY_CODE
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: ALERT_WHATSAPP_TO
+        sync: false
+      - key: WHATSAPP_TEMPLATE_NAME
+        sync: false
