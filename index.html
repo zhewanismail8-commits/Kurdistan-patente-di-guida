@@ -94,4 +94,122 @@
       { t: "پێشینەی ڕێگا", c: "Precedenza", d: "یاساکانی پێشینە لە یەکتربڕ و شەقامەکاندا" },
       { t: "خێرایی و سەلامەتی", c: "Velocità e Sicurezza", d: "سنووری خێرایی، مەودای وەستان و سەلامەتی" },
       { t: "یاساکانی هاتوچۆ", c: "Norme sulla circolazione", d: "تێپەڕاندن، ڕاوەستان، ڕووناکی و بەڵگەنامەکان" }
+    ];    const QS = [
+      {
+        q: "لە کاتی بینینی هێمای STOP لە یەکتربڕێکدا، پێویستە چی بکەیت؟",
+        it: "In presenza del segnale di STOP occorre fermarsi e dare la precedenza a tutti.",
+        ans: true,
+        exp: "ڕاستە (VERO): دەبێت بە تەواوی بوەستیت و پێشینە بدەیتە هەموو هاتوچۆکەرانی ڕێگاکەی تر."
+      },
+      {
+        q: "ئایا لە کاتی تەم و مژی چڕدا بەکارهێنانی لایتە درێژەکان (abbaglianti) باشترین هەڵبژاردەیە؟",
+        it: "Con nebbia fitta è sempre consigliato usare i fari abbaglianti.",
+        ans: false,
+        exp: "هەڵەیە (FALSO): لایتە درێژەکان لە تەمدا دەدرەوشێنەوە و بینین کەمتر دەکەنەوە؛ لایتە نزمەکان بەکاردێن."
+      },
+      {
+        q: "لە چوارڕێیانێکی بێ هێما کە دوو ئۆتۆمبێل بەرامبەر یەکن و یەکێکیان بە چەپدا دەسووڕێتەوە، پێشینە بۆ کامەیانە؟",
+        it: "Nell'incrocio senza segnaletica, chi svolta a sinistra deve dare precedenza a chi prosegue dritto.",
+        ans: false,
+        exp: "هەڵەیە (FALSO): ئەوەی بە ڕاستدا دەڕوات یان بە ڕاستدا دەسووڕێتەوە پێشینەی هەیە بەسەر ئەوەی بە چەپدا دەسووڕێتەوە."
+      }
     ];
+
+    const ST = { lang: "ckb", tab: "quiz", idx: 0, vip: false };
+    function setLanguage(lang) {
+      const cfg = I18N[lang] || I18N.ckb;
+      ST.lang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = cfg.dir;
+      document.title = cfg.title;
+      document.getElementById("brandSubtitle").textContent = cfg.sub;
+      document.getElementById("bankCounter").textContent = cfg.bank;
+      document.getElementById("langHeading").textContent = cfg.langH;
+      document.getElementById("welcomeText").textContent = cfg.wel;
+      document.getElementById("navHeading").textContent = cfg.navH;
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+    }
+
+    function switchTab(tab) {
+      ST.tab = tab;
+      renderTab();
+    }
+
+    function renderTab() {
+      const el = document.getElementById("tabContent");
+      if (!el) return;
+
+      if (ST.tab === "quiz") {
+        const item = QS[ST.idx];
+        el.innerHTML = `
+          <h2>تاقیکردنەوەی خێرا (${ST.idx + 1} / ${QS.length})</h2>
+          <div class="quiz-box">
+            <div style="font-weight:700;margin-bottom:8px;">${item.q}</div>
+            <div style="font-size:12.5px;color:#94a3b8;margin-bottom:10px;" dir="ltr">IT: ${item.it}</div>
+            <div class="q-actions">
+              <button class="success" onclick="answerQuiz(true)">ڕاستە (VERO)</button>
+              <button class="danger" onclick="answerQuiz(false)">هەڵەیە (FALSO)</button>
+              <button class="secondary" onclick="nextQuestion()">پرسیاری دواتر ←</button>
+            </div>
+            <div id="quizFeedback" class="feedback"></div>
+          </div>
+        `;
+      } else if (ST.tab === "topics") {
+        const list = TOPICS.map((x) => `<div class="topic-item"><strong>${x.t}</strong><div style="font-size:12px;color:#94a3b8;">${x.c}</div><p style="margin:6px 0 0;">${x.d}</p></div>`).join("");
+        el.innerHTML = `<h2>بابەتەکانی تاقیکردنەوە</h2><div class="topic-list">${list}</div>`;
+      } else if (ST.tab === "media") {
+        el.innerHTML = `
+          <h2>تیڤی و ڕادیۆ</h2>
+          <div class="media-row">
+            <div class="media-card"><strong>کەناڵی فێرکاری</strong><p style="margin:6px 0 0;">ڕوونکردنەوەی هێماکانی هاتوچۆ و یاساکان.</p></div>
+            <div class="media-card"><strong>ڕادیۆی ڕاهێنان</strong><p style="margin:6px 0 0;">ڕاهێنان لەسەر دەستەواژە ئیتاڵی و کوردییەکان.</p></div>
+          </div>
+        `;
+      } else if (ST.tab === "vip") {
+        el.innerHTML = `
+          <h2>چوونەژوورەوەی VIP</h2>
+          <p>${ST.vip ? "دۆخی VIP چالاک کراوە." : "کۆدی VIP بنووسە بۆ چالاککردن."}</p>
+          <div class="vip-box">
+            <input id="vipInput" type="password" placeholder="کۆدی VIP..." />
+            <button onclick="checkVipCode()">چالاککردن</button>
+          </div>
+          <div id="vipStatus" class="feedback ${ST.vip ? "show ok" : ""}">${ST.vip ? "VIP چالاکە — بەخێربێیت!" : ""}</div>
+        `;
+      }
+    }
+
+    function answerQuiz(choice) {
+      const item = QS[ST.idx];
+      const fb = document.getElementById("quizFeedback");
+      if (!fb) return;
+      const ok = choice === item.ans;
+      fb.className = "feedback show " + (ok ? "ok" : "bad");
+      fb.textContent = (ok ? "دروستە! " : "هەڵەیە! ") + item.exp;
+    }
+
+    function nextQuestion() {
+      ST.idx = (ST.idx + 1) % QS.length;
+      renderTab();
+    }
+
+    function checkVipCode() {
+      const inp = document.getElementById("vipInput");
+      const st = document.getElementById("vipStatus");
+      if (!inp || !st) return;
+      if (inp.value.trim().length >= 3) {
+        ST.vip = true;
+        st.className = "feedback show ok";
+        st.textContent = "کۆدی VIP چالاک کرا.";
+      } else {
+        st.className = "feedback show bad";
+        st.textContent = "تکایە لانیکەم ٣ پیت یان ژمارە بنووسە.";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setLanguage(ST.lang);
+      renderTab();
+    });
+  </script>
+</body>
+</html>
