@@ -313,3 +313,217 @@ const port = Number(process.env.PORT || 3000);
 app.listen(port, () => {
   console.log("Kurdistan patente API running on port " + port);
 });
+
+'use strict';
+
+const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const rateLimit = require('express-rate-limit');
+const crypto = require('crypto');
+
+const app = express();
+app.disable('x-powered-by');
+app.use(helmet());
+app.use(express.json({ limit: '10kb' }));
+
+// تەنها دۆمەینی وێبسایتەکەت لێرە ڕێگەپێبدە
+const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN;
+
+app.use(cors({
+  origin: FRONTEND_ORIGIN,
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type'],
+  credentials: true
+}));
+
+const PORT = process.env.PORT || 3000;
+const LOGIN_CODE = process.env.ADMIN_LOGIN_CODE;
+const SECURITY_CODE = process.env.ADMIN_SECURITY_CODE;
+const SESSION_SECRET = process.env.SESSION_SECRET;
+
+// پێویستە هەر دوو کۆدەکە ٦ ژمارە بن
+function validSetup() {
+  return (
+    /^\d{6}$/.test(LOGIN_CODE || '') &&
+    /^\d{6}$/.test(SECURITY_CODE || '') &&
+    typeof SESSION_SECRET === 'string' &&
+    SESSION_SECRET.length >= 32
+  );
+}
+
+if (!validSetup()) {
+  console.error('ERROR: Set ADMIN_LOGIN_CODE, ADMIN_SECURITY_CODE and SESSION_SECRET.');
+  process.exit(1);
+}
+
+const safeEqual = (a, b) => {
+  const x = Buffer.from(String(a || ''));
+  const y = Buffer.from(String(b || ''));
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+};
+
+function sign(value) {
+  return crypto
+    .createHmac('sha256', SESSION_SECRET)
+    .update(value)
+    .digest('hex');
+}
+
+function createSession() {
+  const payload = JSON.stringify({
+    admin: true,
+    expires: Date.now() + 8 * 60 * 60 * 1000
+  });
+
+  const data = Buffer.from(payload).toString('base64url');
+  return `${data}.${sign(data)}`;
+}
+
+function verifySession(token) {
+  if (!token || typeof token !== 'string') return false;
+
+  const parts = token.split('.');
+  if (parts.length !== 2) return false;
+
+  const [data, signature] = parts;
+  if (!safeEqual(signature, sign(data))) return false;
+
+  try {
+    const session = JSON.parse(
+      Buffer.from(data, 'base64url').toString('utf8')
+    );
+
+    return session.admin === true && session.expires > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+function getCookie(req, name) {
+  const cookies = (req.headers.cookie || '').split(';');
+  const item = cookies.find(c => c.trim().startsWith(name + '='));
+  return item ? decodeURIComponent(item.trim().slice(name.length + 1)) : '';
+}
+
+function requireAdmin(req, res, next) {
+  const token = getCookie(req, 'kp_admin_session');
+
+  if (!verifySession(token)) {
+    return res.status(401).json({ ok: false, message: 'Unauthorized' });
+  }
+
+  next();
+}
+
+// ئاگادارکردنەوەی WhatsApp Business ـەکەت
+async function sendWhatsAppAlert(status, ip) {
+  const token = process.env.WHATSAPP_TOKEN;
+  const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID;
+  const recipient = process.env.ALERT_WHATSAPP_TO;
+  const template = process.env.WHATSAPP_TEMPLATE_NAME;
+
+  if (!token || !phoneId || !recipient || !template) {
+    console.log('WhatsApp alert not configured.');
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `https://graph.facebook.com/v22.0/${phoneId}/messages`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          messaging_product: 'whatsapp',
+          to: recipient,
+          type: 'template',
+          template: {
+            name: template,
+            language: { code: 'en' },
+            components: [{
+              type: 'body',
+              parameters: [
+                { type: 'text', text: status },
+                { type: 'text', text: new Date().toISOString() }
+              ]
+            }]
+          }
+        })
+      }
+    );
+
+    if (!response.ok) {
+      console.error('WhatsApp alert failed:', response.status);
+    }
+  } catch (error) {
+    console.error('WhatsApp alert error:', error.message);
+  }
+}
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    ok: false,
+    message: 'هەوڵی زۆر دراوە. تکایە دواتر هەوڵ بدەرەوە.'
+  }
+});
+
+// چوونەژوورەوەی بەڕێوەبەر
+app.post('/api/admin/login', loginLimiter, async (req, res) => {
+  const { loginCode, securityCode } = req.body || {};
+  const ip = req.ip || 'unknown';
+
+  const firstOK = safeEqual(loginCode, LOGIN_CODE);
+  const secondOK = safeEqual(securityCode, SECURITY_CODE);
+
+  if (!firstOK || !secondOK) {
+    console.warn('Failed admin login:', new Date().toISOString(), ip);
+    await sendWhatsAppAlert('FAILED ADMIN LOGIN', ip);
+
+    return res.status(401).json({
+      ok: false,
+      message: 'کۆدەکان هەڵەن.'
+    });
+  }
+
+  const session = createSession();
+
+  res.setHeader('Set-Cookie',
+    `kp_admin_session=${encodeURIComponent(session)}; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=28800`
+  );
+
+  console.log('Successful admin login:', new Date().toISOString(), ip);
+  await sendWhatsAppAlert('SUCCESSFUL ADMIN LOGIN', ip);
+
+  return res.json({ ok: true, message: 'چوونەژوورەوە سەرکەوتوو بوو.' });
+});
+
+// پشکنینی دۆخی چوونەژوورەوە
+app.get('/api/admin/me', requireAdmin, (req, res) => {
+  res.json({ ok: true, admin: true });
+});
+
+// چوونەدەرەوە
+app.post('/api/admin/logout', (req, res) => {
+  res.setHeader('Set-Cookie',
+    'kp_admin_session=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0'
+  );
+
+  res.json({ ok: true });
+});
+
+// پشکنینی تەندروستی سێرڤەر
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, service: 'Kurdistan patente API' });
+});
+
+app.listen(PORT, () => {
+  console.log(`Kurdistan patente server running on port ${PORT}`);
+});
