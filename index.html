@@ -2622,5 +2622,356 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفێری</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-top {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-bar {
+      max-width: 1050px;
+      margin: 14px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .hero h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--accent-2);
+    }
+
+    .hero p {
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    .quick-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .action-btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .topic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topic-card .num {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .topic-card .it-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .topic-card .ku-title {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .topic-card .count {
+      background: var(--card-2);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .sponsor-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(56, 189, 248, 0.12));
+      border: 1px dashed var(--accent);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .sponsor-box .tag {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sponsor-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .sponsor-box p {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .tv-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-banner {
+      background: var(--card-2);
+      border-right: 4px solid var(--accent-2);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>☀ K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفێری</h1>
+        <p>کوردستان · ئیتاڵیا (٧١٤٧ پرسیار)</p>
+      </div>
+    </div>
+
+    <nav class="nav-bar" id="navBar">
+      <button class="nav-btn active" data-section="لاپەڕەی سەرەکی">🏠 لاپەڕەی سەرەکی</button>
+      <button class="nav-btn" data-section="بەشی خوێندنەوە و لەبەرکردن">📖 بەشی خوێندنەوە و لەبەرکردن</button>
+      <button class="nav-btn" data-section="پڕۆفایلی من (تەنیا لەسەر ئامێری خۆت)">👤 پڕۆفایلی من (تەنیا لەسەر ئامێری خۆت)</button>
+      <button class="nav-btn" data-section="هەموو پرسیارەکان (٧١٤٧ پرسیار)">📚 هەموو پرسیارەکان (٧١٤٧ پرسیار)</button>
+      <button class="nav-btn" data-section="تاقیکردنەوەی گشتی (٣٠ پرسیار)">📝 تاقیکردنەوەی گشتی (٣٠ پرسیار)</button>
+      <button class="nav-btn" data-section="تیڤی و پەخشی ڕاستەوخۆ">📺 تیڤی و پەخشی ڕاستەوخۆ</button>
+      <button class="nav-btn" data-section="ڤیدیۆکان و بارکردنی ڤیدیۆ">🎬 ڤیدیۆکان و بارکردنی ڤیدیۆ</button>
+      <button class="nav-btn" data-section="پەڕەی ڕیکلام و سپۆنسەرەکان">📢 پەڕەی ڕیکلام و سپۆنسەرەکان</button>
+      <button class="nav-btn" data-section="بەشی VIP">⭐ بەشی VIP</button>
+      <button class="nav-btn" data-section="یاری و پەخشی ڕاستەوخۆ">⚽ یاری و پەخشی ڕاستەوخۆ</button>
+      <button class="nav-btn" data-section="ڕەخنە و پێشنیار">💬 ڕەخنە و پێشنیار</button>
+      <button class="nav-btn" data-section="پەیوەندی">📞 پەیوەندی</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="status-banner" id="activeSectionBanner">
+      بەشی چالاک: <strong>🏠 لاپەڕەی سەرەکی</strong>
+    </div>
+
+    <section class="hero">
+      <h2>بەخێربێیت بۆ سەکۆی فێربوون و تاقیکردنەوەی K-patente</h2>
+      <p>
+        لە هەر بەشێک ٨ پرسیاری Free و سەدان پرسیاری VIP (کۆی گشتی ٧١٤٧ پرسیاری فەرمی) ئامادەن لەگەڵ تاقیکردنەوەی جیای هەر بەشێک، لاپەڕەی خوێندنەوە و لەبەرکردن، پەخشی تیڤی و کەناڵەکان، ڤیدیۆ و سپۆنسەرەکان.
+      </p>
+      <div class="quick-actions">
+        <button class="action-btn" onclick="startQuiz('تاقیکردنەوەی گشتی (٣٠ پرسیار)')">📝 دەستپێکردنی تاقیکردنەوەی ٣٠ پرسیاری</button>
+        <button class="action-btn secondary" onclick="startQuiz('هەموو پرسیارەکان (٧١٤٧ پرسیار)')">📚 کردنەوەی هەموو پرسیارەکان</button>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="section-title">بەشە سەرەکییەکانی پرسیار</h3>
+      <div class="topics-grid" id="topicsGrid"></div>
+    </section>
+
+    <section class="sponsor-box">
+      <div class="tag">ناوەڕاستی شاشە · ڕیکلام، وێنە و پەخشی ڕاستەوخۆ (TV)</div>
+      <h3>سپۆنسەری سەرەکی و پەخشی هەڵبژێردراو</h3>
+      <p>بۆ ڕیکلامکردن و سپۆنسەری لە ناوەڕاستی شاشەی K-patente لە واتسئەپ پەیوەندی بکە: <strong>+393347160243</strong></p>
+      <a class="action-btn" href="https://wa.me/393347160243" target="_blank" rel="noopener noreferrer">
+        کردنەوەی لینکی ڕاستەوخۆ
+      </a>
+    </section>
+
+    <section class="tv-box">
+      <div>
+        <strong>📺 پەخشی ڕاستەوخۆی تیڤی و کەناڵەکان</strong>
+        <p style="color: var(--muted); font-size: 0.9rem;">کلیک بکە بۆ کارکردنی ڕاستەوخۆ</p>
+      </div>
+      <button class="action-btn" id="liveTvBtn">پەخشی ڕاستەوخۆی تیڤی و کەناڵەکان (کلیک بکە بۆ کارکردنی ڕاستەوخۆ)</button>
+    </section>
+  </main>
+
+  <script>
+    const topics = [
+      { id: 1, num: "١", it: "Segnali stradali", ku: "هێماکان", count: "٣١٧٩ پرسیار" },
+      { id: 2, num: "٢", it: "Precedenza", ku: "پێشینە", count: "٦٦٧ پرسیار" },
+      { id: 3, num: "٣", it: "Velocità e Sicurezza", ku: "خێرایی و سەلامەتی", count: "١١٨٤ پرسیار" },
+      { id: 4, num: "٤", it: "Norme sulla circolazione", ku: "یاسای هاتوچۆ", count: "٢١١٧ پرسیار" }
+    ];
+
+    const topicsGrid = document.getElementById("topicsGrid");
+    const banner = document.getElementById("activeSectionBanner");
+    const navButtons = document.querySelectorAll(".nav-btn");
+
+    function setActiveSection(sectionName) {
+      banner.innerHTML = `بەشی چالاک: <strong>${sectionName}</strong>`;
+      navButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.section === sectionName);
+      });
+    }
+
+    function startQuiz(label) {
+      setActiveSection(label);
+      alert(`ئامادەکردنی: ${label}`);
+    }
+
+    topics.forEach((t) => {
+      const card = document.createElement("div");
+      card.className = "topic-card";
+      card.innerHTML = `
+        <div>
+          <div class="num">${t.num}.</div>
+          <div class="it-title">${t.it}</div>
+          <div class="ku-title">(${t.ku})</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="count">— ${t.count}</span>
+          <button class="nav-btn" onclick="startQuiz('${t.num}. ${t.it} (${t.ku}) — ${t.count}')">تاقیکردنەوە</button>
+        </div>
+      `;
+      topicsGrid.appendChild(card);
+    });
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setActiveSection(btn.textContent.trim());
+      });
+    });
+
+    document.getElementById("liveTvBtn").addEventListener("click", () => {
+      setActiveSection("📺 پەخشی ڕاستەوخۆی تیڤی و کەناڵەکان");
+      alert("پەخشی ڕاستەوخۆی تیڤی و کەناڵەکان چالاک کرا.");
+    });
+  </script>
+</body>
+</html>
 
 
