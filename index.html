@@ -172,4 +172,12 @@
     const box = document.getElementById("box");
     const show = (t) => box.innerHTML = "<p>" + t + "</p>";
   </script>
+<div id="app">
+  <p>بەخێربێیت بۆ K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری.</p>
+  <button onclick="document.getElementById('out').innerText='زمانەکان: کوردی، ئیتاڵی، عەرەبی، فارسی'">زمانەکان</button>
+  <button onclick="document.getElementById('out').innerText='زیاتر لە 7,147 پرسیاری مۆڵەتی شۆفیری ئامادەن.'">پرسیارەکان</button>
+  <button onclick="document.getElementById('out').innerText='بەشی هێماکان و پێشینەی ڕێگا.'">هێماکان</button>
+  <button onclick="document.getElementById('out').innerText='بەشی چوونەژوورەوەی VIP.'">VIP</button>
+  <p id="out" style="margin-top:12px;color:#38bdf8;"></p>
+</div>
 
