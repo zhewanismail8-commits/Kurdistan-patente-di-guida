@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070d18" />
+  <title>K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری</title>
+  <style>
+    :root {
+      --bg: #070d18; --surface: #0f172a; --surface-2: #162238;
+      --border: #253652; --text: #f8fafc; --muted: #94a3b8;
+      --accent: #38bdf8; --accent-2: #22c55e; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    header { background: linear-gradient(135deg, #0f172a, #172554); padding: 16px; border-bottom: 1px solid var(--border); }
+    .brand-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    h1 { margin: 0; font-size: 20px; color: var(--accent); }
+    .subtitle { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+    .meta-tag { font-size: 12px; background: rgba(56,189,248,0.15); color: #7dd3fc; padding: 4px 10px; border-radius: 999px; }
+    #app { max-width: 900px; margin: 0 auto; padding: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .nav-grid, .topic-list, .media-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+    .lang-bar, .q-actions, .vip-box { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button { padding: 9px 12px; border: 0; border-radius: 8px; background: var(--accent); color: #06101d; font-weight: 700; cursor: pointer; }
+    button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    button.active { background: var(--accent-2); color: #052e16; }
+    button.success { background: var(--accent-2); color: #052e16; }
+    button.danger { background: var(--danger); color: #fff; }
+    .topic-item, .media-card, .quiz-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .feedback { margin-top: 10px; padding: 10px; border-radius: 8px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(34,197,94,0.15); color: #86efac; }
+    .feedback.bad { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    input { flex: 1; min-width: 160px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-row">
+      <div>
+        <h1 id="brandTitle">K-patente</h1>
+        <p class="subtitle" id="brandSubtitle">پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری — Patente di Guida Italia</p>
+      </div>
+      <span class="meta-tag" id="bankCounter">بانکی پرسیار: 7,147+ پرسیار</span>
+    </div>
+  </header>
 
+  <main id="app">
+    <section class="card">
+      <h2 id="langHeading">هەڵبژاردنی زمان</h2>
+      <div class="lang-bar">
+        <button class="lang-btn secondary active" data-lang="ckb" onclick="setLanguage('ckb')">کوردی سۆرانی</button>
+        <button class="lang-btn secondary" data-lang="kmr" onclick="setLanguage('kmr')">کوردی بادینی</button>
+        <button class="lang-btn secondary" data-lang="it" onclick="setLanguage('it')">Italiano</button>
+        <button class="lang-btn secondary" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+        <button class="lang-btn secondary" data-lang="fa" onclick="setLanguage('fa')">فارسی</button>
+      </div>
+      <p id="welcomeText">بەخێربێیت بۆ K-patente — سیستەمی خوێندن و تاقیکردنەوەی مۆڵەتی شۆفیری ئیتاڵی.</p>
+    </section>
+
+    <section class="card">
+      <h2 id="navHeading">بەشە سەرەکییەکان</h2>
+      <div class="nav-grid">
+        <button onclick="switchTab('quiz')">تاقیکردنەوە (Quiz)</button>
+        <button class="secondary" onclick="switchTab('topics')">بابەتەکان</button>
+        <button class="secondary" onclick="switchTab('media')">تیڤی و ڕادیۆ</button>
+        <button class="secondary" onclick="switchTab('vip')">چوونەژوورەوەی VIP</button>
+      </div>
+    </section>
+
+    <section id="tabContent" class="card"></section>
+    <section class="card">
+      <h3>پەیوەندی و زانیاری پرۆژە</h3>
+      <p>سەرپەرشتیار و داڕێژەر: <strong>Ismael Hamadameen</strong> | پەیوەندی: <a href="tel:+393347160243">+393347160243</a></p>
+      <p><a href="#">گەڕانەوە بۆ سەرەوە ↑</a></p>
+    </section>
+  </main>
+
+  <footer>K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری</footer>
+
+  <script>
+    const I18N = {
+      ckb: { dir: "rtl", title: "K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری", sub: "پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری — Patente di Guida Italia", bank: "بانکی پرسیار: 7,147+ پرسیار", langH: "هەڵبژاردنی زمان", wel: "بەخێربێیت بۆ K-patente — سیستەمی خوێندن و تاقیکردنەوەی مۆڵەتی شۆفیری ئیتاڵی.", navH: "بەشە سەرەکییەکان" },
+      kmr: { dir: "rtl", title: "K-patente — Projeya Kurdistanê", sub: "Projeya Kurdistanê bo Mojûleta Ajotinê", bank: "Banka Pirsan: 7,147+ Pirs", langH: "Hilbijartina Zimanî", wel: "Bi xêr hatî bo K-patente — Sîstema xwendina mojûleta ajotinê.", navH: "Beşên Sereke" },
+      it: { dir: "ltr", title: "K-patente — Patente di Guida", sub: "Guida allo studio e quiz per la patente in Italia", bank: "7.147+ Domande", langH: "Seleziona Lingua", wel: "Benvenuti su K-patente — Studio e quiz per la patente di guida.", navH: "Sezioni Principali" },
+      ar: { dir: "rtl", title: "K-patente — رخصة القيادة", sub: "مشروع كوردستان لرخصة القيادة في إيطاليا", bank: "+7,147 سؤال", langH: "اختيار اللغة", wel: "مرحباً بك في K-patente لاختبارات رخصة القيادة الإيطالية.", navH: "الأقسام الرئيسية" },
+      fa: { dir: "rtl", title: "K-patente — گواهینامه رانندگی", sub: "پروژه کردستان برای گواهینامه رانندگی ایتالیا", bank: "+7,147 سوال", langH: "انتخاب زبان", wel: "به K-patente خوش آمدید.", navH: "بخش‌های اصلی" }
+    };
+
+    const TOPICS = [
+      { t: "هێماکانی هاتوچۆ", c: "Segnali stradali", d: "هێما ئاگادارکەرەوە، قەدەغەکەر و ناچارییەکان" },
+      { t: "پێشینەی ڕێگا", c: "Precedenza", d: "یاساکانی پێشینە لە یەکتربڕ و شەقامەکاندا" },
+      { t: "خێرایی و سەلامەتی", c: "Velocità e Sicurezza", d: "سنووری خێرایی، مەودای وەستان و سەلامەتی" },
+      { t: "یاساکانی هاتوچۆ", c: "Norme sulla circolazione", d: "تێپەڕاندن، ڕاوەستان، ڕووناکی و بەڵگەنامەکان" }
+    ];
