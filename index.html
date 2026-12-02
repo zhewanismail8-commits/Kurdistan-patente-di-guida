@@ -1,193 +1,85 @@
 <!doctype html>
 <html lang="ku" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>Kurdistan patente</title>
-<style>
-:root{--gold:#d8ae58;--pale:#f5dc9a}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:24px 14px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 15%,#4a3719 0,transparent 42%),#080808;color:#fff;font-family:Tahoma,Arial,sans-serif}
-main{width:min(100%,460px)}
-header{text-align:center;padding:8px 8px 24px}
-.flag{width:90px;height:58px;margin:0 auto 15px;position:relative;overflow:hidden;border:1px solid var(--gold);border-radius:6px;background:linear-gradient(to bottom,#e33 0 33.33%,#fff 33.33% 66.66%,#168447 66.66%)}
-.flag:after{content:"☀";position:absolute;inset:0;display:grid;place-items:center;color:#e5b638;font-size:43px;text-shadow:0 0 2px #8a641c}
-h1{font-size:clamp(30px,8vw,40px);line-height:1.15;margin:0}h1 span{display:block;color:var(--pale);font-style:italic}
-.tag{color:#e5dac4;font-size:14px;line-height:1.9;margin:12px 0 0}
-.panel{padding:25px 21px 22px;border:1px solid #a98542;border-radius:23px;background:linear-gradient(145deg,#1d1b16,#090908);box-shadow:0 20px 60px #000a}
-h2{text-align:center;color:var(--pale);font-size:23px;margin:0 0 7px}
-.desc{text-align:center;color:#c7bda8;font-size:13px;line-height:1.8;margin:0 0 22px}
-.field{margin-bottom:15px}label{display:block;color:#ead9b5;font-size:13px;margin-bottom:8px}
-input{width:100%;padding:14px 13px;border:1px solid #66522f;border-radius:12px;background:#10100e;color:white;font:15px Tahoma,Arial;outline:none}
-input:focus{border-color:var(--pale);box-shadow:0 0 0 3px #d8ae5825}input::placeholder{color:#817966}
-.submit{width:100%;padding:15px;margin-top:5px;border:0;border-radius:12px;color:#171107;font:bold 16px Tahoma,Arial;cursor:pointer;background:linear-gradient(100deg,#a87827,#f4d58c 52%,#bd8e3d)}
-.submit:disabled{opacity:.6;cursor:wait}
-.switch{text-align:center;color:#c9bea8;font-size:13px;margin:18px 0 0}.switch button{border:0;background:none;color:var(--pale);font:inherit;font-weight:bold}
-.rule{display:flex;align-items:center;gap:12px;color:#8f805f;font-size:10px;letter-spacing:1.5px;margin:20px 0 14px}.rule:before,.rule:after{content:"";height:1px;background:#564528;flex:1}
-.langs{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;color:#d4c6a9;font-size:11px}.langs span{border:1px solid #514329;border-radius:20px;padding:6px 9px}
-.note{display:none;margin-top:14px;padding:11px;border:1px solid #9a7738;border-radius:10px;color:#f2d58e;text-align:center;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
-footer{text-align:center;color:#8e826b;font-size:10px;line-height:1.8;margin:15px 8px 0}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Kurdistan patente</title>
+  <style>
+    :root{--gold:#d8ae58;--gold2:#f5dc9a;--ink:#080808;--muted:#c7bda8}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:#fff;font-family:Tahoma,Arial,sans-serif;background:
+      linear-gradient(180deg,rgba(0,0,0,.26),rgba(0,0,0,.88)),
+      radial-gradient(ellipse at 50% 12%,#59421d 0,transparent 42%),#080808;
+      display:flex;align-items:center;justify-content:center;padding:24px 14px}
+    .wrap{width:min(100%,460px)}
+    .hero{text-align:center;padding:12px 8px 22px}
+    .sunflag{width:88px;height:58px;margin:0 auto 15px;position:relative;border-radius:7px;overflow:hidden;
+      background:linear-gradient(to bottom,#e33 0 33.33%,#fff 33.33% 66.66%,#168447 66.66%);
+      border:1px solid #d8ae58;box-shadow:0 7px 25px #0009}
+    .sunflag:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#e6b83f 0deg 5deg,transparent 5deg 15deg);clip-path:circle(19px at 50% 50%)}
+    .sunflag:after{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:#e6b83f;left:50%;top:50%;transform:translate(-50%,-50%)}
+    h1{font-size:clamp(29px,8vw,39px);line-height:1.15;margin:0;color:#fff;letter-spacing:.2px}
+    h1 span{display:block;color:var(--gold2);font-style:italic}
+    .tagline{margin:12px 0 0;color:#e5dac4;font-size:14px;line-height:1.8}
+    .panel{border:1px solid #a98542;border-radius:23px;padding:25px 21px 22px;
+      background:linear-gradient(145deg,rgba(29,27,22,.98),rgba(9,9,8,.98));
+      box-shadow:0 20px 60px #000a, inset 0 1px #fff1}
+    .panel h2{text-align:center;color:var(--gold2);font-size:23px;margin:0 0 7px}
+    .desc{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 22px}
+    .field{margin:0 0 15px}
+    label{display:block;color:#ead9b5;font-size:13px;margin:0 0 8px}
+    input{width:100%;border:1px solid #66522f;border-radius:12px;background:#10100e;color:#fff;
+      padding:14px 13px;font:15px Tahoma,Arial,sans-serif;outline:none}
+    input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px #d8ae5825}
+    input::placeholder{color:#817966}
+    .submit{width:100%;border:0;border-radius:12px;padding:15px;margin-top:5px;
+      color:#171107;font-size:16px;font-weight:bold;font-family:inherit;cursor:pointer;
+      background:linear-gradient(100deg,#a87827,#f4d58c 52%,#bd8e3d);box-shadow:0 7px 22px #0006}
+    .submit:disabled{opacity:.65;cursor:not-allowed}
+    .switch{text-align:center;color:#c9bea8;font-size:13px;margin:18px 0 0}
+    .switch button{border:0;background:none;color:var(--gold2);font:inherit;font-weight:bold;cursor:pointer}
+    .rule{display:flex;align-items:center;gap:12px;color:#8f805f;font-size:10px;letter-spacing:1.5px;margin:20px 0 14px}
+    .rule:before,.rule:after{content:"";height:1px;background:#564528;flex:1}
+    .langs{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;color:#d4c6a9;font-size:11px}
+    .langs span{border:1px solid #514329;border-radius:20px;padding:6px 9px}
+    .foot{text-align:center;color:#8e826b;font-size:10px;line-height:1.8;margin:15px 8px 0}
+    .message{display:none;margin-top:14px;padding:11px;border:1px solid #9a7738;border-radius:10px;color:#f2d58e;text-align:center;font-size:12px;line-height:1.7}
+    @media(max-width:360px){.panel{padding:21px 16px}.hero{padding-top:4px}}
+  </style>
 </head>
 <body>
-<main>
-<header>
-<div class="flag" role="img" aria-label="ئاڵای کوردستان"></div>
-<h1>Kurdistan <span>patente</span></h1>
-<p class="tag">فێربوونی تاقیکردنەوەی شۆفێری ئیتاڵیا<br>Teoria della Patente di Guida – Italia</p>
-</header>
-<section class="panel">
-<h2 id="heading">بەخێربێیت</h2>
-<p class="desc" id="description">هەژمارێک دروست بکە و دەست بە فێربوون بکە</p>
-<form id="auth">
-<div class="field" id="name-row">
-<label for="name">ناوی تەواو</label>
-<input id="name" autocomplete="name" placeholder="ناوی تەواوت بنووسە" required>
-</div>
-<div class="field" id="phone-row">
-<label for="phone">ژمارەی مۆبایل</label>
-<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+39 3XX XXX XXXX" required>
-</div>
-<div class="field">
-<label for="email">ئیمەیڵ</label>
-<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
-</div>
-<div class="field">
-<label for="password">وشەی نهێنی</label>
-<input id="password" type="password" minlength="8" autocomplete="new-password" placeholder="لانیکەم ٨ پیت" required>
-</div>
-<button class="submit" id="submit" type="submit">دروستکردنی هەژمار</button>
-</form>
-<p class="switch" id="switch-line">پێشتر هەژمارت هەیە؟ <button type="button" id="toggle">چوونەژوورەوە</button></p>
-<div class="note" id="note" role="status" aria-live="polite"></div>
-<div class="rule">KURDISTAN PATENTE</div>
-<div class="langs"><span>کوردی سۆرانی</span><span>کوردی بادینی</span><span>Italiano</span><span>العربية</span><span>فارسی</span></div>
-</section>
-<footer>© Kurdistan patente<br>ناسنامەی کوردستان · فێربوونی شۆفێری لە ئیتاڵیا</footer>
-</main>
+  <main class="wrap">
+    <header class="hero">
+      <div class="sunflag" role="img" aria-label="ئاڵای کوردستان"></div>
+      <h1>Kurdistan <span>patente</span></h1>
+      <p class="tagline">فێربوونی تاقیکردنەوەی شۆفێری ئیتاڵیا<br>Teoria della Patente di Guida – Italia</p>
+    </header>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase-config.js"></script>
-<script>
-const form=document.getElementById('auth');
-const row=document.getElementById('name-row');
-const phoneRow=document.getElementById('phone-row');
-const nameInput=document.getElementById('name');
-const phoneInput=document.getElementById('phone');
-const emailInput=document.getElementById('email');
-const pw=document.getElementById('password');
-const note=document.getElementById('note');
-const submit=document.getElementById('submit');
-let login=false;
-let supabaseClient=null;
-
-function showNote(message,isError=false){
-  note.textContent=message;
-  note.style.display='block';
-  note.style.borderColor=isError?'#b65c4e':'#9a7738';
-  note.style.color=isError?'#ffb9aa':'#f2d58e';
-}
-function normalizePhone(value){
-  return value.trim().replace(/[()\s.-]/g,'');
-}
-function validPhone(value){
-  return /^\+[1-9]\d{7,14}$/.test(normalizePhone(value));
-}
-
-if(window.supabase && window.KP_SUPABASE_CONFIG &&
-   window.KP_SUPABASE_CONFIG.url &&
-   window.KP_SUPABASE_CONFIG.publishableKey){
-  supabaseClient=window.supabase.createClient(
-    window.KP_SUPABASE_CONFIG.url,
-    window.KP_SUPABASE_CONFIG.publishableKey
-  );
-}else{
-  showNote('پەیوەندی Supabase ئامادە نییە. تکایە فایلەکانی supabase-config.js و پەڕەکە لە هەمان شوێن دابنێ.',true);
-}
-
-document.getElementById('toggle').addEventListener('click',()=>{
-  login=!login;
-  row.hidden=login;
-  phoneRow.hidden=login;
-  nameInput.required=!login;
-  phoneInput.required=!login;
-  pw.minLength=login?1:8;
-  pw.autocomplete=login?'current-password':'new-password';
-
-  document.getElementById('heading').textContent=login?'بەخێربێیتەوە':'بەخێربێیت';
-  document.getElementById('description').textContent=login?'بچۆ ژوورەوە بۆ بەردەوامبوون':'هەژمارێک دروست بکە و دەست بە فێربوون بکە';
-  submit.textContent=login?'چوونەژوورەوە':'دروستکردنی هەژمار';
-  document.getElementById('switch-line').firstChild.textContent=login?'هێشتا هەژمارت نییە؟ ':'پێشتر هەژمارت هەیە؟ ';
-  document.getElementById('toggle').textContent=login?'دروستکردنی هەژمار':'چوونەژوورەوە';
-  note.style.display='none';
-});
-
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  note.style.display='none';
-
-  if(!supabaseClient){
-    showNote('پەیوەندی Supabase نەدۆزرایەوە. فایلەکانی پەڕەکە بپشکنە.',true);
-    return;
-  }
-
-  const email=emailInput.value.trim();
-  const password=pw.value;
-  submit.disabled=true;
-  submit.textContent='تکایە چاوەڕێ بکە...';
-
-  try{
-    if(login){
-      const {data,error}=await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-      if(error) throw error;
-      showNote('بە سەرکەوتوویی چوویتە ژوورەوە. هەژمارەکەت ئامادەیە.');
-    }else{
-      const fullName=nameInput.value.trim();
-      const phone=normalizePhone(phoneInput.value);
-
-      if(!fullName){
-        throw new Error('تکایە ناوی تەواوت بنووسە.');
-      }
-      if(!validPhone(phone)){
-        throw new Error('ژمارەی مۆبایل بە شێوەی نێودەوڵەتی بنووسە، بۆ نموونە +393XXXXXXXXX.');
-      }
-
-      const {data,error}=await supabaseClient.auth.signUp({
-        email,
-        password,
-        options:{
-          data:{
-            full_name:fullName,
-            phone:phone,
-            preferred_language:'sorani'
-          }
-        }
-      });
-
-      if(error) throw error;
-
-      if(data.user && !data.session){
-        showNote('داواکاری خۆتۆمارکردن نێردرا. ئیمەیڵەکەت بپشکنە و پشتڕاستکردنەوە تەواو بکە.');
-      }else{
-        showNote('هەژمارەکەت دروست کرا. دەتوانیت بچیتە ژوورەوە.');
-      }
-      form.reset();
-    }
-  }catch(error){
-    let message=error && error.message ? error.message : 'هەڵەیەک ڕوویدا. دووبارە هەوڵ بدەرەوە.';
-    if(/phone.*not-null|null value in column "phone"/i.test(message)){
-      message='کێشەی داتابەیسە: trigger ـی profiles ژمارەی مۆبایل وەرناگرێت. پێویستە SQL ـی trigger چاک بکرێت.';
-    }
-    showNote(message,true);
-  }finally{
-    submit.disabled=false;
-    submit.textContent=login?'چوونەژوورەوە':'دروستکردنی هەژمار';
-  }
-});
-</script>
-</body>
-</html>
+    <section class="panel">
+      <h2 id="heading">بەخێربێیت</h2>
+      <p class="desc" id="description">هەژمارێک دروست بکە و دەست بە فێربوون بکە</p>
+      <form id="auth-form">
+        <div class="field" id="name-row">
+          <label for="full-name">ناوی تەواو</label>
+          <input id="full-name" name="name" autocomplete="name" placeholder="ناوی تەواوت بنووسە" required>
+        </div>
+        <div class="field">
+          <label for="email">ئیمەیڵ</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">وشەی نهێنی</label>
+          <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="لانیکەم ٨ پیت" required>
+        </div>
+        <button class="submit" id="submit" type="submit">دروستکردنی هەژمار</button>
+      </form>
+      <p class="switch" id="switch-line">پێشتر هەژمارت هەیە؟
+        <button type="button" id="switch">چوونەژوورەوە</button>
+      </p>
+      <div class="message" id="message" role="status"></div>
+      <div class="rule">KURDISTAN PATENTE</div>
+      <div class="langs"><span>کوردی سۆرانی</span><span>کوردی بادینی</span><span>Italiano</span><span>العربية</span><span>فارسی</span></div>
+    </section>
+    <p class="foot">© Kurdistan patente<br>ناسنامەی کوردستان · فێربوونی شۆفێری لە ئیتاڵیا</p>
+  </main>
