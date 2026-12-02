@@ -258,6 +258,11 @@
         applyLanguage(keys[idx]);
       });
     });
+    function goToKurdistanApp(delayMs = 800) {
+      setTimeout(() => {
+        window.location.href = "./Kurdistan_v9.html";
+      }, delayMs);
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -273,21 +278,20 @@
 
       submit.disabled = true;
       showMessage(login ? 'خەریکی چوونەژوورەوەیە...' : 'خەریکی دروستکردنی هەژمارە...');
-function goToKurdistanApp(delayMs = 800) {
-  setTimeout(() => {
-    window.location.href = "./Kurdistan_v9.html";
-  }, delayMs);
-}
+
       try {
         if (login) {
-          const { error } = await sb.auth.signInWithPassword({ email, password });
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
           if (error) {
             showMessage('چوونەژوورەوە سەرکەوتوو نەبوو: ' + error.message);
           } else {
             showMessage('بە سەرکەوتوویی چوویتە ژوورەوە!');
-          }goToKurdistanApp(800);
+            if (data && data.session) {
+              goToKurdistanApp(800);
+            }
+          }
         } else {
-          const { error } = await sb.auth.signUp({
+          const { data, error } = await sb.auth.signUp({
             email,
             password,
             options: {
@@ -296,6 +300,9 @@ function goToKurdistanApp(delayMs = 800) {
           });
           if (error) {
             showMessage('دروستکردنی هەژمار سەرکەوتوو نەبوو: ' + error.message);
+          } else if (data && data.session) {
+            showMessage('هەژمارەکەت دروست کرا! خەریکی چوونەژوورەوەیە...');
+            goToKurdistanApp(800);
           } else {
             showMessage('هەژمارەکەت دروست کرا! ئەگەر پشتڕاستکردنەوەی ئیمەیڵ چالاک بێت، ئیمەیڵەکەت بپشکنە.');
           }
