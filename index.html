@@ -99,6 +99,7 @@
     const message = document.getElementById('message');
 
     let login = false;
+    let currentLang = 'sorani';
 
     const cfg = window.KP_SUPABASE_CONFIG;
     const sb = (window.supabase && cfg && cfg.url && cfg.publishableKey)
@@ -109,18 +110,153 @@
       message.textContent = text;
       message.style.display = 'block';
     }
+
+    const langButtons = document.querySelectorAll('.langs span');
+    const langTexts = {
+      sorani: {
+        dir: 'rtl',
+        heroTitle: 'Kurdistan <span>patente</span>',
+        tagline: 'فێربوونی تاقیکردنەوەی شۆفێری ئیتاڵیا<br>Teoria della Patente di Guida – Italia',
+        signupHeading: 'بەخێربێیت',
+        signupDesc: 'هەژمارێک دروست بکە و دەست بە فێربوون بکە',
+        loginHeading: 'بەخێربێیتەوە',
+        loginDesc: 'بچۆ ژوورەوە بۆ بەردەوامبوون',
+        nameLabel: 'ناوی تەواو',
+        namePlaceholder: 'ناوی تەواوت بنووسە',
+        emailLabel: 'ئیمەیڵ',
+        emailPlaceholder: 'name@example.com',
+        passLabel: 'وشەی نهێنی',
+        passPlaceholder: 'لانیکەم ٨ پیت',
+        signupBtn: 'دروستکردنی هەژمار',
+        loginBtn: 'چوونەژوورەوە',
+        hasAccount: 'پێشتر هەژمارت هەیە؟ ',
+        noAccount: 'هێشتا هەژمارت نییە؟ '
+      },
+      badini: {
+        dir: 'rtl',
+        heroTitle: 'Kurdistan <span>patente</span>',
+        tagline: 'فێربوونا تاقیکرنا شۆفێریا ئیتالیا<br>Teoria della Patente di Guida – Italia',
+        signupHeading: 'بخێرهاتی',
+        signupDesc: 'هەژمارەکێ چێکە و دەست ب فێربوونێ بکە',
+        loginHeading: 'بخێرهاتیڤە',
+        loginDesc: 'بچۆ ژوور دا بەردەوامیێ بدەی',
+        nameLabel: 'ناڤێ تەمام',
+        namePlaceholder: 'ناڤێ خۆ یێ تەمام بنڤیسە',
+        emailLabel: 'ئیمەیل',
+        emailPlaceholder: 'name@example.com',
+        passLabel: 'پاسوۆرد / وشەیا نهێنی',
+        passPlaceholder: 'کێمترین ٨ پیت',
+        signupBtn: 'چێکرنا هەژمارێ',
+        loginBtn: 'چوونە ژوور',
+        hasAccount: 'بەری نها هەژمارا تە هەیە؟ ',
+        noAccount: 'هێشتا هەژمارا تە نینە؟ '
+      },
+      italian: {
+        dir: 'ltr',
+        heroTitle: 'Kurdistan <span>patente</span>',
+        tagline: 'Impara il quiz della patente in Italia<br>Teoria della Patente di Guida – Italia',
+        signupHeading: 'Benvenuto',
+        signupDesc: 'Crea un account e inizia a studiare',
+        loginHeading: 'Bentornato',
+        loginDesc: 'Accedi per continuare',
+        nameLabel: 'Nome completo',
+        namePlaceholder: 'Scrivi il tuo nome completo',
+        emailLabel: 'Email',
+        emailPlaceholder: 'name@example.com',
+        passLabel: 'Password',
+        passPlaceholder: 'Minimo 8 caratteri',
+        signupBtn: 'Crea account',
+        loginBtn: 'Accedi',
+        hasAccount: 'Hai già un account? ',
+        noAccount: 'Non hai ancora un account? '
+      },
+      arabic: {
+        dir: 'rtl',
+        heroTitle: 'Kurdistan <span>patente</span>',
+        tagline: 'تعلّم اختبار رخصة القيادة في إيطاليا<br>Teoria della Patente di Guida – Italia',
+        signupHeading: 'أهلاً بك',
+        signupDesc: 'أنشئ حساباً وابدأ التعلّم',
+        loginHeading: 'مرحباً بعودتك',
+        loginDesc: 'سجّل الدخول للمتابعة',
+        nameLabel: 'الاسم الكامل',
+        namePlaceholder: 'اكتب اسمك الكامل',
+        emailLabel: 'البريد الإلكتروني',
+        emailPlaceholder: 'name@example.com',
+        passLabel: 'كلمة المرور',
+        passPlaceholder: '٨ أحرف على الأقل',
+        signupBtn: 'إنشاء حساب',
+        loginBtn: 'تسجيل الدخول',
+        hasAccount: 'هل لديك حساب مسبقاً؟ ',
+        noAccount: 'ليس لديك حساب بعد؟ '
+      },
+      persian: {
+        dir: 'rtl',
+        heroTitle: 'Kurdistan <span>patente</span>',
+        tagline: 'یادگیری آزمون گواهینامه رانندگی در ایتالیا<br>Teoria della Patente di Guida – Italia',
+        signupHeading: 'خوش آمدید',
+        signupDesc: 'یک حساب بسازید و یادگیری را شروع کنید',
+        loginHeading: 'خوش برگشتید',
+        loginDesc: 'برای ادامه وارد شوید',
+        nameLabel: 'نام و نام خانوادگی',
+        namePlaceholder: 'نام کامل خود را بنویسید',
+        emailLabel: 'ایمیل',
+        emailPlaceholder: 'name@example.com',
+        passLabel: 'رمز عبور',
+        passPlaceholder: 'حداقل ۸ کاراکتر',
+        signupBtn: 'ساخت حساب',
+        loginBtn: 'ورود',
+        hasAccount: 'قبلاً حساب ساخته‌اید؟ ',
+        noAccount: 'هنوز حساب ندارید؟ '
+      }
+    };
+
+    function applyLanguage(langKey) {
+      const t = langTexts[langKey] || langTexts.sorani;
+      currentLang = langKey;
+      document.documentElement.lang =
+        langKey === 'italian' ? 'it' :
+        langKey === 'arabic' ? 'ar' :
+        langKey === 'persian' ? 'fa' : 'ku';
+      document.documentElement.dir = t.dir;
+
+      document.querySelector('h1').innerHTML = t.heroTitle;
+      document.querySelector('.tagline').innerHTML = t.tagline;
+      fullNameInput.previousElementSibling.textContent = t.nameLabel;
+      fullNameInput.placeholder = t.namePlaceholder;
+      emailInput.previousElementSibling.textContent = t.emailLabel;
+      emailInput.placeholder = t.emailPlaceholder;
+      passwordInput.previousElementSibling.textContent = t.passLabel;
+      passwordInput.placeholder = t.passPlaceholder;
+
+      heading.textContent = login ? t.loginHeading : t.signupHeading;
+      description.textContent = login ? t.loginDesc : t.signupDesc;
+      submit.textContent = login ? t.loginBtn : t.signupBtn;
+      switchLine.firstChild.textContent = login ? t.noAccount : t.hasAccount;
+      switchButton.textContent = login ? t.signupBtn : t.loginBtn;
+
+      langButtons.forEach((btn, idx) => {
+        const keys = ['sorani', 'badini', 'italian', 'arabic', 'persian'];
+        btn.style.borderColor = keys[idx] === langKey ? '#f5dc9a' : '#514329';
+        btn.style.color = keys[idx] === langKey ? '#f5dc9a' : '#d4c6a9';
+      });
+    }
+
     switchButton.addEventListener('click', () => {
       login = !login;
       nameRow.hidden = login;
       fullNameInput.required = !login;
       passwordInput.autocomplete = login ? 'current-password' : 'new-password';
       passwordInput.minLength = login ? 6 : 8;
-      heading.textContent = login ? 'بەخێربێیتەوە' : 'بەخێربێیت';
-      description.textContent = login ? 'بچۆ ژوورەوە بۆ بەردەوامبوون' : 'هەژمارێک دروست بکە و دەست بە فێربوون بکە';
-      submit.textContent = login ? 'چوونەژوورەوە' : 'دروستکردنی هەژمار';
-      switchLine.firstChild.textContent = login ? 'هێشتا هەژمارت نییە؟ ' : 'پێشتر هەژمارت هەیە؟ ';
-      switchButton.textContent = login ? 'دروستکردنی هەژمار' : 'چوونەژوورەوە';
+      applyLanguage(currentLang);
       message.style.display = 'none';
+    });
+
+    langButtons.forEach((btn, idx) => {
+      const keys = ['sorani', 'badini', 'italian', 'arabic', 'persian'];
+      btn.style.cursor = 'pointer';
+      btn.addEventListener('click', () => {
+        applyLanguage(keys[idx]);
+      });
     });
 
     form.addEventListener('submit', async (e) => {
@@ -166,248 +302,8 @@
         submit.disabled = false;
       }
     });
+
+    applyLanguage('sorani');
   </script>
 </body>
 </html>
-    const langButtons = document.querySelectorAll('.langs span');
-    const langTexts = {
-      sorani: {
-        dir: 'rtl',
-        heroTitle: 'Kurdistan <span>patente</span>',
-        tagline: 'فێربوونی تاقیکردنەوەی شۆفێری ئیتاڵیا<br>Teoria della Patente di Guida – Italia',
-        signupHeading: 'بەخێربێیت',
-        signupDesc: 'هەژمارێک دروست بکە و دەست بە فێربوون بکە',
-        loginHeading: 'بەخێربێیتەوە',
-        loginDesc: 'بچۆ ژوورەوە بۆ بەردەوامبوون',
-        nameLabel: 'ناوی تەواو',
-        namePlaceholder: 'ناوی تەواوت بنووسە',
-        emailLabel: 'ئیمەیڵ',
-        emailPlaceholder: 'name@example.com',
-        passLabel: 'وشەی نهێنی',
-        passPlaceholder: 'لانیکەم ٨ پیت',
-        signupBtn: 'دروستکردنی هەژمار',
-        loginBtn: 'چوونەژوورەوە',
-        hasAccount: 'پێشتر هەژمارت هەیە؟ ',
-        noAccount: 'هێشتا هەژمارت نییە؟ '
-      },
-      badini: {
-        dir: 'rtl',
-        heroTitle: 'Kurdistan <span>patente</span>',
-        tagline: 'فێربوونا تاقیکرنا شۆفێریا ئیتالیا<br>Teoria della Patente di Guida – Italia',
-        signupHeading: 'بخێرهاتی',
-        signupDesc: 'هەژمارەکێ چێکە و دەست ب فێربوونێ بکە',
-        loginHeading: 'بخێرهاتیڤە',
-        loginDesc: 'بچۆ ژوور دا بەردەوامیێ بدەی',
-        nameLabel: 'ناڤێ تەمام',
-        namePlaceholder: 'ناڤێ خۆ یێ تەمام بنڤیسە',
-        emailLabel: 'ئیمەیل',
-        emailPlaceholder: 'name@example.com',
-        passLabel: 'پاسوۆرد / وشەیا نهێنی',
-        passPlaceholder: 'کێمترین ٨ پیت',
-        signupBtn: 'چێکرنا هەژمارێ',
-        loginBtn: 'چوونە ژوور',
-        hasAccount: 'بەری نها هەژمارا تە هەیە؟ ',
-        noAccount: 'هێشتا هەژمارا تە نینە؟ '
-      }
-      italian: {
-        dir: 'ltr',
-        heroTitle: 'Kurdistan <span>patente</span>',
-        tagline: 'Impara il quiz della patente in Italia<br>Teoria della Patente di Guida – Italia',
-        signupHeading: 'Benvenuto',
-        signupDesc: 'Crea un account e inizia a studiare',
-        loginHeading: 'Bentornato',
-        loginDesc: 'Accedi per continuare',
-        nameLabel: 'Nome completo',
-        namePlaceholder: 'Scrivi il tuo nome completo',
-        emailLabel: 'Email',
-        emailPlaceholder: 'name@example.com',
-        passLabel: 'Password',
-        passPlaceholder: 'Minimo 8 caratteri',
-        signupBtn: 'Crea account',
-        loginBtn: 'Accedi',
-        hasAccount: 'Hai già un account? ',
-        noAccount: 'Non hai ancora un account? '
-      },
-      arabic: {
-        dir: 'rtl',
-        heroTitle: 'Kurdistan <span>patente</span>',
-        tagline: 'تعلّم اختبار رخصة القيادة في إيطاليا<br>Teoria della Patente di Guida – Italia',
-        signupHeading: 'أهلاً بك',
-        signupDesc: 'أنشئ حساباً وابدأ التعلّم',
-        loginHeading: 'مرحباً بعودتك',
-        loginDesc: 'سجّل الدخول للمتابعة',
-        nameLabel: 'الاسم الكامل',
-        namePlaceholder: 'اكتب اسمك الكامل',
-        emailLabel: 'البريد الإلكتروني',
-        emailPlaceholder: 'name@example.com',
-        passLabel: 'كلمة المرور',
-        passPlaceholder: '٨ أحرف على الأقل',
-        signupBtn: 'إنشاء حساب',
-        loginBtn: 'تسجيل الدخول',
-        hasAccount: 'هل لديك حساب مسبقاً؟ ',
-        noAccount: 'ليس لديك حساب بعد؟ '
-      },
-      persian: {
-        dir: 'rtl',
-        heroTitle: 'Kurdistan <span>patente</span>',
-        tagline: 'یادگیری آزمون گواهینامه رانندگی در ایتالیا<br>Teoria della Patente di Guida – Italia',
-        signupHeading: 'خوش آمدید',
-        signupDesc: 'یک حساب بسازید و یادگیری را شروع کنید',
-        loginHeading: 'خوش برگشتید',
-        loginDesc: 'برای ادامه وارد شوید',
-        nameLabel: 'نام و نام خانوادگی',
-        namePlaceholder: 'نام کامل خود را بنویسید',
-        emailLabel: 'ایمیل',
-        emailPlaceholder: 'name@example.com',
-        passLabel: 'رمز عبور',
-        passPlaceholder: 'حداقل ۸ کاراکتر',
-        signupBtn: 'ساخت حساب',
-        loginBtn: 'ورود',
-        hasAccount: 'قبلاً حساب ساخته‌اید؟ ',
-        noAccount: 'هنوز حساب ندارید؟ '
-      }
-    };
-
-    let currentLang = 'sorani';
-
-    function applyLanguage(langKey) {
-      const t = langTexts[langKey] || langTexts.sorani;
-      currentLang = langKey;
-      document.documentElement.lang =
-        langKey === 'italian' ? 'it' :
-        langKey === 'arabic' ? 'ar' :
-        langKey === 'persian' ? 'fa' : 'ku';
-      document.documentElement.dir = t.dir;
-
-      document.querySelector('h1').innerHTML = t.heroTitle;
-      document.querySelector('.tagline').innerHTML = t.tagline;
-      fullNameInput.previousElementSibling.textContent = t.nameLabel;
-      fullNameInput.placeholder = t.namePlaceholder;
-      emailInput.previousElementSibling.textContent = t.emailLabel;
-      emailInput.placeholder = t.emailPlaceholder;
-      passwordInput.previousElementSibling.textContent = t.passLabel;
-      passwordInput.placeholder = t.passPlaceholder;
-
-      heading.textContent = login ? t.loginHeading : t.signupHeading;
-      description.textContent = login ? t.loginDesc : t.signupDesc;
-      submit.textContent = login ? t.loginBtn : t.signupBtn;
-      switchLine.firstChild.textContent = login ? t.noAccount : t.hasAccount;
-      switchButton.textContent = login ? t.signupBtn : t.loginBtn;
-
-      langButtons.forEach((btn, idx) => {
-        const keys = ['sorani', 'badini', 'italian', 'arabic', 'persian'];
-        btn.style.borderColor = keys[idx] === langKey ? '#f5dc9a' : '#514329';
-        btn.style.color = keys[idx] === langKey ? '#f5dc9a' : '#d4c6a9';
-      });
-    }
-
-    langButtons.forEach((btn, idx) => {
-      const keys = ['sorani', 'badini', 'italian', 'arabic', 'persian'];
-      btn.style.cursor = 'pointer';
-      btn.addEventListener('click', () => {
-        applyLanguage(keys[idx]);
-      });
-    });
-
-    applyLanguage('sorani');
-      italian: {
-        dir: 'ltr',
-        heroTitle: 'Kurdistan <span>patente</span>',
-        tagline: 'Impara il quiz della patente in Italia<br>Teoria della Patente di Guida – Italia',
-        signupHeading: 'Benvenuto',
-        signupDesc: 'Crea un account e inizia a studiare',
-        loginHeading: 'Bentornato',
-        loginDesc: 'Accedi per continuare',
-        nameLabel: 'Nome completo',
-        namePlaceholder: 'Scrivi il tuo nome completo',
-        emailLabel: 'Email',
-        emailPlaceholder: 'name@example.com',
-        passLabel: 'Password',
-        passPlaceholder: 'Minimo 8 caratteri',
-        signupBtn: 'Crea account',
-        loginBtn: 'Accedi',
-        hasAccount: 'Hai già un account? ',
-        noAccount: 'Non hai ancora un account? '
-      },
-      arabic: {
-        dir: 'rtl',
-        heroTitle: 'Kurdistan <span>patente</span>',
-        tagline: 'تعلّم اختبار رخصة القيادة في إيطاليا<br>Teoria della Patente di Guida – Italia',
-        signupHeading: 'أهلاً بك',
-        signupDesc: 'أنشئ حساباً وابدأ التعلّم',
-        loginHeading: 'مرحباً بعودتك',
-        loginDesc: 'سجّل الدخول للمتابعة',
-        nameLabel: 'الاسم الكامل',
-        namePlaceholder: 'اكتب اسمك الكامل',
-        emailLabel: 'البريد الإلكتروني',
-        emailPlaceholder: 'name@example.com',
-        passLabel: 'كلمة المرور',
-        passPlaceholder: '٨ أحرف على الأقل',
-        signupBtn: 'إنشاء حساب',
-        loginBtn: 'تسجيل الدخول',
-        hasAccount: 'هل لديك حساب مسبقاً؟ ',
-        noAccount: 'ليس لديك حساب بعد؟ '
-      },
-      persian: {
-        dir: 'rtl',
-        heroTitle: 'Kurdistan <span>patente</span>',
-        tagline: 'یادگیری آزمون گواهینامه رانندگی در ایتالیا<br>Teoria della Patente di Guida – Italia',
-        signupHeading: 'خوش آمدید',
-        signupDesc: 'یک حساب بسازید و یادگیری را شروع کنید',
-        loginHeading: 'خوش برگشتید',
-        loginDesc: 'برای ادامه وارد شوید',
-        nameLabel: 'نام و نام خانوادگی',
-        namePlaceholder: 'نام کامل خود را بنویسید',
-        emailLabel: 'ایمیل',
-        emailPlaceholder: 'name@example.com',
-        passLabel: 'رمز عبور',
-        passPlaceholder: 'حداقل ۸ کاراکتر',
-        signupBtn: 'ساخت حساب',
-        loginBtn: 'ورود',
-        hasAccount: 'قبلاً حساب ساخته‌اید؟ ',
-        noAccount: 'هنوز حساب ندارید؟ '
-      }
-    };
-
-    let currentLang = 'sorani';
-
-    function applyLanguage(langKey) {
-      const t = langTexts[langKey] || langTexts.sorani;
-      currentLang = langKey;
-      document.documentElement.lang =
-        langKey === 'italian' ? 'it' :
-        langKey === 'arabic' ? 'ar' :
-        langKey === 'persian' ? 'fa' : 'ku';
-      document.documentElement.dir = t.dir;
-
-      document.querySelector('h1').innerHTML = t.heroTitle;
-      document.querySelector('.tagline').innerHTML = t.tagline;
-      fullNameInput.previousElementSibling.textContent = t.nameLabel;
-      fullNameInput.placeholder = t.namePlaceholder;
-      emailInput.previousElementSibling.textContent = t.emailLabel;
-      emailInput.placeholder = t.emailPlaceholder;
-      passwordInput.previousElementSibling.textContent = t.passLabel;
-      passwordInput.placeholder = t.passPlaceholder;
-
-      heading.textContent = login ? t.loginHeading : t.signupHeading;
-      description.textContent = login ? t.loginDesc : t.signupDesc;
-      submit.textContent = login ? t.loginBtn : t.signupBtn;
-      switchLine.firstChild.textContent = login ? t.noAccount : t.hasAccount;
-      switchButton.textContent = login ? t.signupBtn : t.loginBtn;
-
-      langButtons.forEach((btn, idx) => {
-        const keys = ['sorani', 'badini', 'italian', 'arabic', 'persian'];
-        btn.style.borderColor = keys[idx] === langKey ? '#f5dc9a' : '#514329';
-        btn.style.color = keys[idx] === langKey ? '#f5dc9a' : '#d4c6a9';
-      });
-    }
-
-    langButtons.forEach((btn, idx) => {
-      const keys = ['sorani', 'badini', 'italian', 'arabic', 'persian'];
-      btn.style.cursor = 'pointer';
-      btn.addEventListener('click', () => {
-        applyLanguage(keys[idx]);
-      });
-    });
-
-    applyLanguage('sorani');
