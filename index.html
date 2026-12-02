@@ -83,3 +83,89 @@
     </section>
     <p class="foot">© Kurdistan patente<br>ناسنامەی کوردستان · فێربوونی شۆفێری لە ئیتاڵیا</p>
   </main>
+  <script src="./supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const form = document.getElementById('auth-form');
+    const nameRow = document.getElementById('name-row');
+    const fullNameInput = document.getElementById('full-name');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const heading = document.getElementById('heading');
+    const description = document.getElementById('description');
+    const submit = document.getElementById('submit');
+    const switchLine = document.getElementById('switch-line');
+    const switchButton = document.getElementById('switch');
+    const message = document.getElementById('message');
+
+    let login = false;
+
+    const cfg = window.KP_SUPABASE_CONFIG;
+    const sb = (window.supabase && cfg && cfg.url && cfg.publishableKey)
+      ? window.supabase.createClient(cfg.url, cfg.publishableKey)
+      : null;
+
+    function showMessage(text) {
+      message.textContent = text;
+      message.style.display = 'block';
+    }
+    switchButton.addEventListener('click', () => {
+      login = !login;
+      nameRow.hidden = login;
+      fullNameInput.required = !login;
+      passwordInput.autocomplete = login ? 'current-password' : 'new-password';
+      passwordInput.minLength = login ? 6 : 8;
+      heading.textContent = login ? 'بەخێربێیتەوە' : 'بەخێربێیت';
+      description.textContent = login ? 'بچۆ ژوورەوە بۆ بەردەوامبوون' : 'هەژمارێک دروست بکە و دەست بە فێربوون بکە';
+      submit.textContent = login ? 'چوونەژوورەوە' : 'دروستکردنی هەژمار';
+      switchLine.firstChild.textContent = login ? 'هێشتا هەژمارت نییە؟ ' : 'پێشتر هەژمارت هەیە؟ ';
+      switchButton.textContent = login ? 'دروستکردنی هەژمار' : 'چوونەژوورەوە';
+      message.style.display = 'none';
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!sb) {
+        showMessage('پەیوەندی Supabase ئامادە نییە. دڵنیابە لەوەی supabase-config.js لە هەمان شوێنی پەڕەکەدایە.');
+        return;
+      }
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const fullName = fullNameInput.value.trim();
+
+      submit.disabled = true;
+      showMessage(login ? 'خەریکی چوونەژوورەوەیە...' : 'خەریکی دروستکردنی هەژمارە...');
+
+      try {
+        if (login) {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) {
+            showMessage('چوونەژوورەوە سەرکەوتوو نەبوو: ' + error.message);
+          } else {
+            showMessage('بە سەرکەوتوویی چوویتە ژوورەوە!');
+          }
+        } else {
+          const { error } = await sb.auth.signUp({
+            email,
+            password,
+            options: {
+              data: { full_name: fullName }
+            }
+          });
+          if (error) {
+            showMessage('دروستکردنی هەژمار سەرکەوتوو نەبوو: ' + error.message);
+          } else {
+            showMessage('هەژمارەکەت دروست کرا! ئەگەر پشتڕاستکردنەوەی ئیمەیڵ چالاک بێت، ئیمەیڵەکەت بپشکنە.');
+          }
+        }
+      } catch (err) {
+        showMessage('هەڵەیەک لە پەیوەندیدا ڕوویدا. دواتر هەوڵ بدەرەوە.');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
