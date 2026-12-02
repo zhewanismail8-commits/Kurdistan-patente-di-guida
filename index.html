@@ -273,7 +273,11 @@
 
       submit.disabled = true;
       showMessage(login ? 'خەریکی چوونەژوورەوەیە...' : 'خەریکی دروستکردنی هەژمارە...');
-
+function goToKurdistanApp(delayMs = 800) {
+  setTimeout(() => {
+    window.location.href = "./Kurdistan_v9.html";
+  }, delayMs);
+}
       try {
         if (login) {
           const { error } = await sb.auth.signInWithPassword({ email, password });
@@ -281,7 +285,7 @@
             showMessage('چوونەژوورەوە سەرکەوتوو نەبوو: ' + error.message);
           } else {
             showMessage('بە سەرکەوتوویی چوویتە ژوورەوە!');
-          }
+          }goToKurdistanApp(800);
         } else {
           const { error } = await sb.auth.signUp({
             email,
