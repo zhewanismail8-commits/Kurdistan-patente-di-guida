@@ -432,3 +432,641 @@ document.getElementById('adFile').addEventListener('change',e=>{
 });
 </script>
 </body></html>
+<section class="panel" id="vip">
+  <h2>👑 ئەندامێتی VIP · Abbonamento VIP</h2>
+  <div class="vip-grid">
+    <div class="vip" onclick="selectVipPlan('1m', 25, '١ مانگ')" style="cursor:pointer"><span>١ مانگ</span><b>٢٥ یۆرۆ</b></div>
+    <div class="vip" onclick="selectVipPlan('2m', 40, '٢ مانگ')" style="cursor:pointer"><span>٢ مانگ</span><b>٤٠ یۆرۆ</b></div>
+    <div class="vip" onclick="selectVipPlan('3m', 60, '٣ مانگ')" style="cursor:pointer"><span>٣ مانگ</span><b>٦٠ یۆرۆ</b></div>
+    <div class="vip" onclick="selectVipPlan('1y', 90, '١ ساڵ')" style="cursor:pointer"><span>١ ساڵ</span><b>٩٠ یۆرۆ</b></div>
+  </div>
+  <p id="vipSelectedText">پلانێک هەڵبژێرە بۆ بینینی زانیاری پارەدانی PayPal و پەیوەندی بە بەڕێوەبەر (پلانی چالاک: ١ مانگ — ٢٥ یۆرۆ).</p>
+
+  <div style="border:1px solid #8e6d24;border-radius:14px;padding:12px;margin-top:10px;background:#120d06">
+    <strong style="color:var(--gold2);display:block;margin-bottom:6px">💳 پارەدان بە سکانی PayPal یان پەیوەندی بە بەڕێوەبەر</strong>
+    <p style="margin:4px 0">QR کۆدی PayPal سکان بکە یان لە ڕێگەی واتسئاپ پەیوەندی بە بەڕێوەبەرەوە بکە دوای ناردنی بڕی پارەی پلانەکە تا کۆدی تایبەت بە خۆت وەربگریت.</p>
+    <div style="text-align:center;margin:10px 0">
+      <input class="field" id="paypalQrInput" type="file" accept="image/*" onchange="loadPaypalQr(this)" aria-label="وێنەی QR کۆدی PayPal">
+      <img id="paypalQrImg" alt="PayPal Seller QR Code - Ismael" style="display:none;max-width:220px;width:100%;border-radius:12px;border:2px solid var(--gold2);margin:8px auto">
+      <div id="paypalQrFallback" style="border:1px dashed var(--gold);border-radius:12px;padding:12px;color:#ffe49a;font-size:.82rem">
+        PayPal Seller QR Code — <strong>Ismael</strong><br>
+        وێنەی QRـەکەت هەڵبژێرە تا لێرە بە ڕوونی پیشان بدرێت، یان بە دوگمەی واتسئاپ پەیوەندی بکە.
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="social-link" id="vipWhatsappLink" href="https://wa.me/393347160243?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AF%D9%85%DB%95%D9%88%DB%8C%D8%AA%20%D8%A8%DB%95%D8%B4%D8%AF%D8%A7%D8%B1%DB%8C%20VIP%20(%DB%A1%20%D9%85%D8%A7%D9%86%DA%AF%20%2D%20%DB%A2%DB%A5%20%DB%8C%DB%86%D8%B1%DB%86)%20%DA%86%D8%A7%D9%84%D8%A7%DA%A9%20%D8%A8%DA%A9%DB%95%D9%85." target="_blank" rel="noopener noreferrer">💬 پەیوەندی واتسئاپ بۆ وەرگرتنی کۆد</a>
+    </div>
+  </div>
+
+  <div style="margin-top:12px">
+    <label for="vipCodeInput" style="color:var(--gold2);font-weight:800;display:block">داخڵکردنی کۆدی VIP (تەنها یەک جار بەکار دێت):</label>
+    <input class="field" id="vipCodeInput" placeholder="بۆ نموونە: A23TL5" maxlength="6" style="text-transform:uppercase;letter-spacing:2px;font-weight:900">
+    <button class="action" type="button" onclick="redeemVipCode()">چالاککردنی کۆدی VIP</button>
+    <div class="status" id="vipStatus"></div>
+  </div>
+</section>
+
+<section class="panel" id="tv">
+  <h2>📺 تەلەفزیۆنی ڕاستەوخۆ · TV Live</h2>
+  <div class="quick-chips" id="tvQuickChips">
+    <button type="button" class="chip active" onclick="quickTvFilter('kurdish', this)">کوردی / عێراق</button>
+    <button type="button" class="chip" onclick="quickTvFilter('tr', this)">تورکیا (TR)</button>
+    <button type="button" class="chip" onclick="quickTvFilter('it', this)">ئیتاڵیا (IT)</button>
+    <button type="button" class="chip" onclick="quickTvFilter('us', this)">ئەمریکا / جیهانی</button>
+    <button type="button" class="chip" onclick="quickTvFilter('all', this)">هەموو کەناڵەکان</button>
+  </div>
+  <div class="filter-row">
+    <select class="field" id="tvCountry" onchange="loadTvChannels()">
+      <option value="IQ">عێراق / کوردستان (IQ)</option>
+      <option value="TR">تورکیا (TR)</option>
+      <option value="IT">ئیتاڵیا (IT)</option>
+      <option value="US">ئەمریکا (US)</option>
+      <option value="GB">بەریتانیا (GB)</option>
+      <option value="DE">ئەڵمانیا (DE)</option>
+      <option value="FR">فەرەنسا (FR)</option>
+      <option value="AE">ئیمارات (AE)</option>
+      <option value="ALL">هەموو وڵاتان</option>
+    </select>
+    <input class="field" id="tvSearch" placeholder="گەڕان بە ناوی کەناڵ یان زمان (kurdish)..." oninput="filterTvRendered()">
+  </div>
+  <div class="player">
+    <span id="tvPlaceholder">▶</span>
+    <video id="tvVideo" controls playsinline></video>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+    <button class="action" type="button" onclick="loadTvChannels()">نوێکردنەوەی لیست</button>
+    <button class="action secondary" type="button" id="tvExternalBtn" style="display:none" onclick="openExternalStream('tv')">کردنەوە لە پەنجەرەی نوێ</button>
+  </div>
+  <div class="status" id="tvStatus">لیستی کەناڵەکان ئامادە دەکرێت...</div>
+  <div class="channel-list" id="tvList"></div>
+  <input class="field" id="tvUrl" placeholder="لینکی تایبەتی پەخشی کەناڵ (HLS .m3u8 / MP4)">
+  <button class="action" type="button" onclick="setMedia('tv')">دانانی لینک</button>
+</section>
+
+<section class="panel" id="radio">
+  <h2>📻 ڕادیۆی ڕاستەوخۆ · Radio Live</h2>
+  <div class="quick-chips">
+    <button type="button" class="chip active" onclick="quickRadioFilter('kurdish', this)">ڕادیۆی کوردی</button>
+    <button type="button" class="chip" onclick="quickRadioFilter('turkish', this)">ڕادیۆی تورکی</button>
+    <button type="button" class="chip" onclick="quickRadioFilter('italian', this)">ڕادیۆی ئیتاڵی</button>
+    <button type="button" class="chip" onclick="quickRadioFilter('english', this)">ڕادیۆی جیهانی</button>
+  </div>
+  <div class="filter-row">
+    <input class="field" id="radioLangTag" value="kurdish" placeholder="زمان یان تاگ (kurdish, turkish, italian)...">
+    <input class="field" id="radioCountryFilter" placeholder="کۆدی وڵات یان ناو (بۆ نموونە IQ, TR, IT)...">
+  </div>
+  <button class="action" type="button" onclick="searchRadios()">گەڕان لە ڕادیۆکان</button>
+  <audio id="radioPlayer" controls style="width:100%;margin-top:10px"></audio>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+    <button class="action secondary" type="button" id="radioExternalBtn" style="display:none" onclick="openExternalStream('radio')">کردنەوە لە پەنجەرەی نوێ</button>
+  </div>
+  <div class="status" id="radioStatus">بۆ دۆزینەوەی ڕادیۆ کوردی و جیهانییەکان کلیک لە گەڕان بکە.</div>
+  <div class="channel-list" id="radioList"></div>
+  <input class="field" id="radioUrl" placeholder="لینکی تایبەتی پەخشی ڕادیۆ">
+  <button class="action" type="button" onclick="setMedia('radio')">پەیوەستکردنی ڕادیۆ</button>
+</section>
+
+<section class="panel" id="translator">
+  <h2>🗣️ وەرگێڕی دەنگی کوردی ـ ئیتالی</h2>
+  <p>ڕووکاری وەرگێڕ ئامادەیە؛ بۆ کارکردنی وەرگێڕانی دەنگی پێویستە خزمەتگوزاریی وەرگێڕان و دەنگ پەیوەست بکرێت.</p>
+  <select class="field"><option>کوردی بۆ ئیتالی</option><option>ئیتالی بۆ کوردی</option></select>
+  <textarea class="field" rows="3" placeholder="دەقەکەت لێرە بنووسە..."></textarea>
+  <div class="status">وەرگێڕانی دەنگی هێشتا بە خزمەتگوزاریی دەرەکی نەبەستراوەتەوە.</div>
+</section>
+
+<section class="panel" id="admin">
+  <h2>⚙️ ژووری بەڕێوەبەر · Pannello Admin</h2>
+  <div id="adminLockBox">
+    <p>بۆ چوونە ناو ژووری بەڕێوەبەر و دروستکردنی کۆدی VIP و بارکردنی ڕیکلام، پاسۆرد داخڵ بکە:</p>
+    <input class="field" id="adminPassInput" type="password" placeholder="پاسۆردی بەڕێوەبەر...">
+    <button class="action" type="button" onclick="unlockAdmin()">چوونە ژوورەوە</button>
+    <div class="status" id="adminAuthStatus"></div>
+  </div>
+
+  <div id="adminWorkspace" style="display:none">
+    <p style="color:#9ef5b5;font-weight:800">✅ بەخێربێیت بەڕێوەبەر — دەستگەیشتنی تەواو چالاک کرا.</p>
+
+    <div style="border:1px solid #8e6d24;border-radius:14px;padding:12px;margin:10px 0;background:#120d06">
+      <strong style="color:var(--gold2);display:block;margin-bottom:6px">🔑 دروستکردنی کۆدی VIP (٣ پیت + ٣ ژمارە — تەنها بۆ یەک جار بەکارهێنان)</strong>
+      <div class="filter-row">
+        <select class="field" id="vipOfferSelect">
+          <option value="30|١ مانگی (٢٥ یۆرۆ)">١ مانگی — ٢٥ یۆرۆ</option>
+          <option value="60|٢ مانگی (٤٠ یۆرۆ)">٢ مانگی — ٤٠ یۆرۆ</option>
+          <option value="90|٣ مانگی (٦٠ یۆرۆ)">٣ مانگی — ٦٠ یۆرۆ</option>
+          <option value="365|١ ساڵی (٩٠ یۆرۆ)">١ ساڵی — ٩٠ یۆرۆ</option>
+        </select>
+        <button class="action" type="button" onclick="generateVipCode()">دروستکردنی کۆد</button>
+      </div>
+      <div class="status" id="generatedCodeBox" style="font-size:.95rem;font-weight:900"></div>
+      <div id="codesHistoryList" style="margin-top:8px;font-size:.8rem;color:#e6dfce;max-height:150px;overflow:auto"></div>
+    </div>
+
+    <div style="border:1px solid #8e6d24;border-radius:14px;padding:12px;margin:10px 0;background:#120d06">
+      <strong style="color:var(--gold2);display:block;margin-bottom:6px">📢 بارکردن و پیشاندانی ڤیدیۆی ڕیکلام (لە ناو ژووری بەڕێوەبەر)</strong>
+      <input class="field" id="adminAdFile" type="file" accept="video/*" aria-label="هەڵبژاردنی ڤیدیۆی ڕیکلام">
+      <button class="action" type="button" onclick="previewAdminAd()">پیشاندانی ڕیکلام</button>
+      <div class="ad-stage">
+        <div class="ad-placeholder" id="adminAdPlaceholder">
+          <strong>شوێنی ڤیدیۆی ڕیکلام</strong>
+          <small>ڤیدیۆی ڕیکلام لێرە پیشان دەدرێت</small>
+        </div>
+        <video id="adminAdPreview" controls playsinline></video>
+      </div>
+      <div class="status" id="adminAdStatus"></div>
+    </div>
+
+    <button class="action secondary" type="button" onclick="lockAdmin()">چوونە دەرەوە لە ژووری بەڕێوەبەر</button>
+  </div>
+</section>
+
+<section class="panel" id="account">
+  <h2>👤 ئەکاونت و خزمەتگوزارییەکان</h2>
+  <p id="accountVipSummary">دۆخی VIP: چالاک نییە — لە بەشی VIP دەتوانیت بە کۆد چالاکی بکەیت.</p>
+</section>
+
+<section class="founder-card" aria-label="زانیاری خاوەنی پرۆژە">
+  <img id="founderPhotoImg" class="founder-avatar" alt="Ismael Hamadameen" style="display:none">
+  <div id="founderPhotoPlaceholder" class="founder-avatar" style="display:grid;place-items:center;font-size:1.8rem">👤</div>
+  <input class="field" id="founderPhotoInput" type="file" accept="image/*" onchange="loadFounderPhoto(this)" aria-label="هەڵبژاردنی وێنەی بەڕێوەبەر" style="max-width:260px;margin:8px auto;font-size:.78rem">
+  <div style="color:var(--gold2);font-weight:950;font-size:1.05rem">Ismael Hamadameen</div>
+  <div style="color:#ffe49a;font-weight:800;font-size:.88rem;margin-top:2px">خاوەنی بیرۆکە و داهێنان</div>
+  <div class="founder-links">
+    <a class="social-link" href="https://wa.me/393347160243" target="_blank" rel="noopener noreferrer">💬 WhatsApp (+393347160243)</a>
+    <a class="social-link" href="https://www.facebook.com/ismail.rsool.3?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
+  </div>
+</section>
+
+<div class="bottom"><a href="p3a_i18n.html"><span>📚</span><span>بۆ بەشی سێیەم<br><small dir="ltr" style="font-weight:600">Vai alla Terza Sezione · 7.147 Domande e Video</small></span><span class="arrow-left">⬅</span></a></div>
+<footer>© Kurdistan patente · پڕۆژەی کوردستان بۆ مۆڵەتی شۆفیری</footer>
+</main>
+
+<script>
+const ADMIN_PASS_DEFAULT = 'kpatente2026';
+const STORAGE_KEYS = {
+  codes: 'kpatente_vip_codes_v1',
+  usedCodes: 'kpatente_used_vip_codes_v1',
+  vipSession: 'kpatente_active_vip_v1',
+  lang: 'kpatente_ui_lang_v1'
+};
+
+const UI_TEXTS = {
+  ckb: {
+    langLabel: 'هەڵبژاردنی زمان:',
+    dayLabel: 'ڕۆژ:',
+    dateLabel: 'بەروار:',
+    timeLabel: 'کاتژمێری ئیتالیا:',
+    subTitle: 'بەشی دووەم · خزمەتگوزارییەکانی ئەپ',
+    welcomeMsg: 'بەخێربێیت بۆ بەشی دووەمی پلاتفۆرمی کوردستان بۆ مۆڵەتی شۆفیری',
+    servicesTitle: 'خزمەتگوزارییەکان · Servizi',
+    vipTile: 'ئەندامێتی VIP',
+    tvTile: 'تەلەفزیۆنی ڕاستەوخۆ',
+    radioTile: 'ڕادیۆی ڕاستەوخۆ',
+    transTile: 'وەرگێڕی دەنگی کوردی ـ ئیتالی',
+    adminTile: 'ژووری بەڕێوەبەر و ڕیکلام',
+    accTile: 'ئەکاونت و خزمەتگوزارییەکان'
+  },
+  en: {
+    langLabel: 'Language:',
+    dayLabel: 'Day:',
+    dateLabel: 'Date:',
+    timeLabel: 'Italy Time:',
+    subTitle: 'Second Section · App Services',
+    welcomeMsg: 'Welcome to the second section of Kurdistan Patente',
+    servicesTitle: 'Services · Servizi',
+    vipTile: 'VIP Membership',
+    tvTile: 'Live TV',
+    radioTile: 'Live Radio',
+    transTile: 'Kurdish–Italian Voice Translator',
+    adminTile: 'Admin Room & Ads',
+    accTile: 'Account & Services'
+  },
+  de: {
+    langLabel: 'Sprache:',
+    dayLabel: 'Tag:',
+    dateLabel: 'Datum:',
+    timeLabel: 'Italien Zeit:',
+    subTitle: 'Zweiter Bereich · App-Dienste',
+    welcomeMsg: 'Willkommen im zweiten Bereich von Kurdistan Patente',
+    servicesTitle: 'Dienste · Servizi',
+    vipTile: 'VIP-Mitgliedschaft',
+    tvTile: 'Live-TV',
+    radioTile: 'Live-Radio',
+    transTile: 'Kurdisch–Italienisch Sprachübersetzer',
+    adminTile: 'Admin-Bereich & Werbung',
+    accTile: 'Konto & Dienste'
+  },
+  ar: {
+    langLabel: 'اختر اللغة:',
+    dayLabel: 'اليوم:',
+    dateLabel: 'التاريخ:',
+    timeLabel: 'توقيت إيطاليا:',
+    subTitle: 'القسم الثاني · خدمات التطبيق',
+    welcomeMsg: 'مرحباً بك في القسم الثاني من منصة كردستان لرخصة القيادة',
+    servicesTitle: 'الخدمات · Servizi',
+    vipTile: 'عضوية VIP',
+    tvTile: 'بث تلفزيوني مباشر',
+    radioTile: 'راديو مباشر',
+    transTile: 'مترجم صوتي كردي ـ إيطالي',
+    adminTile: 'غرفة المدير والإعلانات',
+    accTile: 'الحساب والخدمات'
+  }
+};
+
+function setAppLanguage(lang, btn){
+  const dict = UI_TEXTS[lang] || UI_TEXTS.ckb;
+  document.documentElement.lang = lang === 'ckb' ? 'ckb' : lang;
+  document.documentElement.dir = (lang === 'ckb' || lang === 'ar') ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key]) el.textContent = dict[key];
+  });
+  if(btn && btn.parentElement){
+    btn.parentElement.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  try{ localStorage.setItem(STORAGE_KEYS.lang, lang); }catch(e){}
+}
+
+function updateClock(){
+  const d=new Date();
+  document.getElementById('day').textContent=new Intl.DateTimeFormat('ckb-IQ',{timeZone:'Europe/Rome',weekday:'long'}).format(d);
+  document.getElementById('date').textContent=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
+  document.getElementById('time').textContent=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);
+}
+updateClock();setInterval(updateClock,1000);
+
+let tvLoadedOnce=false, radioLoadedOnce=false, hlsInstance=null, currentTvUrl='', currentRadioUrl='';
+
+function showPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));
+  const el=document.getElementById(id);
+  if(el){
+    el.classList.add('open');
+    el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  if(id==='tv' && !tvLoadedOnce){ tvLoadedOnce=true; loadTvChannels(); }
+  if(id==='radio' && !radioLoadedOnce){ radioLoadedOnce=true; searchRadios(); }
+  if(id==='account') refreshVipStatusUI();
+}
+
+function openThirdSectionMenu(){
+  window.location.href = 'p3a_i18n.html';
+}
+
+function selectVipPlan(code, price, label){
+  document.getElementById('vipSelectedText').textContent = `پلانی هەڵبژێردراو: ${label} — ${price} یۆرۆ.`;
+  const msg = encodeURIComponent(`سڵاو، دەمەوێت بەشداری VIP (${label} - ${price} یۆرۆ) چالاک بکەم و کۆدی تایبەت وەربگرم.`);
+  document.getElementById('vipWhatsappLink').href = `https://wa.me/393347160243?text=${msg}`;
+}
+
+function loadPaypalQr(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const img = document.getElementById('paypalQrImg');
+  img.src = URL.createObjectURL(file);
+  img.style.display = 'block';
+  document.getElementById('paypalQrFallback').style.display = 'none';
+}
+
+function loadFounderPhoto(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const img = document.getElementById('founderPhotoImg');
+  img.src = URL.createObjectURL(file);
+  img.style.display = 'block';
+  document.getElementById('founderPhotoPlaceholder').style.display = 'none';
+}
+
+function readJson(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  }catch(e){ return fallback; }
+}
+
+function writeJson(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+}
+
+function unlockAdmin(){
+  const pass = document.getElementById('adminPassInput').value.trim();
+  const st = document.getElementById('adminAuthStatus');
+  if(pass === ADMIN_PASS_DEFAULT){
+    document.getElementById('adminLockBox').style.display = 'none';
+    document.getElementById('adminWorkspace').style.display = 'block';
+    st.textContent = '';
+    renderCodesHistory();
+  }else{
+    st.textContent = 'پاسۆرد هەڵەیە!';
+  }
+}
+
+function lockAdmin(){
+  document.getElementById('adminPassInput').value = '';
+  document.getElementById('adminWorkspace').style.display = 'none';
+  document.getElementById('adminLockBox').style.display = 'block';
+}
+
+function randomCode3Letters3Digits(){
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const digits = '0123456789';
+  let partA = '';
+  let partB = '';
+  for(let i=0;i<3;i++) partA += letters[Math.floor(Math.random()*letters.length)];
+  for(let i=0;i<3;i++) partB += digits[Math.floor(Math.random()*digits.length)];
+  return Math.random() < 0.5 ? (partA + partB) : (partB + partA);
+}
+
+function generateVipCode(){
+  const sel = document.getElementById('vipOfferSelect').value.split('|');
+  const days = Number(sel[0] || 30);
+  const offerName = sel[1] || '١ مانگی';
+  const codes = readJson(STORAGE_KEYS.codes, []);
+  const used = readJson(STORAGE_KEYS.usedCodes, {});
+  let code = '';
+  let attempts = 0;
+  do{
+    code = randomCode3Letters3Digits();
+    attempts++;
+  }while((codes.some(c=>c.code===code) || used[code]) && attempts < 50);
+
+  const entry = { code, days, offerName, createdAt: new Date().toISOString() };
+  codes.unshift(entry);
+  writeJson(STORAGE_KEYS.codes, codes);
+  document.getElementById('generatedCodeBox').textContent = `کۆدی دروستکراو (${offerName}): ${code} — تەنها یەک جار بەکار دێت`;
+  renderCodesHistory();
+}
+
+function renderCodesHistory(){
+  const codes = readJson(STORAGE_KEYS.codes, []);
+  const used = readJson(STORAGE_KEYS.usedCodes, {});
+  const box = document.getElementById('codesHistoryList');
+  if(!codes.length){
+    box.textContent = 'هێشتا هیچ کۆدێک دروست نەکراوە.';
+    return;
+  }
+  box.innerHTML = codes.slice(0, 20).map(item=>{
+    const isUsed = Boolean(used[item.code]);
+    return `<div style="padding:4px 0;border-bottom:1px solid #2b200c"><strong>${escapeHtml(item.code)}</strong> · ${escapeHtml(item.offerName)} — ${isUsed ? '<span style="color:#ff8585">بەکارهاتوو (سووتاو)</span>' : '<span style="color:#9ef5b5">چالاکە بۆ یەک جار بەکارهێنان</span>'}</div>`;
+  }).join('');
+}
+
+function redeemVipCode(){
+  const rawCode = document.getElementById('vipCodeInput').value.trim().toUpperCase();
+  const statusEl = document.getElementById('vipStatus');
+  if(!/^[A-Z0-9]{6}$/.test(rawCode)){
+    statusEl.textContent = 'تکایە کۆدێکی دروستی ٦ خانەیی داخڵ بکە.';
+    return;
+  }
+  const used = readJson(STORAGE_KEYS.usedCodes, {});
+  if(used[rawCode]){
+    statusEl.textContent = 'ئەم کۆدە پێشتر بەکار هاتووە و دووبارە نابێتەوە!';
+    return;
+  }
+  const codes = readJson(STORAGE_KEYS.codes, []);
+  const matched = codes.find(c=>c.code === rawCode);
+  if(!matched){
+    statusEl.textContent = 'ئەم کۆدە بوونی نییە یان دروست نییە.';
+    return;
+  }
+  used[rawCode] = { usedAt: new Date().toISOString(), offerName: matched.offerName };
+  writeJson(STORAGE_KEYS.usedCodes, used);
+
+  const expiresAt = Date.now() + (matched.days * 24 * 60 * 60 * 1000);
+  writeJson(STORAGE_KEYS.vipSession, {
+    code: rawCode,
+    offerName: matched.offerName,
+    expiresAt
+  });
+  document.getElementById('vipCodeInput').value = '';
+  statusEl.textContent = `پیرۆزە! بەشداری VIP (${matched.offerName}) چالاک کرا و کۆدەکە بە شێوەی یەکجاری تۆمار کرا.`;
+  refreshVipStatusUI();
+  if(document.getElementById('adminWorkspace').style.display !== 'none') renderCodesHistory();
+}
+
+function refreshVipStatusUI(){
+  const session = readJson(STORAGE_KEYS.vipSession, null);
+  const accEl = document.getElementById('accountVipSummary');
+  if(session && session.expiresAt > Date.now()){
+    const expDate = new Date(session.expiresAt).toLocaleDateString('it-IT');
+    accEl.textContent = `دۆخی VIP: چالاکە (${session.offerName}) — بەسەردەچێت لە: ${expDate}`;
+  }else{
+    accEl.textContent = 'دۆخی VIP: چالاک نییە — لە بەشی VIP دەتوانیت بە کۆد چالاکی بکەیت.';
+  }
+}
+
+function previewAdminAd(){
+  const file = document.getElementById('adminAdFile').files[0];
+  const status = document.getElementById('adminAdStatus');
+  if(!file){ status.textContent = 'تکایە سەرەتا ڤیدیۆیەکی ڕیکلام هەڵبژێرە.'; return; }
+  const video = document.getElementById('adminAdPreview');
+  if(video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+  video.src = URL.createObjectURL(file);
+  video.style.display = 'block';
+  document.getElementById('adminAdPlaceholder').style.display = 'none';
+  status.textContent = 'ڤیدیۆی ڕیکلام لە ژووری بەڕێوەبەردا ئامادەیە.';
+}
+
+function setActiveChip(containerEl, activeBtn){
+  if(!containerEl || !activeBtn) return;
+  containerEl.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  activeBtn.classList.add('active');
+}
+
+function quickTvFilter(mode, btn){
+  setActiveChip(document.getElementById('tvQuickChips'), btn);
+  const countrySel=document.getElementById('tvCountry');
+  const searchInp=document.getElementById('tvSearch');
+  if(mode==='kurdish'){ countrySel.value='IQ'; searchInp.value=''; }
+  else if(mode==='tr'){ countrySel.value='TR'; searchInp.value=''; }
+  else if(mode==='it'){ countrySel.value='IT'; searchInp.value=''; }
+  else if(mode==='us'){ countrySel.value='US'; searchInp.value=''; }
+  else { countrySel.value='ALL'; searchInp.value=''; }
+  loadTvChannels();
+}
+
+let allFetchedTv=[];
+async function loadTvChannels(){
+  const country=document.getElementById('tvCountry').value;
+  const status=document.getElementById('tvStatus');
+  const listEl=document.getElementById('tvList');
+  status.textContent='لە بارکردنی کەناڵەکانی IPTV...';
+  listEl.innerHTML='';
+  try{
+    const [chRes, stRes]=await Promise.all([
+      fetch('https://iptv-org.github.io/api/channels.json'),
+      fetch('https://iptv-org.github.io/api/streams.json')
+    ]);
+    const channels=await chRes.json();
+    const streams=await stRes.json();
+    const streamMap=new Map();
+    for(const s of streams){
+      if(s.channel && s.url && !streamMap.has(s.channel)){
+        streamMap.set(s.channel, s.url);
+      }
+    }
+    const merged=[];
+    for(const ch of channels){
+      const url=streamMap.get(ch.id);
+      if(!url) continue;
+      if(country!=='ALL' && ch.country!==country) continue;
+      merged.push({
+        name: ch.name || ch.id,
+        country: ch.country || '',
+        categories: Array.isArray(ch.categories)?ch.categories.join(', '):'',
+        url
+      });
+    }
+    allFetchedTv=merged;
+    filterTvRendered();
+  }catch(err){
+    status.textContent='نەتوانرا لیستی کەناڵەکان لە ئینتەرنێت بهێنرێت؛ دەتوانیت لینک بە دەست دابنێیت.';
+  }
+}
+
+function filterTvRendered(){
+  const q=document.getElementById('tvSearch').value.trim().toLowerCase();
+  const listEl=document.getElementById('tvList');
+  const status=document.getElementById('tvStatus');
+  const items=q
+    ? allFetchedTv.filter(item =>
+        item.name.toLowerCase().includes(q) ||
+        item.country.toLowerCase().includes(q) ||
+        item.categories.toLowerCase().includes(q)
+      )
+    : allFetchedTv.slice(0, 80);
+
+  status.textContent = items.length
+    ? `ژمارەی کەناڵە دۆزراوەکان: ${items.length} (کۆی گشتی: ${allFetchedTv.length}) — کلیک لە کەناڵێک بکە بۆ پەخش.`
+    : 'هیچ کەناڵێک بەم گەڕانە نەدۆزرایەوە.';
+
+  listEl.innerHTML='';
+  items.slice(0, 80).forEach(item=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='ch-btn';
+    btn.innerHTML=`<strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.country)} ${item.categories? '· '+escapeHtml(item.categories):''}</small>`;
+    btn.onclick=()=>playTvUrl(item.url, item.name);
+    listEl.appendChild(btn);
+  });
+}
+
+function playTvUrl(url, label){
+  currentTvUrl=url;
+  const video=document.getElementById('tvVideo');
+  const ph=document.getElementById('tvPlaceholder');
+  const status=document.getElementById('tvStatus');
+  const extBtn=document.getElementById('tvExternalBtn');
+  extBtn.style.display='inline-block';
+  ph.style.display='none';
+  video.style.display='block';
+
+  if(hlsInstance){ hlsInstance.destroy(); hlsInstance=null; }
+
+  if(url.includes('.m3u8') && window.Hls && window.Hls.isSupported()){
+    hlsInstance=new Hls();
+    hlsInstance.loadSource(url);
+    hlsInstance.attachMedia(video);
+    hlsInstance.on(Hls.Events.MANIFEST_PARSED, ()=>{
+      video.play().catch(()=>{});
+      status.textContent=`پەخشی: ${label}`;
+    });
+    hlsInstance.on(Hls.Events.ERROR, ()=>{
+      status.textContent=`پەخشکردنی "${label}" لە ناو وێبگەڕ سەرکەوتوو نەبوو؛ دەتوانیت بە دوگمەی پەنجەرەی نوێ بیکەیتەوە.`;
+    });
+  }else{
+    video.src=url;
+    video.play().then(()=>{
+      status.textContent=`پەخشی: ${label}`;
+    }).catch(()=>{
+      status.textContent=`لینک بۆ "${label}" دانرا؛ ئەگەر پەخش نەبوو دوگمەی پەنجەرەی نوێ بەکار بهێنە.`;
+    });
+  }
+}
+
+function quickRadioFilter(lang, btn){
+  setActiveChip(btn.parentElement, btn);
+  document.getElementById('radioLangTag').value=lang;
+  document.getElementById('radioCountryFilter').value='';
+  searchRadios();
+}
+
+async function searchRadios(){
+  const tag=document.getElementById('radioLangTag').value.trim();
+  const country=document.getElementById('radioCountryFilter').value.trim();
+  const status=document.getElementById('radioStatus');
+  const listEl=document.getElementById('radioList');
+  status.textContent='لە گەڕان بۆ ڕادیۆکان...';
+  listEl.innerHTML='';
+
+  const params=new URLSearchParams({limit:'60', hidebroken:'true'});
+  if(tag) params.set('tag', tag);
+  if(country) params.set('countrycode', country.toUpperCase());
+
+  try{
+    const res=await fetch(`https://de1.api.radio-browser.info/json/stations/search?${params.toString()}`);
+    const stations=await res.json();
+    if(!Array.isArray(stations) || stations.length===0){
+      status.textContent='هیچ وێستگەیەکی ڕادیۆ بەم فلتەرە نەدۆزرایەوە.';
+      return;
+    }
+    status.textContent=`${stations.length} ڕادیۆ دۆزرانەوە — کلیک لە یەکێک بکە بۆ گوێگرتن.`;
+    stations.forEach(st=>{
+      const playUrl=st.url_resolved || st.url;
+      if(!playUrl) return;
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.className='ch-btn';
+      btn.innerHTML=`<strong>${escapeHtml(st.name || 'Radio')}</strong><small>${escapeHtml(st.country || '')} ${st.language? '· '+escapeHtml(st.language):''}</small>`;
+      btn.onclick=()=>playRadioUrl(playUrl, st.name || 'Radio');
+      listEl.appendChild(btn);
+    });
+  }catch(e){
+    status.textContent='کێشە لە پەیوەندیکردن بە لیستی ڕادیۆکان هەیە.';
+  }
+}
+
+function playRadioUrl(url, label){
+  currentRadioUrl=url;
+  const player=document.getElementById('radioPlayer');
+  const status=document.getElementById('radioStatus');
+  const extBtn=document.getElementById('radioExternalBtn');
+  extBtn.style.display='inline-block';
+  player.src=url;
+  player.play().then(()=>{
+    status.textContent=`گوێگرتن لە ڕادیۆ: ${label}`;
+  }).catch(()=>{
+    status.textContent=`ڕادیۆ "${label}" ئامادەیە؛ ئەگەر دەنگی نەبوو بە پەنجەرەی نوێ بیکەرەوە.`;
+  });
+}
+
+function openExternalStream(type){
+  const targetUrl = type==='tv' ? currentTvUrl : currentRadioUrl;
+  if(targetUrl) window.open(targetUrl, '_blank', 'noopener,noreferrer');
+}
+
+function setMedia(type){
+  const input=document.getElementById(type==='tv'?'tvUrl':'radioUrl');
+  const status=document.getElementById(type==='tv'?'tvStatus':'radioStatus');
+  const url=input.value.trim();
+  if(!url){status.textContent='تکایە لینکێک دابنێ.';return}
+  try{
+    const u=new URL(url);
+    if(!['http:','https:'].includes(u.protocol))throw new Error();
+    if(type==='radio'){
+      playRadioUrl(u.href, 'لینکی تایبەت');
+    }else{
+      playTvUrl(u.href, 'لینکی تایبەتی TV');
+    }
+  }catch(e){
+    status.textContent='تکایە لینکێکی دروستی https دابنێ.';
+  }
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+refreshVipStatusUI();
+</script>
+</body></html>
