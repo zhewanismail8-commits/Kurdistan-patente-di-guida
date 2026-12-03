@@ -457,3 +457,60 @@
     </script>
 </body>
 </html>
+<style>
+    /* شاردنەوەی فۆرمی خۆتۆمارکردنی خوێندکار و هەنگاوی یەکەم */
+    [class*="register"],
+    [id*="register"],
+    [class*="signup"],
+    [id*="signup"],
+    [class*="onboarding"],
+    [id*="onboarding"],
+    .step-one-box,
+    .student-auth-card {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+    }
+</style>
+
+<script>
+(function () {
+    function removeSignupSections() {
+        const keywords = [
+            "هەنگاوی یەکەم",
+            "خۆتۆمارکردن",
+            "چوونە ژوورەوە و کردنەوەی لاپەڕەی خوێندکار",
+            "تکایە بە ئیمەیل یان ژمارە مۆبایل خۆت تۆمار بکە"
+        ];
+
+        const candidates = document.querySelectorAll("section, div, form, article, aside");
+        candidates.forEach((el) => {
+            // دوورکەوتنەوە لە سڕینەوەی کۆنتەینەری هەموو لاپەڕەکە
+            if (el === document.body || el === document.documentElement || el.children.length > 12) {
+                return;
+            }
+            const text = (el.innerText || "").trim();
+            const matched = keywords.some((k) => text.includes(k));
+            const hasNameOrContactInput = Boolean(
+                el.querySelector('input[placeholder*="example@gmail.com"], input[type="email"], input[type="tel"]')
+            );
+
+            if (matched && (hasNameOrContactInput || text.length < 450)) {
+                el.remove();
+            }
+        });
+    }
+
+    // جێبەجێکردن لە کاتی باربوون و دوای هەر گۆڕانێکی ناو لاپەڕەکە
+    removeSignupSections();
+    window.addEventListener("DOMContentLoaded", removeSignupSections);
+    window.addEventListener("load", removeSignupSections);
+
+    const observer = new MutationObserver(() => {
+        removeSignupSections();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
