@@ -147,3 +147,487 @@ footer{text-align:center;color:#a89c83;font-size:.78rem;margin:22px 0 0}
     </div>
     <div id="mistakesListContainer"></div>
   </section>
+  </main>
+
+<footer>© Kurdistan patente · پڕۆژەی کوردستان بۆ مۆڵەتی شۆفیری</footer>
+
+<script>
+const TOTAL_FREE_QUESTIONS = 3000;
+const TOTAL_VIP_QUESTIONS = 7146;
+const MISTAKES_KEY = 'kpatente_saved_mistakes_v1';
+const VIP_SESSION_KEY = 'kpatente_active_vip_v1';
+
+const SAMPLE_BANK = [
+  {
+    id: 1,
+    it: 'La carreggiata è la parte della strada destinata allo scorrimento dei veicoli.',
+    ckb: 'شەقام/ڕێڕەوی هاتووچۆ ئەو بەشەی ڕێگایە کە بۆ هاتوچۆی ئۆتۆمبێل تەرخان کراوە.',
+    en: 'The carriageway is the part of the road intended for the movement of vehicles.',
+    de: 'Die Fahrbahn ist der Teil der Straße, der für den Fahrzeugverkehr bestimmt ist.',
+    ar: 'قارعة الطريق هي الجزء المخصص لحركة وسير المركبات.',
+    correct: true
+  },
+  {
+    id: 2,
+    it: 'Il segnale di divieto di sorpasso consente di superare un veicolo a motore che procede a velocità molto ridotta.',
+    ckb: 'هێمای قەدەغەکردنی پێشبرکێ (تێپەڕاندن) ڕێگە بە پێشبرکێکردنی ئۆتۆمبێلێک دەدات کە بە خێرایی زۆر کەم دەڕوات.',
+    en: 'The no-overtaking sign allows overtaking a motor vehicle traveling at a very low speed.',
+    de: 'Das Überholverbot erlaubt das Überholen eines Kraftfahrzeugs, das mit sehr geringer Geschwindigkeit fährt.',
+    ar: 'إشارة منع التجاوز تسمح بتجاوز مركبة تسير بسرعة منخفضة جداً.',
+    correct: false
+  },
+  {
+    id: 3,
+    it: 'In presenza di un incrocio senza segnaletica, bisogna dare la precedenza a chi proviene da destra.',
+    ckb: 'لە کاتی گەیشتن بە یەکتربڕێک بەبێ هێما، دەبێت پێشینە بدرێت بەو کەسەی لە لای ڕاستەوە دێت.',
+    en: 'At an unmarked intersection, you must yield to vehicles approaching from the right.',
+    de: 'An einer Kreuzung ohne Beschilderung muss man von rechts kommenden Fahrzeugen Vorfahrt gewähren.',
+    ar: 'عند تقاطع بدون إشارات، يجب إعطاء الأولوية للقادم من اليمين.',
+    correct: true
+  },
+  {
+    id: 4,
+    it: 'Durante la marcia notturna su strada extraurbana non illuminata si devono tenere accesi i proiettori abbaglianti, salvo quando incrociano altri veicoli.',
+    ckb: 'لە کاتی شۆفێری شەوانە لە ڕێگای دەرەوەی شار کە ڕووناک نەکراوەتەوە، دەبێت لایتە بەرزەکان هەڵکرێن، جگە لە کاتی یەکتربڕین لەگەڵ ئۆتۆمبێلی تر.',
+    en: 'At night on unlit rural roads, high beams must be used, except when meeting oncoming vehicles.',
+    de: 'Nachts auf unbeleuchteten Außerortsstraßen ist Fernlicht zu nutzen, außer bei Gegenverkehr.',
+    ar: 'أثناء القيادة ليلاً على طريق خارج المدينة غير مضاء يجب تشغيل النور العالي، إلا عند تقابل مركبات أخرى.',
+    correct: true
+  },
+  {
+    id: 5,
+    it: 'La distanza di sicurezza deve essere tale da consentire l’arresto tempestivo del veicolo ed evitare tamponamenti.',
+    ckb: 'مەودای سەلامەتی دەبێت ئەوەندە بێت کە ڕێگە بە وەستانی خێرای ئۆتۆمبێل بدات و لە پێکدادانی دواوە دوور بێت.',
+    en: 'The safety distance must be sufficient to stop the vehicle in time and avoid rear-end collisions.',
+    de: 'Der Sicherheitsabstand muss so groß sein, dass ein rechtzeitiges Anhalten möglich ist und Auffahrunfälle vermieden werden.',
+    ar: 'يجب أن تكون مسافة الأمان كافية لإيقاف المركبة في الوقت المناسب وتجنب التصادم الخلفي.',
+    correct: true
+  },
+  {
+    id: 6,
+    it: 'Il conducente che intende svoltare a destra deve avvicinarsi al margine destro della carreggiata.',
+    ckb: 'شۆفێر کە بیەوێت بە لای ڕاستدا بسووڕێتەوە، دەبێت لە قەراغی ڕاستی ڕێڕەوی هاتووچۆ نزیک ببێتەوە.',
+    en: 'A driver intending to turn right must move close to the right edge of the carriageway.',
+    de: 'Wer nach rechts abbiegen möchte, muss sich dem rechten Fahrbahnrand nähern.',
+    ar: 'يجب على السائق الذي ينوي الانعطاف يميناً أن يقترب من الحافة اليمنى لقارعة الطريق.',
+    correct: true
+  }
+];
+
+const SIGN_VIDEOS = [
+  {
+    title: 'هێماکانی ئاگادارکردنەوە · Segnali di Pericolo',
+    itSub: 'Attenzione, strada deformata, curva pericolosa e incrocio',
+    url: ''
+  },
+  {
+    title: 'هێماکانی قەدەغەکردن · Segnali di Divieto',
+    itSub: 'Divieto di accesso, senso vietato e limiti di velocità',
+    url: ''
+  },
+  {
+    title: 'هێماکانی پێشینە · Segnali di Precedenza',
+    itSub: 'Dare precedenza, Stop e intersezioni regolate',
+    url: ''
+  },
+  {
+    title: 'هێماکانی ناچارکردن · Segnali di Obbligo',
+    itSub: 'Direzioni obbligatorie, rotatoria e corsie dedicate',
+    url: ''
+  }
+];
+
+const I18N_P3 = {
+  ckb: {
+    menuHeading: '☰ بەشەکانی ژووری سێیەم',
+    navFree: '🆓 بەشی خۆڕایی (٣,٠٠٠ پرسیار)',
+    navVipAll: '👑 بەشی VIP · هەموو پرسیارەکان (٧,١٤٦)',
+    navSignsVideo: '🚦 ڤیدیۆی هێماکانی هاتووچۆ (VIP)',
+    navMistakes: '❌ هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان',
+    timerLabel: 'کاراکردنی کات لە تاقیکردنەوەدا',
+    freeTitle: '🆓 بەشی خۆڕایی · ٣,٠٠٠ پرسیار',
+    freeSub: 'تاقیکردنەوە و خوێندنی پرسیارە خۆڕاییەکان بە دەنگی ئیتاڵی، ئینگلیزی و ئەڵمانی',
+    start30: 'تاقیکردنەوەی ٣٠ پرسیاری',
+    browseAllFree: 'بینینی هەموو ٣,٠٠٠ پرسیار',
+    vipTitle: '👑 بەشی VIP · هەموو ٧,١٤٦ پرسیار',
+    vipSub: 'دەستگەیشتن بە تەواوی پرسیارەکانی پاتێنتەی ئیتاڵی و خوێندنەوەی دەنگی',
+    videoTitle: '🚦 ڤیدیۆی هێماکانی هاتووچۆ · Video Segnali',
+    videoSub: 'فێربوونی هێماکانی هاتووچۆ و یاساکانی شۆفێری بە ڤیدیۆ بۆ ئەندامانی VIP',
+    mistakesTitle: '❌ هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان',
+    mistakesSub: 'لێرەدا هەموو ئەو پرسیارانەی لە کۆتایی تاقیکردنەوەدا بە هەڵە وەڵام دراونەتەوە خەزن کراون لەگەڵ وەڵامی ڕاست',
+    clearMistakes: 'سڕینەوەی هەڵە خەزنکراوەکان',
+    trueBtn: 'Vero · ڕاستە',
+    falseBtn: 'Falso · هەڵەیە'
+  },
+  en: {
+    menuHeading: '☰ Third Section Menus',
+    navFree: '🆓 Free Section (3,000 Questions)',
+    navVipAll: '👑 VIP Section · All Questions (7,146)',
+    navSignsVideo: '🚦 Traffic Sign Videos (VIP)',
+    navMistakes: '❌ Saved Mistakes & Right Answers',
+    timerLabel: 'Enable Timer During Exam',
+    freeTitle: '🆓 Free Section · 3,000 Questions',
+    freeSub: 'Practice and test free questions with Italian, English & German audio',
+    start30: 'Start 30-Question Exam',
+    browseAllFree: 'View All 3,000 Questions',
+    vipTitle: '👑 VIP Section · All 7,146 Questions',
+    vipSub: 'Full access to Italian driving license questions and audio playback',
+    videoTitle: '🚦 Traffic Sign Videos · Video Segnali',
+    videoSub: 'Learn road signs and driving rules by video for VIP members',
+    mistakesTitle: '❌ Saved Mistakes & Right Answers',
+    mistakesSub: 'All questions answered wrong at the end of exams are saved here with right answers',
+    clearMistakes: 'Clear Saved Mistakes',
+    trueBtn: 'Vero · True',
+    falseBtn: 'Falso · False'
+  },
+  de: {
+    menuHeading: '☰ Menüs des dritten Bereichs',
+    navFree: '🆓 Kostenloser Bereich (3.000 Fragen)',
+    navVipAll: '👑 VIP-Bereich · Alle Fragen (7.146)',
+    navSignsVideo: '🚦 Verkehrsschilder-Videos (VIP)',
+    navMistakes: '❌ Gespeicherte Fehler & Richtige Antworten',
+    timerLabel: 'Timer während der Prüfung aktivieren',
+    freeTitle: '🆓 Kostenloser Bereich · 3.000 Fragen',
+    freeSub: 'Fragen üben und testen mit italienischer, englischer und deutscher Sprachausgabe',
+    start30: '30-Fragen-Prüfung starten',
+    browseAllFree: 'Alle 3.000 Fragen anzeigen',
+    vipTitle: '👑 VIP-Bereich · Alle 7.146 Fragen',
+    vipSub: 'Vollzugriff auf alle Führerscheinfragen und Sprachausgabe',
+    videoTitle: '🚦 Verkehrsschilder-Videos · Video Segnali',
+    videoSub: 'Verkehrszeichen und Verkehrsregeln per Video für VIP-Mitglieder lernen',
+    mistakesTitle: '❌ Gespeicherte Fehler & Richtige Antworten',
+    mistakesSub: 'Alle am Ende von Prüfungen falsch beantworteten Fragen sind hier mit richtiger Antwort gespeichert',
+    clearMistakes: 'Gespeicherte Fehler löschen',
+    trueBtn: 'Vero · Richtig',
+    falseBtn: 'Falso · Falsch'
+  },
+  ar: {
+    menuHeading: '☰ قوائم القسم الثالث',
+    navFree: '🆓 القسم المجاني (3,000 سؤال)',
+    navVipAll: '👑 قسم VIP · جميع الأسئلة (7,146)',
+    navSignsVideo: '🚦 فيديوهات إشارات المرور (VIP)',
+    navMistakes: '❌ الأخطاء المحفوظة والإجابات الصحيحة',
+    timerLabel: 'تفعيل المؤقت أثناء الاختبار',
+    freeTitle: '🆓 القسم المجاني · 3,000 سؤال',
+    freeSub: 'التدرب والاختبار على الأسئلة المجانية مع قراءة صوتية بالإيطالية والإنجليزية والألمانية',
+    start30: 'اختبار من 30 سؤالاً',
+    browseAllFree: 'عرض جميع الـ 3,000 سؤال',
+    vipTitle: '👑 قسم VIP · جميع الأسئلة 7,146',
+    vipSub: 'وصول كامل إلى أسئلة رخصة القيادة الإيطالية والقراءة الصوتية',
+    videoTitle: '🚦 فيديوهات إشارات المرور · Video Segnali',
+    videoSub: 'تعلم إشارات المرور وقواعد القيادة بالفيديو لأعضاء VIP',
+    mistakesTitle: '❌ الأخطاء المحفوظة والإجابات الصحيحة',
+    mistakesSub: 'جميع الأسئلة التي تمت الإجابة عنها خطأ في نهاية الاختبار محفوظة هنا مع الإجابة الصحيحة',
+    clearMistakes: 'مسح الأخطاء المحفوظة',
+    trueBtn: 'Vero · صح',
+    falseBtn: 'Falso · خطأ'
+  }
+};
+
+let currentLang = 'ckb';
+let timerInterval = null;
+let elapsedSeconds = 0;
+let activeExamQuestions = [];
+let activeExamTargetId = 'freeExamContainer';
+let userAnswers = {};
+
+function toggleDrawer(open){
+  document.getElementById('drawerBackdrop').classList.toggle('open', open);
+  document.getElementById('mainDrawer').classList.toggle('open', open);
+}
+
+function openFullSection(secKey, btn){
+  const map = {
+    free: 'sec-free',
+    vipAll: 'sec-vipAll',
+    signsVideo: 'sec-signsVideo',
+    mistakes: 'sec-mistakes'
+  };
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(map[secKey] || 'sec-free');
+  if(target) target.classList.add('active');
+
+  document.querySelectorAll('.drawer-item[data-nav]').forEach(d => d.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+
+  if(secKey === 'vipAll') renderVipQuestionsSection();
+  if(secKey === 'signsVideo') renderSignVideosSection();
+  if(secKey === 'mistakes') renderSavedMistakes();
+
+  toggleDrawer(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setLang(lang, btn){
+  currentLang = I18N_P3[lang] ? lang : 'ckb';
+  document.documentElement.lang = currentLang === 'ckb' ? 'ckb' : currentLang;
+  document.documentElement.dir = (currentLang === 'ckb' || currentLang === 'ar') ? 'rtl' : 'ltr';
+  const dict = I18N_P3[currentLang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if(dict[k]) el.textContent = dict[k];
+  });
+  if(btn && btn.parentElement){
+    btn.parentElement.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  if(activeExamQuestions.length){
+    renderExamQuestions(activeExamQuestions, activeExamTargetId);
+  }
+  if(document.getElementById('sec-vipAll').classList.contains('active')) renderVipQuestionsSection();
+  if(document.getElementById('sec-signsVideo').classList.contains('active')) renderSignVideosSection();
+  if(document.getElementById('sec-mistakes').classList.contains('active')) renderSavedMistakes();
+}
+
+function hasVipAccess(){
+  try{
+    const raw = localStorage.getItem(VIP_SESSION_KEY);
+    if(!raw) return false;
+    const sess = JSON.parse(raw);
+    return Boolean(sess && sess.expiresAt && sess.expiresAt > Date.now());
+  }catch(e){ return false; }
+}
+
+function refreshVipHeader(){
+  const badge = document.getElementById('vipBadgeTop');
+  if(hasVipAccess()){
+    try{
+      const sess = JSON.parse(localStorage.getItem(VIP_SESSION_KEY));
+      const remDays = Math.max(1, Math.ceil((sess.expiresAt - Date.now()) / (1000*60*60*24)));
+      badge.textContent = `VIP چالاکە (${remDays} ڕۆژ ماوە)`;
+    }catch(e){
+      badge.textContent = 'VIP چالاکە';
+    }
+  }else{
+    badge.textContent = 'VIP: چالاک نییە';
+  }
+}
+
+function toggleTimerMode(){
+  const enabled = document.getElementById('timerToggle').checked;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  if(enabled){
+    timerInterval = setInterval(() => {
+      elapsedSeconds++;
+      const mm = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const ss = String(elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mm}:${ss}`;
+    }, 1000);
+  }
+}
+
+function buildQuestionSet(count, poolSize){
+  const list = [];
+  for(let i = 0; i < count; i++){
+    const qNumber = (i % poolSize) + 1;
+    const base = SAMPLE_BANK[i % SAMPLE_BANK.length];
+    list.push({
+      qNumber,
+      it: `${qNumber}. ${base.it}`,
+      tr: base[currentLang] || base.ckb,
+      enAudio: base.en,
+      deAudio: base.de,
+      itAudio: base.it,
+      correct: base.correct
+    });
+  }
+  return list;
+}
+
+function speakText(text, langCode){
+  if(!('speechSynthesis' in window)){
+    alert('وێبگەڕەکەت پشتگیری خوێندنەوەی دەنگی ناکات.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = langCode;
+  utter.rate = 0.95;
+  window.speechSynthesis.speak(utter);
+}
+
+function startExam(mode, count){
+  if(mode === 'vip' && !hasVipAccess()){
+    renderVipQuestionsSection();
+    return;
+  }
+  const poolSize = mode === 'vip' ? TOTAL_VIP_QUESTIONS : TOTAL_FREE_QUESTIONS;
+  const actualCount = Math.min(count, poolSize);
+  activeExamTargetId = mode === 'vip' ? 'vipExamContainer' : 'freeExamContainer';
+  activeExamQuestions = buildQuestionSet(actualCount, poolSize);
+  userAnswers = {};
+  if(document.getElementById('timerToggle').checked){
+    elapsedSeconds = 0;
+    document.getElementById('timerDisplay').textContent = '00:00';
+  }
+  renderExamQuestions(activeExamQuestions, activeExamTargetId);
+}
+
+function renderExamQuestions(questions, containerId){
+  const container = document.getElementById(containerId);
+  if(!container) return;
+  const dict = I18N_P3[currentLang] || I18N_P3.ckb;
+
+  const finishBtnHtml = `
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="action" onclick="finishExamAndSaveMistakes()">کۆتایی تاقیکردنەوە و خەزنکردنی هەڵەکان</button>
+    </div>
+    <div id="${containerId}-summary" style="margin-top:12px"></div>
+  `;
+
+  container.innerHTML = questions.map((q, idx) => {
+    const chosen = userAnswers[idx];
+    const tClass = chosen === true ? (q.correct ? 'correct' : 'wrong') : '';
+    const fClass = chosen === false ? (!q.correct ? 'correct' : 'wrong') : '';
+    return `
+      <div class="q-card">
+        <div class="q-meta">
+          <span>#${q.qNumber}</span>
+          <span>${chosen === undefined ? '—' : (chosen === q.correct ? '✅ ڕاست' : '❌ هەڵە')}</span>
+        </div>
+        <div class="q-it">${escapeHtml(q.it)}</div>
+        <div class="q-tr">${escapeHtml(q.tr)}</div>
+        <div class="audio-box">
+          <button type="button" class="chip" onclick="speakText(${JSON.stringify(q.itAudio)}, 'it-IT')">🔊 Italiano</button>
+          <button type="button" class="chip" onclick="speakText(${JSON.stringify(q.enAudio)}, 'en-US')">🔊 English</button>
+          <button type="button" class="chip" onclick="speakText(${JSON.stringify(q.deAudio)}, 'de-DE')">🔊 Deutsch</button>
+        </div>
+        <div class="ans-row">
+          <button type="button" class="ans-btn ${tClass}" onclick="answerQuestion(${idx}, true, '${containerId}')">${dict.trueBtn}</button>
+          <button type="button" class="ans-btn ${fClass}" onclick="answerQuestion(${idx}, false, '${containerId}')">${dict.falseBtn}</button>
+        </div>
+      </div>
+    `;
+  }).join('') + finishBtnHtml;
+}
+
+function answerQuestion(idx, val, containerId){
+  userAnswers[idx] = val;
+  renderExamQuestions(activeExamQuestions, containerId);
+}
+
+function finishExamAndSaveMistakes(){
+  let rightCount = 0;
+  let wrongCount = 0;
+  const newMistakes = [];
+
+  activeExamQuestions.forEach((q, idx) => {
+    const ans = userAnswers[idx];
+    if(ans === undefined) return;
+    if(ans === q.correct){
+      rightCount++;
+    }else{
+      wrongCount++;
+      newMistakes.push({
+        qNumber: q.qNumber,
+        it: q.it,
+        tr: q.tr,
+        correctAnswer: q.correct ? 'Vero (ڕاستە)' : 'Falso (هەڵەیە)',
+        savedAt: new Date().toLocaleDateString('it-IT')
+      });
+    }
+  });
+
+  if(newMistakes.length){
+    try{
+      const existing = JSON.parse(localStorage.getItem(MISTAKES_KEY) || '[]');
+      const merged = [...newMistakes, ...existing].slice(0, 300);
+      localStorage.setItem(MISTAKES_KEY, JSON.stringify(merged));
+    }catch(e){}
+  }
+
+  const summaryEl = document.getElementById(`${activeExamTargetId}-summary`);
+  if(summaryEl){
+    summaryEl.innerHTML = `
+      <div class="q-card">
+        <strong style="color:var(--gold2);display:block;font-size:1rem">ئەنجامی تاقیکردنەوە:</strong>
+        <p style="margin:6px 0">✅ وەڵامە ڕاستەکان: <strong>${rightCount}</strong> | ❌ وەڵامە هەڵەکان: <strong>${wrongCount}</strong></p>
+        <p style="margin:6px 0;color:#ffe49a">هەڵەکانت خەزن کران؛ دەتوانیت لە مێنیو بچیتە بەشی «هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان» بۆ بینینیان.</p>
+      </div>
+    `;
+  }
+}
+
+function renderVipQuestionsSection(){
+  const body = document.getElementById('vipAllBody');
+  if(!hasVipAccess()){
+    body.innerHTML = `
+      <div class="lock-banner">
+        <strong style="color:var(--gold2);display:block;font-size:1.05rem">🔒 ئەم بەشە تایبەتە بە ئەندامانی VIP (٧,١٤٦ پرسیار)</strong>
+        <p style="margin:8px 0;color:#e6dfce">بۆ کردنەوەی هەموو ٧,١٤٦ پرسیار و ڤیدیۆی هێماکان، کۆدی VIP لە بەشی دووەم چالاک بکە.</p>
+        <a class="action" href="app.html" style="text-decoration:none;display:inline-block;margin-top:6px">چوون بۆ بەشی VIP</a>
+      </div>
+    `;
+    return;
+  }
+  body.innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="action" onclick="startExam('vip', 30)">تاقیکردنەوەی ٣٠ پرسیاری VIP</button>
+      <button type="button" class="action secondary" onclick="startExam('vip', 7146)">بینینی هەموو ٧,١٤٦ پرسیار</button>
+    </div>
+    <div id="vipExamContainer"></div>
+  `;
+}
+
+function renderSignVideosSection(){
+  const body = document.getElementById('signsVideoBody');
+  if(!hasVipAccess()){
+    body.innerHTML = `
+      <div class="lock-banner">
+        <strong style="color:var(--gold2);display:block;font-size:1.05rem">🔒 ڤیدیۆی هێماکانی هاتووچۆ تایبەتە بە ئەندامانی VIP</strong>
+        <p style="margin:8px 0;color:#e6dfce">دوای چالاککردنی ئەندامێتی VIP، هەموو ڤیدیۆکانی هێماکانی هاتووچۆ لێرە دەکرێنەوە.</p>
+        <a class="action" href="app.html" style="text-decoration:none;display:inline-block;margin-top:6px">چوون بۆ بەشی VIP</a>
+      </div>
+    `;
+    return;
+  }
+  body.innerHTML = `
+    <div class="video-grid">
+      ${SIGN_VIDEOS.map(v => `
+        <div class="video-card">
+          <h4>${escapeHtml(v.title)}</h4>
+          <small>${escapeHtml(v.itSub)}</small>
+          <video controls playsinline src="${escapeHtml(v.url)}"></video>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderSavedMistakes(){
+  const box = document.getElementById('mistakesListContainer');
+  let items = [];
+  try{
+    items = JSON.parse(localStorage.getItem(MISTAKES_KEY) || '[]');
+  }catch(e){}
+
+  if(!items.length){
+    box.innerHTML = `<div class="q-card"><p style="margin:0">هیچ هەڵەیەکی خەزنکراو نییە.</p></div>`;
+    return;
+  }
+
+  box.innerHTML = items.map(m => `
+    <div class="err-item">
+      <strong>#${escapeHtml(String(m.qNumber))} · ${escapeHtml(m.tr)}</strong>
+      <div class="it">${escapeHtml(m.it)}</div>
+      <div class="ok-txt">وەڵامی ڕاست: ${escapeHtml(m.correctAnswer)} (${escapeHtml(m.savedAt || '')})</div>
+    </div>
+  `).join('');
+}
+
+function clearSavedMistakes(){
+  try{ localStorage.removeItem(MISTAKES_KEY); }catch(e){}
+  renderSavedMistakes();
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+refreshVipHeader();
+startExam('free', 30);
+</script>
+</body>
+</html>
+
