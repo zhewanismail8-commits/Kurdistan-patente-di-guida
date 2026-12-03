@@ -124,7 +124,6 @@ footer{text-align:center;color:#a89c83;font-size:.78rem;margin:22px 0 0}
     <strong id="timerDisplay" style="color:var(--gold2);font-variant-numeric:tabular-nums">00:00</strong>
   </div>
 
-  <!-- ١. بەشی خۆڕایی (٣,٠٠٠ پرسیار · ٢٥ بەش) -->
   <section class="view-section active" id="sec-free">
     <div class="hero-box">
       <h1 data-i18n="freeTitle">🆓 بەشی خۆڕایی · ٣,٠٠٠ پرسیار</h1>
@@ -143,7 +142,6 @@ footer{text-align:center;color:#a89c83;font-size:.78rem;margin:22px 0 0}
     <div id="freeExamContainer"></div>
   </section>
 
-  <!-- ٢. بەشی VIP · هەموو پرسیارەکان (٧,١٤٦) -->
   <section class="view-section" id="sec-vipAll">
     <div class="hero-box">
       <h1 data-i18n="vipTitle">👑 بەشی VIP · هەموو ٧,١٤٦ پرسیار</h1>
@@ -152,7 +150,6 @@ footer{text-align:center;color:#a89c83;font-size:.78rem;margin:22px 0 0}
     <div id="vipAllBody"></div>
   </section>
 
-  <!-- ٣. ڤیدیۆی هێماکانی هاتووچۆ (VIP) -->
   <section class="view-section" id="sec-signsVideo">
     <div class="hero-box">
       <h1 data-i18n="videoTitle">🚦 ڤیدیۆی هێماکانی هاتووچۆ · Video Segnali</h1>
@@ -161,7 +158,6 @@ footer{text-align:center;color:#a89c83;font-size:.78rem;margin:22px 0 0}
     <div id="signsVideoBody"></div>
   </section>
 
-  <!-- ٤. هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان -->
   <section class="view-section" id="sec-mistakes">
     <div class="hero-box">
       <h1 data-i18n="mistakesTitle">❌ هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان</h1>
@@ -575,7 +571,6 @@ function selectExamPart(partNum, closeMenu){
   selectedFreePart = Math.min(FREE_PARTS_COUNT, Math.max(1, partNum || 1));
   const startQ = (selectedFreePart - 1) * FREE_PER_PART + 1;
   const endQ = Math.min(TOTAL_FREE_QUESTIONS, selectedFreePart * FREE_PER_PART);
-  const count = endQ - startQ + 1;
 
   document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
   document.getElementById('sec-free').classList.add('active');
