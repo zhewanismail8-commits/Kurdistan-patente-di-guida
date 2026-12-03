@@ -1,637 +1,149 @@
-<script>
-    const USER_KEY = "kpatente_registered_user_v3";
-    const ADMIN_AUTH_KEY = "kpatente_admin_unlocked_v3";
-    const ADMIN_PIN_KEY = "kpatente_admin_pin_v3";
-    const CENTER_AD_KEY = "kpatente_center_ad_v3";
-    const VIDEOS_KEY = "kpatente_admin_videos_v3";
-    const VIP_KEY = "kpatente_vip_v3";
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>Kurdistan patente | بەشی سێیەم</title>
+<style>
+:root{--gold:#e8bd43;--gold2:#ffdf72;--line:#b88a25;--ok:#34d399;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#30200b 0,transparent 35%),#030303;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+button,a,input,select{font:inherit}
+.page{width:min(100%,820px);margin:auto;padding:14px 12px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.brand{color:var(--gold2);font-weight:950;font-size:clamp(.95rem,3.8vw,1.45rem);text-shadow:0 0 12px #d49b24}
+.menu-btn,.nav-pill{border:1px solid var(--gold);background:linear-gradient(145deg,#211805,#080704);color:var(--gold2);box-shadow:0 0 12px #dcae3430;border-radius:999px;text-decoration:none;font-weight:850;cursor:pointer}
+.menu-btn{width:46px;height:46px;display:grid;place-items:center;font-size:1.35rem}
+.nav-pill{padding:8px 13px;font-size:.78rem;line-height:1.3;text-align:center}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:15px;padding:9px 11px;margin-bottom:12px;background:linear-gradient(100deg,#080705,#211807,#080705);color:#ffe49a;font-size:.8rem}
+.lang-btns{display:flex;gap:6px;flex-wrap:wrap}
+.lang-btn,.chip{border:1px solid #b88a25;background:#191207;color:var(--gold2);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer}
+.lang-btn.active,.chip.active{background:linear-gradient(135deg,#f6d46b,#a97916);color:#160f02}
 
-    // UI Translations across all 7 languages (never touches #quizTextIt, #quizTextTr, or #answerFeedback)
-    const UI_I18N = {
-      ckb: {
-        dir: "rtl",
-        brandSubtitle: "پرۆژەی کوردستان بۆ مۆڵەتی شۆفێری",
-        questionsBtn: "☰ پرسیارەکان",
-        flagKurdistan: "کوردستان",
-        flagItaly: "ئیتاڵیا",
-        privateRoomHeader: "🔐 ژووری تایبەت",
-        accountBtn: "👤 ئەکاونت ☰",
-        rightMenuTitle: "📚 مینۆی پرسیارەکان",
-        homeMenu: "🏠 لاپەڕەی سەرەکی",
-        sectionsHeading: "بەشەکانی پەتینتە (٧,١٤٧ پرسیار)",
-        catSegnali: "١. Segnali stradali (هێماکان)",
-        catPrecedenza: "٢. Precedenza (پێشینە)",
-        catVelocita: "٣. Velocità e Sicurezza (خێرایی و سەلامەتی)",
-        catNorme: "٤. Norme sulla circolazione (یاسای هاتوچۆ)",
-        allQuestions: "📚 هەموو پرسیارەکان",
-        generalExam: "📝 تاقیکردنەوەی گشتی",
-        thirtyQ: "٣٠ پرسیار",
-        patenteVideos: "🎬 ڤیدیۆکانی پەتینتە",
-        lessonsBadge: "وانەکان",
-        leftMenuTitle: "👤 ئەکاونت و خزمەتگوزاری",
-        myAccount: "👤 پڕۆفایل و ئەکاونتی من",
-        tvAndRadio: "📺 تیڤی و ڕادیۆی ڕاستەوخۆ (Free)",
-        vipSection: "👑 بەشی VIP (٤٥ ڕۆژ)",
-        feedbackMenu: "💬 ڕەخنە و پێشنیار",
-        contactMenu: "📞 پەیوەندی",
-        privateRoomSection: "ژووری تایبەت",
-        adminRoomBtn: "🔐 ژووری تایبەتی بەڕێوەبەر",
-        lockedLabel: "داخراوە",
-        regTag: "هەنگاوی یەکەم · خۆتۆمارکردن",
-        regTitle: "بەخێربێیت بۆ K-patente",
-        regDesc: "تکایە بە ئیمەیڵ یان ژمارە مۆبایل خۆت تۆمار بکە. دوای تۆمارکردن، ڕاستەوخۆ لاپەڕەی خوێندکار دەکرێتەوە.",
-        fullNameLabel: "ناوی تەواو",
-        contactLabel: "ئیمەیڵ یان ژمارە مۆبایل",
-        regSubmitBtn: "چوونە ژوورەوە و کردنەوەی لاپەڕەی خوێندکار",
-        welcomePrefix: "بەخێربێیت،",
-        totalQuestionsTag: "کۆی پرسیارەکان: ٧,١٤٧",
-        centerStageTag: "ناوەڕاستی شاشە · ڕیکلام، ڤیدیۆ و پەخشی ڕاستەوخۆ",
-        defaultAdTitle: "سپۆنسەری سەرەکی و پەخشی هەڵبژێردراوی K-patente",
-        defaultAdDesc: "بۆ ڕیکلامکردن و سپۆنسەری لە ناوەڕاستی شاشەی K-patente پەیوەندی بە واتسئەپەوە بکە: +393347160243",
-        centerMediaPlaceholder: "شوێنی پیشاندانی وێنەی ڕیکلام، ڤیدیۆ، یان پەخشی ڕاستەوخۆ",
-        openLinkBtn: "🔗 کردنەوەی لینکی ڕاستەوخۆ",
-        quickQuestionsBtn: "📚 بەشەکانی پرسیار",
-        quickTvBtn: "📺 تیڤی و ڕادیۆ (Free)",
-        quickVideosBtn: "🎬 ڤیدیۆکانی پەتینتە",
-        backHome: "← لاپەڕەی سەرەکی",
-        backShort: "← سەرەکی",
-        veroBtn: "✓ ڕاستە (VERO)",
-        falsoBtn: "✗ هەڵەیە (FALSO)",
-        prevQ: "→ پرسیاری پێشوو",
-        nextQ: "پرسیاری داهاتوو ←",
-        tvPageTitle: "📺 تیڤی و ڕادیۆی ڕاستەوخۆ (٢ کەناڵ بۆ هەر زمانێک)",
-        fullscreenBtn: "⛶ شاشەی تەواو (Fullscreen)",
-        selectChannelHint: "کەناڵێک هەڵبژێرە بۆ پەخشی ڕاستەوخۆ",
-        oneClickTvHint: "کلیک لە هەر کەناڵێک بکە لە خوارەوە تا بە یەک کلیک کار بکات",
-        kurdishSpecialTitle: "⚽📰 کەناڵە وەرزشی و هەواڵییە کوردییەکان",
-        allLangChannelsTitle: "🌐 کەناڵەکانی هەر ٧ زمانەکە (٢ کەناڵ بۆ هەر زمانێک)",
-        radioSectionTitle: "📻 ڕادیۆ ڕاستەوخۆکان (بە یەک کلیک)",
-        adminOnlyTag: "تەنیا بۆ بەڕێوەبەر",
-        uploadVideoHeading: "زیادکردن و بارکردنی ڤیدیۆی نوێ بۆ بەشەکانی پەتینتە",
-        videoTitleLabel: "ناونیشانی ڤیدیۆ",
-        videoSectionLabel: "بەشی پەتینتە",
-        videoUrlLabel: "لینکی ڤیدیۆ (YouTube یان MP4)",
-        videoFileLabel: "یان بارکردنی فایلی ڤیدیۆ لە ئامێرەکەت",
-        publishVideoBtn: "بڵاوکردنەوەی ڤیدیۆ",
-        saveChangesBtn: "پاشەکەوتکردنی گۆڕانکارییەکان",
-        vipCodeLabel: "کۆدی VIP",
-        activateVipBtn: "چالاککردنی VIP",
-        feedbackLabel: "پێشنیار یان تێبینییەکەت بنووسە",
-        sendWhatsappBtn: "ناردنی پێشنیار لە واتسئەپ",
-        adminRoomHeading: "ژووری تایبەتی بەڕێوەبەر",
-        adminLockDesc: "بۆ چوونە ناو ژووری تایبەت و کاراکردنی ڕیکلام و بارکردنی ڤیدیۆ، ئیمەیڵ یان ژمارەی بەڕێوەبەر و کۆدی نهێنی بنووسە.",
-        adminPinLabel: "کۆدی نهێنی (2026)",
-        unlockAdminBtn: "چوونە ناو ژووری تایبەت",
-        adminUnlockedBadge: "✓ ژووری تایبەتی بەڕێوەبەر کراوەیە",
-        lockAdminBtn: "🔒 داخستنی ژووری تایبەت",
-        adControlHeading: "📢 دانان و کاراکردنی ڕیکلام و پەخشی ناوەڕاستی شاشە",
-        adTitleLabel: "سەردێڕی ڕیکلام",
-        adDescLabel: "دەقی ڕیکلام و زانیاری",
-        adMediaTypeLabel: "جۆری ناوەڕۆکی ناوەڕاستی شاشە",
-        adMediaUrlLabel: "لینکی وێنە / ڤیدیۆ / پەخشی ڕاستەوخۆ",
-        adImageFileLabel: "یان هەڵبژاردنی وێنەی ڕیکلام لە ئامێرەکەت",
-        adLinkLabel: "لینکی دوگمەی ڕیکلام",
-        saveAdBtn: "کاراکردن و بڵاوکردنەوەی ڕیکلام",
-        goVideosHint: "چوون بۆ بەشی ڤیدیۆکان بۆ زیادکردنی ڤیدیۆی نوێ.",
-        changePinHeading: "🔑 گۆڕینی کۆدی نهێنی",
-        daysNames: ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"],
-        langNames: { ckb: "کوردی سۆرانی", kmr: "کوردی بادینی", ar: "العربية", fa: "فارسی", it: "Italiano", de: "Deutsch", en: "English" }
-      },
-      kmr: {
-        dir: "rtl",
-        brandSubtitle: "پرۆژەیا کوردستانێ بۆ مۆلەتا شۆفێریێ",
-        questionsBtn: "☰ پسیار",
-        flagKurdistan: "کوردستان",
-        flagItaly: "ئیتالیا",
-        privateRoomHeader: "🔐 ژوورا تایبەت",
-        accountBtn: "👤 ئەکاونت ☰",
-        rightMenuTitle: "📚 مێنویا پسیاران",
-        homeMenu: "🏠 لاپەڕێ سەرەکی",
-        sectionsHeading: "بەشێن پەتینتێ (٧,١٤٧ پسیار)",
-        catSegnali: "١. Segnali stradali (هێما)",
-        catPrecedenza: "٢. Precedenza (پێشینە)",
-        catVelocita: "٣. Velocità e Sicurezza (لەزاتی و سەلامەتی)",
-        catNorme: "٤. Norme sulla circolazione (یاسایا هاتوچۆ)",
-        allQuestions: "📚 هەمی پسیار",
-        generalExam: "📝 تاقیکرنا گشتی",
-        thirtyQ: "٣٠ پسیار",
-        patenteVideos: "🎬 ڤیدیۆیێن پەتینتێ",
-        lessonsBadge: "وانە",
-        leftMenuTitle: "👤 ئەکاونت و خزمەتگۆزاری",
-        myAccount: "👤 پرۆفایل و ئەکاونتێ من",
-        tvAndRadio: "📺 تیڤی و ڕادیۆیا ڕاستەوخۆ (Free)",
-        vipSection: "👑 بەشێ VIP (٤٥ ڕۆژ)",
-        feedbackMenu: "💬 ڕەخنە و پێشنیار",
-        contactMenu: "📞 پەیوەندی",
-        privateRoomSection: "ژوورا تایبەت",
-        adminRoomBtn: "🔐 ژوورا تایبەت یا ڕێڤەبەری",
-        lockedLabel: "گرتی یە",
-        regTag: "پێنگاڤا ئێکێ · خۆتۆمارکرن",
-        regTitle: "بخێرهاتی بۆ K-patente",
-        regDesc: "هیڤیە ب ئیمەیڵ یان ژمارەیا مۆبایلێ خۆ تۆمار بکە. پشتی تۆمارکرنێ، لاپەڕێ قوتابی دێ ڤەبیت.",
-        fullNameLabel: "ناڤێ تەمام",
-        contactLabel: "ئیمەیڵ یان ژمارەیا مۆبایلێ",
-        regSubmitBtn: "چوونە ژوور و ڤەکرنا لاپەڕێ قوتابی",
-        welcomePrefix: "بخێرهاتی،",
-        totalQuestionsTag: "کۆما پسیاران: ٧,١٤٧",
-        centerStageTag: "ناڤەڕاستا شاشێ · ڕیکلام، ڤیدیۆ و وەشانا ڕاستەوخۆ",
-        defaultAdTitle: "سپۆنسەرێ سەرەکی و وەشانا K-patente",
-        defaultAdDesc: "بۆ ڕیکلام و سپۆنسەریێ ل واتسئەپێ پەیوەندیێ بکە: +393347160243",
-        centerMediaPlaceholder: "جهێ نیشاندانا وێنە، ڤیدیۆ یان وەشانا ڕاستەوخۆ",
-        openLinkBtn: "🔗 ڤەکرنا لینکێ ڕاستەوخۆ",
-        quickQuestionsBtn: "📚 بەشێن پسیاران",
-        quickTvBtn: "📺 تیڤی و ڕادیۆ (Free)",
-        quickVideosBtn: "🎬 ڤیدیۆیێن پەتینتێ",
-        backHome: "← لاپەڕێ سەرەکی",
-        backShort: "← سەرەکی",
-        veroBtn: "✓ ڕاستە (VERO)",
-        falsoBtn: "✗ شاشە (FALSO)",
-        prevQ: "→ پسیارا بەرێ",
-        nextQ: "پسیارا داهاتی ←",
-        tvPageTitle: "📺 تیڤی و ڕادیۆیا ڕاستەوخۆ (٢ کەناڵ بۆ هەر زمانەکی)",
-        fullscreenBtn: "⛶ شاشەیا تەمام (Fullscreen)",
-        selectChannelHint: "کەناڵەکی هەلبژێرە بۆ وەشانا ڕاستەوخۆ",
-        oneClickTvHint: "ب ئێک کلیک ل سەر هەر کەناڵەکی بکە",
-        kurdishSpecialTitle: "⚽📰 کەناڵێن وەرزشی و نووچەیێن کوردی",
-        allLangChannelsTitle: "🌐 کەناڵێن هەر ٧ زمانان (٢ کەناڵ بۆ هەر زمانەکی)",
-        radioSectionTitle: "📻 ڕادیۆیێن ڕاستەوخۆ (ب ئێک کلیک)",
-        adminOnlyTag: "بتنێ بۆ ڕێڤەبەری",
-        uploadVideoHeading: "زێدەکرن و بارکرنا ڤیدیۆیا نوو",
-        videoTitleLabel: "سەردێڕێ ڤیدیۆیێ",
-        videoSectionLabel: "بەشێ پەتینتێ",
-        videoUrlLabel: "لینکێ ڤیدیۆیێ (YouTube یان MP4)",
-        videoFileLabel: "یان بارکرنا فایلێ ڤیدیۆیێ ژ ئامیرێ تە",
-        publishVideoBtn: "بەلاڤکرنا ڤیدیۆیێ",
-        saveChangesBtn: "پاشەکەوتکرنا گوهۆڕینان",
-        vipCodeLabel: "کۆدێ VIP",
-        activateVipBtn: "چالاککرنا VIP",
-        feedbackLabel: "پێشنیار یان تێبینییا خۆ بنڤیسە",
-        sendWhatsappBtn: "هنارتنا پێشنیارێ د واتسئەپێ دا",
-        adminRoomHeading: "ژوورا تایبەت یا ڕێڤەبەری",
-        adminLockDesc: "بۆ چوونا ناڤ ژوورا تایبەت، ئیمەیڵ یان ژمارە و کۆدێ نهێنی بنڤیسە.",
-        adminPinLabel: "کۆدێ نهێنی (2026)",
-        unlockAdminBtn: "ڤەکرنا ژوورا تایبەت",
-        adminUnlockedBadge: "✓ ژوورا تایبەت یا ڤەکری یە",
-        lockAdminBtn: "🔒 گرتنا ژوورا تایبەت",
-        adControlHeading: "📢 دانان و چالاککرنا ڕیکلامێ ل ناڤەڕاستا شاشێ",
-        adTitleLabel: "سەردێڕێ ڕیکلامێ",
-        adDescLabel: "دەقێ ڕیکلامێ",
-        adMediaTypeLabel: "جۆرێ ناڤەرۆکێ",
-        adMediaUrlLabel: "لینکێ وێنە / ڤیدیۆ / وەشانێ",
-        adImageFileLabel: "یان هەلبژارتنا وێنەیێ ڕیکلامێ",
-        adLinkLabel: "لینکێ دوگمەیا ڕیکلامێ",
-        saveAdBtn: "چالاککرن و بەلاڤکرنا ڕیکلامێ",
-        goVideosHint: "چوون بۆ بەشێ ڤیدیۆیان بۆ بارکرنا ڤیدیۆیا نوو.",
-        changePinHeading: "🔑 گوهۆڕینا کۆدێ نهێنی",
-        daysNames: ["ئێکشەمبی", "دووشەمبی", "سێشەمبی", "چوارشەمبی", "پێنجشەمبی", "ئەینی", "شەمبی"],
-        langNames: { ckb: "کوردی سۆرانی", kmr: "کوردی بادینی", ar: "العربية", fa: "فارسی", it: "Italiano", de: "Deutsch", en: "English" }
-      },
-      ar: {
-        dir: "rtl",
-        brandSubtitle: "مشروع كردستان لرخصة القيادة",
-        questionsBtn: "☰ الأسئلة",
-        flagKurdistan: "كردستان",
-        flagItaly: "إيطاليا",
-        privateRoomHeader: "🔐 الغرفة الخاصة",
-        accountBtn: "👤 الحساب ☰",
-        rightMenuTitle: "📚 قائمة الأسئلة",
-        homeMenu: "🏠 الصفحة الرئيسية",
-        sectionsHeading: "أقسام الباتينتي (٧,١٤٧ سؤال)",
-        catSegnali: "١. Segnali stradali (الإشارات)",
-        catPrecedenza: "٢. Precedenza (الأولوية)",
-        catVelocita: "٣. Velocità e Sicurezza (السرعة والأمان)",
-        catNorme: "٤. Norme sulla circolazione (قواعد السير)",
-        allQuestions: "📚 جميع الأسئلة",
-        generalExam: "📝 الاختبار الشامل",
-        thirtyQ: "٣٠ سؤالاً",
-        patenteVideos: "🎬 فيديوهات الباتينتي",
-        lessonsBadge: "الدروس",
-        leftMenuTitle: "👤 الحساب والخدمات",
-        myAccount: "👤 ملفي وحسابي",
-        tvAndRadio: "📺 تلفزيون وراديو مباشر (Free)",
-        vipSection: "👑 قسم VIP (٤٥ يوماً)",
-        feedbackMenu: "💬 ملاحظات واقتراحات",
-        contactMenu: "📞 تواصل معنا",
-        privateRoomSection: "الغرفة الخاصة",
-        adminRoomBtn: "🔐 الغرفة الخاصة للمدير",
-        lockedLabel: "مغلق",
-        regTag: "الخطوة الأولى · التسجيل",
-        regTitle: "مرحباً بك في K-patente",
-        regDesc: "يرجى التسجيل بالبريد الإلكتروني أو رقم الهاتف لفتح صفحة الطالب مباشرة.",
-        fullNameLabel: "الاسم الكامل",
-        contactLabel: "البريد الإلكتروني أو رقم الهاتف",
-        regSubmitBtn: "دخول وفتح صفحة الطالب",
-        welcomePrefix: "مرحباً،",
-        totalQuestionsTag: "إجمالي الأسئلة: ٧,١٤٧",
-        centerStageTag: "وسط الشاشة · إعلان، فيديو وبث مباشر",
-        defaultAdTitle: "الراعي الرئيسي والبث المختار لـ K-patente",
-        defaultAdDesc: "للإعلان والرعاية في وسط الشاشة تواصل عبر واتساب: +393347160243",
-        centerMediaPlaceholder: "مكان عرض صورة الإعلان أو الفيديو أو البث المباشر",
-        openLinkBtn: "🔗 فتح الرابط المباشر",
-        quickQuestionsBtn: "📚 أقسام الأسئلة",
-        quickTvBtn: "📺 تلفزيون وراديو (Free)",
-        quickVideosBtn: "🎬 فيديوهات الباتينتي",
-        backHome: "← الصفحة الرئيسية",
-        backShort: "← الرئيسية",
-        veroBtn: "✓ صحيح (VERO)",
-        falsoBtn: "✗ خطأ (FALSO)",
-        prevQ: "→ السؤال السابق",
-        nextQ: "السؤال التالي ←",
-        tvPageTitle: "📺 تلفزيون وراديو مباشر (قناتان لكل لغة)",
-        fullscreenBtn: "⛶ ملء الشاشة (Fullscreen)",
-        selectChannelHint: "اختر قناة للبث المباشر",
-        oneClickTvHint: "انقر على أي قناة بالأسفل للتشغيل بنقرة واحدة",
-        kurdishSpecialTitle: "⚽📰 القنوات الرياضية والإخبارية الكردية",
-        allLangChannelsTitle: "🌐 قنوات اللغات الـ ٧ (قناتان لكل لغة)",
-        radioSectionTitle: "📻 محطات الراديو المباشرة (بنقرة واحدة)",
-        adminOnlyTag: "للمدير فقط",
-        uploadVideoHeading: "إضافة ورفع فيديو جديد لأقسام الباتينتي",
-        videoTitleLabel: "عنوان الفيديو",
-        videoSectionLabel: "قسم الباتينتي",
-        videoUrlLabel: "رابط الفيديو (YouTube أو MP4)",
-        videoFileLabel: "أو رفع ملف فيديو من جهازك",
-        publishVideoBtn: "نشر الفيديو",
-        saveChangesBtn: "حفظ التغييرات",
-        vipCodeLabel: "رمز VIP",
-        activateVipBtn: "تفعيل VIP",
-        feedbackLabel: "اكتب اقتراحك أو ملاحظتك",
-        sendWhatsappBtn: "إرسال عبر واتساب",
-        adminRoomHeading: "الغرفة الخاصة للمدير",
-        adminLockDesc: "أدخل بريد أو رقم المدير ورمز المرور لفتح لوحة التحكم الخاصة.",
-        adminPinLabel: "رمز المرور (2026)",
-        unlockAdminBtn: "فتح الغرفة الخاصة",
-        adminUnlockedBadge: "✓ الغرفة الخاصة للمدير مفتوحة",
-        lockAdminBtn: "🔒 إغلاق الغرفة الخاصة",
-        adControlHeading: "📢 إدارة وتفعيل إعلان وبث وسط الشاشة",
-        adTitleLabel: "عنوان الإعلان",
-        adDescLabel: "نص الإعلان",
-        adMediaTypeLabel: "نوع محتوى وسط الشاشة",
-        adMediaUrlLabel: "رابط الصورة / الفيديو / البث",
-        adImageFileLabel: "أو اختيار صورة إعلان من الجهاز",
-        adLinkLabel: "رابط زر الإعلان",
-        saveAdBtn: "تفعيل ونشر الإعلان",
-        goVideosHint: "الانتقال إلى قسم الفيديوهات لرفع دروس جديدة.",
-        changePinHeading: "🔑 تغيير رمز المرور",
-        daysNames: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
-        langNames: { ckb: "کوردی سۆرانی", kmr: "کوردی بادینی", ar: "العربية", fa: "فارسی", it: "Italiano", de: "Deutsch", en: "English" }
-      },
-      fa: {
-        dir: "rtl",
-        brandSubtitle: "پروژه کردستان برای گواهینامه رانندگی",
-        questionsBtn: "☰ سوالات",
-        flagKurdistan: "کردستان",
-        flagItaly: "ایتالیا",
-        privateRoomHeader: "🔐 اتاق خصوصی",
-        accountBtn: "👤 حساب ☰",
-        rightMenuTitle: "📚 منوی سوالات",
-        homeMenu: "🏠 صفحه اصلی",
-        sectionsHeading: "بخش‌های پاتنته (٧,١٤٧ سوال)",
-        catSegnali: "١. Segnali stradali (تابلوها)",
-        catPrecedenza: "٢. Precedenza (حق تقدم)",
-        catVelocita: "٣. Velocità e Sicurezza (سرعت و ایمنی)",
-        catNorme: "٤. Norme sulla circolazione (قوانین راهنمایی)",
-        allQuestions: "📚 همه سوالات",
-        generalExam: "📝 آزمون جامع",
-        thirtyQ: "٣٠ سوال",
-        patenteVideos: "🎬 ویدیوهای پاتنته",
-        lessonsBadge: "درس‌ها",
-        leftMenuTitle: "👤 حساب و خدمات",
-        myAccount: "👤 پروفایل و حساب من",
-        tvAndRadio: "📺 تلویزیون و رادیو زنده (Free)",
-        vipSection: "👑 بخش VIP (٤٥ روز)",
-        feedbackMenu: "💬 انتقاد و پیشنهاد",
-        contactMenu: "📞 تماس",
-        privateRoomSection: "اتاق خصوصی",
-        adminRoomBtn: "🔐 اتاق خصوصی مدیر",
-        lockedLabel: "بسته",
-        regTag: "گام اول · ثبت‌نام",
-        regTitle: "به K-patente خوش آمدید",
-        regDesc: "برای باز شدن صفحه هنرجو، با ایمیل یا شماره موبایل ثبت‌نام کنید.",
-        fullNameLabel: "نام و نام خانوادگی",
-        contactLabel: "ایمیل یا شماره موبایل",
-        regSubmitBtn: "ورود و باز کردن صفحه هنرجو",
-        welcomePrefix: "خوش آمدید،",
-        totalQuestionsTag: "مجموع سوالات: ٧,١٤٧",
-        centerStageTag: "وسط صفحه · تبلیغ، ویدیو و پخش زنده",
-        defaultAdTitle: "حامی اصلی و پخش منتخب K-patente",
-        defaultAdDesc: "برای تبلیغات در وسط صفحه از طریق واتساپ پیام دهید: +393347160243",
-        centerMediaPlaceholder: "محل نمایش تصویر تبلیغ، ویدیو یا پخش زنده",
-        openLinkBtn: "🔗 باز کردن لینک مستقیم",
-        quickQuestionsBtn: "📚 بخش‌های سوال",
-        quickTvBtn: "📺 تلویزیون و رادیو (Free)",
-        quickVideosBtn: "🎬 ویدیوهای پاتنته",
-        backHome: "← صفحه اصلی",
-        backShort: "← اصلی",
-        veroBtn: "✓ درست (VERO)",
-        falsoBtn: "✗ غلط (FALSO)",
-        prevQ: "→ سوال قبلی",
-        nextQ: "سوال بعدی ←",
-        tvPageTitle: "📺 تلویزیون و رادیو زنده (۲ کانال برای هر زبان)",
-        fullscreenBtn: "⛶ تمام‌صفحه (Fullscreen)",
-        selectChannelHint: "یک کانال برای پخش زنده انتخاب کنید",
-        oneClickTvHint: "برای پخش با یک کلیک روی کانال‌ها بزنید",
-        kurdishSpecialTitle: "⚽📰 کانال‌های ورزشی و خبری کردی",
-        allLangChannelsTitle: "🌐 کانال‌های هر ۷ زبان (۲ کانال برای هر زبان)",
-        radioSectionTitle: "📻 رادیوهای زنده (با یک کلیک)",
-        adminOnlyTag: "فقط برای مدیر",
-        uploadVideoHeading: "افزودن و بارگذاری ویدیوی جدید",
-        videoTitleLabel: "عنوان ویدیو",
-        videoSectionLabel: "بخش پاتنته",
-        videoUrlLabel: "لینک ویدیو (YouTube یا MP4)",
-        videoFileLabel: "یا بارگذاری فایل ویدیو از دستگاه",
-        publishVideoBtn: "انتشار ویدیو",
-        saveChangesBtn: "ذخیره تغییرات",
-        vipCodeLabel: "کد VIP",
-        activateVipBtn: "فعال‌سازی VIP",
-        feedbackLabel: "پیشنهاد یا نظر خود را بنویسید",
-        sendWhatsappBtn: "ارسال در واتساپ",
-        adminRoomHeading: "اتاق خصوصی مدیر",
-        adminLockDesc: "ایمیل یا شماره مدیر و رمز عبور را برای ورود وارد کنید.",
-        adminPinLabel: "رمز عبور (2026)",
-        unlockAdminBtn: "ورود به اتاق خصوصی",
-        adminUnlockedBadge: "✓ اتاق خصوصی مدیر باز است",
-        lockAdminBtn: "🔒 بستن اتاق خصوصی",
-        adControlHeading: "📢 تنظیم و فعال‌سازی تبلیغ و پخش وسط صفحه",
-        adTitleLabel: "عنوان تبلیغ",
-        adDescLabel: "متن تبلیغ",
-        adMediaTypeLabel: "نوع محتوای وسط صفحه",
-        adMediaUrlLabel: "لینک تصویر / ویدیو / پخش",
-        adImageFileLabel: "یا انتخاب تصویر تبلیغ از دستگاه",
-        adLinkLabel: "لینک دکمه تبلیغ",
-        saveAdBtn: "فعال‌سازی و انتشار تبلیغ",
-        goVideosHint: "رفتن به بخش ویدیوها برای بارگذاری ویدیوی جدید.",
-        changePinHeading: "🔑 تغییر رمز عبور",
-        daysNames: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"],
-        langNames: { ckb: "کوردی سۆرانی", kmr: "کوردی بادینی", ar: "العربية", fa: "فارسی", it: "Italiano", de: "Deutsch", en: "English" }
-      },
-      it: {
-        dir: "ltr",
-        brandSubtitle: "Progetto Kurdistan per la Patente",
-        questionsBtn: "☰ Domande",
-        flagKurdistan: "Kurdistan",
-        flagItaly: "Italia",
-        privateRoomHeader: "🔐 Stanza Privata",
-        accountBtn: "👤 Account ☰",
-        rightMenuTitle: "📚 Menu Domande",
-        homeMenu: "🏠 Home",
-        sectionsHeading: "Argomenti Patente (7.147 domande)",
-        catSegnali: "1. Segnali stradali",
-        catPrecedenza: "2. Precedenza",
-        catVelocita: "3. Velocità e Sicurezza",
-        catNorme: "4. Norme sulla circolazione",
-        allQuestions: "📚 Tutte le domande",
-        generalExam: "📝 Scheda d'esame",
-        thirtyQ: "30 domande",
-        patenteVideos: "🎬 Video Patente",
-        lessonsBadge: "Lezioni",
-        leftMenuTitle: "👤 Account e Servizi",
-        myAccount: "👤 Il mio account",
-        tvAndRadio: "📺 TV e Radio Live (Free)",
-        vipSection: "👑 Sezione VIP (45 giorni)",
-        feedbackMenu: "💬 Suggerimenti",
-        contactMenu: "📞 Contatti",
-        privateRoomSection: "Stanza Privata",
-        adminRoomBtn: "🔐 Stanza Privata Admin",
-        lockedLabel: "Bloccata",
-        regTag: "Passo 1 · Registrazione",
-        regTitle: "Benvenuto su K-patente",
-        regDesc: "Registrati con email o numero di telefono per aprire la pagina studente.",
-        fullNameLabel: "Nome completo",
-        contactLabel: "Email o numero di telefono",
-        regSubmitBtn: "Entra e apri la pagina studente",
-        welcomePrefix: "Benvenuto,",
-        totalQuestionsTag: "Totale domande: 7.147",
-        centerStageTag: "Centro Schermo · Annuncio, Video e Diretta",
-        defaultAdTitle: "Sponsor Principale e Diretta K-patente",
-        defaultAdDesc: "Per pubblicità al centro dello schermo scrivi su WhatsApp: +393347160243",
-        centerMediaPlaceholder: "Area immagine annuncio, video o streaming live",
-        openLinkBtn: "🔗 Apri link diretto",
-        quickQuestionsBtn: "📚 Argomenti",
-        quickTvBtn: "📺 TV e Radio (Free)",
-        quickVideosBtn: "🎬 Video Patente",
-        backHome: "← Home",
-        backShort: "← Home",
-        veroBtn: "✓ VERO",
-        falsoBtn: "✗ FALSO",
-        prevQ: "← Precedente",
-        nextQ: "Successiva →",
-        tvPageTitle: "📺 TV e Radio Live (2 canali per lingua)",
-        fullscreenBtn: "⛶ Schermo intero (Fullscreen)",
-        selectChannelHint: "Seleziona un canale per la diretta",
-        oneClickTvHint: "Clicca su un canale qui sotto per avviare con un clic",
-        kurdishSpecialTitle: "⚽📰 Canali Sport e News Curdi",
-        allLangChannelsTitle: "🌐 Canali delle 7 lingue (2 canali per lingua)",
-        radioSectionTitle: "📻 Radio Live (Un clic)",
-        adminOnlyTag: "Solo Admin",
-        uploadVideoHeading: "Carica nuovo video per gli argomenti",
-        videoTitleLabel: "Titolo video",
-        videoSectionLabel: "Argomento patente",
-        videoUrlLabel: "Link video (YouTube o MP4)",
-        videoFileLabel: "Oppure carica file video dal dispositivo",
-        publishVideoBtn: "Pubblica video",
-        saveChangesBtn: "Salva modifiche",
-        vipCodeLabel: "Codice VIP",
-        activateVipBtn: "Attiva VIP",
-        feedbackLabel: "Scrivi il tuo suggerimento",
-        sendWhatsappBtn: "Invia su WhatsApp",
-        adminRoomHeading: "Stanza Privata Admin",
-        adminLockDesc: "Inserisci email o numero admin e PIN per accedere.",
-        adminPinLabel: "PIN segreto (2026)",
-        unlockAdminBtn: "Apri stanza privata",
-        adminUnlockedBadge: "✓ Stanza privata aperta",
-        lockAdminBtn: "🔒 Chiudi stanza privata",
-        adControlHeading: "📢 Gestisci annuncio e diretta al centro",
-        adTitleLabel: "Titolo annuncio",
-        adDescLabel: "Testo annuncio",
-        adMediaTypeLabel: "Tipo contenuto centrale",
-        adMediaUrlLabel: "Link immagine / video / stream",
-        adImageFileLabel: "Oppure carica immagine dal dispositivo",
-        adLinkLabel: "Link pulsante annuncio",
-        saveAdBtn: "Attiva e pubblica annuncio",
-        goVideosHint: "Vai alla sezione video per aggiungere lezioni.",
-        changePinHeading: "🔑 Cambia PIN",
-        daysNames: ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"],
-        langNames: { ckb: "کوردی سۆرانی", kmr: "کوردی بادینی", ar: "العربية", fa: "فارسی", it: "Italiano", de: "Deutsch", en: "English" }
-      },
-      de: {
-        dir: "ltr",
-        brandSubtitle: "Kurdistan Projekt für den Führerschein",
-        questionsBtn: "☰ Fragen",
-        flagKurdistan: "Kurdistan",
-        flagItaly: "Italien",
-        privateRoomHeader: "🔐 Privater Raum",
-        accountBtn: "👤 Konto ☰",
-        rightMenuTitle: "📚 Fragen-Menü",
-        homeMenu: "🏠 Startseite",
-        sectionsHeading: "Führerschein-Themen (7.147 Fragen)",
-        catSegnali: "1. Segnali stradali",
-        catPrecedenza: "2. Precedenza",
-        catVelocita: "3. Velocità e Sicurezza",
-        catNorme: "4. Norme sulla circolazione",
-        allQuestions: "📚 Alle Fragen",
-        generalExam: "📝 Prüfungsbogen",
-        thirtyQ: "30 Fragen",
-        patenteVideos: "🎬 Führerschein-Videos",
-        lessonsBadge: "Lektionen",
-        leftMenuTitle: "👤 Konto & Dienste",
-        myAccount: "👤 Mein Konto",
-        tvAndRadio: "📺 Live-TV & Radio (Free)",
-        vipSection: "👑 VIP-Bereich (45 Tage)",
-        feedbackMenu: "💬 Feedback",
-        contactMenu: "📞 Kontakt",
-        privateRoomSection: "Privater Raum",
-        adminRoomBtn: "🔐 Privater Admin-Raum",
-        lockedLabel: "Gesperrt",
-        regTag: "Schritt 1 · Registrierung",
-        regTitle: "Willkommen bei K-patente",
-        regDesc: "Registriere dich mit E-Mail oder Telefonnummer, um zur Schülerseite zu gelangen.",
-        fullNameLabel: "Vollständiger Name",
-        contactLabel: "E-Mail oder Telefonnummer",
-        regSubmitBtn: "Anmelden und Schülerseite öffnen",
-        welcomePrefix: "Willkommen,",
-        totalQuestionsTag: "Fragen gesamt: 7.147",
-        centerStageTag: "Bildschirmmitte · Werbung, Video & Live-Stream",
-        defaultAdTitle: "Hauptsponsor & Stream von K-patente",
-        defaultAdDesc: "Für Werbung in der Mitte schreib auf WhatsApp: +393347160243",
-        centerMediaPlaceholder: "Bereich für Werbebild, Video oder Live-Stream",
-        openLinkBtn: "🔗 Direktlink öffnen",
-        quickQuestionsBtn: "📚 Themen",
-        quickTvBtn: "📺 TV & Radio (Free)",
-        quickVideosBtn: "🎬 Führerschein-Videos",
-        backHome: "← Startseite",
-        backShort: "← Start",
-        veroBtn: "✓ RICHTIG (VERO)",
-        falsoBtn: "✗ FALSCH (FALSO)",
-        prevQ: "← Zurück",
-        nextQ: "Weiter →",
-        tvPageTitle: "📺 Live-TV & Radio (2 Kanäle pro Sprache)",
-        fullscreenBtn: "⛶ Vollbild (Fullscreen)",
-        selectChannelHint: "Kanal für Live-Stream wählen",
-        oneClickTvHint: "Mit einem Klick unten einen Kanal starten",
-        kurdishSpecialTitle: "⚽📰 Kurdische Sport- & News-Kanäle",
-        allLangChannelsTitle: "🌐 Kanäle aller 7 Sprachen (2 pro Sprache)",
-        radioSectionTitle: "📻 Live-Radios (Ein Klick)",
-        adminOnlyTag: "Nur Admin",
-        uploadVideoHeading: "Neues Video hochladen",
-        videoTitleLabel: "Videotitel",
-        videoSectionLabel: "Themenbereich",
-        videoUrlLabel: "Videolink (YouTube oder MP4)",
-        videoFileLabel: "Oder Videodatei vom Gerät laden",
-        publishVideoBtn: "Video veröffentlichen",
-        saveChangesBtn: "Änderungen speichern",
-        vipCodeLabel: "VIP-Code",
-        activateVipBtn: "VIP aktivieren",
-        feedbackLabel: "Nachricht oder Vorschlag schreiben",
-        sendWhatsappBtn: "Per WhatsApp senden",
-        adminRoomHeading: "Privater Admin-Raum",
-        adminLockDesc: "Admin-E-Mail/Nummer und PIN eingeben.",
-        adminPinLabel: "Geheimer PIN (2026)",
-        unlockAdminBtn: "Privaten Raum öffnen",
-        adminUnlockedBadge: "✓ Privater Raum geöffnet",
-        lockAdminBtn: "🔒 Raum sperren",
-        adControlHeading: "📢 Werbung & Stream in der Mitte verwalten",
-        adTitleLabel: "Anzeigentitel",
-        adDescLabel: "Anzeigentext",
-        adMediaTypeLabel: "Inhaltstyp Mitte",
-        adMediaUrlLabel: "Bild- / Video- / Stream-Link",
-        adImageFileLabel: "Oder Bild vom Gerät wählen",
-        adLinkLabel: "Button-Link",
-        saveAdBtn: "Anzeige aktivieren",
-        goVideosHint: "Zum Videobereich wechseln, um Videos hinzuzufügen.",
-        changePinHeading: "🔑 PIN ändern",
-        daysNames: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
-        langNames: { ckb: "کوردی سۆرانی", kmr: "کوردی بادینی", ar: "العربية", fa: "فارسی", it: "Italiano", de: "Deutsch", en: "English" }
-      },
-      en: {
-        dir: "ltr",
-        brandSubtitle: "Kurdistan Driving License Project",
-        questionsBtn: "☰ Questions",
-        flagKurdistan: "Kurdistan",
-        flagItaly: "Italy",
-        privateRoomHeader: "🔐 Private Room",
-        accountBtn: "👤 Account ☰",
-        rightMenuTitle: "📚 Questions Menu",
-        homeMenu: "🏠 Home",
-        sectionsHeading: "Patente Sections (7,147 questions)",
-        catSegnali: "1. Segnali stradali",
-        catPrecedenza: "2. Precedenza",
-        catVelocita: "3. Velocità e Sicurezza",
-        catNorme: "4. Norme sulla circolazione",
-        allQuestions: "📚 All questions",
-        generalExam: "📝 General exam",
-        thirtyQ: "30 questions",
-        patenteVideos: "🎬 Patente Videos",
-        lessonsBadge: "Lessons",
-        leftMenuTitle: "👤 Account & Services",
-        myAccount: "👤 My account",
-        tvAndRadio: "📺 Live TV & Radio (Free)",
-        vipSection: "👑 VIP Section (45 days)",
-        feedbackMenu: "💬 Feedback",
-        contactMenu: "📞 Contact",
-        privateRoomSection: "Private Room",
-        adminRoomBtn: "🔐 Private Admin Room",
-        lockedLabel: "Locked",
-        regTag: "Step 1 · Registration",
-        regTitle: "Welcome to K-patente",
-        regDesc: "Register with your email or phone number to open the student page immediately.",
-        fullNameLabel: "Full name",
-        contactLabel: "Email or phone number",
-        regSubmitBtn: "Enter and open student page",
-        welcomePrefix: "Welcome,",
-        totalQuestionsTag: "Total questions: 7,147",
-        centerStageTag: "Center Screen · Ad, Video & Live Stream",
-        defaultAdTitle: "Main Sponsor & K-patente Live Stream",
-        defaultAdDesc: "For center-screen ads and sponsorship message on WhatsApp: +393347160243",
-        centerMediaPlaceholder: "Center ad image, video, or live stream area",
-        openLinkBtn: "🔗 Open direct link",
-        quickQuestionsBtn: "📚 Question sections",
-        quickTvBtn: "📺 TV & Radio (Free)",
-        quickVideosBtn: "🎬 Patente Videos",
-        backHome: "← Home",
-        backShort: "← Home",
-        veroBtn: "✓ TRUE (VERO)",
-        falsoBtn: "✗ FALSE (FALSO)",
-        prevQ: "→ Previous",
-        nextQ: "Next ←",
-        tvPageTitle: "📺 Live TV & Radio (2 channels per language)",
-        fullscreenBtn: "⛶ Fullscreen",
-        selectChannelHint: "Select a channel for live broadcast",
-        oneClickTvHint: "Click any channel below to play in one click",
-        kurdishSpecialTitle: "⚽📰 Kurdish Sports & News Channels",
-        allLangChannelsTitle: "🌐 Channels for All 7 Languages (2 per language)",
-        radioSectionTitle: "📻 Live Radios (One Click)",
-        adminOnlyTag: "Admin Only",
-        uploadVideoHeading: "Add & upload new Patente video",
-        videoTitleLabel: "Video title",
-        videoSectionLabel: "Patente section",
-        videoUrlLabel: "Video link (YouTube or MP4)",
-        videoFileLabel: "Or upload video file from device",
-        publishVideoBtn: "Publish video",
-        saveChangesBtn: "Save changes",
-        vipCodeLabel: "VIP Code",
-        activateVipBtn: "Activate VIP",
-        feedbackLabel: "Write your suggestion or note",
-        sendWhatsappBtn: "Send on WhatsApp",
-        adminRoomHeading: "Private Admin Room",
-        adminLockDesc: "Enter admin email/phone and PIN to unlock the private room.",
-        adminPinLabel: "Secret PIN (2026)",
-        unlockAdminBtn: "Open private room",
-        adminUnlockedBadge: "✓ Private room unlocked",
-        lockAdminBtn: "🔒 Lock private room",
-        adControlHeading: "📢 Manage center-screen ad & stream",
-        adTitleLabel: "Ad title",
-        adDescLabel: "Ad description",
-        adMediaTypeLabel: "Center content type",
-        adMediaUrlLabel: "Image / Video / Stream URL",
-        adImageFileLabel: "Or pick ad image from device",
-        adLinkLabel: "Ad button link",
-        saveAdBtn: "Activate & publish ad",
-        goVideosHint: "Open the videos page to upload new lessons.",
-        changePinHeading: "🔑 Change PIN",
-        daysNames: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        langNames: { ckb: "کوردی سۆرانی", kmr: "کوردی بادینی", ar: "العربية", fa: "فارسی", it: "Italiano", de: "Deutsch", en: "English" }
-      }
-    };
+.drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:999}
+.drawer-backdrop.open{display:block}
+.drawer{position:fixed;top:0;inset-inline-start:0;width:min(86vw,340px);height:100vh;background:linear-gradient(160deg,#1a1206,#060605);border-inline-end:1.5px solid var(--gold);padding:18px 14px;overflow-y:auto;z-index:1000;display:flex;flex-direction:column;gap:8px}
+.drawer h3{margin:0 0 8px;color:var(--gold2);font-size:1.05rem;display:flex;align-items:center;justify-content:space-between}
+.drawer-item{width:100%;border:1px solid #8e6d24;border-radius:13px;padding:11px 12px;background:#110d06;color:#fff;text-align:start;cursor:pointer;font-weight:800;font-size:.88rem}
+.drawer-item:hover,.drawer-item.active{border-color:var(--gold2);background:linear-gradient(135deg,#2b1e08,#120d05);color:var(--gold2)}
 
-    let currentLang = "ckb";
+.view-section{display:none;border:1.5px solid var(--gold);border-radius:20px;padding:16px;background:radial-gradient(ellipse at 50% 0,#291c08 0,#090806 75%);box-shadow:0 0 18px #d6a52d28}
+.view-section.active{display:block}
+.hero-box{text-align:center;border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(20,14,5,.65);margin-bottom:14px}
+.hero-box h1{margin:0;color:var(--gold2);font-size:clamp(1.35rem,5vw,2rem)}
+.hero-box p{margin:6px 0 0;color:#e8dec6;font-size:.88rem}
 
+.action{border:1px solid var(--gold);border-radius:11px;padding:9px 14px;background:linear-gradient(135deg,#f6d46b,#a97916);color:#160f02;font-weight:900;cursor:pointer}
+.action.secondary{background:linear-gradient(135deg,#2a1f0b,#110d05);color:var(--gold2)}
+.field{width:100%;margin:7px 0;padding:10px;border:1px solid #8e6d24;border-radius:11px;background:#111;color:#fff}
+
+.q-card{border:1px solid #9c7726;border-radius:16px;padding:14px;background:#120d06;margin-top:12px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.78rem;color:#ffd978;margin-bottom:8px}
+.q-it{direction:ltr;text-align:left;background:#0a0907;border:1px solid #4d3b14;border-radius:12px;padding:11px;color:#fff;font-weight:700;line-height:1.5;margin-bottom:8px}
+.q-tr{background:#181209;border:1px solid #5e4718;border-radius:12px;padding:11px;color:#ffe9ad;line-height:1.65;margin-bottom:10px}
+.ans-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.ans-btn{padding:12px;border-radius:12px;border:1.5px solid var(--gold);background:#181208;color:var(--gold2);font-weight:900;cursor:pointer;font-size:1rem}
+.ans-btn.correct{background:#123827;border-color:var(--ok);color:#a7f3d0}
+.ans-btn.wrong{background:#3d1619;border-color:var(--bad);color:#fecaca}
+
+.audio-box{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.video-card{border:1px solid #9c7726;border-radius:14px;padding:10px;background:#110d06}
+.video-card h4{margin:0 0 6px;color:var(--gold2);font-size:.9rem}
+.video-card small{display:block;direction:ltr;text-align:left;color:#d6cbb2;font-size:.75rem;margin-bottom:8px}
+.video-card video{width:100%;border-radius:10px;background:#000;max-height:190px}
+.err-item{border:1px solid #6b252a;background:#1a0c0e;border-radius:12px;padding:10px;margin-top:8px}
+.err-item strong{display:block;color:#fca5a5;margin-bottom:4px}
+.err-item .it{direction:ltr;text-align:left;color:#fff;font-size:.85rem}
+.err-item .ok-txt{color:#6ee7b7;font-size:.82rem;margin-top:4px;font-weight:800}
+.lock-banner{border:1px dashed var(--gold2);background:#1c1306;border-radius:14px;padding:14px;text-align:center;margin-top:10px}
+footer{text-align:center;color:#a89c83;font-size:.78rem;margin:22px 0 0}
+@media(max-width:440px){.ans-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+<aside class="drawer" id="mainDrawer" aria-label="مێنیوی بەشی سێیەم">
+  <h3>
+    <span data-i18n="menuHeading">☰ بەشەکانی ژووری سێیەم</span>
+    <button type="button" class="chip" onclick="toggleDrawer(false)">✕</button>
+  </h3>
+  <button type="button" class="drawer-item active" data-nav="free" onclick="openFullSection('free', this)" data-i18n="navFree">🆓 بەشی خۆڕایی (٣,٠٠٠ پرسیار)</button>
+  <button type="button" class="drawer-item" data-nav="vipAll" onclick="openFullSection('vipAll', this)" data-i18n="navVipAll">👑 بەشی VIP · هەموو پرسیارەکان (٧,١٤٦)</button>
+  <button type="button" class="drawer-item" data-nav="signsVideo" onclick="openFullSection('signsVideo', this)" data-i18n="navSignsVideo">🚦 ڤیدیۆی هێماکانی هاتووچۆ (VIP)</button>
+  <button type="button" class="drawer-item" data-nav="mistakes" onclick="openFullSection('mistakes', this)" data-i18n="navMistakes">❌ هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان</button>
+  <hr style="border:0;border-top:1px solid #4a3712;width:100%;margin:6px 0">
+  <a class="drawer-item" href="app.html" style="text-decoration:none;display:block">↩ گەڕانەوە بۆ بەشی دووەم</a>
+  <a class="drawer-item" href="index.html" style="text-decoration:none;display:block">🏠 پەڕەی سەرەکی</a>
+</aside>
+
+<main class="page">
+  <header class="top">
+    <button class="menu-btn" type="button" aria-label="کردنەوەی مێنیو" onclick="toggleDrawer(true)">☰</button>
+    <div class="brand">🚘 Kurdistan patente · ٣</div>
+    <a class="nav-pill" href="app.html">بەشی دووەم<br><small dir="ltr">Sezione 2</small></a>
+  </header>
+
+  <div class="bar">
+    <div class="lang-btns">
+      <button type="button" class="lang-btn active" onclick="setLang('ckb', this)">کوردی</button>
+      <button type="button" class="lang-btn" onclick="setLang('en', this)">English</button>
+      <button type="button" class="lang-btn" onclick="setLang('de', this)">Deutsch</button>
+      <button type="button" class="lang-btn" onclick="setLang('ar', this)">العربية</button>
+    </div>
+    <div id="vipBadgeTop" style="font-weight:900;color:#ffd978">VIP: چالاک نییە</div>
+  </div>
+
+  <div class="bar" style="justify-content:space-between">
+    <div>
+      <label style="cursor:pointer;font-weight:800">
+        <input type="checkbox" id="timerToggle" onchange="toggleTimerMode()">
+        <span data-i18n="timerLabel">کاراکردنی کات لە تاقیکردنەوەدا</span>
+      </label>
+    </div>
+    <strong id="timerDisplay" style="color:var(--gold2);font-variant-numeric:tabular-nums">00:00</strong>
+  </div>
+
+  <!-- ١. بەشی خۆڕایی (٣,٠٠٠ پرسیار) -->
+  <section class="view-section active" id="sec-free">
+    <div class="hero-box">
+      <h1 data-i18n="freeTitle">🆓 بەشی خۆڕایی · ٣,٠٠٠ پرسیار</h1>
+      <p data-i18n="freeSub">تاقیکردنەوە و خوێندنی پرسیارە خۆڕاییەکان بە دەنگی ئیتاڵی، ئینگلیزی و ئەڵمانی</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="action" onclick="startExam('free', 30)" data-i18n="start30">تاقیکردنەوەی ٣٠ پرسیاری</button>
+      <button type="button" class="action secondary" onclick="startExam('free', 3000)" data-i18n="browseAllFree">بینینی هەموو ٣,٠٠٠ پرسیار</button>
+    </div>
+    <div id="freeExamContainer"></div>
+  </section>
+
+  <!-- ٢. بەشی VIP · هەموو پرسیارەکان (٧,١٤٦) -->
+  <section class="view-section" id="sec-vipAll">
+    <div class="hero-box">
+      <h1 data-i18n="vipTitle">👑 بەشی VIP · هەموو ٧,١٤٦ پرسیار</h1>
+      <p data-i18n="vipSub">دەستگەیشتن بە تەواوی پرسیارەکانی پاتێنتەی ئیتاڵی و خوێندنەوەی دەنگی</p>
+    </div>
+    <div id="vipAllBody"></div>
+  </section>
+
+  <!-- ٣. ڤیدیۆی هێماکانی هاتووچۆ (VIP) -->
+  <section class="view-section" id="sec-signsVideo">
+    <div class="hero-box">
+      <h1 data-i18n="videoTitle">🚦 ڤیدیۆی هێماکانی هاتووچۆ · Video Segnali</h1>
+      <p data-i18n="videoSub">فێربوونی هێماکانی هاتووچۆ و یاساکانی شۆفێری بە ڤیدیۆ بۆ ئەندامانی VIP</p>
+    </div>
+    <div id="signsVideoBody"></div>
+  </section>
+
+  <!-- ٤. هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان -->
+  <section class="view-section" id="sec-mistakes">
+    <div class="hero-box">
+      <h1 data-i18n="mistakesTitle">❌ هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان</h1>
+      <p data-i18n="mistakesSub">لێرەدا هەموو ئەو پرسیارانەی لە کۆتایی تاقیکردنەوەدا بە هەڵە وەڵام دراونەتەوە خەزن کراون لەگەڵ وەڵامی ڕاست</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button type="button" class="action secondary" onclick="clearSavedMistakes()" data-i18n="clearMistakes">سڕینەوەی هەڵە خەزنکراوەکان</button>
+    </div>
+    <div id="mistakesListContainer"></div>
+  </section>
