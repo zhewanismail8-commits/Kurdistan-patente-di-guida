@@ -1,129 +1,459 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080808">
-  <meta name="description" content="Kurdistan patente — فێربوونی مۆڵەتی شۆفێری ئیتاڵیا">
-  <title>Kurdistan patente | بەخێربێیت</title>
-  <style>
-    :root{--gold:#d8ae58;--pale:#f5dc9a}
-    *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;background:#080808;color:#fff;font-family:Tahoma,Arial,sans-serif}
-    body{background:radial-gradient(ellipse at 50% 0%,#3b2b13 0,transparent 42%),#080808}
-    .landing{width:100%;max-width:none;margin:0;padding:0;background:#080808}
-    .cover-screen{position:relative;width:100%;min-height:100svh;overflow:visible;display:block;padding:0;background:#080808}
-
-.cover-screen .hero{position:relative;z-index:1;width:100%;height:100svh;height:100dvh;min-height:560px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 20px 34px;background:linear-gradient(180deg,rgba(0,0,0,.24) 0%,rgba(0,0,0,.24) 36%,rgba(0,0,0,.76) 100%),url("./images/cover.jpg");background-size:cover;background-position:center center;background-repeat:no-repeat}
-    .sunflag{width:74px;height:49px;flex:0 0 auto;margin:0 auto 13px;position:relative;border-radius:6px;overflow:hidden;border:1px solid #e7c56e;background:linear-gradient(to bottom,#e33 0 33.33%,#fff 33.33% 66.66%,#168447 66.66%);box-shadow:0 5px 20px #000b}
-    .sunflag:after{content:"☀";position:absolute;inset:0;display:grid;place-items:center;color:#e5b638;font-size:39px;text-shadow:0 0 2px #8a641c}
-    .app-entry{position:absolute;z-index:4;top:calc(18px + env(safe-area-inset-top));left:14px;min-width:158px;padding:13px 17px;border:1px solid #f5dc9a;border-radius:13px;background:linear-gradient(100deg,#a87827,#f4d58c 52%,#bd8e3d);color:#171107;font:800 16px Tahoma,Arial,sans-serif;box-shadow:0 6px 22px #000b;cursor:pointer}
-    .app-entry:active{transform:scale(.97)}
-    .gallery-teaser{position:absolute;z-index:3;left:12px;right:12px;bottom:18px;text-align:center}
-    .gallery-teaser a{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border:1px solid #e0b75e;border-radius:999px;background:rgba(0,0,0,.72);backdrop-filter:blur(7px);color:#f5dc9a;text-decoration:none;font-weight:700;font-size:14px;text-shadow:0 1px 5px #000}
-    .cover-screen h1{font-size:clamp(31px,7vw,50px);line-height:1.13;margin:0;color:#fff;text-shadow:0 3px 14px #000}
-    .cover-screen h1 span{display:block;color:#f5dc9a;font-style:italic}
-    .cover-screen .welcome{max-width:760px;font-weight:700;margin:17px auto 22px;color:#fff;font-size:clamp(15px,4vw,19px);line-height:1.9;text-shadow:0 2px 9px #000,0 1px 3px #000}
-    .enter{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:min(100%,330px);padding:16px 22px;border:1px solid #f5dc9a;border-radius:15px;text-decoration:none;background:linear-gradient(100deg,#a87827,#f4d58c 52%,#bd8e3d);color:#171107;font:700 17px Tahoma,Arial,sans-serif;box-shadow:0 9px 28px #000b;cursor:pointer;transition:transform .18s ease,filter .18s ease}
-    .enter:hover{transform:translateY(-2px);filter:brightness(1.06)}
-    .gallery-title{text-align:center;color:#f5dc9a;font-size:22px;margin:24px 12px 8px}
-    .gallery-sub{text-align:center;color:#e8d7b4;font-size:13px;margin:0 12px 16px}
-    .gallery{display:grid;grid-template-columns:1fr;gap:14px;padding:0 12px 24px;max-width:760px;margin:0 auto}
-    .photo{position:relative;overflow:hidden;border:1px dashed #b88d42;border-radius:14px;background:linear-gradient(135deg,#211b10,#090909);height:230px;margin:0}
-    .photo img{display:block;width:100%;height:100%;min-height:170px;object-fit:cover;background:linear-gradient(135deg,#211b10,#090909)}
-    .caption{position:absolute;inset:auto 0 0;padding:24px 13px 12px;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;font-size:14px;font-weight:bold}
-    .credits{margin:12px auto 0;max-width:900px;padding:0 12px;text-align:center;color:#8e826b;font-size:10px;line-height:1.9}
-    .credits a{color:#c9a75e}
-    footer{text-align:center;color:#8e826b;font-size:11px;margin:20px 0;padding-bottom:20px}
-    @media(max-width:420px){.cover-screen .hero{padding:90px 18px 78px}.cover-screen .welcome{line-height:1.85;margin:14px auto 20px}.app-entry{left:10px;top:calc(12px + env(safe-area-inset-top));min-width:142px;padding:12px 13px;font-size:15px}.gallery{gap:10px}}
-    #appShell{display:none;position:fixed;inset:0;background:#070a0f;z-index:10}
-    #appFrame{display:block;width:100%;height:100%;height:100dvh;border:0;background:#070a0f}
-    @media(max-width:720px){
-      .hero{padding:18px 13px 12px}
-      .sunflag{width:68px;height:45px;margin-bottom:8px}
-      .sunflag:after{font-size:36px}
-      .welcome{line-height:1.75;margin:10px auto 13px}
-      .enter{padding:13px 20px}
-      .gallery{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));height:auto;min-height:0}
-      .photo{height:31svh;min-height:190px;border-top:1px solid #d8ae5866}
-      .photo img{height:100%;min-height:190px}
-      .gallery-title{margin-top:7px}
-    }
-    @media(min-width:721px){
-      .gallery{min-height:calc(100svh - 285px);height:calc(100svh - 285px)}
-      .photo img{min-height:100%}
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>K-patente | پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #0b0b0b;
+            color: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 16px 40px;
+        }
+        .top-bar {
+            width: 100%;
+            max-width: 540px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .back-btn {
+            background: #1c1c1c;
+            color: #e6c667;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 12px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .back-btn:active {
+            transform: scale(0.97);
+            background: #282828;
+        }
+        .enter-btn {
+            background: linear-gradient(135deg, #d4af37, #b89028);
+            color: #111111;
+            font-weight: 700;
+            font-size: 0.98rem;
+            padding: 12px 22px;
+            border-radius: 14px;
+            text-decoration: none;
+            border: none;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+            transition: transform 0.15s ease;
+        }
+        .enter-btn:active {
+            transform: scale(0.97);
+        }
+        .hero {
+            width: 100%;
+            max-width: 540px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .hero h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .hero h1 span {
+            display: block;
+            font-style: italic;
+            color: #e6c667;
+        }
+        .hero p {
+            font-size: 0.96rem;
+            line-height: 1.75;
+            color: #e0e0e0;
+            margin-bottom: 14px;
+        }
+        .hero p.it {
+            direction: ltr;
+            color: #cccccc;
+            font-size: 0.93rem;
+        }
+        .gallery-window {
+            width: 100%;
+            max-width: 540px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 22px;
+            padding: 16px 14px;
+            background: #141414;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .gallery-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .gallery-title {
+            color: #e6c667;
+            font-weight: 700;
+            font-size: 0.98rem;
+            text-align: center;
+        }
+        .gallery-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+        .upload-label {
+            background: linear-gradient(135deg, #d4af37, #b89028);
+            color: #111111;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 9px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .clear-btn {
+            background: #2a1616;
+            color: #ff8a8a;
+            border: 1px solid rgba(255, 100, 100, 0.35);
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 9px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .counter-badge {
+            background: #1f1f1f;
+            color: #f0e6c8;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 0.82rem;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        #photoInput {
+            display: none;
+        }
+        .single-gallery-pane {
+            width: 100%;
+            max-height: 460px;
+            overflow-y: auto;
+            padding: 4px;
+            border-radius: 14px;
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .photo-slot {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            background: #1b1b1b;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+        .remove-photo {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.75);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.5);
+            font-size: 13px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .empty-hint {
+            text-align: center;
+            color: #9e9e9e;
+            font-size: 0.88rem;
+            padding: 36px 12px;
+            line-height: 1.6;
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 100%;
+            max-height: 78vh;
+            border-radius: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+        .lightbox-close {
+            margin-top: 16px;
+            background: #d4af37;
+            color: #111;
+            font-weight: 700;
+            padding: 10px 24px;
+            border-radius: 12px;
+            border: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-  <main class="landing cover-screen" id="landing">
-    <header class="hero">
-      <button class="app-entry" id="enterApp" type="button">چوونە ناو ئەپەکە</button>
-      <h1>Kurdistan <span>patente</span></h1>
-      <p class="welcome">بەخێربێیت بۆ پڕۆژەی کوردستان پەتینتە؛ شوێنێک بۆ فێربوون و ئامادەبوون بۆ تاقیکردنەوەی مۆڵەتی شۆفێری لە ئیتاڵیا. هیوادارین ئەم پڕۆژەیە هەنگاوێکی باش بێت بۆ سەرکەوتنت.</p>
-      <p class="welcome" lang="it" dir="ltr">Benvenuto nel progetto Kurdistan patente! Uno spazio dedicato all’apprendimento e alla preparazione per l’esame della patente in Italia. Ti auguriamo un percorso ricco di successi.</p>
-      <div class="gallery-teaser"><a href="#kurdistan-gallery">▾ گەلەری وێنەکانی کوردستان · Galleria fotografica</a></div>
-    </header>
 
-    <h2 class="gallery-title" data-i18n="gallery">گەلەری جوانییەکانی کوردستان</h2>
-    <p class="gallery-sub" data-i18n="gallerySub">شاخە بەرزەکان، دۆڵە سەوزەکان و سروشتی جوانی نیشتمان</p>
-    <section class="gallery" id="kurdistan-gallery" aria-label="گەلەری وێنەکانی کوردستان">
-      <figure class="photo"><img src="./images/gallery-1.jpg" alt="وێنەی گەلەری ١" loading="lazy"><figcaption class="caption">وێنەی گەلەری ١</figcaption></figure>
-      <figure class="photo"><img src="./images/gallery-2.jpg" alt="وێنەی گەلەری ٢" loading="lazy"><figcaption class="caption">وێنەی گەلەری ٢</figcaption></figure>
-      <figure class="photo"><img src="./images/gallery-3.jpg" alt="وێنەی گەلەری ٣" loading="lazy"><figcaption class="caption">وێنەی گەلەری ٣</figcaption></figure>
+    <div class="top-bar">
+        <a href="Kurdistan_v9.html" class="enter-btn">چوونە ناو ئەپەکە</a>
+        <button type="button" class="back-btn" onclick="goBack()">← گەڕانەوە</button>
+    </div>
+
+    <main class="hero">
+        <h1>Kurdistan <span>patente</span></h1>
+        <p>
+            بەخێربێیت بۆ پڕۆژەی کوردستان پەتینتە؛ شوێنێک بۆ فێربوون و ئامادەبوون بۆ تاقیکردنەوەی مۆڵەتی شۆفیری لە ئیتالیا. هیوادارین ئەم پڕۆژەیە هەنگاوێکی باش بێت بۆ سەرکەوتنت.
+        </p>
+        <p class="it">
+            Benvenuto nel progetto Kurdistan patente! Uno spazio dedicato all’apprendimento e alla preparazione per l’esame della patente in Italia. Ti auguriamo un percorso ricco di successi.
+        </p>
+    </main>
+
+    <section class="gallery-window">
+        <div class="gallery-header">
+            <div class="gallery-title">▾ گەلەری وێنەکانی کوردستان · Galleria fotografica</div>
+            <div class="gallery-controls">
+                <label for="photoInput" class="upload-label">+ بارکردنی وێنە (تا ٦٠ وێنە)</label>
+                <input type="file" id="photoInput" accept="image/*" multiple>
+                <span class="counter-badge" id="photoCounter">0 / 60 وێنە</span>
+                <button type="button" class="clear-btn" onclick="clearAllPhotos()">سڕینەوەی هەمووی</button>
+            </div>
+        </div>
+
+        <div class="single-gallery-pane" id="singleGalleryPane">
+            <div class="empty-hint" id="emptyHint">
+                هێشتا هیچ وێنەیەک بارنەکراوە.<br>
+                کلیک لە «+ بارکردنی وێنە» بکە بۆ هەڵبژاردنی ٥٠ تا ٦٠ وێنە لە مۆبایلەکەتەوە.
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
     </section>
-    <footer>© Kurdistan patente · ناسنامەی کوردستان</footer>
-  </main>
 
-  <section id="appShell" aria-label="Kurdistan patente app">
-    <iframe id="appFrame" title="Kurdistan patente" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-  </section>
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="وێنەی گەورە">
+        <button type="button" class="lightbox-close" onclick="closeLightbox()">داخستن</button>
+    </div>
 
-  <script>
-    (function(){
-      const USER_KEY="kpatente_registered_user_v3";
-      const landing=document.getElementById("landing");
-      const shell=document.getElementById("appShell");
-      const frame=document.getElementById("appFrame");
-      let appStarted=false;
+    <script>
+        const MAX_PHOTOS = 60;
+        const DB_NAME = "KPatenteGalleryDB";
+        const STORE_NAME = "photos";
+        let db = null;
 
-      function addVipRegistrationLink(){
-        try{
-          const doc=frame.contentDocument;
-          const vip=doc.getElementById("vipPage");
-          const marker=doc.getElementById("vipActiveBanner");
-          if(!vip||!marker||doc.getElementById("vipRegistrationLink")) return;
-          const panel=doc.createElement("div");
-          panel.id="vipRegistrationLink";
-          panel.style.cssText="background:linear-gradient(135deg,rgba(234,179,8,.16),rgba(14,19,29,.98));border:1px solid #eab308;border-radius:14px;padding:14px;margin-bottom:16px;text-align:center";
-          panel.innerHTML='<h4 style="color:#eab308;margin:0 0 7px">👑 خۆتۆمارکردن بۆ بەشی VIP</h4><p style="font-size:.88rem;color:#e2e8f0;line-height:1.8;margin:0 0 12px">بۆ دروستکردنی هەژمار یان چوونەژوورەوە و بەکارهێنانی خزمەتگوزارییەکانی VIP، لێرە کلیک بکە. بۆ بەکارهێنانی ئاسایی ئەپەکە هیچ تۆمارکردنێک پێویست نییە.</p><a target="_top" href="./Kurdistan_patente_signug_supabase.html" style="display:inline-block;width:100%;max-width:340px;padding:12px 14px;border-radius:12px;text-decoration:none;background:#eab308;color:#070a0f;font-weight:800">خۆتۆمارکردن / چوونەژوورەوە بۆ VIP</a>';
-          vip.insertBefore(panel,marker);
-        }catch(e){console.warn("VIP registration link could not be added",e);}
-      }
+        function goBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "Kurdistan_v9.html";
+            }
+        }
 
-      function enterApp(){
-        if(appStarted) return;
-        appStarted=true;
-        try{
-          if(!localStorage.getItem(USER_KEY)){
-            localStorage.setItem(USER_KEY,JSON.stringify({
-              name:"خوێندکار",contact:"",guest:true,registeredAt:Date.now()
-            }));
-          }
-        }catch(e){}
-        landing.style.display="none";
-        shell.style.display="block";
-        frame.addEventListener("load",function(){
-          addVipRegistrationLink();
-          try{
-            const win=frame.contentWindow;
-            if(win&&typeof win.openPage==="function") win.openPage("studentHomePage");
-          }catch(e){}
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, 1);
+                request.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains(STORE_NAME)) {
+                        database.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
+                    }
+                };
+                request.onsuccess = (e) => {
+                    db = e.target.result;
+                    resolve(db);
+                };
+                request.onerror = (e) => reject(e);
+            });
+        }
+
+        function getAllPhotos() {
+            return new Promise((resolve) => {
+                const tx = db.transaction(STORE_NAME, "readonly");
+                const store = tx.objectStore(STORE_NAME);
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result || []);
+            });
+        }
+
+        function savePhoto(dataUrl) {
+            return new Promise((resolve) => {
+                const tx = db.transaction(STORE_NAME, "readwrite");
+                const store = tx.objectStore(STORE_NAME);
+                store.add({ src: dataUrl, createdAt: Date.now() });
+                tx.oncomplete = () => resolve();
+            });
+        }
+
+        function deletePhoto(id) {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).delete(id);
+            tx.oncomplete = () => renderGallery();
+        }
+
+        function clearAllPhotos() {
+            if (!confirm("دڵنیایت لە سڕینەوەی هەموو وێنەکانی گەلەری؟")) return;
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).clear();
+            tx.oncomplete = () => renderGallery();
+        }
+
+        function compressImage(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        const maxDim = 900;
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxDim || height > maxDim) {
+                            if (width > height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL("image/jpeg", 0.78));
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function renderGallery() {
+            const photos = await getAllPhotos();
+            const grid = document.getElementById("galleryGrid");
+            const counter = document.getElementById("photoCounter");
+            const emptyHint = document.getElementById("emptyHint");
+
+            counter.textContent = `${photos.length} / ${MAX_PHOTOS} وێنە`;
+            grid.innerHTML = "";
+
+            if (photos.length === 0) {
+                emptyHint.style.display = "block";
+                return;
+            }
+            emptyHint.style.display = "none";
+
+            photos.forEach((photo) => {
+                const slot = document.createElement("div");
+                slot.className = "photo-slot";
+
+                const img = document.createElement("img");
+                img.src = photo.src;
+                img.alt = "وێنەی گەلەری";
+                img.loading = "lazy";
+                img.onclick = () => openLightbox(photo.src);
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "remove-photo";
+                delBtn.textContent = "×";
+                delBtn.title = "سڕینەوەی ئەم وێنەیە";
+                delBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    deletePhoto(photo.id);
+                };
+
+                slot.appendChild(img);
+                slot.appendChild(delBtn);
+                grid.appendChild(slot);
+            });
+        }
+
+        document.getElementById("photoInput").addEventListener("change", async (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+
+            const existing = await getAllPhotos();
+            const remaining = MAX_PHOTOS - existing.length;
+
+            if (remaining <= 0) {
+                alert("گەلەری گەیشتووەتە ئەوپەڕی سنوور (٦٠ وێنە). سەرەتا هەندێک وێنە بسڕەوە.");
+                e.target.value = "";
+                return;
+            }
+
+            const filesToProcess = files.slice(0, remaining);
+            if (files.length > remaining) {
+                alert(`تەنها ${remaining} وێنەی تر جێگەی دەبێتەوە، ئەوانی تر بارکران.`);
+            }
+
+            for (const file of filesToProcess) {
+                const compressed = await compressImage(file);
+                await savePhoto(compressed);
+            }
+
+            e.target.value = "";
+            renderGallery();
         });
-        frame.src="./Kurdistan_v9.html";
-      }
-      document.getElementById("enterApp").addEventListener("click",enterApp);
-    })();
-  </script>
+
+        function openLightbox(src) {
+            document.getElementById("lightboxImg").src = src;
+            document.getElementById("lightbox").classList.add("active");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.remove("active");
+        }
+
+        initDB().then(renderGallery);
+    </script>
 </body>
 </html>
