@@ -4,431 +4,909 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505">
-<title>Kurdistan patente | بەشی دووەم</title>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<title>Kurdistan patente | بەشی سێیەم</title>
 <style>
-:root{--gold:#e8bd43;--gold2:#ffdf72;--line:#b88a25}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#30200b 0,transparent 35%),#030303;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-button,a,input,select,textarea{font:inherit}.page{width:min(100%,760px);margin:auto;padding:14px 12px 34px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.brand{color:var(--gold2);font-weight:950;font-size:clamp(1rem,4vw,1.55rem);text-shadow:0 0 12px #d49b24}
-.menu,.enter{border:1px solid var(--gold);background:linear-gradient(145deg,#211805,#080704);color:var(--gold2);box-shadow:0 0 13px #dcae3430;border-radius:999px;text-decoration:none;font-weight:850}
-.menu{width:46px;height:46px;display:grid;place-items:center;font-size:1.35rem;cursor:pointer}.enter{padding:9px 13px;text-align:center;font-size:.78rem;line-height:1.35}
-.clock{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:15px;padding:9px 10px;margin-bottom:13px;background:linear-gradient(100deg,#080705,#211807,#080705);color:#ffe49a;font-size:.78rem}
-.clock strong{font-variant-numeric:tabular-nums}
-.hero{text-align:center;padding:22px 12px 20px;border:1px solid var(--gold);border-radius:22px 22px 38px 38px;background:radial-gradient(ellipse at 50% 12%,#57401b 0,#1b1309 30%,#080706 72%);box-shadow:0 0 22px #d6a52d25}
-.flags{display:flex;justify-content:space-between;align-items:center;max-width:510px;margin:0 auto 8px;gap:15px}
-.flag{width:67px;height:43px;position:relative;overflow:hidden;border:1px solid #d5b44f;border-radius:6px;box-shadow:0 0 12px #e6b83b50;flex:none}
-.kurdistan{background:linear-gradient(to bottom,#e32636 0 33.33%,#fff 33.33% 66.66%,#16864a 66.66%)}
-.kurdistan:after{content:"☀";position:absolute;inset:0;display:grid;place-items:center;color:#e6b92e;font-size:27px}
-.italy{background:linear-gradient(to right,#159447 0 33.33%,#fff 33.33% 66.66%,#e33c42 66.66%)}
-.sun{font-size:clamp(2.4rem,9vw,4rem);color:#f4c64d;text-shadow:0 0 22px #d99d25}
-h1{margin:3px 0;color:var(--gold2);font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.2}
-.subtitle{margin:7px 0 0;font-weight:800;font-size:clamp(.95rem,3.8vw,1.2rem);line-height:1.6}
-.italian{direction:ltr;color:#e8dfca;font-size:.85rem;margin:6px 0 0}.ornament{color:var(--gold);letter-spacing:5px;margin:11px 0}
-.section-title{text-align:center;color:var(--gold2);font-weight:950;font-size:1.1rem;margin:18px 0 11px;text-shadow:0 0 10px #d39a2c}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{min-height:118px;display:flex;align-items:center;gap:10px;padding:12px 10px;border:1.5px solid var(--gold);border-radius:19px;background:radial-gradient(ellipse at 50% 0,#2b1d08 0,#0a0907 72%);box-shadow:0 0 12px #e3ae2b55,inset 0 0 15px #e0ad2912;color:#fff;text-decoration:none;cursor:pointer;text-align:right}
-.tile:active{transform:scale(.985)}.tile .emoji{font-size:clamp(2rem,8vw,3.5rem);width:35%;text-align:center;filter:drop-shadow(0 0 6px #dba82c)}
-.tile .copy{flex:1;min-width:0}.tile strong{display:block;color:var(--gold2);font-size:clamp(.82rem,3.4vw,1.08rem);line-height:1.45}
-.tile small{display:block;direction:ltr;text-align:right;color:#fff;font-size:.78rem;margin-top:4px}
-.tile .arrow{color:#111;background:linear-gradient(135deg,#ffe47a,#d99b18);width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:950}
-.tile.wide{grid-column:1/-1;min-height:95px;justify-content:center;text-align:center}.tile.wide .emoji{width:auto;font-size:2.4rem}.tile.wide .copy{text-align:center;flex:0 1 auto}.tile.wide .copy small{text-align:center}
-.panel{display:none;margin-top:13px;padding:15px;border:1px solid var(--gold);border-radius:17px;background:linear-gradient(145deg,#191309,#070706);box-shadow:0 0 14px #dcae3430}
-.panel.open{display:block}.panel h2{color:var(--gold2);font-size:1.05rem;margin:0 0 10px}.panel p{color:#e6dfce;font-size:.88rem;line-height:1.7;margin:8px 0}
-.action{border:1px solid var(--gold);border-radius:10px;padding:9px 12px;background:linear-gradient(135deg,#f6d46b,#a97916);color:#160f02;font-weight:900;cursor:pointer}
-.action.secondary{background:linear-gradient(135deg,#2a1f0b,#110d05);color:var(--gold2)}
-.field{width:100%;margin:7px 0;padding:10px;border:1px solid #8e6d24;border-radius:10px;background:#111;color:#fff}
-.status{color:var(--gold2);font-size:.82rem;min-height:22px;margin-top:8px}.vip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.vip{border:1px solid #b88d2e;border-radius:12px;padding:11px;text-align:center;background:#171108}.vip b{display:block;color:var(--gold2);font-size:1.05rem}
-.player{width:100%;min-height:210px;border:1px solid #c2942e;border-radius:13px;background:radial-gradient(circle,#241b0a,#050505);display:grid;place-items:center;color:var(--gold2);font-size:2.7rem;overflow:hidden;position:relative}
-.player video{width:100%;max-height:320px;display:none;background:#000}
-.filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
-.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{border:1px solid #b88d2e;background:#191207;color:var(--gold2);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer}
-.chip.active{background:linear-gradient(135deg,#f6d46b,#a97916);color:#160f02}
-.channel-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;max-height:260px;overflow:auto;margin-top:10px;padding:4px}
-.ch-btn{border:1px solid #8e6d24;border-radius:11px;padding:9px 10px;background:#120e07;color:#fff;text-align:right;cursor:pointer;font-size:.82rem;line-height:1.35}
-.ch-btn strong{display:block;color:var(--gold2);font-size:.85rem}
-.ch-btn small{display:block;color:#cfc4ab;font-size:.72rem;margin-top:2px}
-.bottom{margin:18px 0 0}.bottom a{display:flex;align-items:center;justify-content:center;gap:13px;padding:15px;border:2px solid var(--gold2);border-radius:999px;background:linear-gradient(100deg,#241a08,#080706,#241a08);box-shadow:0 0 18px #f4c34470;color:var(--gold2);text-decoration:none;font-weight:950;font-size:1.2rem}
-footer{text-align:center;color:#a89c83;font-size:.78rem;margin:20px 0 0}
-@media(min-width:560px){.page{padding-top:20px}.tiles{gap:13px}.tile{min-height:138px;padding:16px}.flag{width:84px;height:54px}.hero{padding:30px 20px}}
-@media(max-width:350px){.tile{gap:5px;padding:8px}.tile .emoji{font-size:1.8rem}.tile strong{font-size:.76rem}.tile small{font-size:.68rem}.filter-row{grid-template-columns:1fr}}
+:root{--gold:#e8bd43;--gold2:#ffdf72;--line:#b88a25;--ok:#34d399;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#30200b 0,transparent 35%),#030303;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+button,a,input,select{font:inherit}
+.page{width:min(100%,820px);margin:auto;padding:14px 12px 44px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.brand{color:var(--gold2);font-weight:950;font-size:clamp(.95rem,3.8vw,1.45rem);text-shadow:0 0 12px #d49b24}
+.menu-btn,.nav-pill{border:1px solid var(--gold);background:linear-gradient(145deg,#211805,#080704);color:var(--gold2);box-shadow:0 0 12px #dcae3430;border-radius:999px;text-decoration:none;font-weight:850;cursor:pointer}
+.menu-btn{width:46px;height:46px;display:grid;place-items:center;font-size:1.35rem}
+.nav-pill{padding:8px 13px;font-size:.78rem;line-height:1.3;text-align:center}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:15px;padding:9px 11px;margin-bottom:12px;background:linear-gradient(100deg,#080705,#211807,#080705);color:#ffe49a;font-size:.8rem}
+.lang-btns{display:flex;gap:6px;flex-wrap:wrap}
+.lang-btn,.chip{border:1px solid #b88a25;background:#191207;color:var(--gold2);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer}
+.lang-btn.active,.chip.active{background:linear-gradient(135deg,#f6d46b,#a97916);color:#160f02}
 
-.ad-screen{margin:14px 0 18px;padding:13px;border:2px solid var(--gold2);border-radius:22px;
-background:linear-gradient(145deg,#241805,#080706 55%,#1d1507);box-shadow:0 0 22px #f4c34465,inset 0 0 18px #e6b83b18}
-.ad-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.ad-head h2{margin:0;color:var(--gold2);font-size:1.05rem}
-.ad-tag{color:#160f02;background:linear-gradient(135deg,#ffe47a,#d99b18);padding:5px 10px;border-radius:999px;font-weight:950;font-size:.75rem}
-.ad-stage{width:100%;height:clamp(190px,52vw,330px);border:1px dashed #d5aa45;border-radius:15px;
-background:radial-gradient(ellipse at center,#35250b,#090806 72%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.ad-stage video{width:100%;height:100%;object-fit:contain;background:#000;display:none}
-.ad-placeholder{text-align:center;color:#e8d59b;padding:15px}
-.ad-placeholder .ad-icon{font-size:3.2rem;display:block;margin-bottom:5px;filter:drop-shadow(0 0 9px #e4b43c)}
-.ad-placeholder strong{display:block;color:var(--gold2);font-size:1.05rem}
-.ad-placeholder small{display:block;margin-top:5px;line-height:1.6}
-.ad-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.ad-controls .field{flex:1;min-width:150px;margin:0}
-.page-mark{margin-inline-start:auto;text-align:left;color:var(--gold2);font-weight:950;line-height:1.2}
-.page-mark small{display:block;color:#e6d39a;font-size:.72rem;font-weight:700}
-.bottom a{flex-direction:row-reverse}
-.bottom .arrow-left{font-size:2rem;line-height:1}
-@media(max-width:390px){.ad-head h2{font-size:.92rem}.ad-stage{height:205px}}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:999}
+.drawer-backdrop.open{display:block}
+.drawer{position:fixed;top:0;inset-inline-start:0;width:min(88vw,350px);height:100dvh;background:linear-gradient(160deg,#1a1206,#060605);border-inline-end:1.5px solid var(--gold);padding:16px 14px 28px;overflow-y:auto;z-index:1001;display:none;flex-direction:column;gap:8px}
+.drawer.open{display:flex}
+.drawer h3{margin:0 0 6px;color:var(--gold2);font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drawer-item{width:100%;border:1px solid #8e6d24;border-radius:13px;padding:10px 12px;background:#110d06;color:#fff;text-align:start;cursor:pointer;font-weight:800;font-size:.86rem;text-decoration:none;display:block}
+.drawer-item:hover,.drawer-item.active{border-color:var(--gold2);background:linear-gradient(135deg,#2b1e08,#120d05);color:var(--gold2)}
+.drawer-subbox{border:1px solid #5e4718;border-radius:13px;padding:10px;background:#0d0904;margin-top:4px}
+.drawer-subbox label{display:block;font-size:.78rem;color:var(--gold2);font-weight:800;margin-bottom:6px}
+.part-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.part-btn{border:1px solid #8e6d24;border-radius:9px;padding:7px 4px;background:#140f07;color:#ffe49a;font-size:.75rem;font-weight:800;cursor:pointer;text-align:center}
+.part-btn.active,.part-btn:hover{background:linear-gradient(135deg,#f6d46b,#a97916);color:#160f02;border-color:var(--gold2)}
+
+.view-section{display:none;border:1.5px solid var(--gold);border-radius:20px;padding:16px;background:radial-gradient(ellipse at 50% 0,#291c08 0,#090806 75%);box-shadow:0 0 18px #d6a52d28}
+.view-section.active{display:block}
+.hero-box{text-align:center;border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(20,14,5,.65);margin-bottom:14px}
+.hero-box h1{margin:0;color:var(--gold2);font-size:clamp(1.3rem,4.8vw,1.9rem)}
+.hero-box p{margin:6px 0 0;color:#e8dec6;font-size:.88rem}
+
+.action{border:1px solid var(--gold);border-radius:11px;padding:9px 14px;background:linear-gradient(135deg,#f6d46b,#a97916);color:#160f02;font-weight:900;cursor:pointer}
+.action.secondary{background:linear-gradient(135deg,#2a1f0b,#110d05);color:var(--gold2)}
+.field{width:100%;margin:7px 0;padding:10px;border:1px solid #8e6d24;border-radius:11px;background:#111;color:#fff}
+
+.parts-bar{border:1px solid #6b5018;border-radius:14px;padding:10px;background:#100c05;margin-top:12px}
+.parts-bar-title{font-size:.8rem;font-weight:800;color:#ffd978;margin-bottom:8px}
+
+.q-card{border:1px solid #9c7726;border-radius:16px;padding:14px;background:#120d06;margin-top:12px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.78rem;color:#ffd978;margin-bottom:8px}
+.q-it{direction:ltr;text-align:left;background:#0a0907;border:1px solid #4d3b14;border-radius:12px;padding:11px;color:#fff;font-weight:700;line-height:1.5;margin-bottom:8px}
+.q-tr{background:#181209;border:1px solid #5e4718;border-radius:12px;padding:11px;color:#ffe9ad;line-height:1.65;margin-bottom:10px}
+.ans-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.ans-btn{padding:12px;border-radius:12px;border:1.5px solid var(--gold);background:#181208;color:var(--gold2);font-weight:900;cursor:pointer;font-size:1rem}
+.ans-btn.correct{background:#123827;border-color:var(--ok);color:#a7f3d0}
+.ans-btn.wrong{background:#3d1619;border-color:var(--bad);color:#fecaca}
+
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding:10px;border:1px solid #5e4718;border-radius:12px;background:#0d0904}
+.audio-box{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.video-card{border:1px solid #9c7726;border-radius:14px;padding:10px;background:#110d06}
+.video-card h4{margin:0 0 6px;color:var(--gold2);font-size:.9rem}
+.video-card small{display:block;direction:ltr;text-align:left;color:#d6cbb2;font-size:.75rem;margin-bottom:8px}
+.video-card video{width:100%;border-radius:10px;background:#000;max-height:190px}
+.err-item{border:1px solid #6b252a;background:#1a0c0e;border-radius:12px;padding:10px;margin-top:8px}
+.err-item strong{display:block;color:#fca5a5;margin-bottom:4px}
+.err-item .it{direction:ltr;text-align:left;color:#fff;font-size:.85rem}
+.err-item .ok-txt{color:#6ee7b7;font-size:.82rem;margin-top:4px;font-weight:800}
+.lock-banner{border:1px dashed var(--gold2);background:#1c1306;border-radius:14px;padding:14px;text-align:center;margin-top:10px}
+footer{text-align:center;color:#a89c83;font-size:.78rem;margin:22px 0 0}
+@media(max-width:440px){.ans-row{grid-template-columns:1fr}.part-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 </head>
 <body>
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+<aside class="drawer" id="mainDrawer" aria-label="مێنیوی بەشی سێیەم">
+  <h3>
+    <span data-i18n="menuHeading">☰ بەشەکانی ژووری سێیەم</span>
+    <button type="button" class="chip" onclick="toggleDrawer(false)">✕</button>
+  </h3>
+  <button type="button" class="drawer-item active" data-nav="free" onclick="openFullSection('free', this)" data-i18n="navFree">🆓 بەشی خۆڕایی (٣,٠٠٠ پرسیار · ٢٥ بەش)</button>
+  <button type="button" class="drawer-item" data-nav="vipAll" onclick="openFullSection('vipAll', this)" data-i18n="navVipAll">👑 بەشی VIP · هەموو پرسیارەکان (٧,١٤٦)</button>
+  <button type="button" class="drawer-item" data-nav="signsVideo" onclick="openFullSection('signsVideo', this)" data-i18n="navSignsVideo">🚦 ڤیدیۆی هێماکانی هاتووچۆ (VIP)</button>
+  <button type="button" class="drawer-item" data-nav="mistakes" onclick="openFullSection('mistakes', this)" data-i18n="navMistakes">❌ هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان</button>
+
+  <div class="drawer-subbox">
+    <label for="drawerPartSelect" data-i18n="selectPartLabel">📚 هەڵبژاردنی بەشی پرسیارەکان (١ تا ٢٥):</label>
+    <select id="drawerPartSelect" class="field" style="margin:0" onchange="selectExamPart(Number(this.value), true)"></select>
+  </div>
+
+  <hr style="border:0;border-top:1px solid #4a3712;width:100%;margin:6px 0">
+  <a class="drawer-item" href="app.html" data-i18n="backSec2">↩ گەڕانەوە بۆ بەشی دووەم</a>
+  <a class="drawer-item" href="index.html" data-i18n="backHome">🏠 پەڕەی سەرەکی</a>
+</aside>
+
 <main class="page">
-<header class="top">
-<button class="menu" type="button" aria-label="مێنیو" onclick="alert('مێنیو لە هەنگاوی داهاتوودا تەواو دەکرێت.')">☰</button>
-<div class="brand">🚘 Kurdistan patente ☀️</div><div class="page-mark">بەشی دووەم<small>Seconda Sezione</small></div>
-<a class="enter" href="index.html">پەڕەی سەرەکی<br><small dir="ltr">Home</small></a>
-</header>
-<div class="clock"><span>ڕۆژ: <strong id="day">—</strong></span><span>بەروار: <strong id="date">—</strong></span><span>کاتژمێری ئیتالیا: <strong id="time">--:--:--</strong></span></div>
+  <header class="top">
+    <button class="menu-btn" type="button" aria-label="کردنەوەی مێنیو" onclick="toggleDrawer(true)">☰</button>
+    <div class="brand">🚘 Kurdistan patente · ٣</div>
+    <a class="nav-pill" href="app.html"><span data-i18n="sec2Pill">بەشی دووەم</span><br><small dir="ltr">Sezione 2</small></a>
+  </header>
 
-<section class="ad-screen" aria-label="شاشەی ڕیکلام">
-  <div class="ad-head">
-    <h2>📢 شاشەی گەورەی ڕیکلام · Pubblicità</h2>
-    <span class="ad-tag">AD / LIVE</span>
-  </div>
-  <div class="ad-stage">
-    <div class="ad-placeholder" id="adPlaceholder">
-      <span class="ad-icon">📺</span>
-      <strong>شوێنی تایبەت بۆ ڕیکلام</strong>
-      <small>ڤیدیۆی ڕیکلام لێرە بە شاشەی گەورە پیشان دەدرێت<br>Carica un video pubblicitario</small>
+  <div class="bar">
+    <div class="lang-btns">
+      <button type="button" class="lang-btn active" onclick="setLang('ckb', this)">سۆرانی</button>
+      <button type="button" class="lang-btn" onclick="setLang('badini', this)">بادینی</button>
+      <button type="button" class="lang-btn" onclick="setLang('ar', this)">العربية</button>
+      <button type="button" class="lang-btn" onclick="setLang('fa', this)">فارسی</button>
+      <button type="button" class="lang-btn" onclick="setLang('en', this)">English</button>
+      <button type="button" class="lang-btn" onclick="setLang('de', this)">Deutsch</button>
+      <button type="button" class="lang-btn" onclick="setLang('it', this)">Italiano</button>
     </div>
-    <video id="topAdPreview" controls playsinline></video>
+    <div id="vipBadgeTop" style="font-weight:900;color:#ffd978">VIP: —</div>
   </div>
-  <div class="ad-controls">
-    <input class="field" id="topAdFile" type="file" accept="video/*" aria-label="هەڵبژاردنی ڤیدیۆی ڕیکلام">
-    <button class="action" type="button" onclick="previewTopAd()">پیشاندانی ڕیکلام</button>
-  </div>
-  <div class="status" id="topAdStatus">ڤیدیۆی ڕیکلام هەڵبژێرە بۆ پیشاندان لەم شاشەیەدا.</div>
-</section>
 
-<section class="hero">
-<div class="flags"><div class="flag kurdistan" role="img" aria-label="ئاڵای کوردستان"></div><div class="sun">☀</div><div class="flag italy" role="img" aria-label="ئاڵای ئیتالیا"></div></div>
-<h1>Kurdistan patente</h1><p class="subtitle">بەشی دووەم · خزمەتگوزارییەکانی ئەپ</p>
-<div class="ornament">◆ ━━━━━ ✦ ━━━━━ ◆</div>
-<p style="font-weight:800">بەخێربێیت بۆ بەشی دووەمی پلاتفۆرمی کوردستان بۆ مۆڵەتی شۆفیری</p>
-<p class="italian">Seconda Sezione · Servizi dell’app</p>
-</section>
-<h2 class="section-title">خزمەتگوزارییەکان · Servizi</h2>
-<section class="tiles">
-<button class="tile" type="button" onclick="showPanel('vip')"><span class="emoji">👑</span><span class="copy"><strong>ئەندامێتی VIP</strong><small>Abbonamento VIP</small></span><span class="arrow">›</span></button>
-<button class="tile" type="button" onclick="showPanel('tv')"><span class="emoji">📺</span><span class="copy"><strong>تەلەفزیۆنی ڕاستەوخۆ</strong><small>TV Live</small></span><span class="arrow">›</span></button>
-<button class="tile" type="button" onclick="showPanel('radio')"><span class="emoji">📻</span><span class="copy"><strong>ڕادیۆی ڕاستەوخۆ</strong><small>Radio Live</small></span><span class="arrow">›</span></button>
-<button class="tile" type="button" onclick="showPanel('translator')"><span class="emoji">🗣️</span><span class="copy"><strong>وەرگێڕی دەنگی کوردی ـ ئیتالی</strong><small>Traduttore Vocale</small></span><span class="arrow">›</span></button>
-<button class="tile" type="button" onclick="showPanel('ads')"><span class="emoji">📣</span><span class="copy"><strong>ڕیکلام و بەلاوکردنەوە</strong><small>Pubblicità</small></span><span class="arrow">›</span></button>
-<button class="tile" type="button" onclick="showPanel('admin')"><span class="emoji">⚙️</span><span class="copy"><strong>ژووری بەڕێوەبەر</strong><small>Pannello Admin</small></span><span class="arrow">🔒</span></button>
-<button class="tile wide" type="button" onclick="showPanel('account')"><span class="emoji">👤</span><span class="copy"><strong>ئەکاونت و خزمەتگوزارییەکان</strong><small>Account e servizi</small></span><span class="arrow">›</span></button>
-</section>
-<section class="panel" id="vip"><h2>👑 ئەندامێتی VIP · Abbonamento VIP</h2><div class="vip-grid"><div class="vip"><span>١ مانگ</span><b>٢٥ یۆرۆ</b></div><div class="vip"><span>٢ مانگ</span><b>٤٠ یۆرۆ</b></div><div class="vip"><span>٣ مانگ</span><b>٦٠ یۆرۆ</b></div><div class="vip"><span>١ ساڵ</span><b>٩٠ یۆرۆ</b></div></div><p>بەشداریکردن و چالاککردنی VIP لە هەنگاوی داهاتوودا بە سیستەمی پارەدان دەبەسترێتەوە.</p></section>
+  <div class="bar" style="justify-content:space-between">
+    <div>
+      <label style="cursor:pointer;font-weight:800">
+        <input type="checkbox" id="timerToggle" onchange="toggleTimerMode()">
+        <span data-i18n="timerLabel">کاراکردنی کات لە تاقیکردنەوەدا</span>
+      </label>
+    </div>
+    <strong id="timerDisplay" style="color:var(--gold2);font-variant-numeric:tabular-nums">00:00</strong>
+  </div>
 
-<section class="panel" id="tv">
-  <h2>📺 تەلەفزیۆنی ڕاستەوخۆ · TV Live</h2>
-  <div class="quick-chips" id="tvQuickChips">
-    <button type="button" class="chip active" onclick="quickTvFilter('kurdish', this)">کوردی / عێراق</button>
-    <button type="button" class="chip" onclick="quickTvFilter('tr', this)">تورکیا (TR)</button>
-    <button type="button" class="chip" onclick="quickTvFilter('it', this)">ئیتاڵیا (IT)</button>
-    <button type="button" class="chip" onclick="quickTvFilter('us', this)">ئەمریکا / جیهانی</button>
-    <button type="button" class="chip" onclick="quickTvFilter('all', this)">هەموو کەناڵەکان</button>
-  </div>
-  <div class="filter-row">
-    <select class="field" id="tvCountry" onchange="loadTvChannels()">
-      <option value="IQ">عێراق / کوردستان (IQ)</option>
-      <option value="TR">تورکیا (TR)</option>
-      <option value="IT">ئیتاڵیا (IT)</option>
-      <option value="US">ئەمریکا (US)</option>
-      <option value="GB">بەریتانیا (GB)</option>
-      <option value="DE">ئەڵمانیا (DE)</option>
-      <option value="FR">فەرەنسا (FR)</option>
-      <option value="AE">ئیمارات (AE)</option>
-      <option value="ALL">هەموو وڵاتان</option>
-    </select>
-    <input class="field" id="tvSearch" placeholder="گەڕان بە ناوی کەناڵ یان زمان (kurdish)..." oninput="filterTvRendered()">
-  </div>
-  <div class="player">
-    <span id="tvPlaceholder">▶</span>
-    <video id="tvVideo" controls playsinline></video>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-    <button class="action" type="button" onclick="loadTvChannels()">نوێکردنەوەی لیست</button>
-    <button class="action secondary" type="button" id="tvExternalBtn" style="display:none" onclick="openExternalStream('tv')">کردنەوە لە پەنجەرەی نوێ</button>
-  </div>
-  <div class="status" id="tvStatus">لیستی کەناڵەکان ئامادە دەکرێت...</div>
-  <div class="channel-list" id="tvList"></div>
-  <input class="field" id="tvUrl" placeholder="لینکی تایبەتی پەخشی کەناڵ (HLS .m3u8 / MP4)">
-  <button class="action" type="button" onclick="setMedia('tv')">دانانی لینک</button>
-</section>
+  <!-- ١. بەشی خۆڕایی (٣,٠٠٠ پرسیار · ٢٥ بەش) -->
+  <section class="view-section active" id="sec-free">
+    <div class="hero-box">
+      <h1 data-i18n="freeTitle">🆓 بەشی خۆڕایی · ٣,٠٠٠ پرسیار</h1>
+      <p data-i18n="freeSub">تاقیکردنەوە و خوێندنی پرسیارە خۆڕاییەکان بە ٢٥ بەش و دەنگی ئیتاڵی، ئینگلیزی و ئەڵمانی</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="action" onclick="startExam('free', 30)" data-i18n="start30">تاقیکردنەوەی ٣٠ پرسیاری</button>
+      <button type="button" class="action secondary" onclick="startExam('free', 3000)" data-i18n="browseAllFree">بینینی هەموو ٣,٠٠٠ پرسیار</button>
+    </div>
 
-<section class="panel" id="radio">
-  <h2>📻 ڕادیۆی ڕاستەوخۆ · Radio Live</h2>
-  <div class="quick-chips">
-    <button type="button" class="chip active" onclick="quickRadioFilter('kurdish', this)">ڕادیۆی کوردی</button>
-    <button type="button" class="chip" onclick="quickRadioFilter('turkish', this)">ڕادیۆی تورکی</button>
-    <button type="button" class="chip" onclick="quickRadioFilter('italian', this)">ڕادیۆی ئیتاڵی</button>
-    <button type="button" class="chip" onclick="quickRadioFilter('english', this)">ڕادیۆی جیهانی</button>
-  </div>
-  <div class="filter-row">
-    <input class="field" id="radioLangTag" value="kurdish" placeholder="زمان یان تاگ (kurdish, turkish, italian)...">
-    <input class="field" id="radioCountryFilter" placeholder="کۆدی وڵات یان ناو (بۆ نموونە IQ, TR, IT)...">
-  </div>
-  <button class="action" type="button" onclick="searchRadios()">گەڕان لە ڕادیۆکان</button>
-  <audio id="radioPlayer" controls style="width:100%;margin-top:10px"></audio>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
-    <button class="action secondary" type="button" id="radioExternalBtn" style="display:none" onclick="openExternalStream('radio')">کردنەوە لە پەنجەرەی نوێ</button>
-  </div>
-  <div class="status" id="radioStatus">بۆ دۆزینەوەی ڕادیۆ کوردی و جیهانییەکان کلیک لە گەڕان بکە.</div>
-  <div class="channel-list" id="radioList"></div>
-  <input class="field" id="radioUrl" placeholder="لینکی تایبەتی پەخشی ڕادیۆ">
-  <button class="action" type="button" onclick="setMedia('radio')">پەیوەستکردنی ڕادیۆ</button>
-</section>
+    <div class="parts-bar">
+      <div class="parts-bar-title" data-i18n="partsGridTitle">📚 بەشەکانی پرسیارە خۆڕاییەکان (٢٥ بەش · هەر بەشێک ١٢٠ پرسیار):</div>
+      <div class="part-grid" id="freePartsGrid"></div>
+    </div>
 
-<section class="panel" id="translator"><h2>🗣️ وەرگێڕی دەنگی کوردی ـ ئیتالی</h2><p>ڕووکاری وەرگێڕ ئامادەیە؛ بۆ کارکردنی وەرگێڕانی دەنگی پێویستە خزمەتگوزاریی وەرگێڕان و دەنگ پەیوەست بکرێت.</p><select class="field"><option>کوردی بۆ ئیتالی</option><option>ئیتالی بۆ کوردی</option></select><textarea class="field" rows="3" placeholder="دەقەکەت لێرە بنووسە..."></textarea><div class="status">وەرگێڕانی دەنگی هێشتا بە خزمەتگوزاریی دەرەکی نەبەستراوەتەوە.</div></section>
-<section class="panel" id="ads"><h2>📣 ڕیکلام · Pubblicità</h2><p>فایلی ڤیدیۆی ڕیکلام هەڵبژێرە بۆ پێشبینین. ئەم پێشبینینە لەسەر ئەم ئامێرەیە و هێشتا لە کلاود هەڵناگیرێت.</p><input class="field" id="adFile" type="file" accept="video/*"><video id="adPreview" controls style="display:none;width:100%;max-height:240px;border-radius:12px"></video><div class="status" id="adStatus"></div></section>
-<section class="panel" id="admin"><h2>⚙️ ژووری بەڕێوەبەر · Pannello Admin</h2><p>شوێنی بەڕێوەبردنی کەناڵەکان، لینکەکانی پەخش، ڕیکلام و خزمەتگوزارییەکان. دەستگەیشتنی پارێزراو لە هەنگاوی داهاتوودا پەیوەست دەکرێت.</p></section>
-<section class="panel" id="account"><h2>👤 ئەکاونت و خزمەتگوزارییەکان</h2><p>بەشی ئەکاونت بۆ بەڕێوەبردنی زانیاریی بەکارهێنەر و بەشداری VIP. فۆرمی خۆتۆمارکردن لەم پەڕەیەدا زیاد نەکراوە.</p></section>
-<div class="bottom"><a href="p3a_i18n.html"><span>📚</span><span>بۆ بەشی سێیەم<br><small dir="ltr" style="font-weight:600">Vai alla Terza Sezione · 7.147 Domande e Video</small></span><span class="arrow-left">⬅</span></a></div>
-<footer>© Kurdistan patente · پڕۆژەی کوردستان بۆ مۆڵەتی شۆفیری</footer>
+    <div id="freeExamContainer"></div>
+  </section>
+
+  <!-- ٢. بەشی VIP · هەموو پرسیارەکان (٧,١٤٦) -->
+  <section class="view-section" id="sec-vipAll">
+    <div class="hero-box">
+      <h1 data-i18n="vipTitle">👑 بەشی VIP · هەموو ٧,١٤٦ پرسیار</h1>
+      <p data-i18n="vipSub">دەستگەیشتن بە تەواوی پرسیارەکانی پاتێنتەی ئیتاڵی و خوێندنەوەی دەنگی</p>
+    </div>
+    <div id="vipAllBody"></div>
+  </section>
+
+  <!-- ٣. ڤیدیۆی هێماکانی هاتووچۆ (VIP) -->
+  <section class="view-section" id="sec-signsVideo">
+    <div class="hero-box">
+      <h1 data-i18n="videoTitle">🚦 ڤیدیۆی هێماکانی هاتووچۆ · Video Segnali</h1>
+      <p data-i18n="videoSub">فێربوونی هێماکانی هاتووچۆ و یاساکانی شۆفێری بە ڤیدیۆ بۆ ئەندامانی VIP</p>
+    </div>
+    <div id="signsVideoBody"></div>
+  </section>
+
+  <!-- ٤. هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان -->
+  <section class="view-section" id="sec-mistakes">
+    <div class="hero-box">
+      <h1 data-i18n="mistakesTitle">❌ هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان</h1>
+      <p data-i18n="mistakesSub">لێرەدا هەموو ئەو پرسیارانەی لە کۆتایی تاقیکردنەوەدا بە هەڵە وەڵام دراونەتەوە خەزن کراون لەگەڵ وەڵامی ڕاست</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button type="button" class="action secondary" onclick="clearSavedMistakes()" data-i18n="clearMistakes">سڕینەوەی هەڵە خەزنکراوەکان</button>
+    </div>
+    <div id="mistakesListContainer"></div>
+  </section>
 </main>
+
+<footer>© Kurdistan patente · پڕۆژەی کوردستان بۆ مۆڵەتی شۆفیری</footer>
+
 <script>
-function updateClock(){const d=new Date();document.getElementById('day').textContent=new Intl.DateTimeFormat('ckb-IQ',{timeZone:'Europe/Rome',weekday:'long'}).format(d);document.getElementById('date').textContent=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',year:'numeric'}).format(d);document.getElementById('time').textContent=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d)}
-updateClock();setInterval(updateClock,1000);
+const TOTAL_FREE_QUESTIONS = 3000;
+const TOTAL_VIP_QUESTIONS = 7146;
+const FREE_PARTS_COUNT = 25;
+const FREE_PER_PART = Math.ceil(TOTAL_FREE_QUESTIONS / FREE_PARTS_COUNT);
+const PAGE_SIZE = 30;
+const MISTAKES_KEY = 'kpatente_saved_mistakes_v1';
+const VIP_SESSION_KEY = 'kpatente_active_vip_v1';
 
-let tvLoadedOnce=false, radioLoadedOnce=false, hlsInstance=null, currentTvUrl='', currentRadioUrl='';
-
-function showPanel(id){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));
-  const el=document.getElementById(id);
-  if(el){
-    el.classList.add('open');
-    el.scrollIntoView({behavior:'smooth',block:'nearest'});
+const SAMPLE_BANK = [
+  {
+    id: 1,
+    it: 'La carreggiata è la parte della strada destinata allo scorrimento dei veicoli.',
+    ckb: 'شەقام/ڕێڕەوی هاتوچۆ ئەو بەشەی ڕێگایە کە بۆ هاتوچۆی ئۆتۆمبێل تەرخان کراوە.',
+    badini: 'جادە یان رێڕەوێ هاتنوچوونێ ئەو پشکە ژ رێکێ یە کو بۆ هاتنوچوونا ترۆمبێلان هاتیە تەرخانکرن.',
+    ar: 'قارعة الطريق هي الجزء المخصص لحركة وسير المركبات.',
+    fa: 'سواره رو بخشی از راه است که برای حرکت و عبور وسایل نقلیه اختصاص داده شده است.',
+    en: 'The carriageway is the part of the road intended for the movement of vehicles.',
+    de: 'Die Fahrbahn ist der Teil der Straße, der für den Fahrzeugverkehr bestimmt ist.',
+    correct: true
+  },
+  {
+    id: 2,
+    it: 'Il segnale di divieto di sorpasso consente di superare un veicolo a motore che procede a velocità molto ridotta.',
+    ckb: 'هێمای قەدەغەکردنی پێشبرکێ (تێپەڕاندن) ڕێگە بە پێشبرکێکردنی ئۆتۆمبێلێک دەدات کە بە خێرایی زۆر کەم دەڕوات.',
+    badini: 'هێمایا قەدەغەکرنا پێشبرکێیێ رێکێ ددەتە پێشبرکێکرنا ترۆمبێلەکا ب لەزاتیا گەلەک کێم دچیت.',
+    ar: 'إشارة منع التجاوز تسمح بتجاوز مركبة تسير بسرعة منخفضة جداً.',
+    fa: 'تابلوی ممنوعیت سبقت اجازه سبقت گرفتن از وسیله نقلیه موتوری که با سرعت بسیار کم حرکت می کند را می دهد.',
+    en: 'The no-overtaking sign allows overtaking a motor vehicle traveling at a very low speed.',
+    de: 'Das Überholverbot erlaubt das Überholen eines Kraftfahrzeugs, das mit sehr geringer Geschwindigkeit fährt.',
+    correct: false
+  },
+  {
+    id: 3,
+    it: 'In presenza di un incrocio senza segnaletica, bisogna dare la precedenza a chi proviene da destra.',
+    ckb: 'لە کاتی گەیشتن بە یەکتربڕێک بەبێ هێما، دەبێت پێشینە بدرێت بەو کەسەی لە لای ڕاستەوە دێت.',
+    badini: 'دەمێ گەهشتنە یەکتربڕەکێ بێی هێما، پێدڤیە پێشینە ب وان بهێتە دان یێن ژ لایێ راستێ دهێن.',
+    ar: 'عند تقاطع بدون إشارات، يجب إعطاء الأولوية للقادم من اليمين.',
+    fa: 'در تقاطع بدون علائم راهنمایی، باید به وسیله نقلیه ای که از سمت راست می آید حق تقدم داد.',
+    en: 'At an unmarked intersection, you must yield to vehicles approaching from the right.',
+    de: 'An einer Kreuzung ohne Beschilderung muss man von rechts kommenden Fahrzeugen Vorfahrt gewähren.',
+    correct: true
+  },
+  {
+    id: 4,
+    it: 'Durante la marcia notturna su strada extraurbana non illuminata si devono tenere accesi i proiettori abbaglianti, salvo quando incrociano altri veicoli.',
+    ckb: 'لە کاتی شۆفێری شەوانە لە ڕێگای دەرەوەی شار کە ڕووناک نەکراوەتەوە، دەبێت لایتە بەرزەکان هەڵکرێن، جگە لە کاتی یەکتربڕین لەگەڵ ئۆتۆمبێلی تر.',
+    badini: 'د دەمێ شۆفێریا شەڤێ ل سەر رێکا ژ دەرڤەی باژێری یا کو نەهاتیە رۆهنکرن، پێدڤیە لایتێن بلند هەلبن، ژبلی دەمێ بەرامبەربوونێ دگەل ترۆمبێلێن دی.',
+    ar: 'أثناء القيادة ليلاً على طريق خارج المدينة غير مضاء يجب تشغيل النور العالي، إلا عند تقابل مركبات أخرى.',
+    fa: 'در رانندگی شبانه در جاده بیرون شهری بدون روشنایی باید نور بالا روشن باشد، مگر هنگام عبور متقابل با وسایل نقلیه دیگر.',
+    en: 'At night on unlit rural roads, high beams must be used, except when meeting oncoming vehicles.',
+    de: 'Nachts auf unbeleuchteten Außerortsstraßen ist Fernlicht zu nutzen, außer bei Gegenverkehr.',
+    correct: true
+  },
+  {
+    id: 5,
+    it: 'La distanza di sicurezza deve essere tale da consentire l’arresto tempestivo del veicolo ed evitare tamponamenti.',
+    ckb: 'مەودای سەلامەتی دەبێت ئەوەندە بێت کە ڕێگە بە وەستانی خێرای ئۆتۆمبێل بدات و لە پێکدادانی دواوە دوور بێت.',
+    badini: 'دوراتیا سەلامەتیێ پێدڤیە هند بیت کو رێکێ بدەتە راوەستانا ب لەز یا ترۆمبێلێ و ژ لێکدانێن پشتێ دوور بیت.',
+    ar: 'يجب أن تكون مسافة الأمان كافية لإيقاف المركبة في الوقت المناسب وتجنب التصادم الخلفي.',
+    fa: 'فاصله ایمنی باید به اندازه ای باشد که امکان توقف به موقع خودرو و جلوگیری از برخورد از پشت را فراهم کند.',
+    en: 'The safety distance must be sufficient to stop the vehicle in time and avoid rear-end collisions.',
+    de: 'Der Sicherheitsabstand muss so groß sein, dass ein rechtzeitiges Anhalten möglich ist und Auffahrunfälle vermieden werden.',
+    correct: true
+  },
+  {
+    id: 6,
+    it: 'Il conducente che intende svoltare a destra deve avvicinarsi al margine destro della carreggiata.',
+    ckb: 'شۆفێر کە بیەوێت بە لای ڕاستدا بسووڕێتەوە، دەبێت لە قەراغی ڕاستی ڕێڕەوی هاتوچۆ نزیک ببێتەوە.',
+    badini: 'شۆفێرێ بڤێت ب لایێ راستێ دا بزڤریت، پێدڤیە ژ لێڤا راستی یا رێڕەوێ هاتنوچوونێ نێزیک ببیت.',
+    ar: 'يجب على السائق الذي ينوي الانعطاف يميناً أن يقترب من الحافة اليمنى لقارعة الطريق.',
+    fa: 'راننده ای که قصد گردش به راست دارد باید به لبه راست سواره رو نزدیک شود.',
+    en: 'A driver intending to turn right must move close to the right edge of the carriageway.',
+    de: 'Wer nach rechts abbiegen möchte, muss sich dem rechten Fahrbahnrand nähern.',
+    correct: true
   }
-  if(id==='tv' && !tvLoadedOnce){ tvLoadedOnce=true; loadTvChannels(); }
-  if(id==='radio' && !radioLoadedOnce){ radioLoadedOnce=true; searchRadios(); }
+];
+
+const SIGN_VIDEOS = [
+  {
+    title: 'هێماکانی ئاگادارکردنەوە · Segnali di Pericolo',
+    itSub: 'Attenzione, strada deformata, curva pericolosa e incrocio',
+    url: ''
+  },
+  {
+    title: 'هێماکانی قەدەغەکردن · Segnali di Divieto',
+    itSub: 'Divieto di accesso, senso vietato e limiti di velocità',
+    url: ''
+  },
+  {
+    title: 'هێماکانی پێشینە · Segnali di Precedenza',
+    itSub: 'Dare precedenza, Stop e intersezioni regolate',
+    url: ''
+  },
+  {
+    title: 'هێماکانی ناچارکردن · Segnali di Obbligo',
+    itSub: 'Direzioni obbligatorie, rotatoria e corsie dedicate',
+    url: ''
+  }
+];
+
+const I18N_P3 = {
+  ckb: {
+    menuHeading: '☰ بەشەکانی ژووری سێیەم',
+    navFree: '🆓 بەشی خۆڕایی (٣,٠٠٠ پرسیار · ٢٥ بەش)',
+    navVipAll: '👑 بەشی VIP · هەموو پرسیارەکان (٧,١٤٦)',
+    navSignsVideo: '🚦 ڤیدیۆی هێماکانی هاتووچۆ (VIP)',
+    navMistakes: '❌ هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان',
+    selectPartLabel: '📚 هەڵبژاردنی بەشی پرسیارەکان (١ تا ٢٥):',
+    partsGridTitle: '📚 بەشەکانی پرسیارە خۆڕاییەکان (٢٥ بەش · هەر بەشێک ١٢٠ پرسیار):',
+    partPrefix: 'بەش',
+    backSec2: '↩ گەڕانەوە بۆ بەشی دووەم',
+    backHome: '🏠 پەڕەی سەرەکی',
+    sec2Pill: 'بەشی دووەم',
+    timerLabel: 'کاراکردنی کات لە تاقیکردنەوەدا',
+    freeTitle: '🆓 بەشی خۆڕایی · ٣,٠٠٠ پرسیار',
+    freeSub: 'تاقیکردنەوە و خوێندنی پرسیارە خۆڕاییەکان بە ٢٥ بەش و دەنگی ئیتاڵی، ئینگلیزی و ئەڵمانی',
+    start30: 'تاقیکردنەوەی ٣٠ پرسیاری',
+    browseAllFree: 'بینینی هەموو ٣,٠٠٠ پرسیار',
+    vipTitle: '👑 بەشی VIP · هەموو ٧,١٤٦ پرسیار',
+    vipSub: 'دەستگەیشتن بە تەواوی پرسیارەکانی پاتێنتەی ئیتاڵی و خوێندنەوەی دەنگی',
+    videoTitle: '🚦 ڤیدیۆی هێماکانی هاتووچۆ · Video Segnali',
+    videoSub: 'فێربوونی هێماکانی هاتووچۆ و یاساکانی شۆفێری بە ڤیدیۆ بۆ ئەندامانی VIP',
+    mistakesTitle: '❌ هەڵە خەزنکراوەکان و وەڵامە ڕاستەکان',
+    mistakesSub: 'لێرەدا هەموو ئەو پرسیارانەی لە کۆتایی تاقیکردنەوەدا بە هەڵە وەڵام دراونەتەوە خەزن کراون لەگەڵ وەڵامی ڕاست',
+    clearMistakes: 'سڕینەوەی هەڵە خەزنکراوەکان',
+    trueBtn: 'Vero · ڕاستە',
+    falseBtn: 'Falso · هەڵەیە',
+    finishExamBtn: 'کۆتایی تاقیکردنەوە و خەزنکردنی هەڵەکان',
+    noMistakesMsg: 'هیچ هەڵەیەکی خەزنکراو نییە.',
+    prevPage: '◀ پێشوو',
+    nextPage: 'دواتر ▶',
+    pageInfo: 'پەڕە'
+  },
+  badini: {
+    menuHeading: '☰ پشکێن ژوورا سیێ',
+    navFree: '🆓 پشکا بێ بەرامبەر (٣,٠٠٠ پرسیار · ٢٥ پشک)',
+    navVipAll: '👑 پشکا VIP · هەمی پرسیار (٧,١٤٦)',
+    navSignsVideo: '🚦 ڤیدیۆیێن هێمایێن هاتنوچوونێ (VIP)',
+    navMistakes: '❌ شاشیێن هاتینە پاراستن و بەرسڤێن راست',
+    selectPartLabel: '📚 هەلبژارتنا پشکا پرسیاران (١ تا ٢٥):',
+    partsGridTitle: '📚 پشکێن پرسیارێن بێ بەرامبەر (٢٥ پشک · هەر پشکەک ١٢٠ پرسیار):',
+    partPrefix: 'پشک',
+    backSec2: '↩ زڤرین بۆ پشکا دووێ',
+    backHome: '🏠 لاپەڕێ سەرەکی',
+    sec2Pill: 'پشکا دووێ',
+    timerLabel: 'چالاکرنا دەمژمێرێ د تاقیکرنێ دا',
+    freeTitle: '🆓 پشکا بێ بەرامبەر · ٣,٠٠٠ پرسیار',
+    freeSub: 'تاقیکرن و خواندنا پرسیارێن بێ بەرامبەر ب ٢٥ پشکان و دەنگێ ئیتالی، ئینگلیزی و ئەلمانی',
+    start30: 'تاقیکرنا ٣٠ پرسیاران',
+    browseAllFree: 'دیتنا هەمی ٣,٠٠٠ پرسیاران',
+    vipTitle: '👑 پشکا VIP · هەمی ٧,١٤٦ پرسیار',
+    vipSub: 'گەهشتن ب هەمی پرسیارێن پاتێنتا ئیتالی و خواندنا دەنگی',
+    videoTitle: '🚦 ڤیدیۆیێن هێمایێن هاتنوچوونێ · Video Segnali',
+    videoSub: 'فێربوونا هێمایێن هاتنوچوونێ و یاسایێن شۆفێریێ ب ڤیدیۆ بۆ ئەندامێن VIP',
+    mistakesTitle: '❌ شاشیێن هاتینە پاراستن و بەرسڤێن راست',
+    mistakesSub: 'ل ڤێرێ هەمی ئەو پرسیارێن د دوماهییا تاقیکرنێ دا ب شاشی هاتینە بەرسڤدان هاتینە پاراستن دگەل بەرسڤا راست',
+    clearMistakes: 'ژێبرنا شاشیێن هاتینە پاراستن',
+    trueBtn: 'Vero · راستە',
+    falseBtn: 'Falso · شاشە',
+    finishExamBtn: 'دوماهییا تاقیکرنێ و پاراستنا شاشیان',
+    noMistakesMsg: 'چو شاشیێن هاتینە پاراستن نینن.',
+    prevPage: '◀ بەری نها',
+    nextPage: 'پاشتر ▶',
+    pageInfo: 'لاپەڕ'
+  },
+  it: {
+    menuHeading: '☰ Sezioni della Terza Sala',
+    navFree: '🆓 Sezione Gratuita (3.000 Domande · 25 Parti)',
+    navVipAll: '👑 Sezione VIP · Tutte le Domande (7.146)',
+    navSignsVideo: '🚦 Video Segnali Stradali (VIP)',
+    navMistakes: '❌ Errori Salvati e Risposte Corrette',
+    selectPartLabel: '📚 Seleziona parte delle domande (1–25):',
+    partsGridTitle: '📚 Parti domande gratuite (25 parti · 120 domande per parte):',
+    partPrefix: 'Parte',
+    backSec2: '↩ Torna alla Seconda Sezione',
+    backHome: '🏠 Home',
+    sec2Pill: 'Seconda Sezione',
+    timerLabel: 'Attiva Timer Durante l’Esame',
+    freeTitle: '🆓 Sezione Gratuita · 3.000 Domande',
+    freeSub: 'Esercitazione e quiz sulle domande gratuite in 25 parti con audio italiano, inglese e tedesco',
+    start30: 'Esame da 30 Domande',
+    browseAllFree: 'Vedi Tutte le 3.000 Domande',
+    vipTitle: '👑 Sezione VIP · Tutte le 7.146 Domande',
+    vipSub: 'Accesso completo a tutte le domande della patente italiana e sintesi vocale',
+    videoTitle: '🚦 Video Segnali Stradali · Video Segnali',
+    videoSub: 'Impara i segnali stradali e le regole di guida in video per i membri VIP',
+    mistakesTitle: '❌ Errori Salvati e Risposte Corrette',
+    mistakesSub: 'Tutte le domande sbagliate a fine esame sono salvate qui con la risposta corretta',
+    clearMistakes: 'Cancella Errori Salvati',
+    trueBtn: 'Vero',
+    falseBtn: 'Falso',
+    finishExamBtn: 'Termina Esame e Salva Errori',
+    noMistakesMsg: 'Nessun errore salvato.',
+    prevPage: '◀ Precedente',
+    nextPage: 'Successiva ▶',
+    pageInfo: 'Pagina'
+  },
+  ar: {
+    menuHeading: '☰ أقسام الغرفة الثالثة',
+    navFree: '🆓 القسم المجاني (3,000 سؤال · 25 جزءاً)',
+    navVipAll: '👑 قسم VIP · جميع الأسئلة (7,146)',
+    navSignsVideo: '🚦 فيديوهات إشارات المرور (VIP)',
+    navMistakes: '❌ الأخطاء المحفوظة والإجابات الصحيحة',
+    selectPartLabel: '📚 اختيار جزء الأسئلة (1 إلى 25):',
+    partsGridTitle: '📚 أجزاء الأسئلة المجانية (25 جزءاً · 120 سؤالاً لكل جزء):',
+    partPrefix: 'جزء',
+    backSec2: '↩ العودة إلى القسم الثاني',
+    backHome: '🏠 الصفحة الرئيسية',
+    sec2Pill: 'القسم الثاني',
+    timerLabel: 'تفعيل المؤقت أثناء الاختبار',
+    freeTitle: '🆓 القسم المجاني · 3,000 سؤال',
+    freeSub: 'التدرب والاختبار على الأسئلة المجانية في 25 جزءاً مع قراءة صوتية بالإيطالية والإنجليزية والألمانية',
+    start30: 'اختبار من 30 سؤالاً',
+    browseAllFree: 'عرض جميع الـ 3,000 سؤال',
+    vipTitle: '👑 قسم VIP · جميع الأسئلة 7,146',
+    vipSub: 'وصول كامل إلى أسئلة رخصة القيادة الإيطالية والقراءة الصوتية',
+    videoTitle: '🚦 فيديوهات إشارات المرور · Video Segnali',
+    videoSub: 'تعلم إشارات المرور وقواعد القيادة بالفيديو لأعضاء VIP',
+    mistakesTitle: '❌ الأخطاء المحفوظة والإجابات الصحيحة',
+    mistakesSub: 'جميع الأسئلة التي تمت الإجابة عنها خطأ في نهاية الاختبار محفوظة هنا مع الإجابة الصحيحة',
+    clearMistakes: 'مسح الأخطاء المحفوظة',
+    trueBtn: 'Vero · صح',
+    falseBtn: 'Falso · خطأ',
+    finishExamBtn: 'إنهاء الاختبار وحفظ الأخطاء',
+    noMistakesMsg: 'لا توجد أخطاء محفوظة.',
+    prevPage: '◀ السابق',
+    nextPage: 'التالي ▶',
+    pageInfo: 'صفحة'
+  },
+  fa: {
+    menuHeading: '☰ بخش های اتاق سوم',
+    navFree: '🆓 بخش رایگان (۳,۰۰۰ سؤال · ۲۵ بخش)',
+    navVipAll: '👑 بخش VIP · همه سؤالات (۷,۱۴۶)',
+    navSignsVideo: '🚦 ویدیوهای تابلوهای راهنمایی (VIP)',
+    navMistakes: '❌ خطاهای ذخیره شده و پاسخ های درست',
+    selectPartLabel: '📚 انتخاب بخش سؤالات (۱ تا ۲۵):',
+    partsGridTitle: '📚 بخش های سؤالات رایگان (۲۵ بخش · ۱۲۰ سؤال در هر بخش):',
+    partPrefix: 'بخش',
+    backSec2: '↩ بازگشت به بخش دوم',
+    backHome: '🏠 صفحه اصلی',
+    sec2Pill: 'بخش دوم',
+    timerLabel: 'فعال سازی تایمر در آزمون',
+    freeTitle: '🆓 بخش رایگان · ۳,۰۰۰ سؤال',
+    freeSub: 'تمرین و آزمون سوالات رایگان در ۲۵ بخش با صدای ایتالیایی، انگلیسی و آلمانی',
+    start30: 'آزمون ۳۰ سؤالی',
+    browseAllFree: 'مشاهده همه ۳,۰۰۰ سؤال',
+    vipTitle: '👑 بخش VIP · همه ۷,۱۴۶ سؤال',
+    vipSub: 'دسترسی کامل به سوالات گواهینامه رانندگی ایتالیا و پخش صوتی',
+    videoTitle: '🚦 ویدیوهای تابلوهای راهنمایی · Video Segnali',
+    videoSub: 'یادگیری تابلوهای راهنمایی و قوانین رانندگی با ویدیو برای اعضای VIP',
+    mistakesTitle: '❌ خطاهای ذخیره شده و پاسخ های درست',
+    mistakesSub: 'همه سؤالاتی که در پایان آزمون اشتباه پاسخ داده شده اند همراه با پاسخ درست اینجا ذخیره می شوند',
+    clearMistakes: 'پاک کردن خطاهای ذخیره شده',
+    trueBtn: 'Vero · درست',
+    falseBtn: 'Falso · غلط',
+    finishExamBtn: 'پایان آزمون و ذخیره خطاها',
+    noMistakesMsg: 'هیچ خطای ذخیره شده ای وجود ندارد.',
+    prevPage: '◀ قبلی',
+    nextPage: 'بعدی ▶',
+    pageInfo: 'صفحه'
+  },
+  en: {
+    menuHeading: '☰ Third Section Menus',
+    navFree: '🆓 Free Section (3,000 Questions · 25 Parts)',
+    navVipAll: '👑 VIP Section · All Questions (7,146)',
+    navSignsVideo: '🚦 Traffic Sign Videos (VIP)',
+    navMistakes: '❌ Saved Mistakes & Right Answers',
+    selectPartLabel: '📚 Select question part (1 to 25):',
+    partsGridTitle: '📚 Free question parts (25 parts · 120 questions each):',
+    partPrefix: 'Part',
+    backSec2: '↩ Back to Second Section',
+    backHome: '🏠 Home Page',
+    sec2Pill: 'Second Section',
+    timerLabel: 'Enable Timer During Exam',
+    freeTitle: '🆓 Free Section · 3,000 Questions',
+    freeSub: 'Practice and test free questions in 25 parts with Italian, English & German audio',
+    start30: 'Start 30-Question Exam',
+    browseAllFree: 'View All 3,000 Questions',
+    vipTitle: '👑 VIP Section · All 7,146 Questions',
+    vipSub: 'Full access to Italian driving license questions and audio playback',
+    videoTitle: '🚦 Traffic Sign Videos · Video Segnali',
+    videoSub: 'Learn road signs and driving rules by video for VIP members',
+    mistakesTitle: '❌ Saved Mistakes & Right Answers',
+    mistakesSub: 'All questions answered wrong at the end of exams are saved here with right answers',
+    clearMistakes: 'Clear Saved Mistakes',
+    trueBtn: 'Vero · True',
+    falseBtn: 'Falso · False',
+    finishExamBtn: 'Finish Exam & Save Mistakes',
+    noMistakesMsg: 'No saved mistakes yet.',
+    prevPage: '◀ Prev',
+    nextPage: 'Next ▶',
+    pageInfo: 'Page'
+  },
+  de: {
+    menuHeading: '☰ Menüs des dritten Bereichs',
+    navFree: '🆓 Kostenloser Bereich (3.000 Fragen · 25 Teile)',
+    navVipAll: '👑 VIP-Bereich · Alle Fragen (7.146)',
+    navSignsVideo: '🚦 Verkehrsschilder-Videos (VIP)',
+    navMistakes: '❌ Gespeicherte Fehler & Richtige Antworten',
+    selectPartLabel: '📚 Fragenbereich wählen (1 bis 25):',
+    partsGridTitle: '📚 Kostenlose Fragenbereiche (25 Bereiche · je 120 Fragen):',
+    partPrefix: 'Teil',
+    backSec2: '↩ Zurück zum zweiten Bereich',
+    backHome: '🏠 Startseite',
+    sec2Pill: 'Zweiter Bereich',
+    timerLabel: 'Timer während der Prüfung aktivieren',
+    freeTitle: '🆓 Kostenloser Bereich · 3.000 Fragen',
+    freeSub: 'Fragen üben und testen in 25 Bereichen mit italienischer, englischer und deutscher Sprachausgabe',
+    start30: '30-Fragen-Prüfung starten',
+    browseAllFree: 'Alle 3.000 Fragen anzeigen',
+    vipTitle: '👑 VIP-Bereich · Alle 7.146 Fragen',
+    vipSub: 'Vollzugriff auf alle Führerscheinfragen und Sprachausgabe',
+    videoTitle: '🚦 Verkehrsschilder-Videos · Video Segnali',
+    videoSub: 'Verkehrszeichen und Verkehrsregeln per Video für VIP-Mitglieder lernen',
+    mistakesTitle: '❌ Gespeicherte Fehler & Richtige Antworten',
+    mistakesSub: 'Alle am Ende von Prüfungen falsch beantworteten Fragen sind hier mit richtiger Antwort gespeichert',
+    clearMistakes: 'Gespeicherte Fehler löschen',
+    trueBtn: 'Vero · Richtig',
+    falseBtn: 'Falso · Falsch',
+    finishExamBtn: 'Prüfung beenden & Fehler speichern',
+    noMistakesMsg: 'Keine gespeicherten Fehler vorhanden.',
+    prevPage: '◀ Zurück',
+    nextPage: 'Weiter ▶',
+    pageInfo: 'Seite'
+  }
+};
+
+let currentLang = 'ckb';
+let timerInterval = null;
+let elapsedSeconds = 0;
+let activeExamQuestions = [];
+let activeExamTargetId = 'freeExamContainer';
+let userAnswers = {};
+let currentPage = 1;
+let selectedFreePart = 1;
+
+function toggleDrawer(open){
+  const backdrop = document.getElementById('drawerBackdrop');
+  const drawer = document.getElementById('mainDrawer');
+  const isOpen = typeof open === 'boolean' ? open : !drawer.classList.contains('open');
+  backdrop.classList.toggle('open', isOpen);
+  drawer.classList.toggle('open', isOpen);
 }
 
-function setActiveChip(containerEl, activeBtn){
-  if(!containerEl || !activeBtn) return;
-  containerEl.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-  activeBtn.classList.add('active');
+function openFullSection(secKey, btn){
+  const map = {
+    free: 'sec-free',
+    vipAll: 'sec-vipAll',
+    signsVideo: 'sec-signsVideo',
+    mistakes: 'sec-mistakes'
+  };
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(map[secKey] || 'sec-free');
+  if(target) target.classList.add('active');
+
+  document.querySelectorAll('.drawer-item[data-nav]').forEach(d => d.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+
+  if(secKey === 'vipAll') renderVipQuestionsSection();
+  if(secKey === 'signsVideo') renderSignVideosSection();
+  if(secKey === 'mistakes') renderSavedMistakes();
+
+  toggleDrawer(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function quickTvFilter(mode, btn){
-  setActiveChip(document.getElementById('tvQuickChips'), btn);
-  const countrySel=document.getElementById('tvCountry');
-  const searchInp=document.getElementById('tvSearch');
-  if(mode==='kurdish'){ countrySel.value='IQ'; searchInp.value=''; }
-  else if(mode==='tr'){ countrySel.value='TR'; searchInp.value=''; }
-  else if(mode==='it'){ countrySel.value='IT'; searchInp.value=''; }
-  else if(mode==='us'){ countrySel.value='US'; searchInp.value=''; }
-  else { countrySel.value='ALL'; searchInp.value=''; }
-  loadTvChannels();
+function getTranslationForLang(base, lang){
+  if(lang === 'it') return base.it;
+  return base[lang] || base.ckb || base.it;
 }
 
-let allFetchedTv=[];
-async function loadTvChannels(){
-  const country=document.getElementById('tvCountry').value;
-  const status=document.getElementById('tvStatus');
-  const listEl=document.getElementById('tvList');
-  status.textContent='لە بارکردنی کەناڵەکانی IPTV...';
-  listEl.innerHTML='';
+function buildPartsControls(){
+  const dict = I18N_P3[currentLang] || I18N_P3.ckb;
+  const selectEl = document.getElementById('drawerPartSelect');
+  const gridEl = document.getElementById('freePartsGrid');
+
+  if(selectEl){
+    selectEl.innerHTML = Array.from({ length: FREE_PARTS_COUNT }, (_, idx) => {
+      const partNum = idx + 1;
+      const startQ = idx * FREE_PER_PART + 1;
+      const endQ = Math.min(TOTAL_FREE_QUESTIONS, (idx + 1) * FREE_PER_PART);
+      return `<option value="${partNum}" ${partNum === selectedFreePart ? 'selected' : ''}>${dict.partPrefix} ${partNum} (${startQ}–${endQ})</option>`;
+    }).join('');
+  }
+
+  if(gridEl){
+    gridEl.innerHTML = Array.from({ length: FREE_PARTS_COUNT }, (_, idx) => {
+      const partNum = idx + 1;
+      const activeCls = partNum === selectedFreePart ? 'active' : '';
+      return `<button type="button" class="part-btn ${activeCls}" onclick="selectExamPart(${partNum}, false)">${dict.partPrefix} ${partNum}</button>`;
+    }).join('');
+  }
+}
+
+function selectExamPart(partNum, closeMenu){
+  selectedFreePart = Math.min(FREE_PARTS_COUNT, Math.max(1, partNum || 1));
+  const startQ = (selectedFreePart - 1) * FREE_PER_PART + 1;
+  const endQ = Math.min(TOTAL_FREE_QUESTIONS, selectedFreePart * FREE_PER_PART);
+  const count = endQ - startQ + 1;
+
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-free').classList.add('active');
+  document.querySelectorAll('.drawer-item[data-nav]').forEach(d => d.classList.remove('active'));
+  const freeNavBtn = document.querySelector('.drawer-item[data-nav="free"]');
+  if(freeNavBtn) freeNavBtn.classList.add('active');
+
+  buildPartsControls();
+  activeExamTargetId = 'freeExamContainer';
+  activeExamQuestions = buildQuestionRange(startQ, endQ, TOTAL_FREE_QUESTIONS);
+  userAnswers = {};
+  currentPage = 1;
+  if(document.getElementById('timerToggle').checked){
+    elapsedSeconds = 0;
+    document.getElementById('timerDisplay').textContent = '00:00';
+  }
+  renderExamQuestions(activeExamQuestions, activeExamTargetId);
+  if(closeMenu) toggleDrawer(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setLang(lang, btn){
+  currentLang = I18N_P3[lang] ? lang : 'ckb';
+  document.documentElement.lang = currentLang === 'ckb' ? 'ckb' : currentLang;
+  const isRtl = ['ckb', 'badini', 'ar', 'fa'].includes(currentLang);
+  document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+  const dict = I18N_P3[currentLang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if(dict[k]) el.textContent = dict[k];
+  });
+  if(btn && btn.parentElement){
+    btn.parentElement.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  buildPartsControls();
+  if(activeExamQuestions.length){
+    activeExamQuestions = activeExamQuestions.map(q => {
+      const base = SAMPLE_BANK.find(item => item.id === q.baseId) || SAMPLE_BANK[0];
+      return {
+        ...q,
+        tr: getTranslationForLang(base, currentLang)
+      };
+    });
+    renderExamQuestions(activeExamQuestions, activeExamTargetId);
+  }
+  if(document.getElementById('sec-vipAll').classList.contains('active')) renderVipQuestionsSection();
+  if(document.getElementById('sec-signsVideo').classList.contains('active')) renderSignVideosSection();
+  if(document.getElementById('sec-mistakes').classList.contains('active')) renderSavedMistakes();
+}
+
+function hasVipAccess(){
   try{
-    const [chRes, stRes]=await Promise.all([
-      fetch('https://iptv-org.github.io/api/channels.json'),
-      fetch('https://iptv-org.github.io/api/streams.json')
-    ]);
-    const channels=await chRes.json();
-    const streams=await stRes.json();
-    const streamMap=new Map();
-    for(const s of streams){
-      if(s.channel && s.url && !streamMap.has(s.channel)){
-        streamMap.set(s.channel, s.url);
-      }
+    const raw = localStorage.getItem(VIP_SESSION_KEY);
+    if(!raw) return false;
+    const sess = JSON.parse(raw);
+    return Boolean(sess && sess.expiresAt && sess.expiresAt > Date.now());
+  }catch(e){ return false; }
+}
+
+function refreshVipHeader(){
+  const badge = document.getElementById('vipBadgeTop');
+  if(hasVipAccess()){
+    try{
+      const sess = JSON.parse(localStorage.getItem(VIP_SESSION_KEY));
+      const remDays = Math.max(1, Math.ceil((sess.expiresAt - Date.now()) / (1000*60*60*24)));
+      badge.textContent = `VIP (${remDays}d)`;
+    }catch(e){
+      badge.textContent = 'VIP';
     }
-    const merged=[];
-    for(const ch of channels){
-      const url=streamMap.get(ch.id);
-      if(!url) continue;
-      if(country!=='ALL' && ch.country!==country) continue;
-      merged.push({
-        name: ch.name || ch.id,
-        country: ch.country || '',
-        categories: Array.isArray(ch.categories)?ch.categories.join(', '):'',
-        url
+  }else{
+    badge.textContent = 'VIP: —';
+  }
+}
+
+function toggleTimerMode(){
+  const enabled = document.getElementById('timerToggle').checked;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  if(enabled){
+    timerInterval = setInterval(() => {
+      elapsedSeconds++;
+      const mm = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const ss = String(elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mm}:${ss}`;
+    }, 1000);
+  }
+}
+
+function makeQuestionItem(qNumber, poolSize){
+  const idx = (qNumber - 1) % poolSize;
+  const base = SAMPLE_BANK[idx % SAMPLE_BANK.length];
+  return {
+    baseId: base.id,
+    qNumber,
+    it: `${qNumber}. ${base.it}`,
+    tr: getTranslationForLang(base, currentLang),
+    enAudio: base.en,
+    deAudio: base.de,
+    itAudio: base.it,
+    correct: base.correct
+  };
+}
+
+function buildQuestionSet(count, poolSize){
+  const list = [];
+  for(let i = 0; i < count; i++){
+    list.push(makeQuestionItem((i % poolSize) + 1, poolSize));
+  }
+  return list;
+}
+
+function buildQuestionRange(startQ, endQ, poolSize){
+  const list = [];
+  for(let qNum = startQ; qNum <= endQ; qNum++){
+    list.push(makeQuestionItem(qNum, poolSize));
+  }
+  return list;
+}
+
+function speakText(text, langCode){
+  if(!('speechSynthesis' in window)){
+    alert('وێبگەڕەکەت پشتگیری خوێندنەوەی دەنگی ناکات.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = langCode;
+  utter.rate = 0.95;
+  window.speechSynthesis.speak(utter);
+}
+
+function startExam(mode, count){
+  if(mode === 'vip' && !hasVipAccess()){
+    renderVipQuestionsSection();
+    return;
+  }
+  const poolSize = mode === 'vip' ? TOTAL_VIP_QUESTIONS : TOTAL_FREE_QUESTIONS;
+  const actualCount = Math.min(count, poolSize);
+  activeExamTargetId = mode === 'vip' ? 'vipExamContainer' : 'freeExamContainer';
+  activeExamQuestions = buildQuestionSet(actualCount, poolSize);
+  userAnswers = {};
+  currentPage = 1;
+  if(document.getElementById('timerToggle').checked){
+    elapsedSeconds = 0;
+    document.getElementById('timerDisplay').textContent = '00:00';
+  }
+  renderExamQuestions(activeExamQuestions, activeExamTargetId);
+}
+
+function goToExamPage(pageNum, containerId){
+  const totalPages = Math.max(1, Math.ceil(activeExamQuestions.length / PAGE_SIZE));
+  currentPage = Math.min(totalPages, Math.max(1, pageNum));
+  renderExamQuestions(activeExamQuestions, containerId);
+  window.scrollTo({ top: 180, behavior: 'smooth' });
+}
+
+function renderExamQuestions(questions, containerId){
+  const container = document.getElementById(containerId);
+  if(!container) return;
+  const dict = I18N_P3[currentLang] || I18N_P3.ckb;
+  const totalPages = Math.max(1, Math.ceil(questions.length / PAGE_SIZE));
+  currentPage = Math.min(totalPages, Math.max(1, currentPage));
+  const startIdx = (currentPage - 1) * PAGE_SIZE;
+  const pageSlice = questions.slice(startIdx, startIdx + PAGE_SIZE);
+
+  const pagerHtml = totalPages > 1 ? `
+    <div class="pager">
+      <button type="button" class="chip" ${currentPage <= 1 ? 'disabled' : ''} onclick="goToExamPage(${currentPage - 1}, '${containerId}')">${dict.prevPage}</button>
+      <span style="font-size:.82rem;font-weight:800;color:#ffd978">${dict.pageInfo} ${currentPage} / ${totalPages} (${questions.length})</span>
+      <button type="button" class="chip" ${currentPage >= totalPages ? 'disabled' : ''} onclick="goToExamPage(${currentPage + 1}, '${containerId}')">${dict.nextPage}</button>
+    </div>
+  ` : '';
+
+  const finishBtnHtml = `
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="action" onclick="finishExamAndSaveMistakes()">${dict.finishExamBtn}</button>
+    </div>
+    <div id="${containerId}-summary" style="margin-top:12px"></div>
+  `;
+
+  container.innerHTML = pageSlice.map((q, offset) => {
+    const idx = startIdx + offset;
+    const chosen = userAnswers[idx];
+    const tClass = chosen === true ? (q.correct ? 'correct' : 'wrong') : '';
+    const fClass = chosen === false ? (!q.correct ? 'correct' : 'wrong') : '';
+    return `
+      <div class="q-card">
+        <div class="q-meta">
+          <span>#${q.qNumber}</span>
+          <span>${chosen === undefined ? '—' : (chosen === q.correct ? '✔' : '✖')}</span>
+        </div>
+        <div class="q-it">${escapeHtml(q.it)}</div>
+        <div class="q-tr">${escapeHtml(q.tr)}</div>
+        <div class="audio-box">
+          <button type="button" class="chip" onclick="speakText(${JSON.stringify(q.itAudio)}, 'it-IT')">🔊 Italiano</button>
+          <button type="button" class="chip" onclick="speakText(${JSON.stringify(q.enAudio)}, 'en-US')">🔊 English</button>
+          <button type="button" class="chip" onclick="speakText(${JSON.stringify(q.deAudio)}, 'de-DE')">🔊 Deutsch</button>
+        </div>
+        <div class="ans-row">
+          <button type="button" class="ans-btn ${tClass}" onclick="answerQuestion(${idx}, true, '${containerId}')">${dict.trueBtn}</button>
+          <button type="button" class="ans-btn ${fClass}" onclick="answerQuestion(${idx}, false, '${containerId}')">${dict.falseBtn}</button>
+        </div>
+      </div>
+    `;
+  }).join('') + pagerHtml + finishBtnHtml;
+}
+
+function answerQuestion(idx, val, containerId){
+  userAnswers[idx] = val;
+  renderExamQuestions(activeExamQuestions, containerId);
+}
+
+function finishExamAndSaveMistakes(){
+  let rightCount = 0;
+  let wrongCount = 0;
+  const newMistakes = [];
+
+  activeExamQuestions.forEach((q, idx) => {
+    const ans = userAnswers[idx];
+    if(ans === undefined) return;
+    if(ans === q.correct){
+      rightCount++;
+    }else{
+      wrongCount++;
+      newMistakes.push({
+        qNumber: q.qNumber,
+        it: q.it,
+        tr: q.tr,
+        correctAnswer: q.correct ? 'Vero' : 'Falso',
+        savedAt: new Date().toLocaleDateString('it-IT')
       });
     }
-    allFetchedTv=merged;
-    filterTvRendered();
-  }catch(err){
-    status.textContent='نەتوانرا لیستی کەناڵەکان لە ئینتەرنێت بهێنرێت؛ دەتوانیت لینک بە دەست دابنێیت.';
-  }
-}
-
-function filterTvRendered(){
-  const q=document.getElementById('tvSearch').value.trim().toLowerCase();
-  const listEl=document.getElementById('tvList');
-  const status=document.getElementById('tvStatus');
-  const items=q
-    ? allFetchedTv.filter(item =>
-        item.name.toLowerCase().includes(q) ||
-        item.country.toLowerCase().includes(q) ||
-        item.categories.toLowerCase().includes(q)
-      )
-    : allFetchedTv.slice(0, 80);
-
-  status.textContent = items.length
-    ? `ژمارەی کەناڵە دۆزراوەکان: ${items.length} (کۆی گشتی: ${allFetchedTv.length}) — کلیک لە کەناڵێک بکە بۆ پەخش.`
-    : 'هیچ کەناڵێک بەم گەڕانە نەدۆزرایەوە.';
-
-  listEl.innerHTML='';
-  items.slice(0, 80).forEach(item=>{
-    const btn=document.createElement('button');
-    btn.type='button';
-    btn.className='ch-btn';
-    btn.innerHTML=`<strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.country)} ${item.categories? '· '+escapeHtml(item.categories):''}</small>`;
-    btn.onclick=()=>playTvUrl(item.url, item.name);
-    listEl.appendChild(btn);
   });
-}
 
-function playTvUrl(url, label){
-  currentTvUrl=url;
-  const video=document.getElementById('tvVideo');
-  const ph=document.getElementById('tvPlaceholder');
-  const status=document.getElementById('tvStatus');
-  const extBtn=document.getElementById('tvExternalBtn');
-  extBtn.style.display='inline-block';
-  ph.style.display='none';
-  video.style.display='block';
+  if(newMistakes.length){
+    try{
+      const existing = JSON.parse(localStorage.getItem(MISTAKES_KEY) || '[]');
+      const merged = [...newMistakes, ...existing].slice(0, 300);
+      localStorage.setItem(MISTAKES_KEY, JSON.stringify(merged));
+    }catch(e){}
+  }
 
-  if(hlsInstance){ hlsInstance.destroy(); hlsInstance=null; }
-
-  if(url.includes('.m3u8') && window.Hls && window.Hls.isSupported()){
-    hlsInstance=new Hls();
-    hlsInstance.loadSource(url);
-    hlsInstance.attachMedia(video);
-    hlsInstance.on(Hls.Events.MANIFEST_PARSED, ()=>{
-      video.play().catch(()=>{});
-      status.textContent=`پەخشی: ${label}`;
-    });
-    hlsInstance.on(Hls.Events.ERROR, ()=>{
-      status.textContent=`پەخشکردنی "${label}" لە ناو وێبگەڕ سەرکەوتوو نەبوو؛ دەتوانیت بە دوگمەی پەنجەرەی نوێ بیکەیتەوە.`;
-    });
-  }else{
-    video.src=url;
-    video.play().then(()=>{
-      status.textContent=`پەخشی: ${label}`;
-    }).catch(()=>{
-      status.textContent=`لینک بۆ "${label}" دانرا؛ ئەگەر پەخش نەبوو دوگمەی پەنجەرەی نوێ بەکار بهێنە.`;
-    });
+  const summaryEl = document.getElementById(`${activeExamTargetId}-summary`);
+  if(summaryEl){
+    summaryEl.innerHTML = `
+      <div class="q-card">
+        <p style="margin:4px 0">✔ <strong>${rightCount}</strong> | ✖ <strong>${wrongCount}</strong></p>
+      </div>
+    `;
   }
 }
 
-function quickRadioFilter(lang, btn){
-  setActiveChip(btn.parentElement, btn);
-  document.getElementById('radioLangTag').value=lang;
-  document.getElementById('radioCountryFilter').value='';
-  searchRadios();
+function renderVipQuestionsSection(){
+  const body = document.getElementById('vipAllBody');
+  if(!hasVipAccess()){
+    body.innerHTML = `
+      <div class="lock-banner">
+        <strong style="color:var(--gold2);display:block;font-size:1.05rem">🔒 VIP (7,146)</strong>
+        <a class="action" href="app.html" style="text-decoration:none;display:inline-block;margin-top:8px">VIP</a>
+      </div>
+    `;
+    return;
+  }
+  body.innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="action" onclick="startExam('vip', 30)">30 VIP</button>
+      <button type="button" class="action secondary" onclick="startExam('vip', 7146)">7,146 VIP</button>
+    </div>
+    <div id="vipExamContainer"></div>
+  `;
 }
 
-async function searchRadios(){
-  const tag=document.getElementById('radioLangTag').value.trim();
-  const country=document.getElementById('radioCountryFilter').value.trim();
-  const status=document.getElementById('radioStatus');
-  const listEl=document.getElementById('radioList');
-  status.textContent='لە گەڕان بۆ ڕادیۆکان...';
-  listEl.innerHTML='';
+function renderSignVideosSection(){
+  const body = document.getElementById('signsVideoBody');
+  if(!hasVipAccess()){
+    body.innerHTML = `
+      <div class="lock-banner">
+        <strong style="color:var(--gold2);display:block;font-size:1.05rem">🔒 Video Segnali (VIP)</strong>
+        <a class="action" href="app.html" style="text-decoration:none;display:inline-block;margin-top:8px">VIP</a>
+      </div>
+    `;
+    return;
+  }
+  body.innerHTML = `
+    <div class="video-grid">
+      ${SIGN_VIDEOS.map(v => `
+        <div class="video-card">
+          <h4>${escapeHtml(v.title)}</h4>
+          <small>${escapeHtml(v.itSub)}</small>
+          <video controls playsinline src="${escapeHtml(v.url)}"></video>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
 
-  const params=new URLSearchParams({limit:'60', hidebroken:'true'});
-  if(tag) params.set('tag', tag);
-  if(country) params.set('countrycode', country.toUpperCase());
-
+function renderSavedMistakes(){
+  const box = document.getElementById('mistakesListContainer');
+  const dict = I18N_P3[currentLang] || I18N_P3.ckb;
+  let items = [];
   try{
-    const res=await fetch(`https://de1.api.radio-browser.info/json/stations/search?${params.toString()}`);
-    const stations=await res.json();
-    if(!Array.isArray(stations) || stations.length===0){
-      status.textContent='هیچ وێستگەیەکی ڕادیۆ بەم فلتەرە نەدۆزرایەوە.';
-      return;
-    }
-    status.textContent=`${stations.length} ڕادیۆ دۆزرانەوە — کلیک لە یەکێک بکە بۆ گوێگرتن.`;
-    stations.forEach(st=>{
-      const playUrl=st.url_resolved || st.url;
-      if(!playUrl) return;
-      const btn=document.createElement('button');
-      btn.type='button';
-      btn.className='ch-btn';
-      btn.innerHTML=`<strong>${escapeHtml(st.name || 'Radio')}</strong><small>${escapeHtml(st.country || '')} ${st.language? '· '+escapeHtml(st.language):''}</small>`;
-      btn.onclick=()=>playRadioUrl(playUrl, st.name || 'Radio');
-      listEl.appendChild(btn);
-    });
-  }catch(e){
-    status.textContent='کێشە لە پەیوەندیکردن بە لیستی ڕادیۆکان هەیە.';
+    items = JSON.parse(localStorage.getItem(MISTAKES_KEY) || '[]');
+  }catch(e){}
+
+  if(!items.length){
+    box.innerHTML = `<div class="q-card"><p style="margin:0">${escapeHtml(dict.noMistakesMsg)}</p></div>`;
+    return;
   }
+
+  box.innerHTML = items.map(m => `
+    <div class="err-item">
+      <strong>#${escapeHtml(String(m.qNumber))} · ${escapeHtml(m.tr)}</strong>
+      <div class="it">${escapeHtml(m.it)}</div>
+      <div class="ok-txt">${escapeHtml(m.correctAnswer)} (${escapeHtml(m.savedAt || '')})</div>
+    </div>
+  `).join('');
 }
 
-function playRadioUrl(url, label){
-  currentRadioUrl=url;
-  const player=document.getElementById('radioPlayer');
-  const status=document.getElementById('radioStatus');
-  const extBtn=document.getElementById('radioExternalBtn');
-  extBtn.style.display='inline-block';
-  player.src=url;
-  player.play().then(()=>{
-    status.textContent=`گوێگرتن لە ڕادیۆ: ${label}`;
-  }).catch(()=>{
-    status.textContent=`ڕادیۆ "${label}" ئامادەیە؛ ئەگەر دەنگی نەبوو بە پەنجەرەی نوێ بیکەرەوە.`;
-  });
-}
-
-function openExternalStream(type){
-  const targetUrl = type==='tv' ? currentTvUrl : currentRadioUrl;
-  if(targetUrl) window.open(targetUrl, '_blank', 'noopener,noreferrer');
-}
-
-function setMedia(type){
-  const input=document.getElementById(type==='tv'?'tvUrl':'radioUrl');
-  const status=document.getElementById(type==='tv'?'tvStatus':'radioStatus');
-  const url=input.value.trim();
-  if(!url){status.textContent='تکایە لینکێک دابنێ.';return}
-  try{
-    const u=new URL(url);
-    if(!['http:','https:'].includes(u.protocol))throw new Error();
-    if(type==='radio'){
-      playRadioUrl(u.href, 'لینکی تایبەت');
-    }else{
-      playTvUrl(u.href, 'لینکی تایبەتی TV');
-    }
-  }catch(e){
-    status.textContent='تکایە لینکێکی دروستی https دابنێ.';
-  }
+function clearSavedMistakes(){
+  try{ localStorage.removeItem(MISTAKES_KEY); }catch(e){}
+  renderSavedMistakes();
 }
 
 function escapeHtml(str){
-  return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
 
-function previewTopAd(){
-  const file=document.getElementById('topAdFile').files[0];
-  const status=document.getElementById('topAdStatus');
-  if(!file){status.textContent='تکایە سەرەتا ڤیدیۆیەکی ڕیکلام هەڵبژێرە.';return;}
-  const video=document.getElementById('topAdPreview');
-  if(video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
-  video.src=URL.createObjectURL(file);
-  video.style.display='block';
-  document.getElementById('adPlaceholder').style.display='none';
-  status.textContent='ڤیدیۆی ڕیکلام لە شاشەی گەورەدا ئامادەیە؛ بۆ هەموو بەکارهێنەران پێویستی بە بارکردن بۆ سێرڤەر هەیە.';
-}
-
-document.getElementById('adFile').addEventListener('change',e=>{
-  const f=e.target.files[0];
-  if(!f)return;
-  const v=document.getElementById('adPreview');
-  if(v.src && v.src.startsWith('blob:')) URL.revokeObjectURL(v.src);
-  v.src=URL.createObjectURL(f);
-  v.style.display='block';
-  document.getElementById('adStatus').textContent='پێشبینینی ڤیدیۆ ئامادەیە؛ هێشتا بارنەکراوە بۆ سێرڤەر.';
-});
+buildPartsControls();
+refreshVipHeader();
+startExam('free', 30);
 </script>
-</body></html>
+</body>
+</html>
