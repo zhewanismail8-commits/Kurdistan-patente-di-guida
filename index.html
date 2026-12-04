@@ -1,4 +1,170 @@
-  <script>
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070d18" />
+  <title>K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری</title>
+  <style>
+    :root {
+      --bg: #070d18; --surface: #0f172a; --surface-2: #162238;
+      --border: #253652; --text: #f8fafc; --muted: #94a3b8;
+      --accent: #38bdf8; --accent-2: #22c55e; --danger: #ef4444; --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid var(--border);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-mini strong { font-size: 15px; color: var(--accent); display: block; line-height: 1.2; }
+    .brand-mini span { font-size: 11px; color: var(--muted); }
+    .account-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 999px; font-size: 12px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .dot.on { background: var(--accent-2); }
+    button {
+      padding: 8px 12px; border: 0; border-radius: 8px;
+      background: var(--accent); color: #06101d; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
+    button.success { background: var(--accent-2); color: #052e16; }
+    button.danger { background: var(--danger); color: #fff; }
+    button.active-item { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: var(--accent); }
+    input, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; font-family: inherit;
+    }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); z-index: 70; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; width: min(300px, 84vw);
+      background: var(--surface); z-index: 80; padding: 16px 14px; overflow-y: auto; transition: transform 0.22s ease;
+    }
+    .drawer-right { right: 0; border-left: 1px solid var(--border); transform: translateX(100%); }
+    .drawer-right.open { transform: translateX(0); }
+    .drawer-left { left: 0; border-right: 1px solid var(--border); transform: translateX(-100%); }
+    .drawer-left.open { transform: translateX(0); }
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .drawer-header h3 { margin: 0; font-size: 15px; color: var(--accent); }
+    .menu-stack { display: flex; flex-direction: column; gap: 8px; }
+    .menu-btn { width: 100%; text-align: start; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-size: 11px; background: rgba(56, 189, 248, 0.15); color: #7dd3fc; padding: 2px 8px; border-radius: 999px; }
+    #app { max-width: 960px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .card h2, .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .lang-bar, .q-actions, .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .lang-btn.active { background: var(--accent-2); color: #052e16; }
+    .page-nav-strip {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .ad-hero-box {
+      background: linear-gradient(135deg, rgba(23, 37, 84, 0.9), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; padding: 16px; margin-top: 10px;
+    }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--danger); }
+    .player-stage {
+      width: 100%; min-height: 220px; background: #030712; border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; margin-top: 12px; display: flex; align-items: center; justify-content: center;
+    }
+    .player-stage iframe, .player-stage video { width: 100%; min-height: 260px; max-height: 440px; border: 0; }
+    .quiz-box, .box-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; }
+    .feedback { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+    .feedback.bad { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .field-group { margin-bottom: 10px; }
+    .field-group label { display: block; font-size: 13px; margin-bottom: 4px; color: #cbd5e1; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px 12px 32px; }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="secondary" onclick="openDrawer('right')">☰ پرسیارەکان</button>
+      <div class="brand-mini">
+        <strong>K-patente</strong>
+        <span>پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="account-pill">
+        <span class="dot" id="accountDot"></span>
+        <span id="accountLabel">میوان</span>
+      </div>
+      <button class="success" onclick="navigateTo('register')">ئاکاونت</button>
+      <button class="secondary" onclick="navigateTo('admin')">بەڕێوەبەر</button>
+      <button class="secondary" onclick="openDrawer('left')">بەشەکان ☰</button>
+    </div>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeAllDrawers()"></div>
+
+  <aside id="drawerRight" class="drawer drawer-right">
+    <div class="drawer-header">
+      <h3>مینۆی هەموو پرسیارەکان</h3>
+      <button class="secondary" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="menu-stack" id="questionsMenuList"></div>
+  </aside>
+
+  <aside id="drawerLeft" class="drawer drawer-left">
+    <div class="drawer-header">
+      <h3>مینۆی لاپەڕەکان</h3>
+      <button class="secondary" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="menu-stack">
+      <button class="menu-btn secondary" onclick="navigateTo('home')"><span>🏠 لاپەڕەی سەرەکی</span><span class="badge">Live</span></button>
+      <button class="menu-btn secondary" onclick="navigateTo('services')"><span>🛠️ خزمەتگوزاری</span><span class="badge">Service</span></button>
+      <button class="menu-btn secondary" onclick="navigateTo('tv')"><span>📺 لاپەڕەی تیڤی (TV)</span><span class="badge">1-Click</span></button>
+      <button class="menu-btn secondary" onclick="navigateTo('radio')"><span>📻 لاپەڕەی ڕادیۆ (Radio)</span><span class="badge">Audio</span></button>
+      <button class="menu-btn secondary" onclick="navigateTo('vip')"><span>⭐ چوونەژوورەوەی VIP</span><span class="badge">VIP</span></button>
+      <button class="menu-btn secondary" onclick="navigateTo('suggestions')"><span>💡 پێشنیارەکان</span><span class="badge">Idea</span></button>
+      <button class="menu-btn secondary" onclick="navigateTo('contact')"><span>📞 پەیوەندی و زانیاری</span><span class="badge">Info</span></button>
+    </div>
+  </aside>
+
+  <main id="app">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;">هەڵبژاردنی زمان (Lingua)</h2>
+        <span class="badge">7,147+ پرسیار</span>
+      </div>
+      <div class="lang-bar">
+        <button class="lang-btn secondary active" data-lang="ckb" onclick="setLanguage('ckb')">کوردی سۆرانی</button>
+        <button class="lang-btn secondary" data-lang="kmr" onclick="setLanguage('kmr')">کوردی بادینی</button>
+        <button class="lang-btn secondary" data-lang="it" onclick="setLanguage('it')">Italiano</button>
+        <button class="lang-btn secondary" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+        <button class="lang-btn secondary" data-lang="fa" onclick="setLanguage('fa')">فارسی</button>
+      </div>
+    </section>
+
+    <section id="pageView" class="card"></section>
+  </main>
+
+  <footer>
+    K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری | سەرپەرشتیار: Ismael Hamadameen (<span dir="ltr">+393347160243</span>)
+  </footer>  <script>
     /* پاسۆردی بەڕێوەبەر */
     const ADMIN_PASSCODE = "YAMUR2018";
 
@@ -39,75 +205,7 @@
 
     function navigateTo(p) { ST.page = p; closeAllDrawers(); renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     function openDrawer(s) {
-      closeAllDrawers();
-      document.getElementById("drawerBackdrop").classList.add("open");
-      if (s === "right") { renderQuestionsMenu(); document.getElementById("drawerRight").classList.add("open"); }
-      if (s === "left") document.getElementById("drawerLeft").classList.add("open");
-    }
-    function closeAllDrawers() {
-      document.getElementById("drawerBackdrop").classList.remove("open");
-      document.getElementById("drawerRight").classList.remove("open");
-      document.getElementById("drawerLeft").classList.remove("open");
-    }
-    function renderQuestionsMenu() {
-      const el = document.getElementById("questionsMenuList");
-      if (!el) return;
-      el.innerHTML = CATS.map((c) => `<button class="menu-btn secondary ${ST.cat === c.id ? "active-item" : ""}" onclick="selectCat('${c.id}')"><span>${c.name}</span><span class="badge">${c.count}</span></button>`).join("");
-    }
-    function selectCat(id) { ST.cat = id; ST.qIdx = 0; navigateTo("quiz"); }
-    function setLanguage(l) {
-      ST.lang = l;
-      document.documentElement.lang = l;
-      document.documentElement.dir = l === "it" ? "ltr" : "rtl";
-      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
-    }
-    function loadSavedState() {
-      try {
-        const rawUser = localStorage.getItem("k_patente_account");
-        if (rawUser) ST.user = JSON.parse(rawUser);
-        if (sessionStorage.getItem("k_patente_admin_ok") === "1") ST.isAdmin = true;
-      } catch (e) {}
-      updateAccountBar();
-    }
-    function updateAccountBar() {
-      const dot = document.getElementById("accountDot");
-      const lbl = document.getElementById("accountLabel");
-      if (!dot || !lbl) return;
-      if (ST.isAdmin) {
-        dot.classList.add("on");
-        lbl.textContent = "بەڕێوەبەر (Admin)";
-      } else if (ST.user && ST.user.name) {
-        dot.classList.add("on");
-        lbl.textContent = ST.user.name;
-      } else {
-        dot.classList.remove("on");
-        lbl.textContent = "میوان";
-      }
-    }
-    function getPool() {
-      if (ST.cat === "all") return QS;
-      const f = QS.filter((x) => x.cat === ST.cat);
-      return f.length ? f : QS;
-    }
-    function renderHomeStage() {
-      if (ST.mediaType === "video" && ST.mediaUrl) {
-        if (ST.mediaUrl.includes("youtube.com") || ST.mediaUrl.includes("youtu.be")) {
-          const emb = ST.mediaUrl.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/");
-          return `<iframe src="${emb}" allowfullscreen></iframe>`;
-        }
-        return `<video src="${ST.mediaUrl}" controls autoplay playsinline></video>`;
-      }
-      if (ST.mediaType === "link" && ST.mediaUrl) {
-        return `<div style="padding:20px;text-align:center;"><p style="margin:0 0 8px;font-weight:700;">لینکی چالاککراو:</p><a href="${ST.mediaUrl}" target="_blank" rel="noopener noreferrer">${ST.mediaUrl}</a></div>`;
-      }
-      return `<div style="padding:24px;text-align:center;"><div class="live-badge"><span class="live-dot"></span> پەخشی راستەوخۆ — شاشەی گەورە</div><h3 style="margin:10px 0 6px;color:#38bdf8;">ستۆدیۆی پەخشی راستەوخۆی K-patente</h3><p class="muted" style="margin:0 auto 12px;max-width:520px;">لێرەدا دەتوانیت لینکی ڤیدیۆ، پەخشی راستەوخۆ، یان بەستەری ڕیکلام جێگیر بکەیت تا لە شاشەی گەورەدا کار بکات.</p></div>`;
-    }
-    function renderTvStage(ch) {
-      if (ch.mode === "embed" && ch.url) return `<iframe src="${ch.url}" allowfullscreen></iframe>`;
-      return `<div style="padding:22px;text-align:center;"><div class="live-badge"><span class="live-dot"></span> کارا بوو بە یەک کلیک</div><h3 style="margin:10px 0 6px;color:#22c55e;">${ch.name}</h3><p class="muted" style="margin:0;">${ch.desc}</p></div>`;
-    }
-
-    function renderPage() {
+          function renderPage() {
       const box = document.getElementById("pageView");
       if (!box) return;
       const names = {
@@ -228,106 +326,3 @@
   </script>
 </body>
 </html>
-  <script>
-    /* پاسۆردی بەڕێوەبەر */
-    const ADMIN_PASSCODE = "YAMUR2018";
-
-    const CATS = [
-      { id: "all", name: "هەموو پرسیارەکان (All)", count: "7,147+" },
-      { id: "segnali", name: "هێماکانی هاتوچۆ (Segnali)", count: "1,840" },
-      { id: "precedenza", name: "پێشینەی ڕێگا (Precedenza)", count: "1,120" },
-      { id: "velocita", name: "خێرایی و سەلامەتی (Velocità)", count: "1,460" },
-      { id: "norme", name: "یاساکانی هاتوچۆ (Norme)", count: "2,727+" }
-    ];
-
-    const QS = [
-      { cat: "precedenza", topicLabel: "پێشینەی ڕێگا (Precedenza)", q: "لە کاتی بینینی هێمای STOP لە یەکتربڕێکدا، پێویستە چی بکەیت؟", it: "In presenza del segnale di STOP occorre fermarsi e dare la precedenza a tutti.", ans: true, exp: "ڕاستە (VERO): دەبێت بە تەواوی بوەستیت و پێشینە بدەیتە هەموو هاتوچۆکەرانی ڕێگاکەی تر." },
-      { cat: "velocita", topicLabel: "خێرایی و سەلامەتی (Velocità e Sicurezza)", q: "ئایا لە کاتی تەم و مژی چڕدا بەکارهێنانی لایتە درێژەکان باشترین هەڵبژاردەیە؟", it: "Con nebbia fitta è sempre consigliato usare i fari abbaglianti.", ans: false, exp: "هەڵەیە (FALSO): لایتە درێژەکان لە تەمدا دەدرەوشێنەوە و بینین کەمتر دەکەنەوە." },
-      { cat: "segnali", topicLabel: "هێماکانی هاتوچۆ (Segnali stradali)", q: "هێمای بازنەیی بە چوارچێوەی سوور و ژمارەی 50 واتای سنووری خێرایی 50 کم/کاتژمێر دەدات؟", it: "Il segnale circolare con bordo rosso e 50 indica il limite massimo di velocità di 50 km/h.", ans: true, exp: "ڕاستە (VERO): سنووری هەرە زۆری خێرایی 50 کم/کاتژمێر دیاری دەکات." },
-      { cat: "norme", topicLabel: "یاساکانی هاتوچۆ (Norme sulla circolazione)", q: "ئایا بەکارهێنانی مۆبایل بەبێ hands-free لە کاتی شۆفێریدا قەدەغەیە؟", it: "È vietato guidare facendo uso di smartphone senza viva voce o auricolare idoneo.", ans: true, exp: "ڕاستە (VERO): بەکارهێنانی مۆبایل لە کاتی لێخوڕیندا بەبێ hands-free قەدەغەیە." }
-    ];
-
-    const TV_LIST = [
-      { id: "tv1", name: "کەناڵی فێرکاریی هاتوچۆ 1", desc: "پەخشی ڕاستەوخۆ و ڕوونکردنەوەی هێماکان", mode: "live", url: "" },
-      { id: "tv2", name: "کەناڵی پێشینە و یەکتربڕەکان", desc: "شیکردنەوەی ڤیدیۆیی یاساکانی پێشینە", mode: "live", url: "" },
-      { id: "tv3", name: "پەخشی ڕاستەوخۆی ڤیدیۆ", desc: "پەخشکردن بە یەک کلیک", mode: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ" }
-    ];
-
-    const RAD_LIST = [
-      { id: "rad1", name: "ڕادیۆی زاراوەی ئیتاڵی", desc: "فێربوونی دەستەواژە گرنگەکانی تاقیکردنەوە", streamUrl: "" },
-      { id: "rad2", name: "ڕادیۆی پێداچوونەوەی یاساکان", desc: "پوختەی خێرا بۆ گوێگرتن لە کاتی هاتوچۆ", streamUrl: "" }
-    ];
-
-    const ST = {
-      lang: "ckb", page: "home", cat: "all", qIdx: 0,
-      vip: false, isAdmin: false, user: null,
-      tvId: "tv1", radId: "rad1", mediaType: "live", mediaUrl: "",
-      adTitle: "ڕیکلامی تایبەت — پلاتفۆرمی K-patente بۆ مۆڵەتی شۆفیری",
-      adText: "بە شاشەی گەورە و بە شێوازی لاپەڕەی سەربەخۆ: پەخشی راستەوخۆ، ڤیدیۆ، لینک، پرسیارەکانی مۆڵەت، تیڤی بە یەک کلیک و ڕادیۆی جیاواز.",
-      suggestions: [{ author: "فێرخواز", text: "لاپەڕەی سەربەخۆ بۆ هەر بەشێک و تیڤی بە یەک کلیک زۆر ئاسانترە." }]
-    };
-
-    function navigateTo(p) { ST.page = p; closeAllDrawers(); renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-    function openDrawer(s) {
-      closeAllDrawers();
-      document.getElementById("drawerBackdrop").classList.add("open");
-      if (s === "right") { renderQuestionsMenu(); document.getElementById("drawerRight").classList.add("open"); }
-      if (s === "left") document.getElementById("drawerLeft").classList.add("open");
-    }
-    function closeAllDrawers() {
-      document.getElementById("drawerBackdrop").classList.remove("open");
-      document.getElementById("drawerRight").classList.remove("open");
-      document.getElementById("drawerLeft").classList.remove("open");
-    }
-    function renderQuestionsMenu() {
-      const el = document.getElementById("questionsMenuList");
-      if (!el) return;
-      el.innerHTML = CATS.map((c) => `<button class="menu-btn secondary ${ST.cat === c.id ? "active-item" : ""}" onclick="selectCat('${c.id}')"><span>${c.name}</span><span class="badge">${c.count}</span></button>`).join("");
-    }
-    function selectCat(id) { ST.cat = id; ST.qIdx = 0; navigateTo("quiz"); }
-    function setLanguage(l) {
-      ST.lang = l;
-      document.documentElement.lang = l;
-      document.documentElement.dir = l === "it" ? "ltr" : "rtl";
-      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
-    }
-    function loadSavedState() {
-      try {
-        const rawUser = localStorage.getItem("k_patente_account");
-        if (rawUser) ST.user = JSON.parse(rawUser);
-        if (sessionStorage.getItem("k_patente_admin_ok") === "1") ST.isAdmin = true;
-      } catch (e) {}
-      updateAccountBar();
-    }
-    function updateAccountBar() {
-      const dot = document.getElementById("accountDot");
-      const lbl = document.getElementById("accountLabel");
-      if (!dot || !lbl) return;
-      if (ST.isAdmin) {
-        dot.classList.add("on");
-        lbl.textContent = "بەڕێوەبەر (Admin)";
-      } else if (ST.user && ST.user.name) {
-        dot.classList.add("on");
-        lbl.textContent = ST.user.name;
-      } else {
-        dot.classList.remove("on");
-        lbl.textContent = "میوان";
-      }
-    }
-    function getPool() {
-      if (ST.cat === "all") return QS;
-      const f = QS.filter((x) => x.cat === ST.cat);
-      return f.length ? f : QS;
-    }
-    function renderHomeStage() {
-      if (ST.mediaType === "video" && ST.mediaUrl) {
-        if (ST.mediaUrl.includes("youtube.com") || ST.mediaUrl.includes("youtu.be")) {
-          const emb = ST.mediaUrl.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/");
-          return `<iframe src="${emb}" allowfullscreen></iframe>`;
-        }
-        return `<video src="${ST.mediaUrl}" controls autoplay playsinline></video>`;
-      }
-      if (ST.mediaType === "link" && ST.mediaUrl) {
-        return `<div style="padding:20px;text-align:center;"><p style="margin:0 0 8px;font-weight:700;">لینکی چالاککراو:</p><a href="${ST.mediaUrl}" target="_blank" rel="noopener noreferrer">${ST.mediaUrl}</a></div>`;
-      }
-      return `<div style="padding:24px;text-align:center;"><div class="live-badge"><span class="live-dot"></span> پەخشی راستەوخۆ — شاشەی گەورە</div><h3 style="margin:10px 0 6px;color:#38bdf8;">ستۆدیۆی پەخشی راستەوخۆی K-
