@@ -326,3 +326,116 @@
   </script>
 </body>
 </html>
+    function renderPage() {
+      const box = document.getElementById("pageView");
+      if (!box) return;
+      const names = {
+        home: "لاپەڕەی سەرەکی", services: "خزمەتگوزاری", register: "ئاکاونت",
+        admin: "بەڕێوەبەر", quiz: "پرسیارەکان", tv: "تیڤی", radio: "ڕادیۆ",
+        vip: "VIP", suggestions: "پێشنیارەکان", contact: "پەیوەندی"
+      };
+      const strip = `<div class="page-nav-strip"><span class="badge">${names[ST.page] || "لاپەڕە"}</span><div class="row-actions" style="margin:0;">${ST.page !== "home" ? `<button class="secondary" onclick="navigateTo('home')">🏠 سەرەکی</button>` : ""}<button class="secondary" onclick="openDrawer('right')">☰ پرسیارەکان</button><button class="secondary" onclick="openDrawer('left')">بەشەکان ☰</button></div></div>`;
+
+      if (ST.page === "home") {
+        box.innerHTML = `${strip}<div class="ad-hero-box"><span class="live-badge"><span class="live-dot"></span> ڕیکلام و پەخشی راستەوخۆ</span><h2 style="margin-top:10px;font-size:19px;">${ST.adTitle}</h2><p style="margin:6px 0 0;color:#cbd5e1;font-size:14px;">${ST.adText}</p><div class="player-stage">${renderHomeStage()}</div></div>`;
+      } else if (ST.page === "services") {
+        box.innerHTML = `${strip}<h2>🛠️ خزمەتگوزارییەکانی K-patente</h2><p class="muted">خزمەتگوزارییە فێرکاری و ڕێنماییەکانی مۆڵەتی شۆفێری بۆ فێرخوازان.</p><div class="grid-2"><div class="box-item"><strong>فێربوونی تیۆری و پرسیارەکان</strong><p class="muted" style="margin:6px 0 0;">ڕاهێنان لەسەر پرسیارەکانی مۆڵەتی شۆفێری بە چەند زمانێک.</p></div><div class="box-item"><strong>تیڤی، ڕادیۆ و پێشنیار</strong><p class="muted" style="margin:6px 0 0;">پەخشی راستەوخۆی ڤیدیۆیی و دەنگی لەگەڵ ناردنی پێشنیار بۆ باشترکردنی سیستەمەکە.</p></div></div>`;
+      } else if (ST.page === "register") {
+        const u = ST.user || {};
+        box.innerHTML = `${strip}<h2>ئاکاونت و خۆتۆمارکردن</h2><p class="muted">زانیاریی ئاکاونتەکەت تۆمار بکە بۆ دەرکەوتن لە بەشی سەرەوە.</p><form onsubmit="saveAcc(event)"><div class="grid-2"><div class="field-group"><label>ناوی تەواو *</label><input id="accName" type="text" required value="${u.name || ""}" /></div><div class="field-group"><label>شار</label><input id="accCity" type="text" value="${u.city || ""}" /></div></div><div class="row-actions"><button type="submit" class="success">پاشەکەوتکردن</button>${ST.user ? `<button type="button" class="danger" onclick="logoutAcc()">دەرچوون لە ئاکاونت</button>` : ""}</div></form>`;
+      } else if (ST.page === "admin") {
+        if (!ST.isAdmin) {
+          box.innerHTML = `${strip}<h2>🔐 چوونەژوورەوەی بەڕێوەبەر</h2><p class="muted">بۆ کردنەوەی بەشی بەڕێوەبەر، پاسۆردی تایبەت بنووسە.</p><form onsubmit="loginAdmin(event)"><div class="field-group"><label>پاسۆردی بەڕێوەبەر</label><input id="adminPassInput" type="password" required placeholder="پاسۆرد بنووسە..." /></div><button type="submit" class="success">چوونەژوورەوە</button><div id="adminErr" class="feedback bad"></div></form>`;
+        } else {
+          box.innerHTML = `${strip}<h2>⚙️ کۆنترۆڵی بەڕێوەبەر (چالاکە)</h2><p class="muted">وەک بەڕێوەبەر چوویتە ژوورەوە؛ دەتوانیت ڕیکلام و لینک/ڤیدیۆی لاپەڕەی سەرەکی ڕێک بخەیت و بەبێ کۆدی VIP بچیتە بەشەکان.</p><div class="quiz-box"><h3 style="margin-top:0;">ڕێکخستنی ڕیکلام و پەخشی سەرەکی</h3><div class="grid-2"><div class="field-group"><label>ناونیشان</label><input id="adTitleInp" type="text" value="${ST.adTitle}" /></div><div class="field-group"><label>لینک (https://...)</label><input id="mediaUrlInp" type="text" value="${ST.mediaUrl}" placeholder="https://..." /></div></div><div class="row-actions"><button class="success" onclick="applyHome('live')">پەخشی راستەوخۆ</button><button onclick="applyHome('video')">ڤیدیۆ</button><button class="secondary" onclick="applyHome('link')">لینک</button><button class="danger" onclick="logoutAdmin()">دەرچوون لە بەڕێوەبەر</button></div></div>`;
+        }
+      } else if (ST.page === "quiz") {
+        const pool = getPool(); const item = pool[ST.qIdx % pool.length]; const cat = CATS.find((c) => c.id === ST.cat);
+        box.innerHTML = `${strip}<h2>${cat ? cat.name : "پرسیارەکان"}</h2><div class="quiz-box"><div class="muted">پرسیاری ${(ST.qIdx % pool.length) + 1} لە ${pool.length}</div><div style="font-size:15.5px;font-weight:700;margin:8px 0;">${item.q}</div><div style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;" dir="ltr">IT: ${item.it}</div><div class="q-actions"><button class="success" onclick="ansQ(true)">ڕاستە (VERO)</button><button class="danger" onclick="ansQ(false)">هەڵەیە (FALSO)</button><button class="secondary" onclick="nextQ()">دواتر ←</button></div><div id="quizFeedback" class="feedback"></div></div>`;
+      } else if (ST.page === "tv") {
+        const ch = TV_LIST.find((x) => x.id === ST.tvId) || TV_LIST[0];
+        box.innerHTML = `${strip}<h2>📺 تیڤی (بە یەک کلیک کار دەکات)</h2><div class="row-actions">${TV_LIST.map((x) => `<button class="secondary ${x.id === ch.id ? "active-item" : ""}" onclick="playTv('${x.id}')">▶ ${x.name}</button>`).join("")}</div><div class="player-stage">${renderTvStage(ch)}</div>`;
+      } else if (ST.page === "radio") {
+        const r = RAD_LIST.find((x) => x.id === ST.radId) || RAD_LIST[0];
+        box.innerHTML = `${strip}<h2>📻 ڕادیۆ (جیاواز لە تیڤی)</h2><div class="row-actions">${RAD_LIST.map((x) => `<button class="secondary ${x.id === r.id ? "active-item" : ""}" onclick="playRad('${x.id}')">📻 ${x.name}</button>`).join("")}</div><div class="box-item" style="margin-top:12px;"><h3 style="margin-top:0;color:#38bdf8;">${r.name}</h3><p class="muted">${r.desc}</p><audio controls style="width:100%;margin-top:8px;"><source src="${r.streamUrl}" type="audio/mpeg" /></audio></div>`;
+      } else if (ST.page === "vip") {
+        const unlocked = ST.vip || ST.isAdmin;
+        box.innerHTML = `${strip}<h2>⭐ چوونەژوورەوەی VIP</h2><p class="muted">پاکێجەکانی VIP: ١ مانگ ٢٥ یۆرۆ | ٢ مانگ ٤٠ یۆرۆ | ٣ مانگ ٦٠ یۆرۆ | ١ ساڵ ٩٠ یۆرۆ</p><div class="q-actions"><input id="vipCodeInput" type="password" placeholder="کۆدی VIP..." style="max-width:260px;" /><button onclick="checkVip()">چالاککردن</button></div><div id="vipMsg" class="feedback ${unlocked ? "show ok" : ""}">${ST.isAdmin ? "بەڕێوەبەر چالاکە — بێ پێویستی بە کۆدی VIP کراوەیە." : (ST.vip ? "کۆدی VIP چالاک کرا!" : "")}</div>`;
+      } else if (ST.page === "suggestions") {
+        box.innerHTML = `${strip}<h2>💡 پێشنیارەکان</h2><form onsubmit="addSug(event)"><div class="field-group"><textarea id="sugInput" rows="3" required placeholder="پێشنیارەکەت بنووسە..."></textarea></div><button type="submit" class="success">ناردن</button></form><div style="margin-top:14px;">${ST.suggestions.map((s) => `<div class="box-item"><strong>${s.author}</strong><p style="margin:4px 0 0;font-size:13.5px;">${s.text}</p></div>`).join("")}</div>`;
+      } else if (ST.page === "contact") {
+        box.innerHTML = `${strip}<h2>📞 پەیوەندی</h2><div class="box-item"><p style="margin:0 0 6px;"><strong>پرۆژە:</strong> K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری</p><p style="margin:0 0 6px;"><strong>سەرپەرشتیار:</strong> Ismael Hamadameen</p><p style="margin:0;"><strong>پەیوەندی:</strong> <a href="tel:+393347160243" dir="ltr">+393347160243</a></p></div>`;
+      }
+    }
+    function loginAdmin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("adminPassInput").value;
+      const err = document.getElementById("adminErr");
+      if (pass === ADMIN_PASSCODE) {
+        ST.isAdmin = true;
+        try { sessionStorage.setItem("k_patente_admin_ok", "1"); } catch (ex) {}
+        updateAccountBar();
+        renderPage();
+      } else if (err) {
+        err.className = "feedback show bad";
+        err.textContent = "پاسۆردەکە هەڵەیە.";
+      }
+    }
+    function logoutAdmin() {
+      ST.isAdmin = false;
+      try { sessionStorage.removeItem("k_patente_admin_ok"); } catch (ex) {}
+      updateAccountBar();
+      renderPage();
+    }
+    function applyHome(m) {
+      const t = document.getElementById("adTitleInp");
+      const u = document.getElementById("mediaUrlInp");
+      if (t && t.value.trim()) ST.adTitle = t.value.trim();
+      ST.mediaUrl = u ? u.value.trim() : "";
+      ST.mediaType = m;
+      renderPage();
+    }
+    function playTv(id) { ST.tvId = id; renderPage(); }
+    function playRad(id) { ST.radId = id; renderPage(); }
+    function saveAcc(e) {
+      e.preventDefault();
+      const name = document.getElementById("accName").value.trim();
+      const city = document.getElementById("accCity").value.trim();
+      if (!name) return;
+      ST.user = { name, city };
+      try { localStorage.setItem("k_patente_account", JSON.stringify(ST.user)); } catch (err) {}
+      updateAccountBar(); navigateTo("home");
+    }
+    function logoutAcc() {
+      ST.user = null;
+      try { localStorage.removeItem("k_patente_account"); } catch (err) {}
+      updateAccountBar(); navigateTo("register");
+    }
+    function ansQ(c) {
+      const pool = getPool(); const item = pool[ST.qIdx % pool.length]; const fb = document.getElementById("quizFeedback");
+      if (!fb) return;
+      const ok = c === item.ans;
+      fb.className = "feedback show " + (ok ? "ok" : "bad");
+      fb.textContent = (ok ? "دروستە! " : "هەڵەیە! ") + item.exp;
+    }
+    function nextQ() { ST.qIdx = (ST.qIdx + 1) % getPool().length; renderPage(); }
+    function addSug(e) {
+      e.preventDefault();
+      const inp = document.getElementById("sugInput");
+      if (!inp || !inp.value.trim()) return;
+      ST.suggestions.unshift({ author: (ST.user && ST.user.name) || "فێرخواز", text: inp.value.trim() });
+      inp.value = ""; renderPage();
+    }
+    function checkVip() {
+      const inp = document.getElementById("vipCodeInput"); const msg = document.getElementById("vipMsg");
+      if (!inp || !msg) return;
+      if (inp.value.trim().length >= 3) { ST.vip = true; msg.className = "feedback show ok"; msg.textContent = "کۆدی VIP چالاک کرا."; }
+      else { msg.className = "feedback show bad"; msg.textContent = "تکایە لانیکەم ٣ پیت یان ژمارە بنووسە."; }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setLanguage(ST.lang); loadSavedState(); renderQuestionsMenu(); renderPage();
+    });
+  </script>
+</body>
+</html>
