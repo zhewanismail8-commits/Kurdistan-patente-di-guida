@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <title>Kurdistan patente — پلاتفۆرمی فێربوونی تیۆری شۆفێری لە ئیتاڵیا</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #0d0d11;
+      --surface-2: #15141a;
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --text: #f8fafc;
+      --muted: #b8b2a6;
+      --ok: #22c55e;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #181306 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+    }
+    .gold-card {
+      background: linear-gradient(180deg, rgba(22, 19, 12, 0.96), rgba(10, 10, 14, 0.98));
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.08);
+    }
+    .gold-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #1b170c, #0c0b08);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 16px;
+      color: var(--gold-bright);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .gold-pill:active { transform: scale(0.98); }
+    .gold-btn {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #140f02;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .gold-btn:active { transform: scale(0.98); }
+    .dark-btn {
+      background: var(--surface-2);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .dark-btn.active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #140f02;
+      border-color: var(--gold-bright);
+    }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .clock-box {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    .clock-sub {
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      direction: ltr;
+    }
+    .hero-banner {
+      text-align: center;
+      padding: 10px 6px;
+    }
+    .flags-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      margin: 4px 0;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      letter-spacing: 0.4px;
+    }
+    .hero-sub-ku {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 6px 0 12px;
+    }
+    .gold-divider {
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin: 10px 0;
+    }
+    .hero-it {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      direction: ltr;
+    }
+    .hero-it-sub {
+      font-size: 15px;
+      color: var(--muted);
+      direction: ltr;
+      margin-top: 4px;
+    }
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+    .gallery-slot {
+      aspect-ratio: 1 / 1;
+      background: #09090d;
+      border: 1.5px solid var(--gold-dim);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--gold);
+      font-size: 22px;
+    }
+    .gallery-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sec-heading {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin: 4px 0 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .tile-btn {
+      background: linear-gradient(180deg, #17140b, #0c0b08);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text);
+      text-align: start;
+      min-height: 98px;
+    }
+    .tile-btn:active { transform: scale(0.98); }
+    .tile-title { font-size: 16px; font-weight: 900; color: var(--text); line-height: 1.3; }
+    .tile-it { font-size: 13px; color: var(--gold-bright); margin-top: 4px; direction: ltr; text-align: start; }
+    .tile-icon { font-size: 30px; flex-shrink: 0; }
+    .wide-tile {
+      width: 100%;
+      margin-top: 12px;
+      background: linear-gradient(180deg, #17140b, #0c0b08);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .ad-screen {
+      width: 100%;
+      min-height: 210px;
+      background: #040406;
+      border: 1.5px dashed var(--gold-dim);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 10px 0 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .ad-screen video, .ad-screen img, .ad-screen iframe {
+      width: 100%;
+      max-height: 320px;
+      border-radius: 10px;
+      border: 0;
+    }
+    .next-sec-bar {
+      width: 100%;
+      background: linear-gradient(180deg, #1b170c, #0c0b08);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--text);
+      margin-top: 10px;
+    }
+    .panel-box {
+      background: var(--surface-2);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-dim);
+      background: #07070a;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 10px;
+    }
+    .msg-ok { color: #86efac; font-weight: 700; font-size: 13.5px; }
+    .msg-bad { color: #fca5a5; font-weight: 700; font-size: 13.5px; }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      z-index: 60;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: min(300px, 85vw);
+      background: #0d0c09;
+      border-left: 1.5px solid var(--gold);
+      z-index: 70;
+      padding: 18px 14px;
+      transform: translateX(100%);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .hidden { display: none !important; }
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .q-card {
+      background: #08080c;
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .ans-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      background: #14120b;
+      color: var(--gold-bright);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="backdrop" class="drawer-backdrop" onclick="toggleMenu(false)"></div>
+  <aside id="sideMenu" class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold-dim);padding-bottom:10px;">
+      <strong style="color:var(--gold-bright);font-size:17px;">Kurdistan patente</strong>
+      <button class="dark-btn" onclick="toggleMenu(false)">✕</button>
+    </div>
+    <button class="dark-btn" onclick="goSection(1);toggleMenu(false)">🏠 پەڕەی سەرەکی (Home)</button>
+    <button class="dark-btn" onclick="goSection(2);toggleMenu(false)">🛠️ بەشی دووەم · خزمەتگوزارییەکان</button>
+    <button class="dark-btn" onclick="goSection(3);toggleMenu(false)">📚 بەشی سێیەم · 7,147 پرسیار و ڤیدیۆ</button>
+    <button class="dark-btn" onclick="goSection(2,'admin');toggleMenu(false)">🔐 ژووری بەڕێوەبەر (Admin)</button>
+    <button class="dark-btn" onclick="goSection(2,'vip');toggleMenu(false)">👑 ئەندامێتی VIP</button>
+    <button class="dark-btn" onclick="goSection(2,'account');toggleMenu(false)">👤 ئەکاونت و خزمەتگوزارییەکان</button>
+  </aside>
+
+  <div class="wrap">
+    <!-- ==================== بەشی یەکەم: پەڕەی سەرەکی ==================== -->
+    <section id="sec1">
+      <div class="top-nav">
+        <button class="gold-pill" onclick="toggleMenu(true)">☰</button>
+        <button class="gold-pill" onclick="goSection(2)">🚗 بڕۆ بۆ ناو ئەپ · Entra nell'app</button>
+      </div>
+
+      <div class="gold-card clock-box">
+        <div id="itDateLine">ڕۆژ: پێنجشەممە &nbsp; بەروار: 03/12/2026</div>
+        <div class="clock-sub" id="itClockLine">کاتژمێری ئیتاڵیا: 19:05:49</div>
+      </div>
+
+      <div class="gold-card hero-banner">
+        <div class="flags-row">
+          <span>🇮🇹</span>
+          <span>☀️</span>
+          <span>☀️</span>
+        </div>
+        <h1 class="hero-title">Kurdistan patente</h1>
+        <div class="hero-sub-ku">بەخێربێیت بۆ پلاتفۆرمی فێربوونی تیۆری شۆفێری لە ئیتاڵیا</div>
+        <div class="gold-divider">◆ - - - - - + - - - - - ◆</div>
+        <div class="hero-it">Benvenuti in Kurdistan patente</div>
+        <div class="hero-it-sub">La piattaforma per studiare la teoria della patente di guida in Italia</div>
+      </div>
+
+      <div class="gold-card">
+        <div class="gallery-header">
+          <button class="gold-btn" onclick="document.getElementById('galleryInput').click()">⬆ بارکردنی وێنە</button>
+          <input id="galleryInput" type="file" accept="image/*" multiple class="hidden" onchange="handleGalleryUpload(event)" />
+          <div style="font-weight:900;font-size:17px;">🖼️ گالێری وێنەکان · <span style="color:var(--gold-bright);">Galleria Fotografica</span></div>
+          <div style="font-weight:800;color:var(--gold-bright);" id="galleryCounter">0 / 60 وێنە</div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== بەشی دووەم: خزمەتگوزارییەکان ==================== -->
+    <section id="sec2" class="hidden">
+      <div class="top-nav">
+        <button class="gold-pill" onclick="goSection(1)">🏠 پەڕەی سەرەکی · Home</button>
+        <div style="text-align:center;line-height:1.2;">
+          <div style="font-weight:900;color:var(--gold-bright);font-size:17px;">بەشی دووەم</div>
+          <div style="font-size:12px;color:var(--muted);direction:ltr;">Seconda Sezione</div>
+        </div>
+        <div style="text-align:end;line-height:1.2;">
+          <div style="font-weight:900;color:var(--gold-bright);">Kurdistan 🚗</div>
+          <div style="font-weight:800;color:var(--text);">☀️ patente</div>
+        </div>
+        <button class="gold-pill" onclick="toggleMenu(true)">☰</button>
+      </div>
+
+      <div class="gold-card clock-box">
+        <div id="itDateLine2">ڕۆژ: پێنجشەممە &nbsp; بەروار: 03/12/2026</div>
+        <div class="clock-sub" id="itClockLine2">کاتژمێری ئیتاڵیا: 19:05:49</div>
+      </div>
+
+      <div class="gold-card">
+        <div class="ad-screen" style="min-height:54px;margin:0 0 12px;padding:8px;">
+          <span id="topBannerText" style="font-weight:800;color:var(--gold-bright);">📢 ڕیکلام و پەخشی زیندوو — پلاتفۆرمی Kurdistan patente</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="gold-btn" style="padding:6px 14px;font-size:13px;">AD / LIVE</span>
+          <div style="text-align:end;">
+            <div style="font-weight:900;font-size:17px;">📢 شاشەی گەورەی ڕیکلام ·</div>
+            <div style="color:var(--gold-bright);font-weight:800;direction:ltr;">Pubblicità</div>
+          </div>
+        </div>
+
+        <div class="ad-screen" id="adStage">
+          <div style="color:#9ca3af;font-size:48px;">▶⃠</div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <button class="gold-btn" onclick="playAdPreview()">▶ پیشاندانی ڕیکلام</button>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="adFileLabel" style="font-size:13px;color:var(--muted);">هیچ فایلێک دیاری نەکراوە</span>
+            <button class="dark-btn" onclick="document.getElementById('adFileInput').click()">Choose File</button>
+            <input id="adFileInput" type="file" accept="video/*,image/*" class="hidden" onchange="handleAdFile(event)" />
+          </div>
+        </div>
+        <p style="margin:10px 0 0;font-size:13.5px;color:var(--muted);">
+          ڤیدیۆی ڕیکلام لە شاشەی گەورەدا ئامادەیە؛ بۆ هەموو بەکارهێنەران پێویستی بە بارکردن بۆ سێرڤەر هەیە.
+        </p>
+      </div>
+
+      <div class="gold-card">
+        <div class="flags-row" style="font-size:34px;gap:24px;">
+          <span>🇮🇹</span>
+          <span>☀️</span>
+          <span>☀️</span>
+        </div>
+        <div style="text-align:center;font-size:26px;font-weight:900;color:var(--gold-bright);">Kurdistan patente</div>
+        <div style="text-align:center;font-size:17px;font-weight:800;margin-top:4px;">بەشی دووەم · خزمەتگوزارییەکانی ئەپ</div>
+        <div style="text-align:center;color:var(--gold);margin:8px 0;">◆ - - - - - + - - - - - ◆</div>
+        <div style="text-align:center;font-size:17px;font-weight:800;">بەخێربێیت بۆ بەشی دووەمی پلاتفۆرمی کوردستان بۆ مۆڵەتی شۆفێری</div>
+      </div>
+
+      <div class="gold-card">
+        <div class="sec-heading">خزمەتگوزارییەکان · Servizi</div>
+        <div class="grid-2">
+          <button class="tile-btn" onclick="openServiceTool('tv')">
+            <div>
+              <div class="tile-title">تەلەفزیۆنی ڕاستەوخۆ</div>
+              <div class="tile-it">TV Live</div>
+            </div>
+            <span class="tile-icon">📺</span>
+          </button>
+          <button class="tile-btn" onclick="openServiceTool('vip')">
+            <div>
+              <div class="tile-title">ئەندامێتی VIP</div>
+              <div class="tile-it">Abbonamento VIP</div>
+            </div>
+            <span class="tile-icon">👑</span>
+          </button>
+          <button class="tile-btn" onclick="openServiceTool('translator')">
+            <div>
+              <div class="tile-title">وەرگێڕی دەنگی کوردی - ئیتاڵی</div>
+              <div class="tile-it">Traduttore Vocale</div>
+            </div>
+            <span class="tile-icon">🗣️</span>
+          </button>
+          <button class="tile-btn" onclick="openServiceTool('radio')">
+            <div>
+              <div class="tile-title">ڕادیۆی ڕاستەوخۆ</div>
+              <div class="tile-it">Radio Live</div>
+            </div>
+            <span class="tile-icon">📻</span>
+          </button>
+          <button class="tile-btn" onclick="openServiceTool('admin')">
+            <div>
+              <div class="tile-title">ژووری بەڕێوەبەر</div>
+              <div class="tile-it">Pannello Admin</div>
+            </div>
+            <span class="tile-icon">⚙️🔒</span>
+          </button>
+          <button class="tile-btn" onclick="openServiceTool('ads')">
+            <div>
+              <div class="tile-title">ڕیکلام و بڵاوکردنەوە</div>
+              <div class="tile-it">Pubblicità</div>
+            </div>
+            <span class="tile-icon">📢</span>
+          </button>
+        </div>
+
+        <button class="wide-tile" onclick="openServiceTool('account')">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="gold-pill" style="padding:4px 10px;">‹</span>
+            <div>
+              <div class="tile-title">ئەکاونت و خزمەتگوزارییەکان</div>
+              <div class="tile-it">Account e servizi</div>
+            </div>
+          </div>
+          <span class="tile-icon">👤</span>
+        </button>
+
+        <div class="panel-box">
+          <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">👤 ئەکاونت و خزمەتگوزارییەکان</div>
+          <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);">
+            بەشی ئەکاونت بۆ بەڕێوەبردنی زانیاریی بەکارهێنەر و بەشداری VIP. فۆرمی خۆتۆمارکردن لەم پەڕەیەدا زیاد نەکراوە.
+          </p>
+        </div>
+
+        <div class="panel-box">
+          <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">⚙️ ژووری بەڕێوەبەر · Pannello Admin</div>
+          <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);">
+            شوێنی بەڕێوەبردنی کەناڵەکان، لینکەکانی پەخش، ڕیکلام و خزمەتگوزارییەکان. دەستگەیشتنی پارێزراو لە هەنگاوی داهاتوودا پەیوەست دەکرێت.
+          </p>
+        </div>
+
+        <div id="serviceToolBox" class="panel-box hidden"></div>
+      </div>
+
+      <button class="next-sec-bar" onclick="goSection(3)">
+        <span style="font-size:28px;">📚</span>
+        <div style="text-align:center;">
+          <div style="font-size:20px;font-weight:900;color:var(--gold-bright);">بۆ بەشی سێیەم</div>
+          <div style="font-size:15px;font-weight:800;direction:ltr;">Vai alla Terza Sezione · 7.147 Domande e Video</div>
+        </div>
+        <span style="font-size:24px;color:var(--gold-bright);">⬅</span>
+      </button>
+
+      <footer style="text-align:center;color:var(--muted);font-size:12.5px;margin-top:16px;">
+        © Kurdistan patente — پڕۆژەی کوردستان بۆ مۆڵەتی شۆفێری
+      </footer>
+    </section>
+
+    <!-- ==================== بەشی سێیەم: 7,147 پرسیار و ڤیدیۆ ==================== -->
+    <section id="sec3" class="hidden">
+      <div class="top-nav">
+        <button class="gold-pill" onclick="goSection(2)">‹ بەشی دووەم</button>
+        <button class="gold-pill" onclick="goSection(1)">🏠 سەرەکی</button>
+        <button class="gold-pill" onclick="toggleMenu(true)">☰</button>
+      </div>
+
+      <div class="gold-card">
+        <div class="lang-row">
+          <button class="dark-btn active" onclick="setQuizLang('ckb', this)">سۆرانی</button>
+          <button class="dark-btn" onclick="setQuizLang('kmr', this)">بادینی</button>
+          <button class="dark-btn" onclick="setQuizLang('ar', this)">العربية</button>
+          <button class="dark-btn" onclick="setQuizLang('fa', this)">فارسی</button>
+        </div>
+        <div class="lang-row">
+          <button class="dark-btn" onclick="setQuizLang('de', this)">Deutsch</button>
+          <button class="dark-btn" onclick="setQuizLang('en', this)">English</button>
+          <span class="gold-pill" style="padding:6px 14px;cursor:pointer;" onclick="openServiceTool('vip')">VIP: —</span>
+        </div>
+      </div>
+
+      <div class="gold-card" style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-weight:800;color:var(--gold-bright);">⏱️ کاراکردنی کات لە تاقیکردنەوەدا</span>
+        <strong id="examTimerText" style="direction:ltr;color:var(--gold-bright);">00:00</strong>
+      </div>
+
+      <div class="gold-card" style="text-align:center;">
+        <div style="font-size:21px;font-weight:900;color:var(--gold-bright);">🆓 بەشی خۆڕایی ٣,٠٠٠ پرسیار</div>
+        <p style="margin:6px 0 12px;color:var(--muted);font-size:14px;">
+          تاقیکردنەوەی و خوێندنی پرسیارە خۆڕاییەکان بە دەنگی ئیتاڵی، ئینگلیزی و ئەڵمانی
+        </p>
+        <button class="gold-btn" style="width:100%;margin-bottom:8px;" onclick="startQuizMode(30)">تاقیکردنەوەی ٣٠ پرسیاری</button>
+        <button class="gold-btn" style="width:100%;" onclick="startQuizMode('all')">بینینی هەموو ٣,٠٠٠ پرسیار</button>
+
+        <div class="q-card" style="text-align:start;">
+          <div style="display:flex;justify-content:space-between;color:var(--gold);font-weight:800;font-size:13px;">
+            <span id="qCounter">#1</span>
+            <button class="dark-btn" style="padding:4px 10px;" onclick="nextQuestion()">پرسیاری دواتر ←</button>
+          </div>
+          <div id="qItalianText" style="font-size:18px;font-weight:800;margin:10px 0;direction:ltr;text-align:start;">
+            1. La carreggiata è la parte della strada destinata allo scorrimento dei veicoli.
+          </div>
+          <div class="q-card" style="margin:8px 0 12px;background:#12100a;">
+            <div id="qTranslatedText" style="font-size:15px;font-weight:700;">
+              شەقام/ڕێڕەوی هاتوچۆ ئەو بەشەی ڕێگایە کە بۆ هاتوچۆی ئۆتۆمبێل تەرخان کراوە.
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px;">
+            <button class="dark-btn" onclick="speakText('en')">English 🔊</button>
+            <button class="dark-btn" onclick="speakText('it')">Italiano 🔊</button>
+            <button class="dark-btn" onclick="speakText('de')">Deutsch 🔊</button>
+          </div>
+
+          <button class="ans-btn" onclick="answerQuestion(true)">Vero · ڕاستە</button>
+          <button class="ans-btn" onclick="answerQuestion(false)">Falso · هەڵەیە</button>
+          <div id="qFeedback" style="margin-top:10px;font-weight:800;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ADMIN_PASSCODE = "YAMUR2018";
+    const GALLERY_MAX = 60;
+    let isAdminUnlocked = false;
+    let activeVipPlan = null;
+    let uploadedAdUrl = "";
+    let uploadedAdType = "";
+    let currentLang = "ckb";
+    let qIndex = 0;
+
+    const QUESTIONS = [
+      {
+        it: "1. La carreggiata è la parte della strada destinata allo scorrimento dei veicoli.",
+        en: "The carriageway is the part of the road intended for the movement of vehicles.",
+        de: "Die Fahrbahn ist der Teil der Straße, der für die Bewegung von Fahrzeugen bestimmt ist.",
+        ans: true,
+        tr: {
+          ckb: "شەقام/ڕێڕەوی هاتوچۆ ئەو بەشەی ڕێگایە کە بۆ هاتوچۆی ئۆتۆمبێل تەرخان کراوە.",
+          kmr: "Rêya serekî ew beşê rêyê ye ku ji bo çûnûhatina otomobîlan hatiye veqetandin.",
+          ar: "قارعة الطريق هي الجزء من الطريق المخصص لحركة وسير المركبات.",
+          fa: "سواره‌رو بخشی از جاده است که برای حرکت وسایل نقلیه اختصاص یافته است."
+        }
+      },
+      {
+        it: "2. Il segnale di STOP impone di arrestarsi e dare la precedenza a tutti.",
+        en: "The STOP sign requires stopping completely and giving way to all traffic.",
+        de: "Das STOP-Schild schreibt vor, vollständig anzuhalten und allen Vorfahrt zu gewähren.",
+        ans: true,
+        tr: {
+          ckb: "هێمای STOP پێویست دەکات بە تەواوی بوەستیت و پێشینە بدەیتە هەموو هاتوچۆکەران.",
+          kmr: "Nîşana STOP pêdivî dike ku bi tevahî rawestî û pêşîniyê bidî hemûyan.",
+          ar: "إشارة قف تلزم بالتوقف التام وإعطاء الأولوية لجميع مستعملي الطريق.",
+          fa: "تابلوی ایست الزام می‌کند کاملاً بایستید و به همه حق تقدم بدهید."
+        }
+      },
+      {
+        it: "3. Con nebbia fitta conviene usare i fari abbaglianti.",
+        en: "In dense fog it is advisable to use high-beam headlights.",
+        de: "Bei dichtem Nebel ist es ratsam, Fernlicht zu benutzen.",
+        ans: false,
+        tr: {
+          ckb: "لە کاتی تەم و مژی چڕدا لایتە درێژەکان بینین کەم دەکەنەوە و نابێت بەکاربهێنرێن.",
+          kmr: "Di dema mijê de roniyên dirêj dîtinê kêm dikin û divê neyên bikaranîn.",
+          ar: "في الضباب الكثيف يؤدي النور العالي إلى انعكاس الضوء وتقليل الرؤية.",
+          fa: "در مه‌ه غلیظ نور بالا باعث بازتاب نور و کاهش دید می‌شود."
+        }
+      }
+    ];
+
+    function updateItalyClock() {
+      const now = new Date();
+      const daysKu = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"];
+      const itDayName = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long" }).format(now);
+      const itDayIdx = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Rome", weekday: "short" }).format(now) === "Sun" ? 0 :
+        new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long" }).format(now) === "lunedì" ? 1 :
+        new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long" }).format(now) === "martedì" ? 2 :
+        new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long" }).format(now) === "mercoledì" ? 3 :
+        new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long" }).format(now) === "giovedì" ? 4 :
+        new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long" }).format(now) === "venerdì" ? 5 : 6);
+      const dateStr = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome" }).format(now);
+      const timeStr = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
+
+      const dLine = `ڕۆژ: ${daysKu[itDayIdx] || itDayName} &nbsp; بەروار: ${dateStr}`;
+      const tLine = `کاتژمێری ئیتاڵیا: ${timeStr}`;
+      ["itDateLine", "itDateLine2"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = dLine; });
+      ["itClockLine", "itClockLine2"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = tLine; });
+    }
+
+    function goSection(num, toolToOpen) {
+      document.getElementById("sec1").classList.toggle("hidden", num !== 1);
+      document.getElementById("sec2").classList.toggle("hidden", num !== 2);
+      document.getElementById("sec3").classList.toggle("hidden", num !== 3);
+      if (num === 2 && toolToOpen) {
+        openServiceTool(toolToOpen);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMenu(open) {
+      document.getElementById("backdrop").classList.toggle("open", open);
+      document.getElementById("sideMenu").classList.toggle("open", open);
+    }
+
+    function buildGalleryGrid() {
+      const grid = document.getElementById("galleryGrid");
+      const counter = document.getElementById("galleryCounter");
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem("kp_gallery_60") || "[]"); } catch (e) {}
+      counter.textContent = `${saved.length} / ${GALLERY_MAX} وێنە`;
+      let html = "";
+      for (let i = 0; i < GALLERY_MAX; i++) {
+        if (saved[i]) {
+          html += `<div class="gallery-slot"><img src="${saved[i]}" alt="وێنە ${i+1}" /></div>`;
+        } else {
+          html += `<div class="gallery-slot">✦</div>`;
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    function handleGalleryUpload(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem("kp_gallery_60") || "[]"); } catch (err) {}
+      let loaded = 0;
+      files.forEach(file => {
+        if (saved.length >= GALLERY_MAX) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          if (saved.length < GALLERY_MAX) saved.push(ev.target.result);
+          loaded++;
+          if (loaded === files.length) {
+            try { localStorage.setItem("kp_gallery_60", JSON.stringify(saved)); } catch (err) {}
+            buildGalleryGrid();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function handleAdFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById("adFileLabel").textContent = file.name;
+      uploadedAdType = file.type.startsWith("video/") ? "video" : "image";
+      uploadedAdUrl = URL.createObjectURL(file);
+      playAdPreview();
+    }
+
+    function playAdPreview() {
+      const stage = document.getElementById("adStage");
+      if (!uploadedAdUrl) {
+        stage.innerHTML = `<div style="color:var(--gold-bright);font-weight:800;">📢 پەخشی زیندوو — Kurdistan patente</div>`;
+        return;
+      }
+      if (uploadedAdType === "video") {
+        stage.innerHTML = `<video src="${uploadedAdUrl}" controls autoplay playsinline></video>`;
+      } else {
+        stage.innerHTML = `<img src="${uploadedAdUrl}" alt="ڕیکلام" />`;
+      }
+    }
+
+    function openServiceTool(tool) {
+      const box = document.getElementById("serviceToolBox");
+      box.classList.remove("hidden");
+
+      if (tool === "admin") {
+        if (!isAdminUnlocked) {
+          box.innerHTML = `
+            <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">🔐 چوونەژوورەوەی ژووری بەڕێوەبەر</div>
+            <p class="msg-bad" style="color:var(--muted);">پاسۆردی بەڕێوەبەر بنووسە بۆ کردنەوەی کۆنترۆڵی تەواو:</p>
+            <input id="adminPassInp" type="password" placeholder="پاسۆرد بنووسە..." />
+            <button class="gold-btn" onclick="verifyAdmin()">چوونەژوورەوە</button>
+            <div id="adminStatusMsg" style="margin-top:8px;"></div>
+          `;
+        } else {
+          box.innerHTML = `
+            <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">⚙️ کۆنترۆڵی بەڕێوەبەر چالاکە</div>
+            <p class="msg-ok">بە سەرکەوتوویی چوویتە ژوورەوە و هەموو بەشەکان بۆت کراوەن.</p>
+            <input id="bannerEditInp" type="text" placeholder="دەقی ڕیکلامی سەرەوە..." value="${document.getElementById("topBannerText").textContent}" />
+            <button class="gold-btn" onclick="saveBannerText()">نوێکردنەوەی ڕیکلام</button>
+            <button class="dark-btn" onclick="isAdminUnlocked=false;openServiceTool('admin')">دەرچوون لە بەڕێوەبەر</button>
+          `;
+        }
+      } else if (tool === "vip") {
+        box.innerHTML = `
+          <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">👑 پاکێجەکانی ئەندامێتی VIP</div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0;">
+            <button class="dark-btn" onclick="selectVip('١ مانگ — ٢٥ یۆرۆ')">١ مانگ · ٢٥ یۆرۆ</button>
+            <button class="dark-btn" onclick="selectVip('٢ مانگ — ٤٠ یۆرۆ')">٢ مانگ · ٤٠ یۆرۆ</button>
+            <button class="dark-btn" onclick="selectVip('٣ مانگ — ٦٠ یۆرۆ')">٣ مانگ · ٦٠ یۆرۆ</button>
+            <button class="dark-btn" onclick="selectVip('١ ساڵ — ٩٠ یۆرۆ')">١ ساڵ · ٩٠ یۆرۆ</button>
+          </div>
+          <input id="vipCodeInp" type="password" placeholder="کۆدی VIP بنووسە..." />
+          <button class="gold-btn" onclick="activateVip()">چالاککردنی VIP</button>
+          <div id="vipStatusMsg" style="margin-top:8px;">${activeVipPlan ? `<span class="msg-ok">پاکێجی چالاک: ${activeVipPlan}</span>` : ""}</div>
+        `;
+      } else if (tool === "tv") {
+        box.innerHTML = `
+          <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">📺 تەلەفزیۆنی ڕاستەوخۆ (TV Live)</div>
+          <p style="color:var(--muted);margin:6px 0 10px;">پەخشی فێرکاری و کەناڵەکانی تیۆری شۆفێری:</p>
+          <button class="gold-btn" onclick="document.getElementById('tvMsg').innerHTML='<span class=msg-ok>کەناڵی فێرکاریی TV Live ئامادەیە.</span>'">پەخشکردن</button>
+          <div id="tvMsg" style="margin-top:8px;"></div>
+        `;
+      } else if (tool === "radio") {
+        box.innerHTML = `
+          <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">📻 ڕادیۆی ڕاستەوخۆ (Radio Live)</div>
+          <p style="color:var(--muted);margin:6px 0 10px;">گوێگرتن لە زاراوە و پێداچوونەوەی یاساکانی هاتوچۆ:</p>
+          <audio controls style="width:100%;margin-top:6px;"></audio>
+        `;
+      } else if (tool === "translator") {
+        box.innerHTML = `
+          <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">🗣️ وەرگێڕی دەنگی کوردی - ئیتاڵی</div>
+          <textarea id="trInput" rows="2" placeholder="دەستەواژەیەک بنووسە بۆ خوێندنەوەی دەنگی..."></textarea>
+          <button class="gold-btn" onclick="speakCustom()">خوێندنەوەی دەنگی 🔊</button>
+        `;
+      } else if (tool === "ads") {
+        box.innerHTML = `
+          <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">📢 ڕیکلام و بڵاوکردنەوە (Pubblicità)</div>
+          <p style="color:var(--muted);margin:6px 0;">بۆ بڵاوکردنەوەی ڕیکلام لە شاشەی سەرەکی، فایل یان ڤیدیۆ لە بەشی شاشەی گەورەی ڕیکلام هەڵبژێرە.</p>
+        `;
+      } else if (tool === "account") {
+        box.innerHTML = `
+          <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">👤 ئەکاونت و خزمەتگوزارییەکان</div>
+          <p style="color:var(--muted);margin:6px 0;">دۆخی بەڕێوەبەر: <strong>${isAdminUnlocked ? "چالاکە" : "داخراوە"}</strong> | دۆخی VIP: <strong>${activeVipPlan || "چالاک نەکراوە"}</strong></p>
+        `;
+      }
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function verifyAdmin() {
+      const val = document.getElementById("adminPassInp").value;
+      const msg = document.getElementById("adminStatusMsg");
+      if (val === ADMIN_PASSCODE) {
+        isAdminUnlocked = true;
+        openServiceTool("admin");
+      } else {
+        msg.innerHTML = `<span class="msg-bad">پاسۆردەکە هەڵەیە.</span>`;
+      }
+    }
+
+    function saveBannerText() {
+      const t = document.getElementById("bannerEditInp").value.trim();
+      if (t) document.getElementById("topBannerText").textContent = t;
+    }
+
+    function selectVip(plan) {
+      activeVipPlan = plan;
+      document.getElementById("vipStatusMsg").innerHTML = `<span class="msg-ok">پاکێجی هەڵبژێردراو: ${plan}</span>`;
+    }
+
+    function activateVip() {
+      const code = document.getElementById("vipCodeInp").value.trim();
+      const msg = document.getElementById("vipStatusMsg");
+      if (code.length >= 3 || isAdminUnlocked) {
+        if (!activeVipPlan) activeVipPlan = "VIP چالاک کرا";
+        msg.innerHTML = `<span class="msg-ok">ئەندامێتی VIP چالاک کرا (${activeVipPlan}).</span>`;
+      } else {
+        msg.innerHTML = `<span class="msg-bad">تکایە کۆدی VIP بنووسە.</span>`;
+      }
+    }
+
+    function setQuizLang(lang, btn) {
+      currentLang = lang;
+      document.querySelectorAll("#sec3 .lang-row .dark-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[qIndex % QUESTIONS.length];
+      document.getElementById("qCounter").textContent = `#${(qIndex % QUESTIONS.length) + 1}`;
+      document.getElementById("qItalianText").textContent = q.it;
+      document.getElementById("qTranslatedText").textContent = q.tr[currentLang] || q.tr.ckb;
+      document.getElementById("qFeedback").textContent = "";
+    }
+
+    function nextQuestion() {
+      qIndex = (qIndex + 1) % QUESTIONS.length;
+      renderQuestion();
+    }
+
+    function startQuizMode() {
+      nextQuestion();
+    }
+
+    function answerQuestion(choice) {
+      const q = QUESTIONS[qIndex % QUESTIONS.length];
+      const fb = document.getElementById("qFeedback");
+      if (choice === q.ans) {
+        fb.innerHTML = `<span class="msg-ok">✓ دروستە! (Vero / Falso بە ڕێکی وەڵام درایەوە)</span>`;
+      } else {
+        fb.innerHTML = `<span class="msg-bad">✕ هەڵەیە! دووبارە هەوڵ بدەرەوە.</span>`;
+      }
+    }
+
+    function speakText(langCode) {
+      const q = QUESTIONS[qIndex % QUESTIONS.length];
+      const textMap = { it: q.it, en: q.en, de: q.de };
+      const localeMap = { it: "it-IT", en: "en-US", de: "de-DE" };
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(textMap[langCode] || q.it);
+        utt.lang = localeMap[langCode] || "it-IT";
+        window.speechSynthesis.speak(utt);
+      }
+    }
+
+    function speakCustom() {
+      const txt = document.getElementById("trInput").value.trim();
+      if (!txt || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(txt);
+      utt.lang = "it-IT";
+      window.speechSynthesis.speak(utt);
+    }
+
+    updateItalyClock();
+    setInterval(updateItalyClock, 1000);
+    buildGalleryGrid();
+    renderQuestion();
+  </script>
+</body>
+</html>
