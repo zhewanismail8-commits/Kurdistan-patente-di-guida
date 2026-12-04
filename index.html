@@ -1,140 +1,333 @@
-
-<!doctype html>
-<html lang="ckb" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
-  <title>Kurdistan patente | پەڕەی پێشوازی</title>
-  <style>
-    :root{--gold:#e8bd43;--gold2:#ffd96a;--black:#050505;--panel:#101010;--muted:#d8d0b8}
-    *{box-sizing:border-box}
-    body{margin:0;background:#030303;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-    button,a{font:inherit}
-    .page{width:min(100%,760px);margin:auto;padding:14px 12px 30px}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-    .enter,.menu{border:1px solid var(--gold);background:linear-gradient(145deg,#19150a,#050505);color:var(--gold2);box-shadow:0 0 12px #dcae3430;border-radius:999px;text-decoration:none}
-    .enter{display:flex;align-items:center;gap:9px;padding:9px 14px;font-weight:800;font-size:.88rem}
-    .enter .car{font-size:1.35rem}
-    .menu{width:44px;height:44px;display:grid;place-items:center;font-size:1.35rem;cursor:pointer}
-    .clock{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid #b88d2e;border-radius:14px;padding:8px 12px;margin:0 0 12px;background:linear-gradient(100deg,#080808,#1b1608,#080808);color:#ffe49a}
-    .clock span{white-space:nowrap;font-size:.84rem}
-    .clock strong{font-variant-numeric:tabular-nums}
-    .hero{position:relative;overflow:hidden;text-align:center;padding:24px 12px 22px;border-top:1px solid var(--gold);border-bottom:2px solid var(--gold);border-radius:18px 18px 42px 42px;background:radial-gradient(ellipse at 50% 20%,#57401b 0,#17131a 26%,transparent 55%),linear-gradient(120deg,#17100b,#050609 45%,#1d130b);box-shadow:0 8px 28px #d6a52d20}
-    .hero:before,.hero:after{content:"";position:absolute;left:-8%;width:116%;height:28px;border:2px solid var(--gold);border-color:var(--gold) transparent transparent;border-radius:50%;filter:drop-shadow(0 0 5px #f4c84c)}
-    .hero:before{top:-17px}.hero:after{bottom:-21px;transform:rotate(180deg)}
-    .flags{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto 12px;gap:18px}
-    .flag{width:76px;height:48px;position:relative;overflow:hidden;border:1px solid #d5b44f;border-radius:5px;box-shadow:0 0 12px #e6b83b50;flex:none}
-    .kurdistan{background:linear-gradient(to bottom,#e32636 0 33.33%,#fff 33.33% 66.66%,#16864a 66.66%)}
-    .kurdistan:after{content:"☀";position:absolute;inset:0;display:grid;place-items:center;color:#e6b92e;font-size:29px;text-shadow:0 1px 2px #5b4210}
-    .italy{background:linear-gradient(to right,#159447 0 33.33%,#fff 33.33% 66.66%,#e33c42 66.66%)}
-    .emblem{font-size:clamp(2.6rem,9vw,4.4rem);line-height:1;color:#f4c64d;text-shadow:0 0 20px #d99d25}
-    h1{margin:5px 0;color:var(--gold2);font-size:clamp(1.7rem,6vw,2.7rem);line-height:1.2;text-shadow:0 2px 12px #c28b22}
-    .kurdi{font-size:clamp(1rem,3.8vw,1.35rem);font-weight:800;margin:8px 0}
-    .italian{direction:ltr;font-size:clamp(.85rem,3vw,1.05rem);font-weight:700;margin:7px 0 0}
-    .subtitle{direction:ltr;color:#e4dfd1;font-size:.82rem;margin-top:6px}
-    .ornament{color:var(--gold);letter-spacing:7px;margin:12px 0 0}
-    .gallery{margin-top:16px;padding:13px 10px 16px;border-top:1px solid #8e6d24;border-bottom:1px solid #8e6d24;background:linear-gradient(180deg,#0d0d0d,#050505);border-radius:18px}
-    .gallery-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:12px}
-    .count{justify-self:start;color:#ffe08a;border:1px solid #a77c20;border-radius:999px;padding:6px 9px;font-size:.75rem;white-space:nowrap}
-    .gallery-title{text-align:center;color:var(--gold2);font-weight:900;font-size:1.05rem}
-    .gallery-title small{display:block;color:#fff;font-weight:500;font-size:.76rem;direction:ltr;margin-top:2px}
-    .upload{justify-self:end;border:1px solid #f0c44f;border-radius:10px;padding:8px 10px;background:linear-gradient(135deg,#f6d46b,#a97916);color:#160f02;font-size:.75rem;font-weight:900;cursor:pointer}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-    .slot{aspect-ratio:1/1;border:1px solid #b38a31;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#201b10,#090909);position:relative}
-    .slot img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
-    .placeholder{height:100%;display:grid;place-items:center;color:#9e8a55;font-size:1.45rem}
-    .slot button{position:absolute;top:4px;left:4px;border:0;border-radius:50%;background:#000b;color:#fff;width:25px;height:25px;cursor:pointer}
-    .note{text-align:center;color:#9b927c;font-size:.75rem;margin:11px 0 0;line-height:1.7}
-    .lightbox{position:fixed;inset:0;background:#000e;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
-    .lightbox.open{display:flex}
-    .lightbox img{max-width:100%;max-height:85vh;object-fit:contain;border:1px solid var(--gold);border-radius:12px}
-    .close{position:absolute;top:18px;left:18px;background:var(--gold);border:0;border-radius:50%;width:42px;height:42px;font-size:1.3rem;cursor:pointer}
-    @media(min-width:600px){.page{padding-top:20px}.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.hero{padding:34px 22px}.flag{width:92px;height:58px}.gallery{padding:18px}}
-    @media(max-width:370px){.gallery-head{grid-template-columns:1fr 1fr}.gallery-title{grid-column:1/-1;grid-row:1}.count{grid-column:1;grid-row:2}.upload{grid-column:2;grid-row:2}.flag{width:62px;height:40px}}
-  </style>
-</head>
-<body>
-  <main class="page">
-    <header class="top">
-      <a class="enter" href="app.html"><span class="car">🚘</span><span>بڕۆ بۆ ناو ئەپ<br><small dir="ltr">Entra nell’app</small></span><b>›</b></a>
-      <button class="menu" type="button" aria-label="مێنیو" onclick="alert('مێنیو لە بەشی داهاتوودا زیاد دەکرێت')">☰</button>
-    </header>
-
-    <div class="clock" aria-live="off">
-      <span>ڕۆژ: <strong id="day">—</strong></span>
-      <span>بەروار: <strong id="date">—</strong></span>
-      <span>کاتژمێری ئیتالیا: <strong id="time">--:--:--</strong></span>
-    </div>
-
-    <section class="hero">
-      <div class="flags">
-        <div class="flag kurdistan" role="img" aria-label="ئاڵای کوردستان"></div>
-        <div class="emblem" aria-hidden="true">☀</div>
-        <div class="flag italy" role="img" aria-label="ئاڵای ئیتالیا"></div>
-      </div>
-      <h1>Kurdistan patente</h1>
-      <p class="kurdi">بەخێربێیت بۆ پلاتفۆرمی فێربوونی تیۆری شۆفیری لە ئیتالیا</p>
-      <div class="ornament">◆ ━━━━━ ✦ ━━━━━ ◆</div>
-      <p class="italian">Benvenuti in Kurdistan patente</p>
-      <p class="subtitle">La piattaforma per studiare la teoria della patente di guida in Italia</p>
-    </section>
-
-    <section class="gallery" aria-labelledby="galleryTitle">
-      <div class="gallery-head">
-        <span class="count" id="counter">0 / 60 وێنە</span>
-        <div class="gallery-title" id="galleryTitle">▧ گالێری وێنەکان<small>Galleria Fotografica</small></div>
-        <button class="upload" type="button" id="uploadButton" title="بارکردن لە وەشانی داهاتوودا">⬆ بارکردنی وێنە</button>
-      </div>
-      <div class="grid" id="galleryGrid"></div>
-      <p class="note">بە کلیک لەسەر وێنە، بە قەبارەی گەورە دەکرێتەوە. گالێرییەکە بۆ ٦٠ وێنە ئامادەیە.</p>
-    </section>
-  </main>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="وێنەی گەورە" onclick="closeLightbox()">
-    <button class="close" type="button" aria-label="داخستن" onclick="closeLightbox()">×</button>
-    <img id="largeImage" alt="وێنەی گەورە">
-  </div>
-
   <script>
-    const grid = document.getElementById('galleryGrid');
-    const lightbox = document.getElementById('lightbox');
-    const largeImage = document.getElementById('largeImage');
+    /* پاسۆردی بەڕێوەبەر */
+    const ADMIN_PASSCODE = "YAMUR2018";
 
-    function updateClock(){
-      const now = new Date();
-      const dateOptions = {timeZone:'Europe/Rome', weekday:'long', day:'2-digit', month:'2-digit', year:'numeric'};
-      document.getElementById('day').textContent = new Intl.DateTimeFormat('ckb-IQ',{timeZone:'Europe/Rome',weekday:'long'}).format(now);
-      document.getElementById('date').textContent = new Intl.DateTimeFormat('it-IT',dateOptions).format(now);
-      document.getElementById('time').textContent = new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
-    }
-    updateClock();
-    setInterval(updateClock,1000);
+    const CATS = [
+      { id: "all", name: "هەموو پرسیارەکان (All)", count: "7,147+" },
+      { id: "segnali", name: "هێماکانی هاتوچۆ (Segnali)", count: "1,840" },
+      { id: "precedenza", name: "پێشینەی ڕێگا (Precedenza)", count: "1,120" },
+      { id: "velocita", name: "خێرایی و سەلامەتی (Velocità)", count: "1,460" },
+      { id: "norme", name: "یاساکانی هاتوچۆ (Norme)", count: "2,727+" }
+    ];
 
-    function openLightbox(src){
-      largeImage.src = src;
-      lightbox.classList.add('open');
-    }
-    function closeLightbox(){
-      lightbox.classList.remove('open');
-      largeImage.removeAttribute('src');
-    }
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+    const QS = [
+      { cat: "precedenza", topicLabel: "پێشینەی ڕێگا (Precedenza)", q: "لە کاتی بینینی هێمای STOP لە یەکتربڕێکدا، پێویستە چی بکەیت؟", it: "In presenza del segnale di STOP occorre fermarsi e dare la precedenza a tutti.", ans: true, exp: "ڕاستە (VERO): دەبێت بە تەواوی بوەستیت و پێشینە بدەیتە هەموو هاتوچۆکەرانی ڕێگاکەی تر." },
+      { cat: "velocita", topicLabel: "خێرایی و سەلامەتی (Velocità e Sicurezza)", q: "ئایا لە کاتی تەم و مژی چڕدا بەکارهێنانی لایتە درێژەکان باشترین هەڵبژاردەیە؟", it: "Con nebbia fitta è sempre consigliato usare i fari abbaglianti.", ans: false, exp: "هەڵەیە (FALSO): لایتە درێژەکان لە تەمدا دەدرەوشێنەوە و بینین کەمتر دەکەنەوە." },
+      { cat: "segnali", topicLabel: "هێماکانی هاتوچۆ (Segnali stradali)", q: "هێمای بازنەیی بە چوارچێوەی سوور و ژمارەی 50 واتای سنووری خێرایی 50 کم/کاتژمێر دەدات؟", it: "Il segnale circolare con bordo rosso e 50 indica il limite massimo di velocità di 50 km/h.", ans: true, exp: "ڕاستە (VERO): سنووری هەرە زۆری خێرایی 50 کم/کاتژمێر دیاری دەکات." },
+      { cat: "norme", topicLabel: "یاساکانی هاتوچۆ (Norme sulla circolazione)", q: "ئایا بەکارهێنانی مۆبایل بەبێ hands-free لە کاتی شۆفێریدا قەدەغەیە؟", it: "È vietato guidare facendo uso di smartphone senza viva voce o auricolare idoneo.", ans: true, exp: "ڕاستە (VERO): بەکارهێنانی مۆبایل لە کاتی لێخوڕیندا بەبێ hands-free قەدەغەیە." }
+    ];
 
-    for(let i=0;i<60;i++){
-      const slot=document.createElement('div');
-      slot.className='slot';
-      const placeholder=document.createElement('div');
-      placeholder.className='placeholder';
-      placeholder.textContent='✧';
-      placeholder.setAttribute('aria-label',`شوێنی وێنە ${i+1}`);
-      slot.appendChild(placeholder);
-      grid.appendChild(slot);
+    const TV_LIST = [
+      { id: "tv1", name: "کەناڵی فێرکاریی هاتوچۆ 1", desc: "پەخشی ڕاستەوخۆ و ڕوونکردنەوەی هێماکان", mode: "live", url: "" },
+      { id: "tv2", name: "کەناڵی پێشینە و یەکتربڕەکان", desc: "شیکردنەوەی ڤیدیۆیی یاساکانی پێشینە", mode: "live", url: "" },
+      { id: "tv3", name: "پەخشی ڕاستەوخۆی ڤیدیۆ", desc: "پەخشکردن بە یەک کلیک", mode: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ" }
+    ];
+
+    const RAD_LIST = [
+      { id: "rad1", name: "ڕادیۆی زاراوەی ئیتاڵی", desc: "فێربوونی دەستەواژە گرنگەکانی تاقیکردنەوە", streamUrl: "" },
+      { id: "rad2", name: "ڕادیۆی پێداچوونەوەی یاساکان", desc: "پوختەی خێرا بۆ گوێگرتن لە کاتی هاتوچۆ", streamUrl: "" }
+    ];
+
+    const ST = {
+      lang: "ckb", page: "home", cat: "all", qIdx: 0,
+      vip: false, isAdmin: false, user: null,
+      tvId: "tv1", radId: "rad1", mediaType: "live", mediaUrl: "",
+      adTitle: "ڕیکلامی تایبەت — پلاتفۆرمی K-patente بۆ مۆڵەتی شۆفیری",
+      adText: "بە شاشەی گەورە و بە شێوازی لاپەڕەی سەربەخۆ: پەخشی راستەوخۆ، ڤیدیۆ، لینک، پرسیارەکانی مۆڵەت، تیڤی بە یەک کلیک و ڕادیۆی جیاواز.",
+      suggestions: [{ author: "فێرخواز", text: "لاپەڕەی سەربەخۆ بۆ هەر بەشێک و تیڤی بە یەک کلیک زۆر ئاسانترە." }]
+    };
+
+    function navigateTo(p) { ST.page = p; closeAllDrawers(); renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    function openDrawer(s) {
+      closeAllDrawers();
+      document.getElementById("drawerBackdrop").classList.add("open");
+      if (s === "right") { renderQuestionsMenu(); document.getElementById("drawerRight").classList.add("open"); }
+      if (s === "left") document.getElementById("drawerLeft").classList.add("open");
     }
-    document.getElementById('counter').textContent='0 / 60 وێنە';
-    document.getElementById('uploadButton').addEventListener('click',()=>{
-      alert('بارکردنی گشتی لەلایەن بەڕێوەبەرەوە لە هەنگاوی ژووری بەڕێوەبەر و هەڵگرتنی کلاود چالاک دەکرێت.');
+    function closeAllDrawers() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("drawerRight").classList.remove("open");
+      document.getElementById("drawerLeft").classList.remove("open");
+    }
+    function renderQuestionsMenu() {
+      const el = document.getElementById("questionsMenuList");
+      if (!el) return;
+      el.innerHTML = CATS.map((c) => `<button class="menu-btn secondary ${ST.cat === c.id ? "active-item" : ""}" onclick="selectCat('${c.id}')"><span>${c.name}</span><span class="badge">${c.count}</span></button>`).join("");
+    }
+    function selectCat(id) { ST.cat = id; ST.qIdx = 0; navigateTo("quiz"); }
+    function setLanguage(l) {
+      ST.lang = l;
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === "it" ? "ltr" : "rtl";
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
+    }
+    function loadSavedState() {
+      try {
+        const rawUser = localStorage.getItem("k_patente_account");
+        if (rawUser) ST.user = JSON.parse(rawUser);
+        if (sessionStorage.getItem("k_patente_admin_ok") === "1") ST.isAdmin = true;
+      } catch (e) {}
+      updateAccountBar();
+    }
+    function updateAccountBar() {
+      const dot = document.getElementById("accountDot");
+      const lbl = document.getElementById("accountLabel");
+      if (!dot || !lbl) return;
+      if (ST.isAdmin) {
+        dot.classList.add("on");
+        lbl.textContent = "بەڕێوەبەر (Admin)";
+      } else if (ST.user && ST.user.name) {
+        dot.classList.add("on");
+        lbl.textContent = ST.user.name;
+      } else {
+        dot.classList.remove("on");
+        lbl.textContent = "میوان";
+      }
+    }
+    function getPool() {
+      if (ST.cat === "all") return QS;
+      const f = QS.filter((x) => x.cat === ST.cat);
+      return f.length ? f : QS;
+    }
+    function renderHomeStage() {
+      if (ST.mediaType === "video" && ST.mediaUrl) {
+        if (ST.mediaUrl.includes("youtube.com") || ST.mediaUrl.includes("youtu.be")) {
+          const emb = ST.mediaUrl.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/");
+          return `<iframe src="${emb}" allowfullscreen></iframe>`;
+        }
+        return `<video src="${ST.mediaUrl}" controls autoplay playsinline></video>`;
+      }
+      if (ST.mediaType === "link" && ST.mediaUrl) {
+        return `<div style="padding:20px;text-align:center;"><p style="margin:0 0 8px;font-weight:700;">لینکی چالاککراو:</p><a href="${ST.mediaUrl}" target="_blank" rel="noopener noreferrer">${ST.mediaUrl}</a></div>`;
+      }
+      return `<div style="padding:24px;text-align:center;"><div class="live-badge"><span class="live-dot"></span> پەخشی راستەوخۆ — شاشەی گەورە</div><h3 style="margin:10px 0 6px;color:#38bdf8;">ستۆدیۆی پەخشی راستەوخۆی K-patente</h3><p class="muted" style="margin:0 auto 12px;max-width:520px;">لێرەدا دەتوانیت لینکی ڤیدیۆ، پەخشی راستەوخۆ، یان بەستەری ڕیکلام جێگیر بکەیت تا لە شاشەی گەورەدا کار بکات.</p></div>`;
+    }
+    function renderTvStage(ch) {
+      if (ch.mode === "embed" && ch.url) return `<iframe src="${ch.url}" allowfullscreen></iframe>`;
+      return `<div style="padding:22px;text-align:center;"><div class="live-badge"><span class="live-dot"></span> کارا بوو بە یەک کلیک</div><h3 style="margin:10px 0 6px;color:#22c55e;">${ch.name}</h3><p class="muted" style="margin:0;">${ch.desc}</p></div>`;
+    }
+
+    function renderPage() {
+      const box = document.getElementById("pageView");
+      if (!box) return;
+      const names = {
+        home: "لاپەڕەی سەرەکی",
+        services: "خزمەتگوزاری",
+        register: "ئاکاونت",
+        admin: "بەڕێوەبەر",
+        quiz: "پرسیارەکان",
+        tv: "تیڤی",
+        radio: "ڕادیۆ",
+        vip: "VIP",
+        suggestions: "پێشنیارەکان",
+        contact: "پەیوەندی"
+      };
+      const strip = `<div class="page-nav-strip"><span class="badge">${names[ST.page] || "لاپەڕە"}</span><div class="row-actions" style="margin:0;">${ST.page !== "home" ? `<button class="secondary" onclick="navigateTo('home')">🏠 سەرەکی</button>` : ""}<button class="secondary" onclick="openDrawer('right')">☰ پرسیارەکان</button><button class="secondary" onclick="openDrawer('left')">بەشەکان ☰</button></div></div>`;
+
+      if (ST.page === "home") {
+        box.innerHTML = `${strip}<div class="ad-hero-box"><span class="live-badge"><span class="live-dot"></span> ڕیکلام و پەخشی راستەوخۆ</span><h2 style="margin-top:10px;font-size:19px;">${ST.adTitle}</h2><p style="margin:6px 0 0;color:#cbd5e1;font-size:14px;">${ST.adText}</p><div class="player-stage">${renderHomeStage()}</div></div>`;
+      } else if (ST.page === "services") {
+        box.innerHTML = `${strip}<h2>🛠️ خزمەتگوزارییەکانی K-patente</h2><p class="muted">خزمەتگوزارییە فێرکاری و ڕێنماییەکانی مۆڵەتی شۆفێری بۆ فێرخوازان.</p><div class="grid-2"><div class="box-item"><strong>فێربوونی تیۆری و پرسیارەکان</strong><p class="muted" style="margin:6px 0 0;">ڕاهێنان لەسەر پرسیارەکانی مۆڵەتی شۆفێری بە چەند زمانێک.</p></div><div class="box-item"><strong>تیڤی، ڕادیۆ و پێشنیار</strong><p class="muted" style="margin:6px 0 0;">پەخشی راستەوخۆی ڤیدیۆیی و دەنگی لەگەڵ ناردنی پێشنیار بۆ باشترکردنی سیستەمەکە.</p></div></div>`;
+      } else if (ST.page === "register") {
+        const u = ST.user || {};
+        box.innerHTML = `${strip}<h2>ئاکاونت و خۆتۆمارکردن</h2><p class="muted">زانیاریی ئاکاونتەکەت تۆمار بکە بۆ دەرکەوتن لە بەشی سەرەوە.</p><form onsubmit="saveAcc(event)"><div class="grid-2"><div class="field-group"><label>ناوی تەواو *</label><input id="accName" type="text" required value="${u.name || ""}" /></div><div class="field-group"><label>شار</label><input id="accCity" type="text" value="${u.city || ""}" /></div></div><div class="row-actions"><button type="submit" class="success">پاشەکەوتکردن</button>${ST.user ? `<button type="button" class="danger" onclick="logoutAcc()">دەرچوون لە ئاکاونت</button>` : ""}</div></form>`;
+      } else if (ST.page === "admin") {
+        if (!ST.isAdmin) {
+          box.innerHTML = `${strip}<h2>🔐 چوونەژوورەوەی بەڕێوەبەر</h2><p class="muted">بۆ کردنەوەی بەشی بەڕێوەبەر، پاسۆردی تایبەت بنووسە.</p><form onsubmit="loginAdmin(event)"><div class="field-group"><label>پاسۆردی بەڕێوەبەر</label><input id="adminPassInput" type="password" required placeholder="پاسۆرد بنووسە..." /></div><button type="submit" class="success">چوونەژوورەوە</button><div id="adminErr" class="feedback bad"></div></form>`;
+        } else {
+          box.innerHTML = `${strip}<h2>⚙️ کۆنترۆڵی بەڕێوەبەر (چالاکە)</h2><p class="muted">وەک بەڕێوەبەر چوویتە ژوورەوە؛ دەتوانیت ڕیکلام و لینک/ڤیدیۆی لاپەڕەی سەرەکی ڕێک بخەیت و بەبێ کۆدی VIP بچیتە بەشەکان.</p><div class="quiz-box"><h3 style="margin-top:0;">ڕێکخستنی ڕیکلام و پەخشی سەرەکی</h3><div class="grid-2"><div class="field-group"><label>ناونیشان</label><input id="adTitleInp" type="text" value="${ST.adTitle}" /></div><div class="field-group"><label>لینک (https://...)</label><input id="mediaUrlInp" type="text" value="${ST.mediaUrl}" placeholder="https://..." /></div></div><div class="row-actions"><button class="success" onclick="applyHome('live')">پەخشی راستەوخۆ</button><button onclick="applyHome('video')">ڤیدیۆ</button><button class="secondary" onclick="applyHome('link')">لینک</button><button class="danger" onclick="logoutAdmin()">دەرچوون لە بەڕێوەبەر</button></div></div>`;
+        }
+      } else if (ST.page === "quiz") {
+        const pool = getPool(); const item = pool[ST.qIdx % pool.length]; const cat = CATS.find((c) => c.id === ST.cat);
+        box.innerHTML = `${strip}<h2>${cat ? cat.name : "پرسیارەکان"}</h2><div class="quiz-box"><div class="muted">پرسیاری ${(ST.qIdx % pool.length) + 1} لە ${pool.length}</div><div style="font-size:15.5px;font-weight:700;margin:8px 0;">${item.q}</div><div style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;" dir="ltr">IT: ${item.it}</div><div class="q-actions"><button class="success" onclick="ansQ(true)">ڕاستە (VERO)</button><button class="danger" onclick="ansQ(false)">هەڵەیە (FALSO)</button><button class="secondary" onclick="nextQ()">دواتر ←</button></div><div id="quizFeedback" class="feedback"></div></div>`;
+      } else if (ST.page === "tv") {
+        const ch = TV_LIST.find((x) => x.id === ST.tvId) || TV_LIST[0];
+        box.innerHTML = `${strip}<h2>📺 تیڤی (بە یەک کلیک کار دەکات)</h2><div class="row-actions">${TV_LIST.map((x) => `<button class="secondary ${x.id === ch.id ? "active-item" : ""}" onclick="playTv('${x.id}')">▶ ${x.name}</button>`).join("")}</div><div class="player-stage">${renderTvStage(ch)}</div>`;
+      } else if (ST.page === "radio") {
+        const r = RAD_LIST.find((x) => x.id === ST.radId) || RAD_LIST[0];
+        box.innerHTML = `${strip}<h2>📻 ڕادیۆ (جیاواز لە تیڤی)</h2><div class="row-actions">${RAD_LIST.map((x) => `<button class="secondary ${x.id === r.id ? "active-item" : ""}" onclick="playRad('${x.id}')">📻 ${x.name}</button>`).join("")}</div><div class="box-item" style="margin-top:12px;"><h3 style="margin-top:0;color:#38bdf8;">${r.name}</h3><p class="muted">${r.desc}</p><audio controls style="width:100%;margin-top:8px;"><source src="${r.streamUrl}" type="audio/mpeg" /></audio></div>`;
+      } else if (ST.page === "vip") {
+        const unlocked = ST.vip || ST.isAdmin;
+        box.innerHTML = `${strip}<h2>⭐ چوونەژوورەوەی VIP</h2><p class="muted">پاکێجەکانی VIP: ١ مانگ ٢٥ یۆرۆ | ٢ مانگ ٤٠ یۆرۆ | ٣ مانگ ٦٠ یۆرۆ | ١ ساڵ ٩٠ یۆرۆ</p><div class="q-actions"><input id="vipCodeInput" type="password" placeholder="کۆدی VIP..." style="max-width:260px;" /><button onclick="checkVip()">چالاککردن</button></div><div id="vipMsg" class="feedback ${unlocked ? "show ok" : ""}">${ST.isAdmin ? "بەڕێوەبەر چالاکە — بێ پێویستی بە کۆدی VIP کراوەیە." : (ST.vip ? "کۆدی VIP چالاک کرا!" : "")}</div>`;
+      } else if (ST.page === "suggestions") {
+        box.innerHTML = `${strip}<h2>💡 پێشنیارەکان</h2><form onsubmit="addSug(event)"><div class="field-group"><textarea id="sugInput" rows="3" required placeholder="پێشنیارەکەت بنووسە..."></textarea></div><button type="submit" class="success">ناردن</button></form><div style="margin-top:14px;">${ST.suggestions.map((s) => `<div class="box-item"><strong>${s.author}</strong><p style="margin:4px 0 0;font-size:13.5px;">${s.text}</p></div>`).join("")}</div>`;
+      } else if (ST.page === "contact") {
+        box.innerHTML = `${strip}<h2>📞 پەیوەندی</h2><div class="box-item"><p style="margin:0 0 6px;"><strong>پرۆژە:</strong> K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری</p><p style="margin:0 0 6px;"><strong>سەرپەرشتیار:</strong> Ismael Hamadameen</p><p style="margin:0;"><strong>پەیوەندی:</strong> <a href="tel:+393347160243" dir="ltr">+393347160243</a></p></div>`;
+      }
+    }
+
+    function loginAdmin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("adminPassInput").value;
+      const err = document.getElementById("adminErr");
+      if (pass === ADMIN_PASSCODE) {
+        ST.isAdmin = true;
+        try { sessionStorage.setItem("k_patente_admin_ok", "1"); } catch (ex) {}
+        updateAccountBar();
+        renderPage();
+      } else if (err) {
+        err.className = "feedback show bad";
+        err.textContent = "پاسۆردەکە هەڵەیە.";
+      }
+    }
+    function logoutAdmin() {
+      ST.isAdmin = false;
+      try { sessionStorage.removeItem("k_patente_admin_ok"); } catch (ex) {}
+      updateAccountBar();
+      renderPage();
+    }
+    function applyHome(m) {
+      const t = document.getElementById("adTitleInp");
+      const u = document.getElementById("mediaUrlInp");
+      if (t && t.value.trim()) ST.adTitle = t.value.trim();
+      ST.mediaUrl = u ? u.value.trim() : "";
+      ST.mediaType = m;
+      renderPage();
+    }
+    function playTv(id) { ST.tvId = id; renderPage(); }
+    function playRad(id) { ST.radId = id; renderPage(); }
+    function saveAcc(e) {
+      e.preventDefault();
+      const name = document.getElementById("accName").value.trim();
+      const city = document.getElementById("accCity").value.trim();
+      if (!name) return;
+      ST.user = { name, city };
+      try { localStorage.setItem("k_patente_account", JSON.stringify(ST.user)); } catch (err) {}
+      updateAccountBar(); navigateTo("home");
+    }
+    function logoutAcc() {
+      ST.user = null;
+      try { localStorage.removeItem("k_patente_account"); } catch (err) {}
+      updateAccountBar(); navigateTo("register");
+    }
+    function ansQ(c) {
+      const pool = getPool(); const item = pool[ST.qIdx % pool.length]; const fb = document.getElementById("quizFeedback");
+      if (!fb) return;
+      const ok = c === item.ans;
+      fb.className = "feedback show " + (ok ? "ok" : "bad");
+      fb.textContent = (ok ? "دروستە! " : "هەڵەیە! ") + item.exp;
+    }
+    function nextQ() { ST.qIdx = (ST.qIdx + 1) % getPool().length; renderPage(); }
+    function addSug(e) {
+      e.preventDefault();
+      const inp = document.getElementById("sugInput");
+      if (!inp || !inp.value.trim()) return;
+      ST.suggestions.unshift({ author: (ST.user && ST.user.name) || "فێرخواز", text: inp.value.trim() });
+      inp.value = ""; renderPage();
+    }
+    function checkVip() {
+      const inp = document.getElementById("vipCodeInput"); const msg = document.getElementById("vipMsg");
+      if (!inp || !msg) return;
+      if (inp.value.trim().length >= 3) { ST.vip = true; msg.className = "feedback show ok"; msg.textContent = "کۆدی VIP چالاک کرا."; }
+      else { msg.className = "feedback show bad"; msg.textContent = "تکایە لانیکەم ٣ پیت یان ژمارە بنووسە."; }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setLanguage(ST.lang); loadSavedState(); renderQuestionsMenu(); renderPage();
     });
   </script>
 </body>
 </html>
+  <script>
+    /* پاسۆردی بەڕێوەبەر */
+    const ADMIN_PASSCODE = "YAMUR2018";
+
+    const CATS = [
+      { id: "all", name: "هەموو پرسیارەکان (All)", count: "7,147+" },
+      { id: "segnali", name: "هێماکانی هاتوچۆ (Segnali)", count: "1,840" },
+      { id: "precedenza", name: "پێشینەی ڕێگا (Precedenza)", count: "1,120" },
+      { id: "velocita", name: "خێرایی و سەلامەتی (Velocità)", count: "1,460" },
+      { id: "norme", name: "یاساکانی هاتوچۆ (Norme)", count: "2,727+" }
+    ];
+
+    const QS = [
+      { cat: "precedenza", topicLabel: "پێشینەی ڕێگا (Precedenza)", q: "لە کاتی بینینی هێمای STOP لە یەکتربڕێکدا، پێویستە چی بکەیت؟", it: "In presenza del segnale di STOP occorre fermarsi e dare la precedenza a tutti.", ans: true, exp: "ڕاستە (VERO): دەبێت بە تەواوی بوەستیت و پێشینە بدەیتە هەموو هاتوچۆکەرانی ڕێگاکەی تر." },
+      { cat: "velocita", topicLabel: "خێرایی و سەلامەتی (Velocità e Sicurezza)", q: "ئایا لە کاتی تەم و مژی چڕدا بەکارهێنانی لایتە درێژەکان باشترین هەڵبژاردەیە؟", it: "Con nebbia fitta è sempre consigliato usare i fari abbaglianti.", ans: false, exp: "هەڵەیە (FALSO): لایتە درێژەکان لە تەمدا دەدرەوشێنەوە و بینین کەمتر دەکەنەوە." },
+      { cat: "segnali", topicLabel: "هێماکانی هاتوچۆ (Segnali stradali)", q: "هێمای بازنەیی بە چوارچێوەی سوور و ژمارەی 50 واتای سنووری خێرایی 50 کم/کاتژمێر دەدات؟", it: "Il segnale circolare con bordo rosso e 50 indica il limite massimo di velocità di 50 km/h.", ans: true, exp: "ڕاستە (VERO): سنووری هەرە زۆری خێرایی 50 کم/کاتژمێر دیاری دەکات." },
+      { cat: "norme", topicLabel: "یاساکانی هاتوچۆ (Norme sulla circolazione)", q: "ئایا بەکارهێنانی مۆبایل بەبێ hands-free لە کاتی شۆفێریدا قەدەغەیە؟", it: "È vietato guidare facendo uso di smartphone senza viva voce o auricolare idoneo.", ans: true, exp: "ڕاستە (VERO): بەکارهێنانی مۆبایل لە کاتی لێخوڕیندا بەبێ hands-free قەدەغەیە." }
+    ];
+
+    const TV_LIST = [
+      { id: "tv1", name: "کەناڵی فێرکاریی هاتوچۆ 1", desc: "پەخشی ڕاستەوخۆ و ڕوونکردنەوەی هێماکان", mode: "live", url: "" },
+      { id: "tv2", name: "کەناڵی پێشینە و یەکتربڕەکان", desc: "شیکردنەوەی ڤیدیۆیی یاساکانی پێشینە", mode: "live", url: "" },
+      { id: "tv3", name: "پەخشی ڕاستەوخۆی ڤیدیۆ", desc: "پەخشکردن بە یەک کلیک", mode: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ" }
+    ];
+
+    const RAD_LIST = [
+      { id: "rad1", name: "ڕادیۆی زاراوەی ئیتاڵی", desc: "فێربوونی دەستەواژە گرنگەکانی تاقیکردنەوە", streamUrl: "" },
+      { id: "rad2", name: "ڕادیۆی پێداچوونەوەی یاساکان", desc: "پوختەی خێرا بۆ گوێگرتن لە کاتی هاتوچۆ", streamUrl: "" }
+    ];
+
+    const ST = {
+      lang: "ckb", page: "home", cat: "all", qIdx: 0,
+      vip: false, isAdmin: false, user: null,
+      tvId: "tv1", radId: "rad1", mediaType: "live", mediaUrl: "",
+      adTitle: "ڕیکلامی تایبەت — پلاتفۆرمی K-patente بۆ مۆڵەتی شۆفیری",
+      adText: "بە شاشەی گەورە و بە شێوازی لاپەڕەی سەربەخۆ: پەخشی راستەوخۆ، ڤیدیۆ، لینک، پرسیارەکانی مۆڵەت، تیڤی بە یەک کلیک و ڕادیۆی جیاواز.",
+      suggestions: [{ author: "فێرخواز", text: "لاپەڕەی سەربەخۆ بۆ هەر بەشێک و تیڤی بە یەک کلیک زۆر ئاسانترە." }]
+    };
+
+    function navigateTo(p) { ST.page = p; closeAllDrawers(); renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    function openDrawer(s) {
+      closeAllDrawers();
+      document.getElementById("drawerBackdrop").classList.add("open");
+      if (s === "right") { renderQuestionsMenu(); document.getElementById("drawerRight").classList.add("open"); }
+      if (s === "left") document.getElementById("drawerLeft").classList.add("open");
+    }
+    function closeAllDrawers() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("drawerRight").classList.remove("open");
+      document.getElementById("drawerLeft").classList.remove("open");
+    }
+    function renderQuestionsMenu() {
+      const el = document.getElementById("questionsMenuList");
+      if (!el) return;
+      el.innerHTML = CATS.map((c) => `<button class="menu-btn secondary ${ST.cat === c.id ? "active-item" : ""}" onclick="selectCat('${c.id}')"><span>${c.name}</span><span class="badge">${c.count}</span></button>`).join("");
+    }
+    function selectCat(id) { ST.cat = id; ST.qIdx = 0; navigateTo("quiz"); }
+    function setLanguage(l) {
+      ST.lang = l;
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === "it" ? "ltr" : "rtl";
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
+    }
+    function loadSavedState() {
+      try {
+        const rawUser = localStorage.getItem("k_patente_account");
+        if (rawUser) ST.user = JSON.parse(rawUser);
+        if (sessionStorage.getItem("k_patente_admin_ok") === "1") ST.isAdmin = true;
+      } catch (e) {}
+      updateAccountBar();
+    }
+    function updateAccountBar() {
+      const dot = document.getElementById("accountDot");
+      const lbl = document.getElementById("accountLabel");
+      if (!dot || !lbl) return;
+      if (ST.isAdmin) {
+        dot.classList.add("on");
+        lbl.textContent = "بەڕێوەبەر (Admin)";
+      } else if (ST.user && ST.user.name) {
+        dot.classList.add("on");
+        lbl.textContent = ST.user.name;
+      } else {
+        dot.classList.remove("on");
+        lbl.textContent = "میوان";
+      }
+    }
+    function getPool() {
+      if (ST.cat === "all") return QS;
+      const f = QS.filter((x) => x.cat === ST.cat);
+      return f.length ? f : QS;
+    }
+    function renderHomeStage() {
+      if (ST.mediaType === "video" && ST.mediaUrl) {
+        if (ST.mediaUrl.includes("youtube.com") || ST.mediaUrl.includes("youtu.be")) {
+          const emb = ST.mediaUrl.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/");
+          return `<iframe src="${emb}" allowfullscreen></iframe>`;
+        }
+        return `<video src="${ST.mediaUrl}" controls autoplay playsinline></video>`;
+      }
+      if (ST.mediaType === "link" && ST.mediaUrl) {
+        return `<div style="padding:20px;text-align:center;"><p style="margin:0 0 8px;font-weight:700;">لینکی چالاککراو:</p><a href="${ST.mediaUrl}" target="_blank" rel="noopener noreferrer">${ST.mediaUrl}</a></div>`;
+      }
+      return `<div style="padding:24px;text-align:center;"><div class="live-badge"><span class="live-dot"></span> پەخشی راستەوخۆ — شاشەی گەورە</div><h3 style="margin:10px 0 6px;color:#38bdf8;">ستۆدیۆی پەخشی راستەوخۆی K-
