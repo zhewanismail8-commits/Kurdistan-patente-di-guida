@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <title>Kurdistan patente — پرسیارەکان و هێماکانی هاتوچۆ</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface-2: #15141a;
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --text: #f8fafc;
+      --muted: #b8b2a6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #181306 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 14px 12px 48px; }
+    .gold-card {
+      background: linear-gradient(180deg, rgba(22, 19, 12, 0.96), rgba(10, 10, 14, 0.98));
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.08);
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .gold-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #1b170c, #0c0b08);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: var(--gold-bright);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .dark-btn {
+      background: var(--surface-2);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .dark-btn.active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #140f02;
+      border-color: var(--gold-bright);
+    }
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .inp {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-dim);
+      background: #08080b;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .stat-box {
+      background: #0c0b08;
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 8px;
+      font-size: 12.5px;
+    }
+    .sign-preview {
+      width: 120px;
+      height: 120px;
+      margin: 10px auto;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      background: #12100a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .sign-preview img { width: 100%; height: 100%; object-fit: contain; }
+    .ans-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      background: #14120b;
+      color: var(--gold-bright);
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .msg-ok { color: #86efac; font-weight: 800; }
+    .msg-bad { color: #fca5a5; font-weight: 800; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; z-index: 60; }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; right: 0; width: min(290px, 85vw);
+      background: #0d0c09; border-left: 1.5px solid var(--gold); z-index: 70;
+      padding: 18px 14px; transform: translateX(100%); transition: transform 0.2s ease;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer a { text-decoration: none; text-align: start; display: block; }
+  </style>
+</head>
+<body>
+  <div id="backdrop" class="drawer-backdrop" onclick="toggleMenu(false)"></div>
+  <aside id="sideMenu" class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold-dim);padding-bottom:10px;">
+      <strong style="color:var(--gold-bright);font-size:17px;">Kurdistan patente</strong>
+      <button class="dark-btn" onclick="toggleMenu(false)">✕</button>
+    </div>
+    <a class="dark-btn" href="index.html">🏠 پەڕەی سەرەکی (index.html)</a>
+    <a class="dark-btn" href="index3.html">📺 تەلەفزیۆن و ڕادیۆی زیندوو (index3.html)</a>
+    <a class="dark-btn active" href="index2.html">📚 پرسیارەکان و هێماکانی هاتوچۆ</a>
+  </aside>
+
+  <div class="wrap">
+    <div class="top-nav">
+      <button class="gold-pill" onclick="toggleMenu(true)">☰ مێنۆ</button>
+      <a class="gold-pill" href="index.html">🏠 سەرەکی</a>
+      <a class="gold-pill" href="index3.html">📺 TV & Radio</a>
+    </div>
+
+    <div class="gold-card" style="text-align:center;">
+      <div style="font-size:21px;font-weight:900;color:var(--gold-bright);">📚 پرسیارەکان و هێماکانی هاتوچۆ</div>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px;">هەر پرسیارێک بە وێنەی هێمای هاتوچۆ، وەرگێڕانی ٦ زمان و خوێندنەوەی دەنگی</div>
+      <div id="bankSourceNote" style="font-size:12px;color:#86efac;margin-top:6px;"></div>
+    </div>
+
+    <div class="gold-card">
+      <div class="lang-row">
+        <button class="dark-btn active" onclick="setLang('ckb', this)">سۆرانی</button>
+        <button class="dark-btn" onclick="setLang('kmr', this)">بادینی</button>
+        <button class="dark-btn" onclick="setLang('ar', this)">العربية</button>
+        <button class="dark-btn" onclick="setLang('fa', this)">فارسی</button>
+        <button class="dark-btn" onclick="setLang('de', this)">Deutsch</button>
+        <button class="dark-btn" onclick="setLang('en', this)">English</button>
+      </div>
+
+      <div class="controls-row">
+        <input id="qSearch" class="inp" type="text" placeholder="🔍 گەڕان لە پرسیارەکاندا..." oninput="applyFilter()" />
+        <input id="qJump" class="inp" type="number" min="1" placeholder="ژمارەی پرسیار #" onchange="jumpToQuestion(this.value)" />
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-box">ڕاست: <strong id="okCount" style="color:#86efac;">0</strong></div>
+        <div class="stat-box">هەڵە: <strong id="errCount" style="color:#fca5a5;">0</strong></div>
+        <div class="stat-box">وەڵامدراو: <strong id="ansCount" style="color:var(--gold-bright);">0</strong></div>
+      </div>
+    </div>
+
+    <div class="gold-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;color:var(--gold-bright);font-weight:800;gap:8px;flex-wrap:wrap;">
+        <span id="qNum">#1</span>
+        <div style="display:flex;gap:6px;">
+          <button class="dark-btn" onclick="prevQ()">→ پێشوو</button>
+          <button class="dark-btn" onclick="nextQ()">دواتر ←</button>
+          <button class="dark-btn" onclick="randomQ()">🎲 هەڕەمەکی</button>
+        </div>
+      </div>
+
+      <div class="sign-preview" id="qSignBox"></div>
+      <div id="qSignCaption" style="text-align:center;font-size:13.5px;color:var(--gold-bright);font-weight:800;"></div>
+
+      <div id="qIt" style="font-size:17.5px;font-weight:800;direction:ltr;text-align:start;margin:12px 0;"></div>
+      <div id="qTr" style="background:#12100a;border:1px solid var(--gold-dim);border-radius:12px;padding:12px;font-size:15px;"></div>
+
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;">
+        <button class="dark-btn" onclick="speak('it')">Italiano 🔊</button>
+        <button class="dark-btn" onclick="speak('en')">English 🔊</button>
+        <button class="dark-btn" onclick="speak('de')">Deutsch 🔊</button>
+      </div>
+
+      <button class="ans-btn" onclick="checkAns(true)">Vero · ڕاستە</button>
+      <button class="ans-btn" onclick="checkAns(false)">Falso · هەڵەیە</button>
+      <div id="qResult" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="gold-card">
+      <div style="font-size:18px;font-weight:900;color:var(--gold-bright);text-align:center;margin-bottom:8px;">🎬 بەشی ڤیدیۆی تایبەت بە شۆفێری</div>
+      <div id="drivingVideosList" style="font-size:13.5px;color:var(--muted);text-align:center;">
+        ڤیدیۆ فێرکارییەکانی شۆفێری لە ژووری بەڕێوەبەرەوە دادەنرێن.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DRIVING_VIDEOS_KEY = "KP_DRIVING_VIDEOS_V1";
+    let lang = "ckb";
+    let idx = 0;
+    let okScore = 0;
+    let errScore = 0;
+    let answeredIds = new Set();
+
+    function toggleMenu(open) {
+      document.getElementById("backdrop").classList.toggle("open", open);
+      document.getElementById("sideMenu").classList.toggle("open", open);
+    }
+
+    function makeSign(inner) {
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 240 240"><rect width="240" height="240" rx="22" fill="#12100a"/>${inner}</svg>`
+      );
+    }
+
+    const DEFAULT_QUESTIONS = [
+      {
+        it: "1. Il segnale di STOP impone di arrestarsi e dare la precedenza a tutti.",
+        en: "The STOP sign requires stopping completely and giving way to all traffic.",
+        de: "Das STOP-Schild schreibt vor, vollständig anzuhalten und allen Vorfahrt zu gewähren.",
+        signTitle: "STOP · وەستانی تەواو",
+        signImg: makeSign(`<polygon points="82,42 158,42 198,82 198,158 158,198 82,198 42,158 42,82" fill="#d92b2b" stroke="#ffffff" stroke-width="6"/><text x="120" y="136" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="900" font-size="44">STOP</text>`),
+        ans: true,
+        tr: {
+          ckb: "هێمای STOP پێویست دەکات بە تەواوی بوەستیت و پێشینە بدەیتە هەموو هاتوچۆکەران.",
+          kmr: "Nîşana STOP pêdivî dike ku bi tevahî rawestî û pêşîniyê bidî hemûyan.",
+          ar: "إشارة قف تلزم بالتوقف التام وإعطاء الأولوية لجميع مستعملي الطريق.",
+          fa: "تابلوی ایست الزام می‌کند کاملاً بایستید و به همه حق تقدم بدهید.",
+          de: "Das STOP-Schild schreibt vor, vollständig anzuhalten und allen Vorfahrt zu gewähren.",
+          en: "The STOP sign requires stopping completely and giving way to all traffic."
+        }
+      }
+    ];
+
+    let QUESTIONS = [...DEFAULT_QUESTIONS];
+    let filteredIndices = QUESTIONS.map((_, i) => i);
+
+    function updateStats() {
+      document.getElementById("okCount").textContent = okScore;
+      document.getElementById("errCount").textContent = errScore;
+      document.getElementById("ansCount").textContent = answeredIds.size;
+    }
+
+    function applyFilter() {
+      const q = (document.getElementById("qSearch")?.value || "").trim().toLowerCase();
+      filteredIndices = [];
+      QUESTIONS.forEach((item, i) => {
+        const text = `${item.it} ${item.en} ${item.de} ${item.signTitle} ${Object.values(item.tr || {}).join(" ")}`.toLowerCase();
+        if (!q || text.includes(q)) filteredIndices.push(i);
+      });
+      if (!filteredIndices.length) filteredIndices = [0];
+      idx = 0;
+      renderQ();
+    }
+
+    function jumpToQuestion(numVal) {
+      const n = parseInt(numVal, 10);
+      if (!isNaN(n) && n >= 1 && n <= QUESTIONS.length) {
+        filteredIndices = QUESTIONS.map((_, i) => i);
+        document.getElementById("qSearch").value = "";
+        idx = n - 1;
+        renderQ();
+      }
+    }
+
+    function setLang(newLang, btn) {
+      lang = newLang;
+      document.querySelectorAll(".lang-row .dark-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.documentElement.setAttribute("dir", ["de", "en"].includes(lang) ? "ltr" : "rtl");
+      renderQ();
+    }
+
+    function renderQ() {
+      const actualIdx = filteredIndices[idx % filteredIndices.length] ?? 0;
+      const q = QUESTIONS[actualIdx];
+      document.getElementById("qNum").textContent = `#${actualIdx + 1} / ${QUESTIONS.length}`;
+      document.getElementById("qSignBox").innerHTML = `<img src="${q.signImg}" alt="${q.signTitle}" />`;
+      const filesText = q.signFiles ? ` | وێنە: ${q.signFiles}` : "";
+      document.getElementById("qSignCaption").textContent = (q.signTitle || "") + filesText;
+      document.getElementById("qIt").textContent = q.it;
+      document.getElementById("qTr").textContent = (q.tr && (q.tr[lang] || q.tr.ckb)) || "";
+      document.getElementById("qResult").textContent = "";
+    }
+
+    function nextQ() { idx = (idx + 1) % filteredIndices.length; renderQ(); }
+    function prevQ() { idx = (idx - 1 + filteredIndices.length) % filteredIndices.length; renderQ(); }
+    function randomQ() { idx = Math.floor(Math.random() * filteredIndices.length); renderQ(); }
+
+    function checkAns(val) {
+      const actualIdx = filteredIndices[idx % filteredIndices.length] ?? 0;
+      const q = QUESTIONS[actualIdx];
+      const isRight = val === q.ans;
+      if (!answeredIds.has(actualIdx)) {
+        answeredIds.add(actualIdx);
+        if (isRight) okScore++;
+        else errScore++;
+        updateStats();
+      }
+      document.getElementById("qResult").innerHTML = isRight
+        ? `<span class="msg-ok">✓ وەڵامەکەت ڕاستە! (${q.ans ? "Vero" : "Falso"})</span>`
+        : `<span class="msg-bad">✕ وەڵامەکەت هەڵەیە! وەڵامی دروست: ${q.ans ? "Vero · ڕاستە" : "Falso · هەڵەیە"}</span>`;
+    }
+
+    function speak(code) {
+      const actualIdx = filteredIndices[idx % filteredIndices.length] ?? 0;
+      const q = QUESTIONS[actualIdx];
+      const map = { it: [q.it, "it-IT"], en: [q.en, "en-US"], de: [q.de, "de-DE"] };
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance((map[code] || map.it)[0]);
+        u.lang = (map[code] || map.it)[1];
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function loadDrivingVideos() {
+      const box = document.getElementById("drivingVideosList");
+      try {
+        const vids = JSON.parse(localStorage.getItem(DRIVING_VIDEOS_KEY) || "[]");
+        if (vids.length) {
+          box.innerHTML = vids.map((v, i) => `<div style="margin-top:8px;"><div style="font-weight:800;color:var(--gold-bright);">${i + 1}. ${v.title}</div><video src="${v.url}" controls playsinline style="width:100%;max-height:220px;border-radius:10px;"></video></div>`).join("");
+        }
+      } catch (e) {}
+    }
+
+    async function tryLoadExternalQuestions() {
+      const note = document.getElementById("bankSourceNote");
+      try {
+        const res = await fetch("questions.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            QUESTIONS = data.map((item, idx) => ({
+              it: item.it || item.q_it || `${idx + 1}. Domanda`,
+              en: item.en || item.q_en || "",
+              de: item.de || item.q_de || "",
+              signTitle: item.signTitle || item.sign_title || "هێمای هاتوچۆ",
+              signImg: item.signImg || item.sign_img || makeSign(`<circle cx="120" cy="120" r="70" fill="#1d6fd8" stroke="#fff" stroke-width="6"/>`),
+              ans: Boolean(item.ans),
+              tr: item.tr || {
+                ckb: item.ckb || "",
+                kmr: item.kmr || item.ckb || "",
+                ar: item.ar || "",
+                fa: item.fa || "",
+                de: item.de || "",
+                en: item.en || ""
+              }
+            }));
+            filteredIndices = QUESTIONS.map((_, i) => i);
+            idx = 0;
+            renderQ();
+            note.textContent = `هەموو ${QUESTIONS.length} پرسیارەکە بارکران`;
+            return;
+          }
+        }
+      } catch (e) {}
+      note.textContent = "چاوەڕێی فایلی questions.json دەکات بۆ بارکردنی هەموو ٧,١٤٦ پرسیارەکە";
+    }
+
+    renderQ();
+    updateStats();
+    loadDrivingVideos();
+    tryLoadExternalQuestions();
+  </script>
+</body>
+</html>
