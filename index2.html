@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <title>Kurdistan patente — بەشی سێیەم: پرسیار، هێماکان و تاقیکردنەوەی خەڵات</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface-2: #15141a;
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --text: #f8fafc;
+      --muted: #b8b2a6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #181306 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 14px 12px 48px; }
+    .gold-card {
+      background: linear-gradient(180deg, rgba(22, 19, 12, 0.96), rgba(10, 10, 14, 0.98));
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.08);
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .gold-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #1b170c, #0c0b08);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: var(--gold-bright);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .gold-btn {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #140f02;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .dark-btn {
+      background: var(--surface-2);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .dark-btn.active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #140f02;
+      border-color: var(--gold-bright);
+    }
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .sign-preview {
+      width: 120px;
+      height: 120px;
+      margin: 10px auto;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      background: #12100a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .sign-preview img { width: 100%; height: 100%; object-fit: contain; }
+    .ans-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      background: #14120b;
+      color: var(--gold-bright);
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .msg-ok { color: #86efac; font-weight: 800; }
+    .msg-bad { color: #fca5a5; font-weight: 800; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; z-index: 60; }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; right: 0; width: min(290px, 85vw);
+      background: #0d0c09; border-left: 1.5px solid var(--gold); z-index: 70;
+      padding: 18px 14px; transform: translateX(100%); transition: transform 0.2s ease;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer a { text-decoration: none; text-align: start; display: block; }
+  </style>
+</head>
+<body>
+  <div id="backdrop" class="drawer-backdrop" onclick="toggleMenu(false)"></div>
+  <aside id="sideMenu" class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold-dim);padding-bottom:10px;">
+      <strong style="color:var(--gold-bright);font-size:17px;">Kurdistan patente</strong>
+      <button class="dark-btn" onclick="toggleMenu(false)">✕</button>
+    </div>
+    <a class="dark-btn" href="index.html">🏠 پەڕەی سەرەکی (index.html)</a>
+    <a class="dark-btn" href="index3.html">📺 تەلەفزیۆن و ڕادیۆی زیندوو (index3.html)</a>
+    <a class="dark-btn active" href="index2.html">📚 بەشی سێیەم · پرسیار و خەڵات</a>
+  </aside>
+
+  <div class="wrap">
+    <div class="top-nav">
+      <button class="gold-pill" onclick="toggleMenu(true)">☰ مێنۆ</button>
+      <a class="gold-pill" href="index.html">🏠 سەرەکی</a>
+      <a class="gold-pill" href="index3.html">📺 TV & Radio</a>
+    </div>
+
+    <div class="gold-card" style="text-align:center;">
+      <div style="font-size:21px;font-weight:900;color:var(--gold-bright);">📚 بەشی سێیەم · پرسیار، هێماکان و تاقیکردنەوەی خەڵات</div>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:4px;">هەر پرسیارێک بە وێنەی هێمای هاتوچۆ، وەرگێڕانی ٦ زمان و خوێندنەوەی دەنگی</div>
+    </div>
+
+    <div class="gold-card">
+      <div class="lang-row">
+        <button class="dark-btn active" onclick="setLang('ckb', this)">سۆرانی</button>
+        <button class="dark-btn" onclick="setLang('kmr', this)">بادینی</button>
+        <button class="dark-btn" onclick="setLang('ar', this)">العربية</button>
+        <button class="dark-btn" onclick="setLang('fa', this)">فارسی</button>
+        <button class="dark-btn" onclick="setLang('de', this)">Deutsch</button>
+        <button class="dark-btn" onclick="setLang('en', this)">English</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#0c0b08;border:1px solid var(--gold-dim);border-radius:12px;padding:10px 12px;margin-bottom:10px;">
+        <span id="prizeBadge" style="font-weight:800;color:var(--gold-bright);">🛡️ دۆخی تاقیکردنەوەی خەڵات: ئامادە</span>
+        <strong id="timerBox" style="direction:ltr;color:var(--gold-bright);">30:00</strong>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="gold-btn" onclick="startPrizeExam()">🏆 دەستپێکردنی تاقیکردنەوەی خەڵات</button>
+        <button class="dark-btn" onclick="finishPrizeExam()">✓ تەواوکردن / وەستاندن</button>
+      </div>
+    </div>
+
+    <div class="gold-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;color:var(--gold-bright);font-weight:800;">
+        <span id="qNum">#1 / 8</span>
+        <div style="display:flex;gap:6px;">
+          <button class="dark-btn" onclick="prevQ()">→ پێشوو</button>
+          <button class="dark-btn" onclick="nextQ()">دواتر ←</button>
+        </div>
+      </div>
+
+      <div class="sign-preview" id="qSignBox"></div>
+      <div id="qSignCaption" style="text-align:center;font-size:13.5px;color:var(--gold-bright);font-weight:800;"></div>
+
+      <div id="qIt" style="font-size:17.5px;font-weight:800;direction:ltr;text-align:start;margin:12px 0;"></div>
+      <div id="qTr" style="background:#12100a;border:1px solid var(--gold-dim);border-radius:12px;padding:12px;font-size:15px;"></div>
+
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;">
+        <button class="dark-btn" onclick="speak('it')">Italiano 🔊</button>
+        <button class="dark-btn" onclick="speak('en')">English 🔊</button>
+        <button class="dark-btn" onclick="speak('de')">Deutsch 🔊</button>
+      </div>
+
+      <button class="ans-btn" onclick="checkAns(true)">Vero · ڕاستە</button>
+      <button class="ans-btn" onclick="checkAns(false)">Falso · هەڵەیە</button>
+      <div id="qResult" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="gold-card">
+      <div style="font-size:18px;font-weight:900;color:var(--gold-bright);text-align:center;margin-bottom:8px;">🎬 بەشی ڤیدیۆی تایبەت بە شۆفێری</div>
+      <div id="drivingVideosList" style="font-size:13.5px;color:var(--muted);text-align:center;">
+        ڤیدیۆ فێرکارییەکانی شۆفێری لە ژووری بەڕێوەبەرەوە دادەنرێن.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRIZE_CHEATS_KEY = "KP_PRIZE_CHEATS_V1";
+    const DRIVING_VIDEOS_KEY = "KP_DRIVING_VIDEOS_V1";
+    let lang = "ckb";
+    let idx = 0;
+    let prizeActive = false;
+    let timerSeconds = 1800;
+    let timerInterval = null;
+
+    function toggleMenu(open) {
+      document.getElementById("backdrop").classList.toggle("open", open);
+      document.getElementById("sideMenu").classList.toggle("open", open);
+    }
+
+    function makeSign(inner) {
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 240 240"><rect width="240" height="240" rx="22" fill="#12100a"/>${inner}</svg>`
+      );
+    }
+
+    const QUESTIONS = [
+      {
+        it: "1. Il segnale di STOP impone di arrestarsi e dare la precedenza a tutti.",
+        en: "The STOP sign requires stopping completely and giving way to all traffic.",
+        de: "Das STOP-Schild schreibt vor, vollständig anzuhalten und allen Vorfahrt zu gewähren.",
+        signTitle: "STOP · وەستانی تەواو",
+        signImg: makeSign(`<polygon points="82,42 158,42 198,82 198,158 158,198 82,198 42,158 42,82" fill="#d92b2b" stroke="#ffffff" stroke-width="6"/><text x="120" y="136" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="900" font-size="44">STOP</text>`),
+        ans: true,
+        tr: {
+          ckb: "هێمای STOP پێویست دەکات بە تەواوی بوەستیت و پێشینە بدەیتە هەموو هاتوچۆکەران.",
+          kmr: "Nîşana STOP pêdivî dike ku bi tevahî rawestî û pêşîniyê bidî hemûyan.",
+          ar: "إشارة قف تلزم بالتوقف التام وإعطاء الأولوية لجميع مستعملي الطريق.",
+          fa: "تابلوی ایست الزام می‌کند کاملاً بایستید و به همه حق تقدم بدهید.",
+          de: "Das STOP-Schild schreibt vor, vollständig anzuhalten und allen Vorfahrt zu gewähren.",
+          en: "The STOP sign requires stopping completely and giving way to all traffic."
+        }
+      },
+      {
+        it: "2. Il segnale raffigurato impone di dare la precedenza ai veicoli provenienti sia da destra che da sinistra.",
+        en: "The sign shown requires giving way to vehicles coming from both right and left.",
+        de: "Das abgebildete Zeichen schreibt vor, Fahrzeugen von rechts und links Vorfahrt zu gewähren.",
+        signTitle: "Dare precedenza · پێشینەدان",
+        signImg: makeSign(`<polygon points="120,196 202,52 38,52" fill="#ffffff" stroke="#d92b2b" stroke-width="14" stroke-linejoin="round"/>`),
+        ans: true,
+        tr: {
+          ckb: "ئەم هێمایە پێویست دەکات پێشینە بدەیتە ئەو ئۆتۆمبێلانەی لە ڕاست و چەپەوە دێن.",
+          kmr: "Ev nîşan pêdivî dike ku pêşîniyê bidî otomobîlên ji rast û çepê tên.",
+          ar: "تلزم هذه الإشارة بإعطاء الأولوية للمركبات القادمة من اليمين واليسار.",
+          fa: "این تابلو الزام می‌کند به وسایل نقلیه‌ای که از راست و چپ می‌آیند حق تقدم بدهید.",
+          de: "Das abgebildete Zeichen schreibt vor, Fahrzeugen von rechts und links Vorfahrt zu gewähren.",
+          en: "The sign shown requires giving way to vehicles coming from both right and left."
+        }
+      },
+      {
+        it: "3. Il segnale indica senso vietato: è vietato entrare nella strada.",
+        en: "The sign indicates no entry: entering the road is prohibited.",
+        de: "Das Zeichen bedeutet Einfahrt verboten.",
+        signTitle: "Senso vietato · چوونەناوەوە قەدەغەیە",
+        signImg: makeSign(`<circle cx="120" cy="120" r="76" fill="#d92b2b" stroke="#ffffff" stroke-width="8"/><rect x="58" y="105" width="124" height="30" rx="6" fill="#ffffff"/>`),
+        ans: true,
+        tr: {
+          ckb: "ئەم هێمایە واتای چوونەناوەوەی قەدەغەکراو دەگەیەنێت و نابێت بچیتە ناو شەقامەکەوە.",
+          kmr: "Ev nîşan tê wateya ketina qedexekirî û nabe ku bikevî rêyê.",
+          ar: "تشير هذه الإشارة إلى ممنوع الدخول في هذا الاتجاه.",
+          fa: "این تابلو به معنای ورود ممنوع است.",
+          de: "Das Zeichen bedeutet Einfahrt verboten.",
+          en: "The sign indicates no entry: entering the road is prohibited."
+        }
+      },
+      {
+        it: "4. Il segnale indica il limite massimo di velocità di 50 km/h.",
+        en: "The sign indicates a maximum speed limit of 50 km/h.",
+        de: "Das Zeichen zeigt eine Höchstgeschwindigkeit von 50 km/h an.",
+        signTitle: "Limite di velocità 50 · سنووری خێرایی ٥٠",
+        signImg: makeSign(`<circle cx="120" cy="120" r="76" fill="#ffffff" stroke="#d92b2b" stroke-width="16"/><text x="120" y="136" text-anchor="middle" fill="#111111" font-family="Arial,sans-serif" font-weight="900" font-size="48">50</text>`),
+        ans: true,
+        tr: {
+          ckb: "ئەم هێمایە سنووری زۆرترین خێرایی ڕێگەپێدراوی ٥٠ کم/کاتژمێر دیاری دەکات.",
+          kmr: "Ev nîşan sînorê leza herî zêde ya 50 km/saet diyar dike.",
+          ar: "تشير هذه الإشارة إلى الحد الأقصى للسرعة وهو ٥٠ كم/ساعة.",
+          fa: "این تابلو حداکثر سرعت مجاز ۵۰ کیلومتر بر ساعت را نشان می‌دهد.",
+          de: "Das Zeichen zeigt eine Höchstgeschwindigkeit von 50 km/h an.",
+          en: "The sign indicates a maximum speed limit of 50 km/h."
+        }
+      },
+      {
+        it: "5. Il segnale raffigurato preannuncia un pericolo generico.",
+        en: "The sign shown warns of a general danger ahead.",
+        de: "Das abgebildete Zeichen warnt vor einer allgemeinen Gefahr.",
+        signTitle: "Pericolo generico · مەترسی گشتی",
+        signImg: makeSign(`<polygon points="120,42 204,188 36,188" fill="#ffffff" stroke="#d92b2b" stroke-width="14" stroke-linejoin="round"/><rect x="112" y="92" width="16" height="52" rx="6" fill="#111111"/><circle cx="120" cy="162" r="9" fill="#111111"/>`),
+        ans: true,
+        tr: {
+          ckb: "ئەم هێمایە ئاگادارکردنەوەیە لە بوونی مەترسییەکی گشتی لە پێشەوە.",
+          kmr: "Ev nîşan hişyariyê dide li ser hebûna metirsiyeke giştî li pêşiyê.",
+          ar: "تحذر هذه الإشارة من وجود خطر عام على الطريق.",
+          fa: "این تابلو هشدار وجود یک خطر عمومی در پیش رو را می‌دهد.",
+          de: "Das abgebildete Zeichen warnt vor einer allgemeinen Gefahr.",
+          en: "The sign shown warns of a general danger ahead."
+        }
+      },
+      {
+        it: "6. Il segnale indica l'obbligo di proseguire diritto.",
+        en: "The sign indicates the obligation to go straight ahead.",
+        de: "Das Zeichen schreibt vor, geradeaus weiterzufahren.",
+        signTitle: "Direzione obbligatoria diritto · ڕۆیشتنی ڕاستەوخۆ",
+        signImg: makeSign(`<circle cx="120" cy="120" r="76" fill="#1d6fd8" stroke="#ffffff" stroke-width="7"/><path d="M120,168 L120,86 M92,112 L120,80 L148,112" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`),
+        ans: true,
+        tr: {
+          ckb: "ئەم هێمایە ناچارت دەکات کە تەنها بەرەو پێشەوە (ڕاست) بڕۆیت.",
+          kmr: "Ev nîşan te neçar dike ku tenê rast ber bi pêş ve biçî.",
+          ar: "تلزم هذه الإشارة بالسير إلى الأمام مباشرة فقط.",
+          fa: "این تابلو شما را ملزم می‌کند فقط مستقیم به جلو حرکت کنید.",
+          de: "Das Zeichen schreibt vor, geradeaus weiterzufahren.",
+          en: "The sign indicates the obligation to go straight ahead."
+        }
+      },
+      {
+        it: "7. Il segnale indica il divieto di transito a tutti i veicoli.",
+        en: "The sign indicates no entry for all vehicles in both directions.",
+        de: "Das Zeichen bedeutet Verbot für Fahrzeuge aller Art.",
+        signTitle: "Divieto di transito · هاتوچۆ قەدەغەیە",
+        signImg: makeSign(`<circle cx="120" cy="120" r="76" fill="#ffffff" stroke="#d92b2b" stroke-width="18"/>`),
+        ans: true,
+        tr: {
+          ckb: "ئەم هێمایە واتای قەدەغەکردنی هاتوچۆ بۆ هەموو جۆرە ئۆتۆمبێلێک دەگەیەنێت.",
+          kmr: "Ev nîşan tê wateya qedexekirina çûnûhatinê ji bo hemû otomobîlan.",
+          ar: "تشير هذه الإشارة إلى منع مرور جميع المركبات.",
+          fa: "این تابلو به معنای ممنوعیت عبور برای همه وسایل نقلیه است.",
+          de: "Das Zeichen bedeutet Verbot für Fahrzeuge aller Art.",
+          en: "The sign indicates no entry for all vehicles in both directions."
+        }
+      },
+      {
+        it: "8. Con nebbia fitta conviene usare i fari abbaglianti.",
+        en: "In dense fog it is advisable to use high-beam headlights.",
+        de: "Bei dichtem Nebel ist es ratsam, Fernlicht zu benutzen.",
+        signTitle: "Visibilità ridotta · تەم و مژ",
+        signImg: makeSign(`<polygon points="120,42 204,188 36,188" fill="#ffffff" stroke="#d92b2b" stroke-width="14" stroke-linejoin="round"/><line x1="80" y1="132" x2="160" y2="132" stroke="#111" stroke-width="8"/><line x1="72" y1="152" x2="168" y2="152" stroke="#111" stroke-width="8"/>`),
+        ans: false,
+        tr: {
+          ckb: "لە کاتی تەم و مژی چڕدا لایتە درێژەکان بینین کەم دەکەنەوە و نابێت بەکاربهێنرێن.",
+          kmr: "Di dema mijê de roniyên dirêj dîtinê kêm dikin û divê neyên bikaranîn.",
+          ar: "في الضباب الكثيف يؤدي النور العالي إلى انعكاس الضوء وتقليل الرؤية.",
+          fa: "در مه غلیظ نور بالا باعث بازتاب نور و کاهش دید می‌شود.",
+          de: "Bei dichtem Nebel ist es ratsam, Fernlicht zu benutzen.",
+          en: "In dense fog it is advisable to use high-beam headlights."
+        }
+      }
+    ];
+
+    function setLang(newLang, btn) {
+      lang = newLang;
+      document.querySelectorAll(".lang-row .dark-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.documentElement.setAttribute("dir", ["de", "en"].includes(lang) ? "ltr" : "rtl");
+      renderQ();
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[idx % QUESTIONS.length];
+      document.getElementById("qNum").textContent = `#${(idx % QUESTIONS.length) + 1} / ${QUESTIONS.length}`;
+      document.getElementById("qSignBox").innerHTML = `<img src="${q.signImg}" alt="${q.signTitle}" />`;
+      document.getElementById("qSignCaption").textContent = q.signTitle;
+      document.getElementById("qIt").textContent = q.it;
+      document.getElementById("qTr").textContent = q.tr[lang] || q.tr.ckb;
+      document.getElementById("qResult").textContent = "";
+    }
+
+    function nextQ() { idx = (idx + 1) % QUESTIONS.length; renderQ(); }
+    function prevQ() { idx = (idx - 1 + QUESTIONS.length) % QUESTIONS.length; renderQ(); }
+
+    function checkAns(val) {
+      const q = QUESTIONS[idx % QUESTIONS.length];
+      document.getElementById("qResult").innerHTML = val === q.ans
+        ? `<span class="msg-ok">✓ وەڵامەکەت ڕاستە!</span>`
+        : `<span class="msg-bad">✕ وەڵامەکەت هەڵەیە!</span>`;
+    }
+
+    function speak(code) {
+      const q = QUESTIONS[idx % QUESTIONS.length];
+      const map = { it: [q.it, "it-IT"], en: [q.en, "en-US"], de: [q.de, "de-DE"] };
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance((map[code] || map.it)[0]);
+        u.lang = (map[code] || map.it)[1];
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function startPrizeExam() {
+      prizeActive = true;
+      timerSeconds = 1800;
+      document.getElementById("prizeBadge").textContent = "🚨 دۆخی خەڵات: دژە-غەش چالاکە";
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) timerSeconds--;
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+        const s = String(timerSeconds % 60).padStart(2, "0");
+        document.getElementById("timerBox").textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function finishPrizeExam() {
+      prizeActive = false;
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById("prizeBadge").textContent = "🛡️ دۆخی خەڵات: وەستاوە";
+    }
+
+    function triggerCheat(reason) {
+      if (!prizeActive) return;
+      prizeActive = false;
+      if (timerInterval) clearInterval(timerInterval);
+      try {
+        const logs = JSON.parse(localStorage.getItem(PRIZE_CHEATS_KEY) || "[]");
+        logs.unshift({ reason, time: new Date().toLocaleString("en-GB", { timeZone: "Europe/Rome" }) });
+        localStorage.setItem(PRIZE_CHEATS_KEY, JSON.stringify(logs));
+      } catch (e) {}
+
+      document.body.innerHTML = `
+        <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#170808;color:#fff;font-family:system-ui,-apple-system,sans-serif;direction:rtl;text-align:center;">
+          <div style="max-width:460px;width:100%;background:#290e0e;border:2px solid #ef4444;border-radius:18px;padding:26px;">
+            <div style="font-size:44px;">🚫</div>
+            <h1 style="color:#f87171;margin:8px 0;">تۆ دەرنەچوویت!</h1>
+            <p style="margin:0 0 14px;">تاقیکردنەوەی خەڵاتەکە ڕاگیرا چونکە تۆ غەشت کرد.</p>
+            <div style="background:#3d1313;border:1px solid #dc2626;border-radius:12px;padding:12px;">
+              <strong>غەشەکەی تۆ تۆمار کرا:</strong> ${reason}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && prizeActive) triggerCheat("دەرچوون لە شاشەی تاقیکردنەوە یان گۆڕینی تاب");
+    });
+    window.addEventListener("blur", () => {
+      if (prizeActive) triggerCheat("لەدەستدانی فۆکەسی شاشە یان کردنەوەی بەرنامە / پەنجەرەیەکی تر");
+    });
+    document.addEventListener("copy", (e) => {
+      if (prizeActive) { if (e.preventDefault) e.preventDefault(); triggerCheat("هەوڵدان بۆ کۆپیکردنی دەقی پرسیارەکان"); }
+    });
+    document.addEventListener("contextmenu", (e) => {
+      if (prizeActive) { if (e.preventDefault) e.preventDefault(); triggerCheat("هەوڵدان بۆ بەکارهێنانی کلیکی ڕاست / مێنۆی شاشە"); }
+    });
+
+    function loadDrivingVideos() {
+      const box = document.getElementById("drivingVideosList");
+      try {
+        const vids = JSON.parse(localStorage.getItem(DRIVING_VIDEOS_KEY) || "[]");
+        if (vids.length) {
+          box.innerHTML = vids.map((v, i) => `<div style="margin-top:8px;"><div style="font-weight:800;color:var(--gold-bright);">${i + 1}. ${v.title}</div><video src="${v.url}" controls playsinline style="width:100%;max-height:220px;border-radius:10px;"></video></div>`).join("");
+        }
+      } catch (e) {}
+    }
+
+    renderQ();
+    loadDrivingVideos();
+  </script>
+</body>
+</html>
