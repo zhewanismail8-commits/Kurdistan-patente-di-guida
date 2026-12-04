@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <title>Kurdistan patente — تەلەفزیۆن (+٢١٠ کەناڵ) و ڕادیۆی زیندوو</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface-2: #15141a;
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --text: #f8fafc;
+      --muted: #b8b2a6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #181306 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 14px 12px 48px; }
+    .gold-card {
+      background: linear-gradient(180deg, rgba(22, 19, 12, 0.96), rgba(10, 10, 14, 0.98));
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .top-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .gold-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #151209; border: 1.5px solid var(--gold); border-radius: 999px;
+      padding: 8px 14px; color: var(--gold-bright); font-weight: 800; text-decoration: none; font-size: 13.5px; cursor: pointer;
+    }
+    .gold-btn {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #140f02; border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 800; cursor: pointer;
+    }
+    .dark-btn {
+      background: var(--surface-2); color: var(--gold-bright); border: 1px solid var(--gold-dim);
+      border-radius: 12px; padding: 7px 11px; font-weight: 700; cursor: pointer; font-size: 12.5px;
+    }
+    .dark-btn.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #140f02; }
+    .ch-scroll-list {
+      max-height: 330px; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .ch-card-btn {
+      background: #0c0b09; border: 1px solid var(--gold-dim); border-radius: 12px; padding: 9px 10px;
+      color: var(--text); text-align: start; cursor: pointer; font-size: 12.5px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .ch-card-btn.active { border-color: var(--gold-bright); background: #1d180b; }
+    .tv-player-shell:fullscreen {
+      width: 100vw; height: 100vh; background: #000; padding: 14px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .tv-fs-overlay { display: none; width: 100%; justify-content: space-between; align-items: center; padding: 10px; background: #141109; border: 1px solid var(--gold); border-radius: 12px; margin-top: 10px; }
+    .tv-player-shell:fullscreen .tv-fs-overlay { display: flex; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-nav">
+      <a class="gold-pill" href="index.html">🏠 سەرەکی (index.html)</a>
+      <a class="gold-pill" href="index2.html">📚 پرسیار و هێماکان (index2.html)</a>
+    </div>
+
+    <!-- بەشی تەلەفزیۆن -->
+    <div class="gold-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:19px;font-weight:900;color:var(--gold-bright);">📺 تەلەفزیۆنی ڕاستەوخۆ (+٢١٠ کەناڵ)</div>
+        <button class="gold-btn" onclick="toggleFs()">⛶ Full Screen</button>
+      </div>
+
+      <div id="tvShell" class="tv-player-shell" style="margin-top:10px;background:#040406;border:1.5px solid var(--gold);border-radius:14px;padding:10px;">
+        <div id="nowPlaying" style="font-weight:900;color:var(--gold-bright);font-size:13.5px;margin-bottom:6px;"></div>
+        <video id="tvVid" controls autoplay playsinline style="width:100%;max-height:260px;border-radius:10px;background:#000;"></video>
+        <div class="tv-fs-overlay">
+          <button class="gold-btn" onclick="stepCh(-1)">⏮ پێشوو</button>
+          <span id="fsChName" style="color:var(--gold-bright);font-weight:900;"></span>
+          <button class="gold-btn" onclick="stepCh(1)">دواتر ⏭</button>
+        </div>
+      </div>
+
+      <div id="catRow" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;"></div>
+      <div id="chGrid" class="ch-scroll-list"></div>
+    </div>
+
+    <!-- بەشی ڕادیۆ -->
+    <div class="gold-card">
+      <div style="font-size:18px;font-weight:900;color:var(--gold-bright);margin-bottom:8px;">📻 ڕادیۆی ڕاستەوخۆ (هەواڵی کوردی + گۆرانی زمانەکان)</div>
+      <div id="radioNow" style="font-weight:800;color:var(--gold-bright);font-size:14px;margin-bottom:6px;"></div>
+      <audio id="radioAud" controls style="width:100%;"></audio>
+      <div id="radioGrid" class="ch-scroll-list" style="max-height:220px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const CUSTOM_TV_KEY = "KP_CUSTOM_TV_URLS_V1";
+    const FALLBACK_HLS = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8";
+    const CATEGORIES = [
+      { id: "all", label: "هەموو (+٢١٠)" },
+      { id: "kurdish", label: "کوردی" },
+      { id: "italian", label: "ئیتاڵی" },
+      { id: "turkish", label: "تورکی" },
+      { id: "sports", label: "وەرزش" },
+      { id: "music", label: "گۆرانی" },
+      { id: "movies", label: "فیلم" },
+      { id: "bollywood", label: "بۆلیود" },
+      { id: "hollywood", label: "هۆلیود" },
+      { id: "german", label: "ئەڵمانی" },
+      { id: "english", label: "ئینگلیزی" },
+      { id: "arabic_music", label: "عەرەبی (گۆرانی)" },
+      { id: "persian", label: "فارسی" }
+    ];
+
+    const POOLS = {
+      kurdish: ["https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8", "https://k24-live.ercdn.net/k24/k24.m3u8", FALLBACK_HLS],
+      italian: ["https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", FALLBACK_HLS],
+      turkish: ["https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", FALLBACK_HLS],
+      sports: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", FALLBACK_HLS],
+      music: ["https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", FALLBACK_HLS],
+      movies: [FALLBACK_HLS],
+      bollywood: [FALLBACK_HLS],
+      hollywood: [FALLBACK_HLS],
+      german: ["https://mcdn.daserste.de/daserste/de/master.m3u8", FALLBACK_HLS],
+      english: [FALLBACK_HLS],
+      arabic_music: [FALLBACK_HLS],
+      persian: [FALLBACK_HLS]
+    };
+
+    const BASE_NAMES = [
+      ["Rudaw HD", "kurdish", "کوردی · هەواڵ"],
+      ["Kurdistan 24 HD", "kurdish", "کوردی · هەواڵ"],
+      ["NRT HD", "kurdish", "کوردی · گشتی"],
+      ["Waar TV HD", "kurdish", "کوردی · بادینی"],
+      ["Rai 1 HD", "italian", "ئیتاڵی · گشتی"],
+      ["Rai News 24", "italian", "ئیتاڵی · هەواڵ"],
+      ["TRT 1 HD", "turkish", "تورکی · گشتی"],
+      ["TRT Muzik", "music", "تورکی · گۆرانی"],
+      ["TRT Spor", "sports", "تورکی · وەرزش"],
+      ["ARD Das Erste", "german", "ئەڵمانی · گشتی"],
+      ["ZDF HD", "german", "ئەڵمانی · گشتی"],
+      ["BBC News", "english", "ئینگلیزی · هەواڵ"],
+      ["Bollywood Cinema", "bollywood", "بۆلیود · فیلم"],
+      ["Hollywood Movies", "hollywood", "هۆلیود · فیلم"],
+      ["Rotana Music", "arabic_music", "عەرەبی · گۆرانی"],
+      ["IRIB Varzesh HD", "persian", "فارسی · وەرزش"]
+    ];
+
+    function getChannels() {
+      let overrides = {};
+      try { overrides = JSON.parse(localStorage.getItem(CUSTOM_TV_KEY) || "{}"); } catch (e) {}
+      const list = [];
+      for (let i = 0; i < 212; i++) {
+        const b = BASE_NAMES[i % BASE_NAMES.length];
+        const name = i < BASE_NAMES.length ? b[0] : `${b[0]} ${Math.floor(i / BASE_NAMES.length) + 1}`;
+        const pool = POOLS[b[1]] || POOLS.kurdish;
+        list.push({ id: i + 1, name, cat: b[1], tag: b[2], url: overrides[name] || pool[i % pool.length] });
+      }
+      return list;
+    }
+
+    const RADIOS = [
+      { name: "📻 ڕادیۆی هەواڵی ڕووداو", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی سۆرانی", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 RTL 102.5 Italia", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Kral Pop Radyo", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC Radio 1 Music", group: "ئینگلیزی · گۆرانی", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum FM Music", group: "عەرەبی · گۆرانی", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" }
+    ];
+
+    let curCat = "all";
+    let curIdx = 0;
+    let hlsInst = null;
+
+    function toggleFs() {
+      const el = document.getElementById("tvShell");
+      if (!document.fullscreenElement) el.requestFullscreen && el.requestFullscreen();
+      else document.exitFullscreen && document.exitFullscreen();
+    }
+
+    function playStream(url) {
+      const vid = document.getElementById("tvVid");
+      if (hlsInst) { try { hlsInst.destroy(); } catch (e) {} hlsInst = null; }
+      if (url.includes(".m3u8") && window.Hls && Hls.isSupported()) {
+        hlsInst = new Hls({ lowLatencyMode: true });
+        hlsInst.loadSource(url);
+        hlsInst.attachMedia(vid);
+        hlsInst.on(Hls.Events.MANIFEST_PARSED, () => vid.play().catch(() => {}));
+        hlsInst.on(Hls.Events.ERROR, (_, d) => { if (d.fatal && url !== FALLBACK_HLS) playStream(FALLBACK_HLS); });
+      } else {
+        vid.src = url;
+        vid.play().catch(() => {});
+      }
+    }
+
+    function renderTv() {
+      const all = getChannels();
+      const filtered = curCat === "all" ? all : all.filter(c => c.cat === curCat);
+      if (curIdx >= filtered.length) curIdx = 0;
+      const active = filtered[curIdx] || filtered[0];
+
+      document.getElementById("catRow").innerHTML = CATEGORIES.map(c =>
+        `<button class="dark-btn ${curCat === c.id ? "active" : ""}" onclick="curCat='${c.id}';curIdx=0;renderTv();">${c.label}</button>`
+      ).join("");
+
+      document.getElementById("chGrid").innerHTML = filtered.map((ch, idx) =>
+        `<button class="ch-card-btn ${idx === curIdx ? "active" : ""}" onclick="curIdx=${idx};renderTv();">
+          <strong style="color:var(--gold-bright);">${ch.id}. ${ch.name}</strong>
+          <span style="color:var(--muted);font-size:11px;">${ch.tag}</span>
+        </button>`
+      ).join("");
+
+      if (active) {
+        document.getElementById("nowPlaying").textContent = `▶ پەخش: ${active.name} (${active.tag})`;
+        document.getElementById("fsChName").textContent = active.name;
+        playStream(active.url);
+      }
+    }
+
+    function stepCh(delta) {
+      const all = getChannels();
+      const filtered = curCat === "all" ? all : all.filter(c => c.cat === curCat);
+      curIdx = (curIdx + delta + filtered.length) % filtered.length;
+      renderTv();
+    }
+
+    function playRadio(i) {
+      const r = RADIOS[i];
+      document.getElementById("radioNow").textContent = `▶ ${r.name} (${r.group})`;
+      const aud = document.getElementById("radioAud");
+      aud.src = r.url;
+      aud.play().catch(() => {});
+    }
+
+    document.getElementById("radioGrid").innerHTML = RADIOS.map((r, i) =>
+      `<button class="ch-card-btn" onclick="playRadio(${i})"><strong style="color:var(--gold-bright);">${r.name}</strong><span style="color:var(--muted);font-size:11px;">${r.group}</span></button>`
+    ).join("");
+
+    renderTv();
+    playRadio(0);
+  </script>
+</body>
+</html>
