@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Kurdistan patente — چوونەژوورەوەی بەڕێوەبەر</title>
+<style>
+:root{--gold:#d8ae58;--pale:#f5dc9a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 15%,#4a3719 0,transparent 42%),#080808;color:#fff;font-family:Tahoma,Arial,sans-serif}
+main{width:min(100%,440px)}
+header{text-align:center;padding:8px 8px 22px}
+.flag{width:86px;height:55px;margin:0 auto 14px;position:relative;overflow:hidden;border:1px solid var(--gold);border-radius:6px;background:linear-gradient(to bottom,#e33 0 33.33%,#fff 33.33% 66.66%,#168447 66.66%)}
+.flag:after{content:"☀";position:absolute;inset:0;display:grid;place-items:center;color:#e5b638;font-size:40px;text-shadow:0 0 2px #8a641c}
+h1{font-size:clamp(28px,8vw,38px);line-height:1.15;margin:0}
+h1 span{display:block;color:var(--pale);font-style:italic}
+.tag{color:#e5dac4;font-size:13px;line-height:1.8;margin:10px 0 0}
+.panel{padding:24px 20px 22px;border:1px solid #a98542;border-radius:22px;background:linear-gradient(145deg,#1d1b16,#090908);box-shadow:0 20px 60px #000a}
+h2{text-align:center;color:var(--pale);font-size:21px;margin:0 0 6px}
+.desc{text-align:center;color:#c7bda8;font-size:12.5px;line-height:1.7;margin:0 0 18px}
+.field{margin-bottom:14px}
+label{display:block;color:#ead9b5;font-size:13px;margin-bottom:7px}
+input{width:100%;padding:13px;border:1px solid #66522f;border-radius:12px;background:#10100e;color:#fff;font:15px Tahoma,Arial;outline:none}
+input:focus{border-color:var(--pale);box-shadow:0 0 0 3px #d8ae5825}
+input::placeholder{color:#817966}
+.submit{width:100%;padding:14px;margin-top:4px;border:0;border-radius:12px;color:#171107;font:bold 15.5px Tahoma,Arial;cursor:pointer;background:linear-gradient(100deg,#a87827,#f4d58c 52%,#bd8e3d)}
+.note{display:none;margin-top:14px;padding:11px;border:1px solid #9a7738;border-radius:10px;color:#f2d58e;text-align:center;font-size:12px;line-height:1.7}
+.info-box{margin-top:16px;padding:12px;border:1px solid #4b3c22;border-radius:12px;background:#100f0c;color:#d8caa9;font-size:12px;line-height:1.8;text-align:center}
+footer{text-align:center;color:#8e826b;font-size:10.5px;line-height:1.8;margin:14px 8px 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="flag" role="img" aria-label="ئاڵای کوردستان"></div>
+    <h1>Kurdistan <span>patente</span></h1>
+    <p class="tag">فێربوونی تاقیکردنەوەی شۆفێری ئیتاڵیا</p>
+  </header>
+
+  <section class="panel">
+    <h2>چوونەژوورەوەی بەڕێوەبەر</h2>
+    <p class="desc">وشەی نهێنی بەڕێوەبەر بنووسە بۆ چوونە ژوورەوە و بەڕێوەبردنی VIP</p>
+
+    <form id="admin-form">
+      <div class="field">
+        <label for="admin-pass">وشەی نهێنی بەڕێوەبەر</label>
+        <input type="password" id="admin-pass" placeholder="وشەی نهێنی بنووسە" required>
+      </div>
+      <button type="submit" class="submit">چوونە ژوورەوە</button>
+    </form>
+
+    <div class="note" id="note" role="status" aria-live="polite"></div>
+
+    <div class="info-box">
+      بەشی VIP لەناو ژووری بەڕێوەبەردایە و پێویستی بە وشەی نهێنیی جیاواز نییە.
+    </div>
+  </section>
+
+  <footer>© Kurdistan patente — Ismael Hamadameen</footer>
+</main>
+
+<script>
+const APP_URL = './index.html';
+const ADMIN_PASS = 'YAMUR2018';
+
+const inputEl = document.getElementById('admin-pass');
+const noteEl = document.getElementById('note');
+
+function showNote(msg, isError = false) {
+  noteEl.textContent = msg;
+  noteEl.style.display = 'block';
+  noteEl.style.borderColor = isError ? '#b65c4e' : '#9a7738';
+  noteEl.style.color = isError ? '#ffb9aa' : '#f2d58e';
+}
+
+document.getElementById('admin-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const val = inputEl.value.trim();
+
+  if (val === ADMIN_PASS) {
+    localStorage.setItem('kp_role', 'admin');
+    localStorage.setItem('kp_vip_unlocked', 'true');
+    localStorage.setItem('kp_auth', 'ok');
+    showNote('بەخێربێیت بەڕێوەبەر، دەگوازرێیتەوە بۆ ئەپەکە...');
+    setTimeout(() => window.location.replace(APP_URL), 500);
+  } else {
+    showNote('وشەی نهێنی هەڵەیە.', true);
+  }
+});
+</script>
+</body>
+</html>
