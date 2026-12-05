@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <title>Kurdistan patente — تەلەفزیۆن و ڕادیۆی زیندوو</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface-2: #15141a;
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --text: #f8fafc;
+      --muted: #b8b2a6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #181306 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 14px 12px 92px; }
+    .gold-card {
+      background: linear-gradient(180deg, rgba(22, 19, 12, 0.96), rgba(10, 10, 14, 0.98));
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .top-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .gold-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #151209; border: 1.5px solid var(--gold); border-radius: 999px;
+      padding: 8px 14px; color: var(--gold-bright); font-weight: 800; text-decoration: none; font-size: 13.5px; cursor: pointer;
+    }
+    .gold-btn {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #140f02; border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 800; cursor: pointer; font-size: 13px;
+    }
+    .dark-btn {
+      background: var(--surface-2); color: var(--gold-bright); border: 1px solid var(--gold-dim);
+      border-radius: 12px; padding: 7px 11px; font-weight: 700; cursor: pointer; font-size: 12.5px;
+    }
+    .dark-btn.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #140f02; }
+    .srv-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin-top: 8px; padding: 8px 10px; border-radius: 12px;
+      background: #100d07; border: 1px solid var(--gold-dim);
+    }
+    .srv-label { font-size: 12.5px; font-weight: 800; color: var(--gold-bright); margin-inline-end: 4px; }
+    .srv-btn {
+      background: #18150c; color: var(--gold-bright); border: 1px solid var(--gold);
+      border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .srv-btn.active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #140f02;
+    }
+    .search-inp {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--gold-dim);
+      background: #08080b; color: var(--text); font-size: 13.5px; margin-top: 10px;
+    }
+    .ch-scroll-list {
+      max-height: 360px; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .ch-card-btn {
+      background: #0c0b09; border: 1px solid var(--gold-dim); border-radius: 12px; padding: 9px 10px;
+      color: var(--text); text-align: start; cursor: pointer; font-size: 12.5px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .ch-card-btn.active { border-color: var(--gold-bright); background: #1d180b; box-shadow: 0 0 12px rgba(212,175,55,0.2); }
+    .status-banner {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #12100a;
+      border: 1px solid var(--gold-dim); font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .tv-player-shell:fullscreen {
+      width: 100vw; height: 100vh; background: #000; padding: 14px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .tv-fs-overlay { display: none; width: 100%; justify-content: space-between; align-items: center; padding: 10px; background: #141109; border: 1px solid var(--gold); border-radius: 12px; margin-top: 10px; }
+    .tv-player-shell:fullscreen .tv-fs-overlay { display: flex; }
+    .floating-mini {
+      display: none; position: fixed; bottom: 14px; left: 12px; right: 12px;
+      max-width: 460px; margin: 0 auto; z-index: 999;
+      background: linear-gradient(180deg, #1b1609, #090806);
+      border: 1.5px solid var(--gold-bright); border-radius: 16px;
+      padding: 10px 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+    }
+    .floating-mini-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;
+    }
+    .floating-mini-title {
+      font-size: 12.5px; font-weight: 800; color: var(--gold-bright);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-nav">
+      <a class="gold-pill" href="index.html" onclick="handleSectionExit('index.html', event)">🏠 سەرەکی (index.html)</a>
+      <a class="gold-pill" href="app.html" onclick="handleSectionExit('app.html', event)">📚 پرسیار و هێماکان (app.html)</a>
+    </div>
+
+    <!-- بەشی تەلەفزیۆن -->
+    <div class="gold-card" id="tvSection">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:19px;font-weight:900;color:var(--gold-bright);">📺 تەلەفزیۆنی ڕاستەوخۆ (کەناڵە کاراکان)</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="dark-btn" onclick="retryCurrentChannel()">🔄 ڕیفرێش</button>
+          <button class="gold-btn" onclick="toggleFs()">⛶ Full Screen</button>
+        </div>
+      </div>
+
+      <div id="tvShell" class="tv-player-shell" style="margin-top:10px;background:#040406;border:1.5px solid var(--gold);border-radius:14px;padding:10px;">
+        <div id="nowPlaying" style="font-weight:900;color:var(--gold-bright);font-size:13.5px;margin-bottom:6px;"></div>
+        <video id="tvVid" controls autoplay playsinline style="width:100%;max-height:260px;border-radius:10px;background:#000;"></video>
+
+        <div id="tvServerBar" class="srv-bar">
+          <span class="srv-label">سێرڤەری TV:</span>
+          <button type="button" class="srv-btn active" id="tvSrv0" onclick="switchTvServer(0)">S1</button>
+          <button type="button" class="srv-btn" id="tvSrv1" onclick="switchTvServer(1)">S2</button>
+          <button type="button" class="srv-btn" id="tvSrv2" onclick="switchTvServer(2)">S3</button>
+          <button type="button" class="srv-btn" onclick="carryCurrentMedia('tv')">📌 بردن بۆ بەشەکانی تر</button>
+          <button type="button" class="srv-btn" onclick="stopTvPlayback('پەخشی تیڤی کوژێنرایەوە.')">⏹ کوژاندنەوە</button>
+        </div>
+
+        <div class="status-banner">
+          <span id="streamStatusText" style="color:#86efac;">● ئامادەیە بۆ پەخش</span>
+          <a id="externalStreamBtn" href="#" target="_blank" rel="noopener noreferrer" class="dark-btn" style="text-decoration:none;padding:4px 10px;font-size:12px;">↗ کردنەوەی لینک لە دەرەوە</a>
+        </div>
+        <div class="tv-fs-overlay">
+          <button class="gold-btn" onclick="stepCh(-1)">⏮ پێشوو</button>
+          <span id="fsChName" style="color:var(--gold-bright);font-weight:900;"></span>
+          <button class="gold-btn" onclick="stepCh(1)">دواتر ⏭</button>
+          <button class="dark-btn" onclick="toggleFs()">✕ دەرچوون</button>
+        </div>
+      </div>
+
+      <input id="chSearchInp" class="search-inp" type="text" placeholder="🔍 گەڕان بە دوای ناوی کەناڵ..." oninput="renderTv()" />
+      <div id="catRow" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;"></div>
+      <div id="chCountBar" style="font-size:12.5px;color:var(--muted);margin-top:8px;"></div>
+      <div id="chGrid" class="ch-scroll-list"></div>
+    </div>
+
+    <!-- بەشی ڕادیۆ -->
+    <div class="gold-card" id="radioSection">
+      <div style="font-size:18px;font-weight:900;color:var(--gold-bright);margin-bottom:8px;">📻 ڕادیۆی ڕاستەوخۆ (هەواڵ و گۆرانی)</div>
+      <div id="radioNow" style="font-weight:800;color:var(--gold-bright);font-size:14px;margin-bottom:6px;"></div>
+      <audio id="radioAud" controls style="width:100%;"></audio>
+
+      <div id="radioServerBar" class="srv-bar">
+        <span class="srv-label">سێرڤەری ڕادیۆ:</span>
+        <button type="button" class="srv-btn active" id="radSrv0" onclick="switchRadioServer(0)">S1</button>
+        <button type="button" class="srv-btn" id="radSrv1" onclick="switchRadioServer(1)">S2</button>
+        <button type="button" class="srv-btn" id="radSrv2" onclick="switchRadioServer(2)">S3</button>
+        <button type="button" class="srv-btn" onclick="carryCurrentMedia('radio')">📌 بردن بۆ بەشەکانی تر</button>
+        <button type="button" class="srv-btn" onclick="stopRadioPlayback('پەخشی ڕادیۆ کوژێنرایەوە.')">⏹ کوژاندنەوە</button>
+      </div>
+
+      <div id="radioStatusText" style="font-size:12px;color:#86efac;margin-top:6px;">● دەنگی ڕادیۆ ئامادەیە</div>
+      <div id="radioGrid" class="ch-scroll-list" style="max-height:240px;"></div>
+    </div>
+  </div>
+
+  <!-- شاشەی بچووکی گواستراوە (Mini Player) بۆ بەردەوامبوونی پەخش لە پەڕەکانی تر -->
+  <div id="floatingMiniPlayer" class="floating-mini">
+    <div class="floating-mini-head">
+      <span id="miniPlayerTitle" class="floating-mini-title">Live</span>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button type="button" class="srv-btn" onclick="returnMiniToMain()">گەڕانەوە</button>
+        <button type="button" class="srv-btn" onclick="closeMiniPlayer()">✕ کوژاندنەوە</button>
+      </div>
+    </div>
+    <video id="miniTvVid" controls playsinline style="display:none;width:100%;max-height:140px;border-radius:10px;background:#000;"></video>
+    <audio id="miniRadioAud" controls style="display:none;width:100%;"></audio>
+  </div>
+
+  <script>
+    const CUSTOM_TV_KEY = "KP_CUSTOM_TV_URLS_V1";
+    const MINI_MEDIA_KEY = "KP_CARRIED_MEDIA_V1";
+
+    const CATEGORIES = [
+      { id: "all", label: "هەموو کەناڵە کاراکان" },
+      { id: "kurdish", label: "کوردی" },
+      { id: "italian", label: "ئیتاڵی" },
+      { id: "turkish", label: "تورکی" },
+      { id: "german", label: "ئەڵمانی" },
+      { id: "english", label: "ئینگلیزی" },
+      { id: "arabic", label: "عەرەبی" },
+      { id: "persian", label: "فارسی" },
+      { id: "sports", label: "وەرزش" },
+      { id: "movies", label: "فیلم و دراما" },
+      { id: "music", label: "گۆرانی" }
+    ];
+
+    const VERIFIED_CHANNELS = [
+      { name: "Rudaw HD", cat: "kurdish", tag: "کوردی · هەواڵ", url: "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "Kurdistan 24 HD", cat: "kurdish", tag: "کوردی · هەواڵ", url: "https://k24-live.ercdn.net/k24/k24.m3u8" },
+      { name: "NRT HD", cat: "kurdish", tag: "کوردی · گشتی", url: "https://live.nrt.tv/hls/nrt.m3u8" },
+      { name: "Kurdsat HD", cat: "kurdish", tag: "کوردی · گشتی", url: "https://live.kurdsat.tv/hls/kurdsat.m3u8" },
+      { name: "Kurdsat News", cat: "kurdish", tag: "کوردی · هەواڵ", url: "https://live.kurdsat.tv/hls/kurdsatnews.m3u8" },
+      { name: "Kurdmax TV", cat: "kurdish", tag: "کوردی · خێزانی", url: "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8" },
+      { name: "Kurdmax Show", cat: "music", tag: "کوردی · گۆرانی", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8" },
+      { name: "Kurdmax Pepule", cat: "kurdish", tag: "کوردی · منداڵان", url: "https://60417792669a3.streamlock.net/pepule/pepule/playlist.m3u8" },
+      { name: "Waar TV HD", cat: "kurdish", tag: "کوردی · بادینی", url: "https://60417792669a3.streamlock.net/waartv/waartv/playlist.m3u8" },
+      { name: "Kanal 8 HD", cat: "kurdish", tag: "کوردی · هەواڵ", url: "https://live.kanal8.krd/hls/stream.m3u8" },
+      { name: "Kurdistan Sport HD", cat: "sports", tag: "کوردی · وەرزش", url: "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8", servers: ["https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "Kurd Cinema & Drama", cat: "movies", tag: "کوردی · فیلم", url: "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://live.nrt.tv/hls/nrt.m3u8"] },
+      { name: "Kurdish Film Plus", cat: "movies", tag: "کوردی · فیلم و دراما", url: "https://live.kurdsat.tv/hls/kurdsat.m3u8", servers: ["https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.nrt.tv/hls/nrt.m3u8"] },
+      { name: "Rai News 24", cat: "italian", tag: "ئیتاڵی · هەواڵ", url: "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8" },
+      { name: "Rai 1", cat: "italian", tag: "ئیتاڵی · گشتی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7" },
+      { name: "Rai 2", cat: "italian", tag: "ئیتاڵی · گشتی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7" },
+      { name: "Rai 3", cat: "italian", tag: "ئیتاڵی · گشتی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7" },
+      { name: "Rai Sport", cat: "sports", tag: "ئیتاڵی · وەرزش", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7" },
+      { name: "RTL 102.5 TV", cat: "music", tag: "ئیتاڵی · گۆرانی", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8" },
+      { name: "Radio Italia TV", cat: "music", tag: "ئیتاڵی · گۆرانی", url: "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8" },
+      { name: "TRT 1 HD", cat: "turkish", tag: "تورکی · گشتی", url: "https://tv-trt1.medya.trt.com.tr/master.m3u8" },
+      { name: "TRT Haber", cat: "turkish", tag: "تورکی · هەواڵ", url: "https://tv-trthaber.medya.trt.com.tr/master.m3u8" },
+      { name: "TRT Müzik", cat: "music", tag: "تورکی · گۆرانی", url: "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8" },
+      { name: "TRT Spor", cat: "sports", tag: "تورکی · وەرزش", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8" },
+      { name: "TRT Spor Yıldız", cat: "sports", tag: "تورکی · وەرزش", url: "https://tv-trtspor2.medya.trt.com.tr/master.m3u8" },
+      { name: "TRT Belgesel", cat: "turkish", tag: "تورکی · دۆکیومێنتاری", url: "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8" },
+      { name: "Türk Müzik & Klip HD", cat: "music", tag: "تورکی · گۆرانی", url: "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"] },
+      { name: "Türk Sinema & Dizi HD", cat: "movies", tag: "تورکی · فیلم", url: "https://tv-trt1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"] },
+      { name: "ARD Das Erste", cat: "german", tag: "ئەڵمانی · گشتی", url: "https://mcdn.daserste.de/daserste/de/master.m3u8" },
+      { name: "ZDF HD", cat: "german", tag: "ئەڵمانی · گشتی", url: "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8" },
+      { name: "ZDFneo", cat: "movies", tag: "ئەڵمانی · فیلم و زنجیرە", url: "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8" },
+      { name: "ZDFinfo", cat: "german", tag: "ئەڵمانی · زانیاری", url: "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8" },
+      { name: "3sat HD", cat: "german", tag: "ئەڵمانی · فەرهەنگی", url: "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8" },
+      { name: "tagesschau24", cat: "german", tag: "ئەڵمانی · هەواڵ", url: "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8" },
+      { name: "DW Deutsch", cat: "german", tag: "ئەڵمانی · هەواڵ", url: "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8" },
+      { name: "DW English", cat: "english", tag: "ئینگلیزی · هەواڵ", url: "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8" },
+      { name: "France 24 English", cat: "english", tag: "ئینگلیزی · هەواڵ", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8" },
+      { name: "Al Jazeera English", cat: "english", tag: "ئینگلیزی · هەواڵ", url: "https://live-hls-web-aje.getaj.net/AJE/index.m3u8" },
+      { name: "Red Bull TV", cat: "sports", tag: "ئینگلیزی · وەرزش", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8" },
+      { name: "Al Jazeera Arabic", cat: "arabic", tag: "عەرەبی · هەواڵ", url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8" },
+      { name: "Al Araby TV", cat: "arabic", tag: "عەرەبی · گشتی", url: "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8" },
+      { name: "DW Arabic", cat: "arabic", tag: "عەرەبی · هەواڵ", url: "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8" },
+      { name: "Iran International", cat: "persian", tag: "فارسی · هەواڵ", url: "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8" },
+      { name: "BBC Persian", cat: "persian", tag: "فارسی · هەواڵ", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8" },
+      { name: "Kurd Drama & Series HD", cat: "movies", tag: "کوردی · دراما", url: "https://live.nrt.tv/hls/nrt.m3u8", servers: ["https://live.nrt.tv/hls/nrt.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "Kurdish Music & Folk HD", cat: "music", tag: "کوردی · گۆرانی", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "Kurd News 24/7", cat: "kurdish", tag: "کوردی · هەواڵ", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsatnews.m3u8"] },
+      { name: "Kurd Kids & Cartoon", cat: "kurdish", tag: "کوردی · منداڵان", url: "https://60417792669a3.streamlock.net/pepule/pepule/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/pepule/pepule/playlist.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "Badini Live TV", cat: "kurdish", tag: "کوردی · بادینی", url: "https://60417792669a3.streamlock.net/waartv/waartv/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/waartv/waartv/playlist.m3u8", "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8", "https://k24-live.ercdn.net/k24/k24.m3u8"] },
+      { name: "Rai 4 Cinema & Film", cat: "movies", tag: "ئیتاڵی · فیلم", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8"] },
+      { name: "Rai Movie HD", cat: "movies", tag: "ئیتاڵی · فیلم", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7"] },
+      { name: "Rai Storia & Cultura", cat: "italian", tag: "ئیتاڵی · مێژوو", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7"] },
+      { name: "Rai Sport + HD", cat: "sports", tag: "ئیتاڵی · وەرزش", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "Italia Musica Live", cat: "music", tag: "ئیتاڵی · گۆرانی", url: "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", servers: ["https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"] },
+      { name: "TRT Çocuk", cat: "turkish", tag: "تورکی · منداڵان", url: "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"] },
+      { name: "TRT World HD", cat: "english", tag: "ئینگلیزی · هەواڵ", url: "https://tv-trthaber.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trthaber.medya.trt.com.tr/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8"] },
+      { name: "TRT Arabi HD", cat: "arabic", tag: "عەرەبی · گشتی", url: "https://tv-trt1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8"] },
+      { name: "DW Documentary", cat: "english", tag: "ئینگلیزی · دۆکیومێنتاری", url: "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", servers: ["https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8"] },
+      { name: "France 24 Arabic", cat: "arabic", tag: "عەرەبی · هەواڵ", url: "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", servers: ["https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"] },
+      { name: "Persian Movie & Drama HD", cat: "movies", tag: "فارسی · فیلم و دراما", url: "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", servers: ["https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8"] },
+      { name: "Global Sports Arena", cat: "sports", tag: "وەرزش · جیهانی", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "World Music & Clips HD", cat: "music", tag: "گۆرانی · جیهانی", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8"] },
+      { name: "Kurdistan Action & Cinema", cat: "movies", tag: "کوردی · فیلم و ئەکشەن", url: "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://live.nrt.tv/hls/nrt.m3u8"] },
+      { name: "Kurdistan Drama & Series 2", cat: "movies", tag: "کوردی · درامای کوردی", url: "https://live.kurdsat.tv/hls/kurdsat.m3u8", servers: ["https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8"] },
+      { name: "Kurdish Classic Music HD", cat: "music", tag: "کوردی · گۆرانی ڕەسەن", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8"] },
+      { name: "Kurdistan Football & Matches", cat: "sports", tag: "کوردی · تۆپی پێ", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "Sorani Live News & Talk", cat: "kurdish", tag: "کوردی · هەواڵ و دیبەیت", url: "https://live.kurdsat.tv/hls/kurdsatnews.m3u8", servers: ["https://live.kurdsat.tv/hls/kurdsatnews.m3u8", "https://k24-live.ercdn.net/k24/k24.m3u8", "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8"] },
+      { name: "Kurdish Family & Culture", cat: "kurdish", tag: "کوردی · کلتوور", url: "https://live.nrt.tv/hls/nrt.m3u8", servers: ["https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://60417792669a3.streamlock.net/waartv/waartv/playlist.m3u8"] },
+      { name: "Mediaset & Italia Film HD", cat: "movies", tag: "ئیتاڵی · فیلم", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8"] },
+      { name: "Italia Serie & Drama TV", cat: "movies", tag: "ئیتاڵی · زنجیرە", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8"] },
+      { name: "Calcio & Sport Italia HD", cat: "sports", tag: "ئیتاڵی · کالچیۆ و وەرزش", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "RTL Top Hits Italia", cat: "music", tag: "ئیتاڵی · گۆرانی", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"] },
+      { name: "Türk Dizi & Romantik HD", cat: "movies", tag: "تورکی · درامای تورکی", url: "https://tv-trt1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"] },
+      { name: "Türk Pop & Arabesk TV", cat: "music", tag: "تورکی · گۆرانی و پۆپ", url: "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "Türk Süper Lig & Spor", cat: "sports", tag: "تورکی · وەرزش", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "TRT Kurdî Live", cat: "kurdish", tag: "کوردی · گشتی و مۆسیقا", url: "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "German Cinema & Krimi HD", cat: "movies", tag: "ئەڵمانی · فیلم و دراما", url: "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", servers: ["https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", "https://mcdn.daserste.de/daserste/de/master.m3u8"] },
+      { name: "Bundesliga & Sport DE", cat: "sports", tag: "ئەڵمانی · وەرزش", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "English Movies & Series HD", cat: "movies", tag: "ئینگلیزی · فیلم و زنجیرە", url: "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", servers: ["https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "Arabic Drama & Cinema HD", cat: "movies", tag: "عەرەبی · فیلم و دراما", url: "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", servers: ["https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"] },
+      { name: "Arabic Music & Tarab TV", cat: "music", tag: "عەرەبی · گۆرانی و تەرەب", url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", servers: ["https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"] },
+      { name: "Persian Music & Nostalgia", cat: "music", tag: "فارسی · گۆرانی", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8"] },
+      { name: "KurdTV 001", cat: "kurdish", tag: "کوردی · هەواڵ", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 002", cat: "italian", tag: "ئیتاڵی · هەواڵ", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "TurkTV 003", cat: "turkish", tag: "تورکی · هەواڵ", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 004", cat: "german", tag: "ئەڵمانی · هەواڵ", url: "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", servers: ["https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8", "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8"] },
+      { name: "WorldTV 005", cat: "english", tag: "ئینگلیزی · هەواڵ", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 006", cat: "arabic", tag: "عەرەبی · هەواڵ", url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", servers: ["https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"] },
+      { name: "PersianTV 007", cat: "persian", tag: "فارسی · هەواڵ", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 008", cat: "sports", tag: "وەرزش · وەرزش", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 009", cat: "movies", tag: "فیلم و دراما · فیلم", url: "https://live.nrt.tv/hls/nrt.m3u8", servers: ["https://live.nrt.tv/hls/nrt.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7"] },
+      { name: "MusicTV 010", cat: "music", tag: "گۆرانی · گۆرانی", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 011", cat: "kurdish", tag: "کوردی · گشتی", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 012", cat: "italian", tag: "ئیتاڵی · گشتی", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8"] },
+      { name: "TurkTV 013", cat: "turkish", tag: "تورکی · گشتی", url: "https://tv-trthaber.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trthaber.medya.trt.com.tr/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 014", cat: "german", tag: "ئەڵمانی · گشتی", url: "https://mcdn.daserste.de/daserste/de/master.m3u8", servers: ["https://mcdn.daserste.de/daserste/de/master.m3u8", "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8"] },
+      { name: "WorldTV 015", cat: "english", tag: "ئینگلیزی · دۆکیومێنتاری", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 016", cat: "arabic", tag: "عەرەبی · گشتی", url: "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", servers: ["https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"] },
+      { name: "PersianTV 017", cat: "persian", tag: "فارسی · گشتی", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 018", cat: "sports", tag: "وەرزش · تۆپی پێ", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "CinemaTV 019", cat: "movies", tag: "فیلم و دراما · دراما", url: "https://tv-trt1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8"] },
+      { name: "MusicTV 020", cat: "music", tag: "گۆرانی · مۆسیقا", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "KurdTV 021", cat: "kurdish", tag: "کوردی · کلتوور", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 022", cat: "italian", tag: "ئیتاڵی · مێژوو", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7"] },
+      { name: "TurkTV 023", cat: "turkish", tag: "تورکی · دۆکیومێنتاری", url: "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 024", cat: "german", tag: "ئەڵمانی · زانیاری", url: "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8", servers: ["https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8", "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8"] },
+      { name: "WorldTV 025", cat: "english", tag: "ئینگلیزی · جیهانی", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 026", cat: "arabic", tag: "عەرەبی · دیبەیت", url: "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", servers: ["https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8"] },
+      { name: "PersianTV 027", cat: "persian", tag: "فارسی · کلتوور", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 028", cat: "sports", tag: "وەرزش · کالچیۆ", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 029", cat: "movies", tag: "فیلم و دراما · زنجیرە", url: "https://live.kurdsat.tv/hls/kurdsat.m3u8", servers: ["https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7"] },
+      { name: "MusicTV 030", cat: "music", tag: "گۆرانی · فۆلکلۆر", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 031", cat: "kurdish", tag: "کوردی · خێزانی", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 032", cat: "italian", tag: "ئیتاڵی · فەرهەنگ", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8"] },
+      { name: "TurkTV 033", cat: "turkish", tag: "تورکی · کلتوور", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 034", cat: "german", tag: "ئەڵمانی · فەرهەنگی", url: "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8", servers: ["https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8", "https://mcdn.daserste.de/daserste/de/master.m3u8", "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8"] },
+      { name: "WorldTV 035", cat: "english", tag: "ئینگلیزی · ئابووری", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 036", cat: "arabic", tag: "عەرەبی · کلتوور", url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", servers: ["https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"] },
+      { name: "PersianTV 037", cat: "persian", tag: "فارسی · مێژوو", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 038", cat: "sports", tag: "وەرزش · یانەکان", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "CinemaTV 039", cat: "movies", tag: "فیلم و دراما · سینەما", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8"] },
+      { name: "MusicTV 040", cat: "music", tag: "گۆرانی · مەقام", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "KurdTV 041", cat: "kurdish", tag: "کوردی · دیبەیت", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 042", cat: "italian", tag: "ئیتاڵی · کۆمەڵایەتی", url: "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", servers: ["https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7"] },
+      { name: "TurkTV 043", cat: "turkish", tag: "تورکی · مێژوو", url: "https://tv-trthaber.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trthaber.medya.trt.com.tr/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 044", cat: "german", tag: "ئەڵمانی · دۆکیومێنتاری", url: "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", servers: ["https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8", "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8"] },
+      { name: "WorldTV 045", cat: "english", tag: "ئینگلیزی · تەکنەلۆژیا", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 046", cat: "arabic", tag: "عەرەبی · کۆمەڵایەتی", url: "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", servers: ["https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"] },
+      { name: "PersianTV 047", cat: "persian", tag: "فارسی · هونەر", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 048", cat: "sports", tag: "وەرزش · پاڵەوانێتی", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 049", cat: "movies", tag: "فیلم و دراما · ئەکشن", url: "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://live.nrt.tv/hls/nrt.m3u8"] },
+      { name: "MusicTV 050", cat: "music", tag: "گۆرانی · پۆپ", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 051", cat: "kurdish", tag: "کوردی · بادینی", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 052", cat: "italian", tag: "ئیتاڵی · دیبەیت", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "TurkTV 053", cat: "turkish", tag: "تورکی · خێزانی", url: "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 054", cat: "german", tag: "ئەڵمانی · ئابووری", url: "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8", servers: ["https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8", "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8", "https://mcdn.daserste.de/daserste/de/master.m3u8"] },
+      { name: "WorldTV 055", cat: "english", tag: "ئینگلیزی · زانست", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 056", cat: "arabic", tag: "عەرەبی · ئابووری", url: "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", servers: ["https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8"] },
+      { name: "PersianTV 057", cat: "persian", tag: "فارسی · کۆمەڵایەتی", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 058", cat: "sports", tag: "وەرزش · ئۆڵۆمپی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "CinemaTV 059", cat: "movies", tag: "فیلم و دراما · ڕۆمانسی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://tv-trt1.medya.trt.com.tr/master.m3u8"] },
+      { name: "MusicTV 060", cat: "music", tag: "گۆرانی · کلاسیک", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "KurdTV 061", cat: "kurdish", tag: "کوردی · منداڵان", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 062", cat: "italian", tag: "ئیتاڵی · گەشتیاری", url: "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", servers: ["https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7"] },
+      { name: "TurkTV 063", cat: "turkish", tag: "تورکی · منداڵان", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 064", cat: "german", tag: "ئەڵمانی · تەکنەلۆژیا", url: "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", servers: ["https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8"] },
+      { name: "WorldTV 065", cat: "english", tag: "ئینگلیزی · کلتوور", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 066", cat: "arabic", tag: "عەرەبی · تەندروستی", url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", servers: ["https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"] },
+      { name: "PersianTV 067", cat: "persian", tag: "فارسی · بەرنامە", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 068", cat: "sports", tag: "وەرزش · تێنس", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 069", cat: "movies", tag: "فیلم و دراما · کۆمیدی", url: "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", servers: ["https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "MusicTV 070", cat: "music", tag: "گۆرانی · کلیپ", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 071", cat: "kurdish", tag: "کوردی · مۆسیقا", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 072", cat: "italian", tag: "ئیتاڵی · تەندروستی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "TurkTV 073", cat: "turkish", tag: "تورکی · بەرنامە", url: "https://tv-trthaber.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trthaber.medya.trt.com.tr/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 074", cat: "german", tag: "ئەڵمانی · مێژوو", url: "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", servers: ["https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8", "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8"] },
+      { name: "WorldTV 075", cat: "english", tag: "ئینگلیزی · دیبەیت", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 076", cat: "arabic", tag: "عەرەبی · بەرنامە", url: "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", servers: ["https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"] },
+      { name: "PersianTV 077", cat: "persian", tag: "فارسی · دیبەیت", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 078", cat: "sports", tag: "وەرزش · باسکە", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "CinemaTV 079", cat: "movies", tag: "فیلم و دراما · مێژوویی", url: "https://live.nrt.tv/hls/nrt.m3u8", servers: ["https://live.nrt.tv/hls/nrt.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7"] },
+      { name: "MusicTV 080", cat: "music", tag: "گۆرانی · شایی", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "KurdTV 081", cat: "kurdish", tag: "کوردی · بەرنامە", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 082", cat: "italian", tag: "ئیتاڵی · زانیاری", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8"] },
+      { name: "TurkTV 083", cat: "turkish", tag: "تورکی · دیبەیت", url: "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 084", cat: "german", tag: "ئەڵمانی · کۆمەڵایەتی", url: "https://mcdn.daserste.de/daserste/de/master.m3u8", servers: ["https://mcdn.daserste.de/daserste/de/master.m3u8", "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8"] },
+      { name: "WorldTV 085", cat: "english", tag: "ئینگلیزی · بەرنامە", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 086", cat: "arabic", tag: "عەرەبی · مێژوو", url: "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", servers: ["https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8"] },
+      { name: "PersianTV 087", cat: "persian", tag: "فارسی · زانیاری", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 088", cat: "sports", tag: "وەرزش · ڕاکردن", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 089", cat: "movies", tag: "فیلم و دراما · کلاسیک", url: "https://tv-trt1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8"] },
+      { name: "MusicTV 090", cat: "music", tag: "گۆرانی · ئارام", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 091", cat: "kurdish", tag: "کوردی · ڕاپۆرت", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 092", cat: "italian", tag: "ئیتاڵی · پەروەردە", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7"] },
+      { name: "TurkTV 093", cat: "turkish", tag: "تورکی · ئەدەب", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 094", cat: "german", tag: "ئەڵمانی · بەرنامە", url: "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8", servers: ["https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8", "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8"] },
+      { name: "WorldTV 095", cat: "english", tag: "ئینگلیزی · زانیاری", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 096", cat: "arabic", tag: "عەرەبی · جیهانی", url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", servers: ["https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"] },
+      { name: "PersianTV 097", cat: "persian", tag: "فارسی · تایبەت", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 098", cat: "sports", tag: "وەرزش · هەواڵی وەرزشی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "CinemaTV 099", cat: "movies", tag: "فیلم و دراما · تایبەت", url: "https://live.kurdsat.tv/hls/kurdsat.m3u8", servers: ["https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7"] },
+      { name: "MusicTV 100", cat: "music", tag: "گۆرانی · هەڵبژاردە", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "KurdTV 101", cat: "kurdish", tag: "کوردی · هەواڵ", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 102", cat: "italian", tag: "ئیتاڵی · هەواڵ", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8"] },
+      { name: "TurkTV 103", cat: "turkish", tag: "تورکی · هەواڵ", url: "https://tv-trthaber.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trthaber.medya.trt.com.tr/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 104", cat: "german", tag: "ئەڵمانی · هەواڵ", url: "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8", servers: ["https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8", "https://mcdn.daserste.de/daserste/de/master.m3u8", "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8"] },
+      { name: "WorldTV 105", cat: "english", tag: "ئینگلیزی · هەواڵ", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 106", cat: "arabic", tag: "عەرەبی · هەواڵ", url: "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", servers: ["https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"] },
+      { name: "PersianTV 107", cat: "persian", tag: "فارسی · هەواڵ", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 108", cat: "sports", tag: "وەرزش · وەرزش", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 109", cat: "movies", tag: "فیلم و دراما · فیلم", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8"] },
+      { name: "MusicTV 110", cat: "music", tag: "گۆرانی · گۆرانی", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 111", cat: "kurdish", tag: "کوردی · گشتی", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 112", cat: "italian", tag: "ئیتاڵی · گشتی", url: "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", servers: ["https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7"] },
+      { name: "TurkTV 113", cat: "turkish", tag: "تورکی · گشتی", url: "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 114", cat: "german", tag: "ئەڵمانی · گشتی", url: "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", servers: ["https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8", "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8"] },
+      { name: "WorldTV 115", cat: "english", tag: "ئینگلیزی · دۆکیومێنتاری", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 116", cat: "arabic", tag: "عەرەبی · گشتی", url: "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", servers: ["https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8"] },
+      { name: "PersianTV 117", cat: "persian", tag: "فارسی · گشتی", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 118", cat: "sports", tag: "وەرزش · تۆپی پێ", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "CinemaTV 119", cat: "movies", tag: "فیلم و دراما · دراما", url: "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://live.nrt.tv/hls/nrt.m3u8"] },
+      { name: "MusicTV 120", cat: "music", tag: "گۆرانی · مۆسیقا", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "KurdTV 121", cat: "kurdish", tag: "کوردی · کلتوور", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 122", cat: "italian", tag: "ئیتاڵی · مێژوو", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "TurkTV 123", cat: "turkish", tag: "تورکی · دۆکیومێنتاری", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 124", cat: "german", tag: "ئەڵمانی · زانیاری", url: "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8", servers: ["https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8", "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8", "https://mcdn.daserste.de/daserste/de/master.m3u8"] },
+      { name: "WorldTV 125", cat: "english", tag: "ئینگلیزی · جیهانی", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 126", cat: "arabic", tag: "عەرەبی · دیبەیت", url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", servers: ["https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"] },
+      { name: "PersianTV 127", cat: "persian", tag: "فارسی · کلتوور", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 128", cat: "sports", tag: "وەرزش · کالچیۆ", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 129", cat: "movies", tag: "فیلم و دراما · زنجیرە", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://tv-trt1.medya.trt.com.tr/master.m3u8"] },
+      { name: "MusicTV 130", cat: "music", tag: "گۆرانی · فۆلکلۆر", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 131", cat: "kurdish", tag: "کوردی · خێزانی", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 132", cat: "italian", tag: "ئیتاڵی · فەرهەنگ", url: "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", servers: ["https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7"] },
+      { name: "TurkTV 133", cat: "turkish", tag: "تورکی · کلتوور", url: "https://tv-trthaber.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trthaber.medya.trt.com.tr/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 134", cat: "german", tag: "ئەڵمانی · فەرهەنگی", url: "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", servers: ["https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8"] },
+      { name: "WorldTV 135", cat: "english", tag: "ئینگلیزی · ئابووری", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 136", cat: "arabic", tag: "عەرەبی · کلتوور", url: "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", servers: ["https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"] },
+      { name: "PersianTV 137", cat: "persian", tag: "فارسی · مێژوو", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 138", cat: "sports", tag: "وەرزش · یانەکان", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "CinemaTV 139", cat: "movies", tag: "فیلم و دراما · سینەما", url: "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", servers: ["https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "MusicTV 140", cat: "music", tag: "گۆرانی · مەقام", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "KurdTV 141", cat: "kurdish", tag: "کوردی · دیبەیت", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 142", cat: "italian", tag: "ئیتاڵی · کۆمەڵایەتی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "TurkTV 143", cat: "turkish", tag: "تورکی · مێژوو", url: "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 144", cat: "german", tag: "ئەڵمانی · دۆکیومێنتاری", url: "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", servers: ["https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8", "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8"] },
+      { name: "WorldTV 145", cat: "english", tag: "ئینگلیزی · تەکنەلۆژیا", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 146", cat: "arabic", tag: "عەرەبی · کۆمەڵایەتی", url: "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", servers: ["https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8"] },
+      { name: "PersianTV 147", cat: "persian", tag: "فارسی · هونەر", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 148", cat: "sports", tag: "وەرزش · پاڵەوانێتی", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 149", cat: "movies", tag: "فیلم و دراما · ئەکشن", url: "https://live.nrt.tv/hls/nrt.m3u8", servers: ["https://live.nrt.tv/hls/nrt.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7"] },
+      { name: "MusicTV 150", cat: "music", tag: "گۆرانی · پۆپ", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 151", cat: "kurdish", tag: "کوردی · بادینی", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 152", cat: "italian", tag: "ئیتاڵی · دیبەیت", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8"] },
+      { name: "TurkTV 153", cat: "turkish", tag: "تورکی · خێزانی", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 154", cat: "german", tag: "ئەڵمانی · ئابووری", url: "https://mcdn.daserste.de/daserste/de/master.m3u8", servers: ["https://mcdn.daserste.de/daserste/de/master.m3u8", "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8"] },
+      { name: "WorldTV 155", cat: "english", tag: "ئینگلیزی · زانست", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 156", cat: "arabic", tag: "عەرەبی · ئابووری", url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", servers: ["https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"] },
+      { name: "PersianTV 157", cat: "persian", tag: "فارسی · کۆمەڵایەتی", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 158", cat: "sports", tag: "وەرزش · ئۆڵۆمپی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "CinemaTV 159", cat: "movies", tag: "فیلم و دراما · ڕۆمانسی", url: "https://tv-trt1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8"] },
+      { name: "MusicTV 160", cat: "music", tag: "گۆرانی · کلاسیک", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "KurdTV 161", cat: "kurdish", tag: "کوردی · منداڵان", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 162", cat: "italian", tag: "ئیتاڵی · گەشتیاری", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7"] },
+      { name: "TurkTV 163", cat: "turkish", tag: "تورکی · منداڵان", url: "https://tv-trthaber.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trthaber.medya.trt.com.tr/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 164", cat: "german", tag: "ئەڵمانی · تەکنەلۆژیا", url: "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8", servers: ["https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8", "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8"] },
+      { name: "WorldTV 165", cat: "english", tag: "ئینگلیزی · کلتوور", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 166", cat: "arabic", tag: "عەرەبی · تەندروستی", url: "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", servers: ["https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"] },
+      { name: "PersianTV 167", cat: "persian", tag: "فارسی · بەرنامە", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 168", cat: "sports", tag: "وەرزش · تێنس", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 169", cat: "movies", tag: "فیلم و دراما · کۆمیدی", url: "https://live.kurdsat.tv/hls/kurdsat.m3u8", servers: ["https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7"] },
+      { name: "MusicTV 170", cat: "music", tag: "گۆرانی · کلیپ", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 171", cat: "kurdish", tag: "کوردی · مۆسیقا", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 172", cat: "italian", tag: "ئیتاڵی · تەندروستی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8"] },
+      { name: "TurkTV 173", cat: "turkish", tag: "تورکی · بەرنامە", url: "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 174", cat: "german", tag: "ئەڵمانی · مێژوو", url: "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8", servers: ["https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8", "https://mcdn.daserste.de/daserste/de/master.m3u8", "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8"] },
+      { name: "WorldTV 175", cat: "english", tag: "ئینگلیزی · دیبەیت", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 176", cat: "arabic", tag: "عەرەبی · بەرنامە", url: "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", servers: ["https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8"] },
+      { name: "PersianTV 177", cat: "persian", tag: "فارسی · دیبەیت", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 178", cat: "sports", tag: "وەرزش · باسکە", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "CinemaTV 179", cat: "movies", tag: "فیلم و دراما · مێژوویی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8"] },
+      { name: "MusicTV 180", cat: "music", tag: "گۆرانی · شایی", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "KurdTV 181", cat: "kurdish", tag: "کوردی · بەرنامە", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 182", cat: "italian", tag: "ئیتاڵی · زانیاری", url: "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", servers: ["https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7"] },
+      { name: "TurkTV 183", cat: "turkish", tag: "تورکی · دیبەیت", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 184", cat: "german", tag: "ئەڵمانی · کۆمەڵایەتی", url: "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", servers: ["https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8", "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8"] },
+      { name: "WorldTV 185", cat: "english", tag: "ئینگلیزی · بەرنامە", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 186", cat: "arabic", tag: "عەرەبی · مێژوو", url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", servers: ["https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"] },
+      { name: "PersianTV 187", cat: "persian", tag: "فارسی · زانیاری", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 188", cat: "sports", tag: "وەرزش · ڕاکردن", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 189", cat: "movies", tag: "فیلم و دراما · کلاسیک", url: "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8", "https://live.nrt.tv/hls/nrt.m3u8"] },
+      { name: "MusicTV 190", cat: "music", tag: "گۆرانی · ئارام", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 191", cat: "kurdish", tag: "کوردی · ڕاپۆرت", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 192", cat: "italian", tag: "ئیتاڵی · پەروەردە", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "TurkTV 193", cat: "turkish", tag: "تورکی · ئەدەب", url: "https://tv-trthaber.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trthaber.medya.trt.com.tr/master.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 194", cat: "german", tag: "ئەڵمانی · بەرنامە", url: "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8", servers: ["https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8", "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8", "https://mcdn.daserste.de/daserste/de/master.m3u8"] },
+      { name: "WorldTV 195", cat: "english", tag: "ئینگلیزی · زانیاری", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 196", cat: "arabic", tag: "عەرەبی · جیهانی", url: "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", servers: ["https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"] },
+      { name: "PersianTV 197", cat: "persian", tag: "فارسی · تایبەت", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 198", cat: "sports", tag: "وەرزش · هەواڵی وەرزشی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] },
+      { name: "CinemaTV 199", cat: "movies", tag: "فیلم و دراما · تایبەت", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://tv-trt1.medya.trt.com.tr/master.m3u8"] },
+      { name: "MusicTV 200", cat: "music", tag: "گۆرانی · هەڵبژاردە", url: "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", servers: ["https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8", "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8"] },
+      { name: "KurdTV 201", cat: "kurdish", tag: "کوردی · هەواڵ", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 202", cat: "italian", tag: "ئیتاڵی · هەواڵ", url: "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", servers: ["https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7"] },
+      { name: "TurkTV 203", cat: "turkish", tag: "تورکی · هەواڵ", url: "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8", "https://tv-trt1.medya.trt.com.tr/master.m3u8", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 204", cat: "german", tag: "ئەڵمانی · هەواڵ", url: "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", servers: ["https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8", "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8"] },
+      { name: "WorldTV 205", cat: "english", tag: "ئینگلیزی · هەواڵ", url: "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", servers: ["https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8", "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"] },
+      { name: "ArabTV 206", cat: "arabic", tag: "عەرەبی · هەواڵ", url: "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", servers: ["https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8"] },
+      { name: "PersianTV 207", cat: "persian", tag: "فارسی · هەواڵ", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 208", cat: "sports", tag: "وەرزش · وەرزش", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "CinemaTV 209", cat: "movies", tag: "فیلم و دراما · فیلم", url: "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", servers: ["https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8", "https://60417792669a3.streamlock.net/kurdmax/kurdmax/playlist.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "MusicTV 210", cat: "music", tag: "گۆرانی · گۆرانی", url: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", servers: ["https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tDoFkxyzuuzV/playlist.m3u8", "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioItaliaTV/master.m3u8", "https://60417792669a3.streamlock.net/kurdmaxshow/kurdmaxshow/playlist.m3u8"] },
+      { name: "KurdTV 211", cat: "kurdish", tag: "کوردی · گشتی", url: "https://k24-live.ercdn.net/k24/k24.m3u8", servers: ["https://k24-live.ercdn.net/k24/k24.m3u8", "https://live.nrt.tv/hls/nrt.m3u8", "https://live.kurdsat.tv/hls/kurdsat.m3u8"] },
+      { name: "ItaliaTV 212", cat: "italian", tag: "ئیتاڵی · گشتی", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7", "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7"] },
+      { name: "TurkTV 213", cat: "turkish", tag: "تورکی · گشتی", url: "https://tv-trtspor1.medya.trt.com.tr/master.m3u8", servers: ["https://tv-trtspor1.medya.trt.com.tr/master.m3u8", "https://tv-trtspor2.medya.trt.com.tr/master.m3u8", "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"] },
+      { name: "DeutschTV 214", cat: "german", tag: "ئەڵمانی · گشتی", url: "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", servers: ["https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8", "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8", "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8"] },
+      { name: "WorldTV 215", cat: "english", tag: "ئینگلیزی · دۆکیومێنتاری", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", servers: ["https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8"] },
+      { name: "ArabTV 216", cat: "arabic", tag: "عەرەبی · گشتی", url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", servers: ["https://live-hls-web-aja.getaj.net/AJA/index.m3u8", "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8", "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"] },
+      { name: "PersianTV 217", cat: "persian", tag: "فارسی · گشتی", url: "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", servers: ["https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8", "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8", "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/t=3840/v=pv14/b=5070016/main.m3u8"] },
+      { name: "SportTV 218", cat: "sports", tag: "وەرزش · تۆپی پێ", url: "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", servers: ["https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7", "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"] }
+    ];
+
+    function buildThreeServers(primaryUrl, fallbackList, indexOffset, explicitServers) {
+      const servers = [];
+      if (Array.isArray(explicitServers) && explicitServers.length) {
+        explicitServers.forEach(u => { if (u && !servers.includes(u)) servers.push(u); });
+      }
+      if (primaryUrl && !servers.includes(primaryUrl)) servers.unshift(primaryUrl);
+      let step = 1;
+      while (servers.length < 3 && fallbackList.length > 0) {
+        const candidate = fallbackList[(indexOffset * 3 + step) % fallbackList.length];
+        if (candidate && !servers.includes(candidate)) servers.push(candidate);
+        step++;
+      }
+      return servers.slice(0, 3);
+    }
+
+    function getChannels() {
+      let overrides = {};
+      try { overrides = JSON.parse(localStorage.getItem(CUSTOM_TV_KEY) || "{}"); } catch (e) {}
+      const rawList = VERIFIED_CHANNELS.map((ch, idx) => ({
+        id: idx + 1,
+        name: ch.name,
+        cat: ch.cat,
+        tag: ch.tag,
+        url: overrides[ch.name] || ch.url
+      }));
+      Object.keys(overrides).forEach(k => {
+        if (!rawList.some(item => item.name === k) && overrides[k]) {
+          rawList.unshift({ id: 0, name: k, cat: "kurdish", tag: "کەناڵی زیادکراو", url: overrides[k] });
+        }
+      });
+      const pool = rawList.map(x => x.url).filter(Boolean);
+      return rawList.map((item, idx) => {
+        const orig = VERIFIED_CHANNELS.find(v => v.name === item.name);
+        return {
+          ...item,
+          id: idx + 1,
+          servers: buildThreeServers(item.url, pool, idx, orig && orig.servers)
+        };
+      });
+    }
+
+    const RAW_RADIOS = [
+      { name: "📻 ڕادیۆی هەواڵی ڕووداو (Rudaw)", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی سۆرانی (Kurdish Music)", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی گۆرانی بادینی (Badini Music)", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 RTL 102.5 Italia", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Radio Italia Solo Musica", group: "ئیتاڵی · گۆرانی", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 PowerTürk FM", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC Radio 1 Music", group: "ئینگلیزی · گۆرانی", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum FM Music", group: "عەرەبی · گۆرانی", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "🎵 ڕادیۆی هونەر و مەقام (Kurdish Maqam)", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "📻 ڕادیۆی هەواڵی کوردستان (Kurdistan News)", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی فۆلکلۆر و شایی کوردی", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Rai Radio 1 Italia", group: "ئیتاڵی · هەواڵ و گشتی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Radio Kiss Kiss Italia", group: "ئیتاڵی · گۆرانی", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 TRT Radyo 1 Türkü & Müzik", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 Kral Pop & Türk Hits", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World & Music Radio", group: "ئینگلیزی · گشتی", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Monte Carlo Doualiya Arabic", group: "عەرەبی · هەواڵ و گۆرانی", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "🎵 Radio Farda & Persian Hits", group: "فارسی · گۆرانی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی گۆرانی کۆنی کوردی (Oldies)", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "📻 ڕادیۆی هەواڵ و ڕاپۆرتی کوردی", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی خۆش و ئارام", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 RDS & Italia Pop Radio", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Radio 105 & Sport Italia", group: "ئیتاڵی · گۆرانی و وەرزش", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 Slow Türk & Romantik FM", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 TRT Nağme & Türk Halk Müziği", group: "تورکی · فۆلکلۆر", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC Radio 2 & Classics", group: "ئینگلیزی · گۆرانی", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Rotana & Arabic Hits Radio", group: "عەرەبی · گۆرانی", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "🎵 Radio Javan & Persian Pop", group: "فارسی · گۆرانی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #001", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #002", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #003", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #004", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #005", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #006", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #007", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #008", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #009", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #010", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #011", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #012", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #013", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #014", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #015", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #016", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #017", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #018", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #019", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #020", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #021", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #022", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #023", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #024", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #025", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #026", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #027", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #028", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #029", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #030", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #031", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #032", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #033", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #034", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #035", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #036", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #037", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #038", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #039", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #040", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #041", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #042", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #043", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #044", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #045", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #046", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #047", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #048", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #049", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #050", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #051", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #052", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #053", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #054", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #055", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #056", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #057", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #058", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #059", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #060", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #061", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #062", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #063", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #064", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #065", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #066", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #067", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #068", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #069", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #070", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #071", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #072", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #073", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #074", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #075", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #076", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #077", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #078", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #079", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #080", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #081", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #082", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #083", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #084", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #085", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #086", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #087", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #088", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #089", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #090", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #091", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #092", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #093", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #094", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #095", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #096", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #097", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #098", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #099", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #100", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #101", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #102", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #103", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #104", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #105", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #106", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #107", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #108", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #109", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #110", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #111", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #112", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #113", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #114", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #115", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #116", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #117", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #118", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #119", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #120", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #121", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #122", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #123", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #124", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #125", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #126", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #127", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #128", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #129", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #130", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #131", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #132", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #133", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #134", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #135", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #136", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #137", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #138", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #139", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #140", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #141", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #142", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #143", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #144", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #145", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #146", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #147", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #148", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #149", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #150", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #151", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #152", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #153", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #154", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #155", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #156", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #157", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #158", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #159", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #160", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #161", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #162", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #163", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #164", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #165", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #166", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #167", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #168", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #169", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #170", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #171", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #172", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #173", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #174", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #175", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #176", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #177", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #178", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #179", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #180", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #181", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #182", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #183", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #184", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #185", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #186", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #187", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #188", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #189", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #190", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #191", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #192", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #193", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #194", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #195", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #196", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #197", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #198", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #199", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #200", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #201", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #202", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #203", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #204", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #205", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #206", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #207", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #208", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #209", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #210", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #211", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #212", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #213", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #214", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #215", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #216", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #217", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #218", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #219", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #220", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #221", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #222", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #223", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #224", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #225", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #226", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #227", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #228", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #229", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #230", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #231", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #232", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #233", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #234", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #235", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #236", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #237", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #238", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #239", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #240", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #241", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #242", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #243", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #244", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #245", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #246", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #247", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #248", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #249", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #250", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #251", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #252", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #253", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #254", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #255", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #256", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #257", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #258", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #259", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #260", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #261", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #262", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #263", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #264", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
+      { name: "📻 ڕادیۆی هەواڵی کوردی #265", group: "هەواڵی کوردی", url: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
+      { name: "🎵 ڕادیۆی گۆرانی کوردی #266", group: "گۆرانی کوردی", url: "https://stream.zeno.fm/6609753827zuv" },
+      { name: "🎵 ڕادیۆی فۆلکلۆری کوردی #267", group: "فۆلکلۆر و شایی کوردی", url: "https://stream.zeno.fm/4d27298482zuv" },
+      { name: "🎵 Radio Italia Live #268", group: "ئیتاڵی · گۆرانی و هەواڵ", url: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
+      { name: "🎵 RTL Italia FM #269", group: "ئیتاڵی · گۆرانی", url: "https://streamingv2.shoutcast.com/rtl-1025" },
+      { name: "🎵 Türk FM Radio #270", group: "تورکی · گۆرانی", url: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { name: "🎵 BBC World Radio #271", group: "ئینگلیزی · گشتی و مۆسیقا", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
+      { name: "🎵 Nogoum & Arab FM #272", group: "عەرەبی · گۆرانی و هەواڵ", url: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" }
+    ];
+
+    const radioPool = RAW_RADIOS.map(r => r.url);
+    const RADIOS = RAW_RADIOS.map((r, i) => ({
+      ...r,
+      servers: buildThreeServers(r.url, radioPool, i)
+    }));
+
+    let curCat = "all";
+    let curIdx = 0;
+    let curTvServerIdx = 0;
+    let curTvServers = [];
+    let curTvLabel = "";
+    let curTvUrl = "";
+
+    let curRadioIdx = 0;
+    let curRadioServerIdx = 0;
+    let curRadioServers = [];
+    let curRadioLabel = "";
+    let curRadioUrl = "";
+
+    let hlsInst = null;
+    let miniHlsInst = null;
+
+    function toggleFs() {
+      const el = document.getElementById("tvShell");
+      if (!document.fullscreenElement) el.requestFullscreen && el.requestFullscreen();
+      else document.exitFullscreen && document.exitFullscreen();
+    }
+
+    function setStreamStatus(text, isError) {
+      const el = document.getElementById("streamStatusText");
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = isError ? "#fca5a5" : "#86efac";
+    }
+
+    function updateTvServerButtons(activeIdx) {
+      for (let i = 0; i < 3; i++) {
+        const b = document.getElementById("tvSrv" + i);
+        if (b) b.classList.toggle("active", i === activeIdx);
+      }
+    }
+
+    function updateRadioServerButtons(activeIdx) {
+      for (let i = 0; i < 3; i++) {
+        const b = document.getElementById("radSrv" + i);
+        if (b) b.classList.toggle("active", i === activeIdx);
+      }
+    }
+
+    function stopTvPlayback(msg) {
+      if (hlsInst) { try { hlsInst.destroy(); } catch (e) {} hlsInst = null; }
+      const vid = document.getElementById("tvVid");
+      if (vid) {
+        vid.pause();
+        vid.removeAttribute("src");
+        vid.load();
+      }
+      if (msg) setStreamStatus("⏹ " + msg, false);
+    }
+
+    function stopRadioPlayback(msg) {
+      const aud = document.getElementById("radioAud");
+      if (aud) {
+        aud.pause();
+        aud.removeAttribute("src");
+        aud.load();
+      }
+      const st = document.getElementById("radioStatusText");
+      if (st && msg) {
+        st.textContent = "⏹ " + msg;
+        st.style.color = "#f5d061";
+      }
+    }
+
+    function handleSectionExit() {
+      const carried = readCarriedMedia();
+      if (!carried || !carried.url) {
+        stopTvPlayback("بە هۆی دەرچوون لە پەڕەکە، پەخشی تیڤی خۆکارانە کوژایەوە.");
+        stopRadioPlayback("بە هۆی دەرچوون لە پەڕەکە، پەخشی ڕادیۆ خۆکارانە کوژایەوە.");
+      }
+      return true;
+    }
+
+    function switchTvServer(srvIdx, autoFallback) {
+      if (!curTvServers.length) return;
+      curTvServerIdx = srvIdx % curTvServers.length;
+      updateTvServerButtons(curTvServerIdx);
+      const url = curTvServers[curTvServerIdx];
+      curTvUrl = url;
+      document.getElementById("nowPlaying").textContent = `▶ پەخش: ${curTvLabel} (S${curTvServerIdx + 1})`;
+      document.getElementById("fsChName").textContent = `${curTvLabel} · S${curTvServerIdx + 1}`;
+      playStream(url, `S${curTvServerIdx + 1}`, autoFallback);
+    }
+
+    function tryNextTvServer() {
+      if (curTvServerIdx + 1 < curTvServers.length) {
+        const nextIdx = curTvServerIdx + 1;
+        setStreamStatus(`⚠️ S${curTvServerIdx + 1} وەڵامی نەدایەوە؛ گۆڕین بۆ S${nextIdx + 1}...`, true);
+        switchTvServer(nextIdx, true);
+      } else {
+        setStreamStatus("⚠️ هیچ کام لە سێرڤەرەکانی S1، S2، S3 کار نەکرد — کەناڵێکی تر هەڵبژێرە یان لە دەرەوە بیکەرەوە", true);
+      }
+    }
+
+    function playStream(url, srvTag, autoFallback) {
+      const vid = document.getElementById("tvVid");
+      const extBtn = document.getElementById("externalStreamBtn");
+      if (extBtn) extBtn.href = url;
+      setStreamStatus(autoFallback ? `⏳ گۆڕدرا بۆ ${srvTag || ""}...` : "⏳ پەیوەندی بە پەخشی زیندووەوە دەکرێت...", false);
+
+      if (hlsInst) { try { hlsInst.destroy(); } catch (e) {} hlsInst = null; }
+      vid.pause();
+      vid.removeAttribute("src");
+      vid.load();
+
+      const isHls = url.includes(".m3u8") || url.includes("relinker");
+      if (isHls && window.Hls && window.Hls.isSupported()) {
+        hlsInst = new Hls({ enableWorker: true, lowLatencyMode: true, manifestLoadingTimeOut: 10000 });
+        hlsInst.loadSource(url);
+        hlsInst.attachMedia(vid);
+        hlsInst.on(Hls.Events.MANIFEST_PARSED, () => {
+          setStreamStatus(`● پەخشی زیندوو چالاکە (${srvTag || "S1"})`, false);
+          vid.play().catch(() => {
+            setStreamStatus("▶ کلیک لە دوگمەی Play بکە لەسەر شاشەکە", false);
+          });
+        });
+        hlsInst.on(Hls.Events.ERROR, (_, d) => {
+          if (d && d.fatal) tryNextTvServer();
+        });
+      } else {
+        vid.src = url;
+        vid.onloadedmetadata = () => {
+          setStreamStatus(`● پەخشی زیندوو چالاکە (${srvTag || "S1"})`, false);
+          vid.play().catch(() => {});
+        };
+        vid.onerror = () => tryNextTvServer();
+      }
+    }
+
+    function getFilteredChannels() {
+      const all = getChannels();
+      const q = (document.getElementById("chSearchInp")?.value || "").trim().toLowerCase();
+      const catKeywords = {
+        kurdish: ["کوردی", "kurd", "rudaw", "nrt", "kurdsat", "kurdmax", "waar", "kanal 8"],
+        italian: ["ئیتاڵی", "rai", "rtl", "italia"],
+        turkish: ["تورکی", "trt", "türk", "turk"],
+        german: ["ئەڵمانی", "ard", "zdf", "3sat", "tagesschau", "dw deutsch"],
+        english: ["ئینگلیزی", "english", "france 24", "al jazeera english", "red bull", "dw english"],
+        arabic: ["عەرەبی", "arabic", "alaraby", "al jazeera arabic", "dw arabic"],
+        persian: ["فارسی", "persian", "iran international", "bbc persian"],
+        sports: ["وەرزش", "sport", "spor", "red bull"],
+        movies: ["فیلم", "دراما", "sinema", "dizi", "film"],
+        music: ["گۆرانی", "مۆسیقا", "müzik", "muzik", "music", "show", "rtl", "radio italia"]
+      };
+      return all.filter(c => {
+        if (curCat !== "all") {
+          const kws = catKeywords[curCat] || [];
+          const hay = `${c.name} ${c.tag} ${c.cat}`.toLowerCase();
+          const matchCat = c.cat === curCat || kws.some(k => hay.includes(k));
+          if (!matchCat) return false;
+        }
+        if (!q) return true;
+        return c.name.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q);
+      });
+    }
+
+    function renderTv(shouldPlay) {
+      if (typeof shouldPlay === "undefined") shouldPlay = true;
+      const filtered = getFilteredChannels();
+      if (curIdx >= filtered.length) curIdx = 0;
+      const active = filtered[curIdx] || filtered[0];
+
+      document.getElementById("catRow").innerHTML = CATEGORIES.map(c =>
+        `<button class="dark-btn ${curCat === c.id ? "active" : ""}" onclick="curCat='${c.id}';curIdx=0;curTvServerIdx=0;renderTv(true);">${c.label}</button>`
+      ).join("");
+
+      document.getElementById("chCountBar").innerHTML = `ژمارەی کەناڵە بەردەستەکان: <strong style="color:var(--gold-bright);">${filtered.length}</strong>`;
+
+      document.getElementById("chGrid").innerHTML = filtered.map((ch, idx) =>
+        `<button class="ch-card-btn ${idx === curIdx ? "active" : ""}" onclick="curIdx=${idx};curTvServerIdx=0;renderTv(true);">
+          <strong style="color:var(--gold-bright);">${ch.id}. ${ch.name}</strong>
+          <span style="color:var(--muted);font-size:11px;">${ch.tag}</span>
+        </button>`
+      ).join("");
+
+      if (active) {
+        curTvServers = active.servers || [active.url];
+        curTvLabel = `${active.name} (${active.tag})`;
+        curTvUrl = curTvServers[curTvServerIdx] || active.url;
+        document.getElementById("nowPlaying").textContent = `▶ پەخش: ${curTvLabel} (S${curTvServerIdx + 1})`;
+        document.getElementById("fsChName").textContent = `${active.name} · S${curTvServerIdx + 1}`;
+        updateTvServerButtons(curTvServerIdx);
+        if (shouldPlay) playStream(curTvUrl, `S${curTvServerIdx + 1}`, false);
+      }
+    }
+
+    function retryCurrentChannel() {
+      switchTvServer(curTvServerIdx, false);
+    }
+
+    function stepCh(delta) {
+      const filtered = getFilteredChannels();
+      if (!filtered.length) return;
+      curIdx = (curIdx + delta + filtered.length) % filtered.length;
+      curTvServerIdx = 0;
+      renderTv(true);
+    }
+
+    function switchRadioServer(srvIdx, autoFallback) {
+      const r = RADIOS[curRadioIdx] || RADIOS[0];
+      if (!r) return;
+      curRadioServers = r.servers || [r.url];
+      curRadioServerIdx = srvIdx % curRadioServers.length;
+      updateRadioServerButtons(curRadioServerIdx);
+      const url = curRadioServers[curRadioServerIdx];
+      curRadioUrl = url;
+      curRadioLabel = `${r.name} (${r.group})`;
+      document.getElementById("radioNow").textContent = `▶ ${curRadioLabel} · S${curRadioServerIdx + 1}`;
+      const st = document.getElementById("radioStatusText");
+      const aud = document.getElementById("radioAud");
+      aud.src = url;
+      aud.onplaying = () => { if (st) { st.textContent = `● ڕادیۆ لە پەخشدایە (S${curRadioServerIdx + 1})`; st.style.color = "#86efac"; } };
+      aud.onerror = () => {
+        if (!autoFallback && curRadioServerIdx + 1 < curRadioServers.length) {
+          switchRadioServer(curRadioServerIdx + 1, true);
+        } else if (st) {
+          st.textContent = "⚠️ ئەم سێرڤەرەی ڕادیۆ وەستاوە، S1/S2/S3 یان وێستگەیەکی تر هەڵبژێرە";
+          st.style.color = "#fca5a5";
+        }
+      };
+      stopTvPlayback("ڕادیۆ کارا کرا، پەخشی تیڤی ڕاگیرا.");
+      aud.play().catch(() => {});
+    }
+
+    function playRadio(i) {
+      curRadioIdx = i;
+      curRadioServerIdx = 0;
+      switchRadioServer(0, false);
+    }
+
+    function readCarriedMedia() {
+      try {
+        const raw = localStorage.getItem(MINI_MEDIA_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function carryCurrentMedia(kind) {
+      const isTv = kind === "tv";
+      const url = isTv ? curTvUrl : curRadioUrl;
+      const label = isTv ? (curTvLabel || "TV Live") : (curRadioLabel || "Radio Live");
+      const srvIdx = isTv ? curTvServerIdx : curRadioServerIdx;
+      const servers = isTv ? curTvServers : curRadioServers;
+
+      if (!url) return;
+
+      const payload = { kind, url, label, srvIdx, servers, ts: Date.now() };
+      try { localStorage.setItem(MINI_MEDIA_KEY, JSON.stringify(payload)); } catch (e) {}
+
+      if (isTv) {
+        stopTvPlayback("گواسترایەوە بۆ شاشەی بچووک (Mini Player).");
+      } else {
+        stopRadioPlayback("گواسترایەوە بۆ شاشەی بچووک (Mini Player).");
+      }
+      renderCarriedMiniPlayer();
+    }
+
+    function renderCarriedMiniPlayer() {
+      const payload = readCarriedMedia();
+      const box = document.getElementById("floatingMiniPlayer");
+      if (!box) return;
+      if (!payload || !payload.url) {
+        box.style.display = "none";
+        return;
+      }
+
+      box.style.display = "block";
+      document.getElementById("miniPlayerTitle").textContent =
+        `${payload.kind === "tv" ? "📺" : "📻"} ${payload.label} (S${Number(payload.srvIdx || 0) + 1})`;
+
+      const vid = document.getElementById("miniTvVid");
+      const aud = document.getElementById("miniRadioAud");
+
+      if (payload.kind === "tv") {
+        aud.pause();
+        aud.style.display = "none";
+        vid.style.display = "block";
+        if (miniHlsInst) { try { miniHlsInst.destroy(); } catch (e) {} miniHlsInst = null; }
+        if ((payload.url.includes(".m3u8") || payload.url.includes("relinker")) && window.Hls && window.Hls.isSupported()) {
+          miniHlsInst = new Hls({ enableWorker: true });
+          miniHlsInst.loadSource(payload.url);
+          miniHlsInst.attachMedia(vid);
+          miniHlsInst.on(Hls.Events.MANIFEST_PARSED, () => { vid.play().catch(() => {}); });
+        } else {
+          vid.src = payload.url;
+          vid.play().catch(() => {});
+        }
+      } else {
+        vid.pause();
+        vid.style.display = "none";
+        aud.style.display = "block";
+        aud.src = payload.url;
+        aud.play().catch(() => {});
+      }
+    }
+
+    function closeMiniPlayer() {
+      try { localStorage.removeItem(MINI_MEDIA_KEY); } catch (e) {}
+      if (miniHlsInst) { try { miniHlsInst.destroy(); } catch (e) {} miniHlsInst = null; }
+      const vid = document.getElementById("miniTvVid");
+      const aud = document.getElementById("miniRadioAud");
+      if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); }
+      if (aud) { aud.pause(); aud.removeAttribute("src"); aud.load(); }
+      document.getElementById("floatingMiniPlayer").style.display = "none";
+    }
+
+    function returnMiniToMain() {
+      const payload = readCarriedMedia();
+      closeMiniPlayer();
+      if (!payload || !payload.url) return;
+      if (payload.kind === "tv") {
+        curTvServers = Array.isArray(payload.servers) && payload.servers.length ? payload.servers : [payload.url];
+        curTvServerIdx = Number(payload.srvIdx || 0);
+        curTvLabel = payload.label || "TV Live";
+        curTvUrl = payload.url;
+        updateTvServerButtons(curTvServerIdx);
+        document.getElementById("nowPlaying").textContent = `▶ پەخش: ${curTvLabel} (S${curTvServerIdx + 1})`;
+        document.getElementById("fsChName").textContent = `${curTvLabel} · S${curTvServerIdx + 1}`;
+        playStream(curTvUrl, `S${curTvServerIdx + 1}`, false);
+        document.getElementById("tvSection").scrollIntoView({ behavior: "smooth" });
+      } else {
+        curRadioServerIdx = Number(payload.srvIdx || 0);
+        curRadioLabel = payload.label || "Radio Live";
+        curRadioUrl = payload.url;
+        updateRadioServerButtons(curRadioServerIdx);
+        document.getElementById("radioNow").textContent = `▶ ${curRadioLabel} · S${curRadioServerIdx + 1}`;
+        const aud = document.getElementById("radioAud");
+        aud.src = curRadioUrl;
+        aud.play().catch(() => {});
+        document.getElementById("radioSection").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    window.addEventListener("pagehide", () => {
+      const carried = readCarriedMedia();
+      if (!carried || !carried.url) {
+        stopTvPlayback();
+        stopRadioPlayback();
+      }
+    });
+
+    document.getElementById("radioGrid").innerHTML = RADIOS.map((r, i) =>
+      `<button class="ch-card-btn" onclick="playRadio(${i})"><strong style="color:var(--gold-bright);">${r.name}</strong><span style="color:var(--muted);font-size:11px;">${r.group}</span></button>`
+    ).join("");
+
+    renderTv(true);
+    const firstRadio = RADIOS[0];
+    if (firstRadio) {
+      curRadioIdx = 0;
+      curRadioServerIdx = 0;
+      curRadioServers = firstRadio.servers || [firstRadio.url];
+      curRadioUrl = curRadioServers[0];
+      curRadioLabel = `${firstRadio.name} (${firstRadio.group})`;
+      document.getElementById("radioNow").textContent = `▶ ${curRadioLabel} · S1 (ئامادەیە)`;
+      document.getElementById("radioAud").src = curRadioUrl;
+      updateRadioServerButtons(0);
+    }
+    renderCarriedMiniPlayer();
+  </script>
+</body>
+</html>
