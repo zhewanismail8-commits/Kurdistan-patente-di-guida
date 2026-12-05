@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-patente | پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری (سەربەخۆ)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0b0b;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 14px 12px 64px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .header-card {
+      background: linear-gradient(145deg, #171717, #101010);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .title { color: #e6c667; font-size: 1.25rem; font-weight: 800; }
+    .sub { color: #d0d0d0; font-size: 0.85rem; line-height: 1.5; }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #d4af37, #b89028);
+      color: #111;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tab-btn {
+      background: #1a1a1a;
+      color: #f3f3f3;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #d4af37, #b89028);
+      color: #111;
+      border: none;
+    }
+    .section { display: none; flex-direction: column; gap: 14px; }
+    .section.active { display: flex; }
+    .card {
+      background: #141414;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    h2 { color: #e6c667; font-size: 1.06rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      background: #1f1f1f;
+      color: #f3f3f3;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.active, .btn.gold {
+      background: linear-gradient(135deg, #d4af37, #b89028);
+      color: #111;
+      border: none;
+    }
+    .input, .select {
+      background: #1b1b1b;
+      color: #fff;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+    }
+    .input { flex: 1; min-width: 160px; }
+    .ch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+    .ch-btn {
+      text-align: right;
+      background: #1c1c1c;
+      color: #f5f5f5;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.35;
+    }
+    .ch-btn.active {
+      background: linear-gradient(135deg, #d4af37, #b89028);
+      color: #111;
+      border-color: transparent;
+    }
+    video, audio {
+      width: 100%;
+      border-radius: 12px;
+      background: #000;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    audio { height: 44px; }
+    .status { font-size: 0.84rem; color: #e6c667; line-height: 1.5; min-height: 20px; }
+    .ext-box {
+      background: #191919;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ext-box.show { display: flex; }
+    .q-box {
+      background: #1b1b1b;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .q-it { direction: ltr; text-align: left; font-weight: 700; color: #fff; font-size: 0.92rem; }
+    .q-tr { color: #e8e8e8; font-size: 0.92rem; line-height: 1.6; }
+    .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+    .img-thumb {
+      width: 100%;
+      max-height: 170px;
+      object-fit: contain;
+      background: #090909;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      cursor: pointer;
+    }
+    .ans-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .vip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .vip-box {
+      background: #1b1b1b;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .dur { font-weight: 700; color: #fff; font-size: 0.92rem; }
+    .price { font-weight: 800; color: #e6c667; font-size: 1.08rem; margin-top: 4px; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 10px;
+      z-index: 999;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: 95%; max-height: 75vh; object-fit: contain; transition: transform 0.2s; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header-card">
+      <div class="title">K-patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری</div>
+      <div><span class="badge">خاوەنی بیرۆکە وداهینان: Ismael Hamadameen</span></div>
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" onclick="switchTab('secQuestions', this)">پرسیارەکان و هێماکان</button>
+        <button type="button" class="tab-btn" onclick="switchTab('secTvRadio', this)">تیڤی (١٠٠) و ڕادیۆ</button>
+        <button type="button" class="tab-btn" onclick="switchTab('secAdminVip', this)">بەڕێوەبەر و VIP</button>
+      </div>
+    </div>
+
+    <div id="secQuestions" class="section active">
+      <div class="card">
+        <h2>بەشی پرسیارەکان و هێماکانی هاتوچۆ</h2>
+        <div class="status" id="qStatus">دۆخی سەربەخۆ چالاکە؛ هەوڵ دەدات questions.jsonیش بار بکات ئەگەر هەبێت.</div>
+        <div class="row">
+          <select id="langSel" class="select" onchange="renderQ()">
+            <option value="ckb">کوردیی ناوەندی</option>
+            <option value="kmr">کورمانجی</option>
+            <option value="ar">عەرەبی</option>
+            <option value="fa">فارسی</option>
+            <option value="it">ئیتالی</option>
+            <option value="en">ئینگلیزی</option>
+            <option value="de">ئەڵمانی</option>
+          </select>
+          <input type="number" id="jumpNum" class="input" min="1" placeholder="ژمارەی پرسیار" />
+          <button type="button" class="btn" onclick="jumpQ()">بڕۆ</button>
+          <button type="button" class="btn gold" onclick="randQ()">هەڕەمەکی</button>
+        </div>
+        <div class="q-box">
+          <div class="status" id="qMeta">پرسیار #1</div>
+          <div class="q-it" id="qIt"></div>
+          <div class="q-tr" id="qTr"></div>
+          <div class="img-grid" id="qImgs"></div>
+          <div class="ans-row">
+            <button type="button" class="btn" onclick="ansCheck(true)">دروست (VERO)</button>
+            <button type="button" class="btn" onclick="ansCheck(false)">هەڵە (FALSO)</button>
+          </div>
+          <div class="status" id="qFb"></div>
+          <div class="row">
+            <button type="button" class="btn" onclick="prevQ()">← پێشوو</button>
+            <button type="button" class="btn gold" onclick="nextQ()">دواتر →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="secTvRadio" class="section">
+      <div class="card">
+        <h2>تیڤی — ١٠٠ کەناڵ بە ٣ سێرڤەر</h2>
+        <div class="row" id="serverBar">
+          <button type="button" class="btn active" data-srv="1" onclick="setServer(1)">سێرڤەری ١ (سەرەکی)</button>
+          <button type="button" class="btn" data-srv="2" onclick="setServer(2)">سێرڤەری ٢ (جێگرەوە)</button>
+          <button type="button" class="btn" data-srv="3" onclick="setServer(3)">سێرڤەری ٣ (پەخشی گشتی)</button>
+        </div>
+        <div class="row" id="catBar"></div>
+        <div class="row">
+          <input type="text" id="searchInput" class="input" placeholder="گەڕان لەناو ١٠٠ کەناڵەکەدا..." oninput="renderChannels()" />
+          <select id="numJump" class="select" onchange="jumpByNumber(this.value)">
+            <option value="">بڕۆ بۆ ژمارەی ١ تا ١٠٠...</option>
+          </select>
+        </div>
+        <div class="ch-grid" id="channelGrid"></div>
+        <div class="row">
+          <input type="url" id="customTvInput" class="input" placeholder="لینکی تیڤی (.m3u8 / .mp4 / لینک) لێرە دابنێ" />
+          <button type="button" class="btn gold" onclick="playCustomTv()">پەخش بکە</button>
+        </div>
+        <video id="tvVideo" controls playsinline preload="none"></video>
+        <div class="ext-box" id="extBox">
+          <div class="status" id="extText">بەستەری پەخش ئامادەیە:</div>
+          <div class="row">
+            <a id="extLink" href="#" target="_blank" rel="noopener noreferrer" class="btn gold">کردنەوەی پەخش ↗</a>
+            <button type="button" class="btn" onclick="switchToNextServer()">سێرڤەری دواتر</button>
+          </div>
+        </div>
+        <div class="status" id="tvStatus">کۆی کەناڵەکان: ١٠٠ کەناڵ. کەناڵێک هەڵبژێرە.</div>
+      </div>
+
+      <div class="card">
+        <h2>ڕادیۆ — تەنها گۆرانیی تێکەڵ</h2>
+        <div class="row" id="radioBar"></div>
+        <div class="row">
+          <input type="url" id="customRadioInput" class="input" placeholder="لینکی وێستگەی گۆرانیی تێکەڵ لێرە دابنێ" />
+          <button type="button" class="btn gold" onclick="playCustomRadio()">لێدانی گۆرانی</button>
+        </div>
+        <audio id="radioAudio" controls preload="none"></audio>
+        <div class="status" id="radioStatus">ڕادیۆی گۆرانیی تێکەڵ ئامادەیە.</div>
+      </div>
+    </div>
+
+    <div id="secAdminVip" class="section">
+      <div class="card">
+        <h2>دەستگەیشتنی کراوەی بەڕێوەبەر</h2>
+        <p class="sub">هەموو بەشەکانی ئەپەکە بە بێ کۆد و بە بێ فۆرمی خۆتۆمارکردن و بە بێ ناسینەوەی ڕووخسار بۆ بەڕێوەبەر کراوەن.</p>
+      </div>
+      <div class="card">
+        <h2>ئۆڤەرەکانی بەشداری VIP</h2>
+        <div class="vip-grid">
+          <div class="vip-box"><div class="dur">١ مانگ</div><div class="price">٢٥ یۆرۆ</div></div>
+          <div class="vip-box"><div class="dur">٢ مانگ</div><div class="price">٤٠ یۆرۆ</div></div>
+          <div class="vip-box"><div class="dur">٣ مانگ</div><div class="price">٦٠ یۆرۆ</div></div>
+          <div class="vip-box"><div class="dur">١ ساڵ</div><div class="price">٩٠ یۆرۆ</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="imgModal" onclick="if(event.target.id==='imgModal') closeModal()">
+    <div class="row">
+      <button type="button" class="btn" onclick="zoom(0.25)">+ گەورەتر</button>
+      <button type="button" class="btn" onclick="zoom(-0.25)">- بچووکتر</button>
+      <button type="button" class="btn gold" onclick="closeModal()">داخستن ✕</button>
+    </div>
+    <img id="modalImg" src="" alt="هێما" />
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script>
+    function switchTab(secId, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(secId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    // Built-in standalone sample questions with inline SVG fallback so sign popup works 100% standalone
+    const svgPrecedenza = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="200" viewBox="0 0 220 200"><polygon points="110,175 20,30 200,30" fill="#fff" stroke="#c62828" stroke-width="18"/><text x="110" y="95" font-size="24" font-family="Arial" font-weight="bold" text-anchor="middle" fill="#111">DARE</text><text x="110" y="122" font-size="24" font-family="Arial" font-weight="bold" text-anchor="middle" fill="#111">PRECEDENZA</text></svg>');
+    const svgDivieto = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="200" viewBox="0 0 220 200"><circle cx="110" cy="100" r="72" fill="#fff" stroke="#c62828" stroke-width="20"/><rect x="48" y="88" width="124" height="24" fill="#c62828"/></svg>');
+
+    let list = [
+      {
+        id: 1,
+        it: "1. Il segnale raffigurato obbliga a dare la precedenza alle strade che si incrociano",
+        ans: true,
+        signFiles: svgPrecedenza,
+        tr: {
+          ckb: "ئەم هێمایەی نیشاندراوە فەرمان دەدات بە پێدانی پێشینە بەو ڕێگایانەی کە یەکتر دەبڕن.",
+          kmr: "Ev nîşana hatiye nîşandan fermana dayîna pêşiyê dide rêyên ku hevdu dibirin.",
+          ar: "تُلزم الإشارة الموضحة بإعطاء الأولوية للطرق المتقاطعة.",
+          fa: "این تابلو الزامی می‌کند که به راه‌های متقاطع حق تقدم بدهید.",
+          en: "The sign shown requires giving priority to crossing roads.",
+          de: "Das gezeigte Zeichen verpflichtet, kreuzenden Straßen Vorfahrt zu gewähren."
+        }
+      },
+      {
+        id: 2,
+        it: "2. Il segnale raffigurato indica senso vietato a tutti i veicoli",
+        ans: true,
+        signFiles: svgDivieto,
+        tr: {
+          ckb: "ئەم هێمایەی نیشاندراوە هاتنەژوورەوەی قەدەغەکراو نیشان دەدات بۆ هەموو جۆرە ئۆتۆمبێلێک.",
+          kmr: "Ev nîşana ketina qedexekirî ji bo hemû wesayîtan nîşan dide.",
+          ar: "تشير الإشارة الموضحة إلى ممنوع الدخول لجميع المركبات.",
+          fa: "این تابلو ورود ممنوع را برای همه وسایل نقلیه نشان می‌دهد.",
+          en: "The sign shown indicates no entry for all vehicles.",
+          de: "Das gezeigte Zeichen kennzeichnet ein Einfahrverbot für alle Fahrzeuge."
+        }
+      }
+    ];
+    let idx = 0;
+    let z = 1;
+
+    function imgCandidates(f) {
+      const clean = String(f || "").trim().replace(/^\/+/, "");
+      if (!clean) return [];
+      if (clean.startsWith("http") || clean.startsWith("data:")) return [clean];
+      return [clean, "images/" + clean, "signs/" + clean, "img/" + clean, "assets/" + clean, svgPrecedenza];
+    }
+
+    function setSmartSrc(el, f) {
+      const cands = imgCandidates(f);
+      if (!cands.length) return;
+      let i = 0;
+      el.src = cands[i];
+      el.onerror = () => {
+        i += 1;
+        if (i < cands.length) el.src = cands[i];
+        else el.onerror = null;
+      };
+    }
+
+    function renderQ() {
+      const q = list[idx];
+      if (!q) return;
+      const lang = document.getElementById("langSel").value;
+      document.getElementById("qMeta").textContent = `پرسیار #${q.id || (idx + 1)} لە ${list.length}`;
+      document.getElementById("qIt").textContent = q.it || "";
+      document.getElementById("qTr").textContent = (lang === "it" ? q.it : (q.tr && q.tr[lang])) || (q.tr && q.tr.ckb) || q.it || "";
+      const box = document.getElementById("qImgs");
+      box.innerHTML = "";
+      const files = Array.isArray(q.signFiles) ? q.signFiles : String(q.signFiles || "").split(",");
+      files.map(s => String(s).trim()).filter(Boolean).forEach(f => {
+        const img = document.createElement("img");
+        img.className = "img-thumb";
+        setSmartSrc(img, f);
+        img.onclick = () => openModal(img.currentSrc || img.src);
+        box.appendChild(img);
+      });
+      document.getElementById("qFb").textContent = "";
+    }
+
+    function ansCheck(v) {
+      const ok = Boolean(list[idx].ans);
+      document.getElementById("qFb").textContent = v === ok
+        ? `دروستە! وەڵام: ${ok ? "دروست (VERO)" : "هەڵە (FALSO)"}`
+        : `هەڵەیە؛ وەڵامی دروست: ${ok ? "دروست (VERO)" : "هەڵە (FALSO)"}`;
+    }
+
+    function nextQ() { idx = (idx + 1) % list.length; renderQ(); }
+    function prevQ() { idx = (idx - 1 + list.length) % list.length; renderQ(); }
+    function randQ() { idx = Math.floor(Math.random() * list.length); renderQ(); }
+    function jumpQ() {
+      const n = parseInt(document.getElementById("jumpNum").value, 10);
+      if (!Number.isFinite(n) || n < 1) return;
+      const found = list.findIndex(x => Number(x.id) === n);
+      idx = found !== -1 ? found : Math.min(n - 1, list.length - 1);
+      renderQ();
+    }
+
+    function openModal(src) {
+      z = 1;
+      const m = document.getElementById("modalImg");
+      m.style.transform = "scale(1)";
+      m.src = src;
+      document.getElementById("imgModal").classList.add("open");
+    }
+    function closeModal() { document.getElementById("imgModal").classList.remove("open"); }
+    function zoom(d) {
+      z = Math.min(3, Math.max(0.5, z + d));
+      document.getElementById("modalImg").style.transform = `scale(${z})`;
+    }
+
+    renderQ();
+
+    fetch("questions.json?v=" + Date.now())
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        if (Array.isArray(d) && d.length) {
+          list = d;
+          idx = 0;
+          document.getElementById("qStatus").textContent = `questions.json بار کرا: ${list.length.toLocaleString()} پرسیار.`;
+          renderQ();
+        }
+      })
+      .catch(() => {
+        document.getElementById("qStatus").textContent = `دۆخی سەربەخۆ چالاکە (${list.length} پرسیاری ناوخۆیی ئامادەیە؛ ئەگەر questions.json دابنێیت ئەویش دەخوێنێتەوە).`;
+      });
+
+    // --- TV (100 channels, 3 servers) & Mixed Song Radio ---
+    const CATEGORIES = [
+      { id: "all", label: "هەمووی (١٠٠)" },
+      { id: "kurdish", label: "کوردی (٢٠)" },
+      { id: "sports", label: "وەرزش (١٦)" },
+      { id: "news", label: "هەواڵ (١٤)" },
+      { id: "songs", label: "گۆرانی (٢٠)" },
+      { id: "movies", label: "فیلم (١٨)" },
+      { id: "korean", label: "کۆری (١٢)" }
+    ];
+
+    const CHANNELS = [
+      {
+            "id": 1,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "1. کوردستان تیڤی",
+            "s1": "https://5a3d7a3c1d70e.streamlock.net/kurdistantv/kurdistantv/playlist.m3u8",
+            "s2": "https://5a3d7a3c1d70e.streamlock.net/kurdistantv/kurdistantv/chunklist.m3u8",
+            "s3": "https://www.youtube.com/results?search_query=Kurdistan+TV+live"
+      },
+      {
+            "id": 2,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "2. NRT TV",
+            "s1": "https://nrt.live/hls/nrt.m3u8",
+            "s2": "https://nrt.live/hls/nrt2.m3u8",
+            "s3": "https://www.youtube.com/@NRTTV/live"
+      },
+      {
+            "id": 3,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "3. Rudaw TV",
+            "s1": "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8",
+            "s2": "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/chunklist.m3u8",
+            "s3": "https://www.rudaw.net/kurmanci/live"
+      },
+      {
+            "id": 4,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "4. K24 - کوردستان ٢٤",
+            "s1": "https://www.youtube.com/results?search_query=Kurdistan24+live",
+            "s2": "https://www.kurdistan24.net/ckb/live",
+            "s3": "https://www.google.com/search?q=Kurdistan24+live+stream"
+      },
+      {
+            "id": 5,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "5. AVA TV",
+            "s1": "https://www.youtube.com/results?search_query=AVA+TV+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=AVA+Entertainment+Kurdish",
+            "s3": "https://www.google.com/search?q=AVA+TV+Kurdistan+live"
+      },
+      {
+            "id": 6,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "6. Net TV",
+            "s1": "https://www.youtube.com/results?search_query=Net+TV+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=Net+TV+Kurdistan",
+            "s3": "https://www.google.com/search?q=Net+TV+Kurdish+stream"
+      },
+      {
+            "id": 7,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "7. Korek TV",
+            "s1": "https://www.youtube.com/results?search_query=Korek+TV+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=Korek+TV+live",
+            "s3": "https://www.google.com/search?q=Korek+TV+live+stream"
+      },
+      {
+            "id": 8,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "8. Kurdsat News",
+            "s1": "https://www.youtube.com/results?search_query=Kurdsat+News+live",
+            "s2": "https://www.youtube.com/results?search_query=Kurdsat+live",
+            "s3": "https://www.google.com/search?q=Kurdsat+News+live"
+      },
+      {
+            "id": 9,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "9. GK - گەلی کوردستان",
+            "s1": "https://www.youtube.com/results?search_query=Gali+Kurdistan+TV+live",
+            "s2": "https://www.youtube.com/results?search_query=GK+Kurdish+TV",
+            "s3": "https://www.google.com/search?q=Gali+Kurdistan+TV+stream"
+      },
+      {
+            "id": 10,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "10. Payam TV",
+            "s1": "https://www.youtube.com/results?search_query=Payam+TV+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=Payam+TV+live",
+            "s3": "https://www.google.com/search?q=Payam+TV+Kurdish+stream"
+      },
+      {
+            "id": 11,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "11. KNN TV",
+            "s1": "https://www.youtube.com/results?search_query=KNN+TV+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=KNN+live+stream",
+            "s3": "https://www.google.com/search?q=KNN+Kurdish+TV+live"
+      },
+      {
+            "id": 12,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "12. Speda TV",
+            "s1": "https://www.youtube.com/results?search_query=Speda+TV+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=Speda+TV+live",
+            "s3": "https://www.google.com/search?q=Speda+TV+Kurdish+stream"
+      },
+      {
+            "id": 13,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "13. Channel 8",
+            "s1": "https://www.youtube.com/results?search_query=Channel+8+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=Channel8+Kurdish+TV",
+            "s3": "https://www.google.com/search?q=Channel+8+Kurdistan+live"
+      },
+      {
+            "id": 14,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "14. Zagros TV",
+            "s1": "https://www.youtube.com/results?search_query=Zagros+TV+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=Zagros+TV+live",
+            "s3": "https://www.google.com/search?q=Zagros+TV+Kurdish+stream"
+      },
+      {
+            "id": 15,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "15. Falcon TV",
+            "s1": "https://www.youtube.com/results?search_query=Falcon+TV+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=Falcon+TV+Kurdistan",
+            "s3": "https://www.google.com/search?q=Falcon+TV+Kurdish+stream"
+      },
+      {
+            "id": 16,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "16. War TV",
+            "s1": "https://www.youtube.com/results?search_query=WaR+TV+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=War+TV+Kurdistan",
+            "s3": "https://www.google.com/search?q=WaR+TV+Kurdish+stream"
+      },
+      {
+            "id": 17,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "17. Vin TV",
+            "s1": "https://www.youtube.com/results?search_query=Vin+TV+Kurdish+live",
+            "s2": "https://www.youtube.com/results?search_query=Vin+TV+Kurdistan",
+            "s3": "https://www.google.com/search?q=Vin+TV+Kurdish+stream"
+      },
+      {
+            "id": 18,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "18. Sterk TV",
+            "s1": "https://www.youtube.com/results?search_query=Sterk+TV+live",
+            "s2": "https://www.youtube.com/results?search_query=Sterk+TV+Kurdish",
+            "s3": "https://www.google.com/search?q=Sterk+TV+stream"
+      },
+      {
+            "id": 19,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "19. Ronahi TV",
+            "s1": "https://www.youtube.com/results?search_query=Ronahi+TV+live",
+            "s2": "https://www.youtube.com/results?search_query=Ronahi+TV+Kurdish",
+            "s3": "https://www.google.com/search?q=Ronahi+TV+stream"
+      },
+      {
+            "id": 20,
+            "cat": "kurdish",
+            "catLabel": "کوردی",
+            "name": "20. کوردی خێزانی و کەلتووری",
+            "s1": "https://www.youtube.com/results?search_query=%D8%A8%DB%95%D8%B1%D9%86%D8%A7%D9%85%DB%95%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C+%D8%AE%DB%8E%D8%B2%D8%A7%D9%86%DB%8C",
+            "s2": "https://www.youtube.com/results?search_query=%DA%A9%DB%95%D9%84%D8%AA%D9%88%D9%88%D8%B1%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+culture+TV"
+      },
+      {
+            "id": 21,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "1. AVA Sport - ئاڤا سپۆرت",
+            "s1": "https://www.youtube.com/results?search_query=AVA+Sport+live",
+            "s2": "https://www.youtube.com/results?search_query=AVA+Sport+Kurdish",
+            "s3": "https://www.google.com/search?q=AVA+Sport+live+stream"
+      },
+      {
+            "id": 22,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "2. NRT Sport - ئێن ئاڕ تی سپۆرت",
+            "s1": "https://www.youtube.com/results?search_query=NRT+Sport+live",
+            "s2": "https://www.youtube.com/results?search_query=NRT+Sport+Kurdish",
+            "s3": "https://www.google.com/search?q=NRT+Sport+live+stream"
+      },
+      {
+            "id": 23,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "3. وەرزشی کوردی - هەواڵ و یاری",
+            "s1": "https://www.youtube.com/results?search_query=%D9%88%DB%95%D8%B1%D8%B2%D8%B4%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C+live",
+            "s2": "https://www.youtube.com/results?search_query=Kurdistan+sport+live",
+            "s3": "https://www.google.com/search?q=Kurdistan+sports+live"
+      },
+      {
+            "id": 24,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "4. خولی ئەستێرەکانی عێراق و کوردستان",
+            "s1": "https://www.youtube.com/results?search_query=Iraq+Stars+League+live",
+            "s2": "https://www.youtube.com/results?search_query=%D8%AE%D9%88%D9%84%DB%8C+%D8%A6%DB%95%D8%B3%D8%AA%DB%8E%D8%B1%DB%95%DA%A9%D8%A7%D9%86%DB%8C+%D8%B9%DB%8E%D8%B1%D8%A7%D9%82",
+            "s3": "https://www.youtube.com/results?search_query=Iraqi+league+goals+highlights"
+      },
+      {
+            "id": 25,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "5. شیکاریی تۆپی پێی کوردی",
+            "s1": "https://www.youtube.com/results?search_query=%D8%B4%DB%8C%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%DB%86%D9%BE%DB%8C+%D9%BE%DB%97+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s2": "https://www.youtube.com/results?search_query=%D8%A8%DB%95%D8%B1%D9%86%D8%A7%D9%85%DB%95%DB%8C+%D9%88%DB%95%D8%B1%D8%B2%D8%B4%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+football+analysis"
+      },
+      {
+            "id": 26,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "6. خولی ئیتالی (Serie A) و ئیتاڵیا",
+            "s1": "https://www.youtube.com/results?search_query=Serie+A+highlights+official",
+            "s2": "https://www.youtube.com/results?search_query=Serie+A+live+score+analysis",
+            "s3": "https://www.youtube.com/results?search_query=calcio+italiano+highlights"
+      },
+      {
+            "id": 27,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "7. خولی ئیسپانی (La Liga)",
+            "s1": "https://www.youtube.com/results?search_query=La+Liga+highlights+official",
+            "s2": "https://www.youtube.com/results?search_query=Real+Madrid+Barcelona+highlights",
+            "s3": "https://www.youtube.com/results?search_query=La+Liga+goals"
+      },
+      {
+            "id": 28,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "8. خولی ئینگلیزی (Premier League)",
+            "s1": "https://www.youtube.com/results?search_query=Premier+League+highlights+official",
+            "s2": "https://www.youtube.com/results?search_query=Premier+League+goals",
+            "s3": "https://www.youtube.com/results?search_query=EPL+match+highlights"
+      },
+      {
+            "id": 29,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "9. چامپیۆنزلیگ (Champions League)",
+            "s1": "https://www.youtube.com/results?search_query=Champions+League+highlights+official",
+            "s2": "https://www.youtube.com/results?search_query=UCL+goals+highlights",
+            "s3": "https://www.youtube.com/results?search_query=Champions+League+live"
+      },
+      {
+            "id": 30,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "10. مۆندیال و یارییە نێودەوڵەتییەکان",
+            "s1": "https://www.youtube.com/results?search_query=World+Cup+football+highlights",
+            "s2": "https://www.youtube.com/results?search_query=international+football+matches",
+            "s3": "https://www.youtube.com/results?search_query=football+world+cup+goals"
+      },
+      {
+            "id": 31,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "11. مێسی و ئەستێرەکانی تۆپی پێ",
+            "s1": "https://www.youtube.com/results?search_query=Lionel+Messi+best+goals+assists",
+            "s2": "https://www.youtube.com/results?search_query=Messi+highlights",
+            "s3": "https://www.youtube.com/results?search_query=best+football+skills+goals"
+      },
+      {
+            "id": 32,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "12. بۆکس و هونەرە جەنگییەکان",
+            "s1": "https://www.youtube.com/results?search_query=UFC+boxing+highlights",
+            "s2": "https://www.youtube.com/results?search_query=heavyweight+boxing+highlights",
+            "s3": "https://www.youtube.com/results?search_query=MMA+knockouts"
+      },
+      {
+            "id": 33,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "13. تێنس و وەرزشە ئۆڵۆمپییەکان",
+            "s1": "https://www.youtube.com/results?search_query=tennis+highlights+ATP+WTA",
+            "s2": "https://www.youtube.com/results?search_query=Olympic+sports+highlights",
+            "s3": "https://www.youtube.com/results?search_query=athletics+highlights"
+      },
+      {
+            "id": 34,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "14. باسکەت و وەرزشی جیهانی",
+            "s1": "https://www.youtube.com/results?search_query=NBA+highlights+official",
+            "s2": "https://www.youtube.com/results?search_query=basketball+best+plays",
+            "s3": "https://www.youtube.com/results?search_query=world+sports+news"
+      },
+      {
+            "id": 35,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "15. فۆرمولا ١ و خێرایی",
+            "s1": "https://www.youtube.com/results?search_query=Formula+1+highlights+official",
+            "s2": "https://www.youtube.com/results?search_query=MotoGP+highlights",
+            "s3": "https://www.youtube.com/results?search_query=motorsport+highlights"
+      },
+      {
+            "id": 36,
+            "cat": "sports",
+            "catLabel": "وەرزش",
+            "name": "16. هەواڵی وەرزشیی ڕۆژانە",
+            "s1": "https://www.youtube.com/results?search_query=football+news+today+live",
+            "s2": "https://www.youtube.com/results?search_query=sports+news+live",
+            "s3": "https://www.youtube.com/results?search_query=transfer+news+football"
+      },
+      {
+            "id": 37,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "1. هەواڵ ١: Rai News 24",
+            "s1": "https://viamotionlogic-live.akamaized.net/hls/live/2035785/rainews24/master.m3u8",
+            "s2": "https://www.raiplay.it/dirette/rainews24",
+            "s3": "https://www.youtube.com/results?search_query=Rai+News+24+live"
+      },
+      {
+            "id": 38,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "2. هەواڵ ٢: هەواڵی خێرای کوردستان و جیهان",
+            "s1": "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8",
+            "s2": "https://www.youtube.com/results?search_query=Kurdish+news+live",
+            "s3": "https://www.youtube.com/results?search_query=world+news+live"
+      },
+      {
+            "id": 39,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "3. هەواڵی کوردی - سۆرانی",
+            "s1": "https://www.youtube.com/results?search_query=%D9%87%DB%95%D9%88%D8%A7%DA%B5%DB%8C+%D8%A6%DB%95%D9%85%DA%96%DB%86+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s2": "https://www.youtube.com/results?search_query=%D8%A8%D9%88%DA%B5%D8%AA%DB%95%D9%86%DB%8C+%D9%87%DB%95%D9%88%D8%A7%DA%B5%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+breaking+news"
+      },
+      {
+            "id": 40,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "4. هەواڵی کوردی - کورمانجی",
+            "s1": "https://www.youtube.com/results?search_query=n%C3%BA%C3%A7ey%C3%AAn+kurd%C3%AE+zind%C3%AE",
+            "s2": "https://www.youtube.com/results?search_query=Kurmanji+news+live",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+news+today"
+      },
+      {
+            "id": 41,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "5. هەواڵی ئیتالیا (TG / Cronaca)",
+            "s1": "https://www.youtube.com/results?search_query=TG1+TG2+notizie+oggi",
+            "s2": "https://www.youtube.com/results?search_query=notizie+italia+oggi+live",
+            "s3": "https://www.youtube.com/results?search_query=Sky+TG24+live"
+      },
+      {
+            "id": 42,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "6. هەواڵی ئەوروپا و جیهان",
+            "s1": "https://www.youtube.com/results?search_query=Euronews+live",
+            "s2": "https://www.youtube.com/results?search_query=BBC+News+live",
+            "s3": "https://www.youtube.com/results?search_query=France+24+English+live"
+      },
+      {
+            "id": 43,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "7. هەواڵی عەرەبی و ڕۆژهەڵاتی ناوەڕاست",
+            "s1": "https://www.youtube.com/results?search_query=Al+Jazeera+Arabic+live",
+            "s2": "https://www.youtube.com/results?search_query=Al+Arabiya+live",
+            "s3": "https://www.youtube.com/results?search_query=Middle+East+news+live"
+      },
+      {
+            "id": 44,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "8. هەواڵی ئابووری و بازاڕ",
+            "s1": "https://www.youtube.com/results?search_query=financial+news+live",
+            "s2": "https://www.youtube.com/results?search_query=global+economy+news",
+            "s3": "https://www.youtube.com/results?search_query=market+news+today"
+      },
+      {
+            "id": 45,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "9. کەشوهەوا و ژینگە",
+            "s1": "https://www.youtube.com/results?search_query=weather+forecast+live",
+            "s2": "https://www.youtube.com/results?search_query=meteo+italia+oggi",
+            "s3": "https://www.youtube.com/results?search_query=climate+news+today"
+      },
+      {
+            "id": 46,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "10. هەواڵی تەکنەلۆجیا و زانست",
+            "s1": "https://www.youtube.com/results?search_query=tech+news+today",
+            "s2": "https://www.youtube.com/results?search_query=science+news+today",
+            "s3": "https://www.youtube.com/results?search_query=AI+news+today"
+      },
+      {
+            "id": 47,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "11. دۆکیۆمێنتاریی هەواڵ و شیکاری",
+            "s1": "https://www.youtube.com/results?search_query=geopolitics+analysis+documentary",
+            "s2": "https://www.youtube.com/results?search_query=investigative+journalism+documentary",
+            "s3": "https://www.youtube.com/results?search_query=world+affairs+analysis"
+      },
+      {
+            "id": 48,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "12. پەخشی ڕاستەوخۆی کۆنگرە و ڕووداوەکان",
+            "s1": "https://www.youtube.com/results?search_query=press+conference+live+news",
+            "s2": "https://www.youtube.com/results?search_query=live+news+stream",
+            "s3": "https://www.youtube.com/results?search_query=breaking+news+live"
+      },
+      {
+            "id": 49,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "13. هەواڵی هونەر و کەلتوور",
+            "s1": "https://www.youtube.com/results?search_query=entertainment+news+today",
+            "s2": "https://www.youtube.com/results?search_query=cinema+news+today",
+            "s3": "https://www.youtube.com/results?search_query=music+news+today"
+      },
+      {
+            "id": 50,
+            "cat": "news",
+            "catLabel": "هەواڵ",
+            "name": "14. کورتە هەواڵی ڕۆژانە",
+            "s1": "https://www.youtube.com/results?search_query=daily+news+summary",
+            "s2": "https://www.youtube.com/results?search_query=top+headlines+today",
+            "s3": "https://www.youtube.com/results?search_query=news+update+today"
+      },
+      {
+            "id": 51,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "1. گۆرانیی کوردیی ڕەسەن و ماملێ",
+            "s1": "https://www.youtube.com/results?search_query=%D9%85%D8%A7%D9%85%D9%84%DB%9E+%DA%AF%DB%86%D8%B1%D8%A7%D9%86%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s2": "https://www.youtube.com/results?search_query=%DA%AF%DB%86%D8%B1%D8%A7%D9%86%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C+%D8%B1%DB%95%D8%B3%DB%95%D9%86",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+classic+songs"
+      },
+      {
+            "id": 52,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "2. گۆرانیی کوردیی تێکەڵ (سۆرانی)",
+            "s1": "https://www.youtube.com/results?search_query=%DA%AF%DB%86%D8%B1%D8%A7%D9%86%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C+%D8%AA%DB%8E%D9%83%DB%95%DA%B5",
+            "s2": "https://www.youtube.com/results?search_query=%DA%AF%DB%86%D8%B1%D8%A7%D9%86%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C+%D8%AE%DB%86%D8%B4",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+songs+mix"
+      },
+      {
+            "id": 53,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "3. گۆرانیی کورمانجی و باکوور",
+            "s1": "https://www.youtube.com/results?search_query=stran%C3%AAn+kurd%C3%AE+t%C3%AAkel",
+            "s2": "https://www.youtube.com/results?search_query=Kurmanji+songs+mix",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+folk+music"
+      },
+      {
+            "id": 54,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "4. گۆرانیی هەڵپەڕکێ و شایی کوردی",
+            "s1": "https://www.youtube.com/results?search_query=%D9%87%DB%95%DA%B5%D9%BE%DB%95%DA%95%DA%A9%DB%9E%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C+%D8%AA%DB%8E%D9%83%DB%95%DA%B5",
+            "s2": "https://www.youtube.com/results?search_query=%D8%B4%D8%A7%DB%8C%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+dance+music"
+      },
+      {
+            "id": 55,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "5. گۆرانیی کوردیی هێمن و غەمگین",
+            "s1": "https://www.youtube.com/results?search_query=%DA%AF%DB%86%D8%B1%D8%A7%D9%86%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C+%D8%BA%DB%95%D9%85%DA%AF%DB%8C%D9%86",
+            "s2": "https://www.youtube.com/results?search_query=%DA%AF%DB%86%D8%B1%D8%A7%D9%86%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C+%D9%87%DB%8E%D9%85%D9%86",
+            "s3": "https://www.youtube.com/results?search_query=sad+Kurdish+songs"
+      },
+      {
+            "id": 56,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "6. گۆرانیی تورکیی هەستبزوێن و ڕۆمانتیک",
+            "s1": "https://www.youtube.com/results?search_query=duygusal+turkce+sarkilar+karisik",
+            "s2": "https://www.youtube.com/results?search_query=en+guzel+turkce+sarkilar",
+            "s3": "https://www.youtube.com/results?search_query=Turkish+ballads+mix"
+      },
+      {
+            "id": 57,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "7. گۆرانیی تورکیی پۆپ و خێرا",
+            "s1": "https://www.youtube.com/results?search_query=turkce+pop+sarkilar+karisik",
+            "s2": "https://www.youtube.com/results?search_query=hareketli+turkce+sarkilar",
+            "s3": "https://www.youtube.com/results?search_query=Turkish+hits+playlist"
+      },
+      {
+            "id": 58,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "8. گۆرانیی ئیتالیی بەناوبانگ",
+            "s1": "https://www.youtube.com/results?search_query=canzoni+italiane+piu+belle",
+            "s2": "https://www.youtube.com/results?search_query=musica+italiana+hits",
+            "s3": "https://www.youtube.com/results?search_query=Italian+pop+songs+mix"
+      },
+      {
+            "id": 59,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "9. گۆرانیی ئیتالیی کلاسیک و ڕۆمانتیک",
+            "s1": "https://www.youtube.com/results?search_query=canzoni+italiane+romantiche+classiche",
+            "s2": "https://www.youtube.com/results?search_query=italian+love+songs",
+            "s3": "https://www.youtube.com/results?search_query=classic+italian+music"
+      },
+      {
+            "id": 60,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "10. گۆرانیی ئینگلیزیی پۆپ",
+            "s1": "https://www.youtube.com/results?search_query=top+english+pop+songs+mix",
+            "s2": "https://www.youtube.com/results?search_query=best+english+songs+playlist",
+            "s3": "https://www.youtube.com/results?search_query=global+pop+hits"
+      },
+      {
+            "id": 61,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "11. گۆرانیی جیهانیی تێکەڵ",
+            "s1": "https://www.youtube.com/results?search_query=world+music+mix+best+songs",
+            "s2": "https://www.youtube.com/results?search_query=international+hits+mix",
+            "s3": "https://www.youtube.com/results?search_query=top+songs+around+the+world"
+      },
+      {
+            "id": 62,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "12. گۆرانیی عەرەبیی تێکەڵ",
+            "s1": "https://www.youtube.com/results?search_query=%D8%A7%D8%BA%D8%A7%D9%86%D9%8A+%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D9%85%D9%86%D9%88%D8%B9%D8%A9",
+            "s2": "https://www.youtube.com/results?search_query=Arabic+songs+mix",
+            "s3": "https://www.youtube.com/results?search_query=best+Arabic+music"
+      },
+      {
+            "id": 63,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "13. گۆرانیی فارسیی تێکەڵ",
+            "s1": "https://www.youtube.com/results?search_query=%D8%A2%D9%87%D9%86%DA%AF+%D9%81%D8%A7%D8%B1%D8%B3%DB%8C+%D8%B4%D8%A7%D8%AF+%D9%88+%D8%AE%D8%A7%D8%B7%D8%B1%D9%87",
+            "s2": "https://www.youtube.com/results?search_query=Persian+songs+mix",
+            "s3": "https://www.youtube.com/results?search_query=best+Iranian+music"
+      },
+      {
+            "id": 64,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "14. مۆسیقای بێ دەنگ و ئارامکەرەوە",
+            "s1": "https://www.youtube.com/results?search_query=relaxing+instrumental+music",
+            "s2": "https://www.youtube.com/results?search_query=piano+chill+music+mix",
+            "s3": "https://www.youtube.com/results?search_query=ambient+music+for+focus"
+      },
+      {
+            "id": 65,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "15. گۆرانیی ڕێترۆ و هەشتاکان و نەوەتەکان",
+            "s1": "https://www.youtube.com/results?search_query=80s+90s+greatest+hits+mix",
+            "s2": "https://www.youtube.com/results?search_query=retro+music+hits",
+            "s3": "https://www.youtube.com/results?search_query=classic+hits+playlist"
+      },
+      {
+            "id": 66,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "16. گۆرانیی ڕاک و ئەڵتەرناتیڤ",
+            "s1": "https://www.youtube.com/results?search_query=best+rock+songs+playlist",
+            "s2": "https://www.youtube.com/results?search_query=classic+rock+hits",
+            "s3": "https://www.youtube.com/results?search_query=alternative+music+mix"
+      },
+      {
+            "id": 67,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "17. گۆرانیی ئیسپانی و لاتین",
+            "s1": "https://www.youtube.com/results?search_query=exitos+musica+latina+mix",
+            "s2": "https://www.youtube.com/results?search_query=Spanish+hits+playlist",
+            "s3": "https://www.youtube.com/results?search_query=Latin+pop+mix"
+      },
+      {
+            "id": 68,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "18. گۆرانیی فەرەنسی",
+            "s1": "https://www.youtube.com/results?search_query=chansons+francaises+hits",
+            "s2": "https://www.youtube.com/results?search_query=French+pop+playlist",
+            "s3": "https://www.youtube.com/results?search_query=best+French+songs"
+      },
+      {
+            "id": 69,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "19. کۆکراوەی گۆرانییەکانی ساڵ",
+            "s1": "https://www.youtube.com/results?search_query=best+songs+of+the+year+mix",
+            "s2": "https://www.youtube.com/results?search_query=trending+music+mix",
+            "s3": "https://www.youtube.com/results?search_query=top+charts+music"
+      },
+      {
+            "id": 70,
+            "cat": "songs",
+            "catLabel": "گۆرانی",
+            "name": "20. گۆرانی بۆ کاتی گەشت و شۆفێری",
+            "s1": "https://www.youtube.com/results?search_query=road+trip+music+mix",
+            "s2": "https://www.youtube.com/results?search_query=driving+songs+playlist",
+            "s3": "https://www.youtube.com/results?search_query=car+music+mix"
+      },
+      {
+            "id": 71,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "1. فیلمی کوردی - تەواو",
+            "s1": "https://www.youtube.com/results?search_query=%D9%81%DB%8C%D9%84%D9%85%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C+تەواو",
+            "s2": "https://www.youtube.com/results?search_query=%D9%81%DB%8C%D9%84%D9%85%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C+%D9%86%D9%88%DB%8E",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+full+movie"
+      },
+      {
+            "id": 72,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "2. فیلم و زنجیرەی کوردی",
+            "s1": "https://www.youtube.com/results?search_query=%D8%B2%D9%86%D8%AC%DB%8C%D8%B1%DB%95+%D9%81%DB%8C%D9%84%D9%85%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s2": "https://www.youtube.com/results?search_query=%D8%AF%D8%B1%D8%A7%D9%85%D8%A7%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+cinema+movies"
+      },
+      {
+            "id": 73,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "3. فیلمی جیهانی - ئاکشن",
+            "s1": "https://www.youtube.com/results?search_query=full+action+movie+english",
+            "s2": "https://www.youtube.com/results?search_query=action+movies+full+length",
+            "s3": "https://www.youtube.com/results?search_query=best+action+movie+scenes"
+      },
+      {
+            "id": 74,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "4. فیلمی جیهانی - دراما",
+            "s1": "https://www.youtube.com/results?search_query=full+drama+movie+english",
+            "s2": "https://www.youtube.com/results?search_query=emotional+drama+movies",
+            "s3": "https://www.youtube.com/results?search_query=best+drama+films"
+      },
+      {
+            "id": 75,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "5. فیلمی جیهانی - کۆمیدی",
+            "s1": "https://www.youtube.com/results?search_query=full+comedy+movie+english",
+            "s2": "https://www.youtube.com/results?search_query=funny+comedy+movies",
+            "s3": "https://www.youtube.com/results?search_query=best+comedy+films"
+      },
+      {
+            "id": 76,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "6. فیلمی جیهانی - هەستبزوێن و ترسناک",
+            "s1": "https://www.youtube.com/results?search_query=full+thriller+movie+english",
+            "s2": "https://www.youtube.com/results?search_query=suspense+thriller+films",
+            "s3": "https://www.youtube.com/results?search_query=mystery+movies+full"
+      },
+      {
+            "id": 77,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "7. فیلمی ئیتالی",
+            "s1": "https://www.youtube.com/results?search_query=film+completi+italiano",
+            "s2": "https://www.youtube.com/results?search_query=film+italiani+bellissimi",
+            "s3": "https://www.youtube.com/results?search_query=commedia+italiana+film"
+      },
+      {
+            "id": 78,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "8. فیلمی تورکی",
+            "s1": "https://www.youtube.com/results?search_query=turk+filmleri+tek+parca+full",
+            "s2": "https://www.youtube.com/results?search_query=en+iyi+turk+filmleri",
+            "s3": "https://www.youtube.com/results?search_query=Turkish+full+movie"
+      },
+      {
+            "id": 79,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "9. فیلمی خێزانی و ئەنیمەیشن",
+            "s1": "https://www.youtube.com/results?search_query=full+animation+movie+family",
+            "s2": "https://www.youtube.com/results?search_query=family+movies+full",
+            "s3": "https://www.youtube.com/results?search_query=animated+films+best"
+      },
+      {
+            "id": 80,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "10. فیلمی زانستی و خەیاڵی",
+            "s1": "https://www.youtube.com/results?search_query=full+sci+fi+movie+english",
+            "s2": "https://www.youtube.com/results?search_query=science+fiction+films",
+            "s3": "https://www.youtube.com/results?search_query=space+sci+fi+movies"
+      },
+      {
+            "id": 81,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "11. فیلمی مێژوویی و جەنگی",
+            "s1": "https://www.youtube.com/results?search_query=full+war+history+movie",
+            "s2": "https://www.youtube.com/results?search_query=historical+epic+films",
+            "s3": "https://www.youtube.com/results?search_query=war+movies+full"
+      },
+      {
+            "id": 82,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "12. فیلمی تاوانکاری و پۆلیسی",
+            "s1": "https://www.youtube.com/results?search_query=full+crime+detective+movie",
+            "s2": "https://www.youtube.com/results?search_query=crime+thriller+films",
+            "s3": "https://www.youtube.com/results?search_query=mystery+crime+movies"
+      },
+      {
+            "id": 83,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "13. فیلمی ڕۆمانتیک",
+            "s1": "https://www.youtube.com/results?search_query=full+romance+movie+english",
+            "s2": "https://www.youtube.com/results?search_query=romantic+movies+full",
+            "s3": "https://www.youtube.com/results?search_query=love+story+films"
+      },
+      {
+            "id": 84,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "14. فیلمی دۆکیۆمێنتاری",
+            "s1": "https://www.youtube.com/results?search_query=full+documentary+film",
+            "s2": "https://www.youtube.com/results?search_query=nature+documentary+full",
+            "s3": "https://www.youtube.com/results?search_query=history+documentary+full"
+      },
+      {
+            "id": 85,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "15. فیلمی کورت و فێستیڤاڵی",
+            "s1": "https://www.youtube.com/results?search_query=award+winning+short+films",
+            "s2": "https://www.youtube.com/results?search_query=indie+movies+full",
+            "s3": "https://www.youtube.com/results?search_query=best+short+movies"
+      },
+      {
+            "id": 86,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "16. کۆکراوەی باشترین فیلمەکان",
+            "s1": "https://www.youtube.com/results?search_query=best+movies+of+all+time+clips",
+            "s2": "https://www.youtube.com/results?search_query=top+cinema+scenes",
+            "s3": "https://www.youtube.com/results?search_query=must+watch+movies"
+      },
+      {
+            "id": 87,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "17. فیلم بە ژێرنووسی کوردی",
+            "s1": "https://www.youtube.com/results?search_query=%D9%81%DB%8C%D9%84%D9%85+%D8%A8%DB%95+%DA%98%DB%8E%D8%B1%D9%86%D9%88%D9%88%D8%B3%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s2": "https://www.youtube.com/results?search_query=%D9%81%DB%8C%D9%84%D9%85%DB%8C+%D8%AC%DB%8C%D9%87%D8%A7%D9%86%DB%8C+%DA%98%DB%8E%D8%B1%D9%86%D9%88%D9%88%D8%B3+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+subtitled+movie"
+      },
+      {
+            "id": 88,
+            "cat": "movies",
+            "catLabel": "فیلم",
+            "name": "18. فیلم بە دۆبلاژی کوردی",
+            "s1": "https://www.youtube.com/results?search_query=%D9%81%DB%8C%D9%84%D9%85+%D8%A8%DB%95+%D8%AF%DB%86%D8%A8%D9%84%D8%A7%DA%98%DB%8C+%D9%83%D9%88%D8%B1%D8%AF%DB%8C",
+            "s2": "https://www.youtube.com/results?search_query=%D9%81%DB%8C%D9%84%D9%85%DB%8C+%D8%AF%DB%86%D8%A8%D9%84%D8%A7%DA%98+%DA%A9%D8%B1%D8%A7%D9%88+%D8%A8%DB%8E+%DA%A9%D9%88%D8%B1%D8%AF%DB%8C",
+            "s3": "https://www.youtube.com/results?search_query=Kurdish+dubbed+movie"
+      },
+      {
+            "id": 89,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "1. کۆری ١: دراما و فیلمی کۆری",
+            "s1": "https://www.youtube.com/results?search_query=Korean+drama+movie+recap+kurdish",
+            "s2": "https://www.youtube.com/results?search_query=K+drama+best+scenes",
+            "s3": "https://www.youtube.com/results?search_query=Korean+movie+full"
+      },
+      {
+            "id": 90,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "2. کۆری ٢: گۆرانی و مۆسیقای کۆری",
+            "s1": "https://www.youtube.com/results?search_query=K+pop+best+songs+mix",
+            "s2": "https://www.youtube.com/results?search_query=Korean+OST+songs+mix",
+            "s3": "https://www.youtube.com/results?search_query=Korean+music+playlist"
+      },
+      {
+            "id": 91,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "3. درامای کۆری - ڕۆمانتیک و خێزانی",
+            "s1": "https://www.youtube.com/results?search_query=Korean+romance+drama+clips",
+            "s2": "https://www.youtube.com/results?search_query=K+drama+romantic+scenes",
+            "s3": "https://www.youtube.com/results?search_query=Korean+drama+highlights"
+      },
+      {
+            "id": 92,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "4. درامای کۆری - ئاکشن و هەستبزوێن",
+            "s1": "https://www.youtube.com/results?search_query=Korean+action+thriller+drama",
+            "s2": "https://www.youtube.com/results?search_query=K+drama+action+scenes",
+            "s3": "https://www.youtube.com/results?search_query=Korean+suspense+series"
+      },
+      {
+            "id": 93,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "5. فیلمی کۆری - ئاکشن و دراما",
+            "s1": "https://www.youtube.com/results?search_query=Korean+action+movie+full",
+            "s2": "https://www.youtube.com/results?search_query=best+Korean+movies",
+            "s3": "https://www.youtube.com/results?search_query=Korean+cinema+clips"
+      },
+      {
+            "id": 94,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "6. گۆرانییەکانی درامای کۆری (OST)",
+            "s1": "https://www.youtube.com/results?search_query=best+kdrama+OST+songs",
+            "s2": "https://www.youtube.com/results?search_query=emotional+korean+OST",
+            "s3": "https://www.youtube.com/results?search_query=korean+drama+music+mix"
+      },
+      {
+            "id": 95,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "7. گۆرانیی کۆریی هێمن و بالاد",
+            "s1": "https://www.youtube.com/results?search_query=korean+ballad+songs+mix",
+            "s2": "https://www.youtube.com/results?search_query=sad+korean+songs",
+            "s3": "https://www.youtube.com/results?search_query=soft+korean+music"
+      },
+      {
+            "id": 96,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "8. گۆرانیی کۆریی پۆپ و ڕیتم",
+            "s1": "https://www.youtube.com/results?search_query=kpop+hits+playlist",
+            "s2": "https://www.youtube.com/results?search_query=korean+pop+dance+mix",
+            "s3": "https://www.youtube.com/results?search_query=top+kpop+songs"
+      },
+      {
+            "id": 97,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "9. کورتە و شیکاریی فیلمی کۆری",
+            "s1": "https://www.youtube.com/results?search_query=korean+movie+explained",
+            "s2": "https://www.youtube.com/results?search_query=korean+film+recap",
+            "s3": "https://www.youtube.com/results?search_query=best+korean+movie+endings"
+      },
+      {
+            "id": 98,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "10. بەرنامە و کەلتووری کۆری",
+            "s1": "https://www.youtube.com/results?search_query=Korean+culture+variety+show",
+            "s2": "https://www.youtube.com/results?search_query=South+Korea+travel+culture",
+            "s3": "https://www.youtube.com/results?search_query=Korean+street+food+culture"
+      },
+      {
+            "id": 99,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "11. کۆکراوەی دیمەنە ناودارەکانی کۆری",
+            "s1": "https://www.youtube.com/results?search_query=most+iconic+kdrama+scenes",
+            "s2": "https://www.youtube.com/results?search_query=best+korean+acting+scenes",
+            "s3": "https://www.youtube.com/results?search_query=kdrama+moments"
+      },
+      {
+            "id": 100,
+            "cat": "korean",
+            "catLabel": "کۆری",
+            "name": "12. گۆرانی و مۆسیقای تێکەڵی کۆری",
+            "s1": "https://www.youtube.com/results?search_query=korean+music+mix+all+time",
+            "s2": "https://www.youtube.com/results?search_query=korean+lofi+chill+music",
+            "s3": "https://www.youtube.com/results?search_query=korean+hits+mix"
+      }
+];
+
+    const MIXED_SONG_RADIOS = [
+      { name: "گۆرانیی تێکەڵ ١ (RTL 102.5)", url: "https://streamingv2.shoutcast.com/rtl1025" },
+      { name: "گۆرانیی تێکەڵ ٢ (Radio 105)", url: "https://icecast.unitedradio.it/Radio105.mp3" },
+      { name: "گۆرانیی تێکەڵ ٣ (Virgin Radio)", url: "https://icecast.unitedradio.it/Virgin.mp3" },
+      { name: "گۆرانیی تێکەڵ ٤ (Radio Monte Carlo)", url: "https://icecast.unitedradio.it/RMC.mp3" }
+    ];
+
+    let activeServer = 1;
+    let activeCat = "all";
+    let activeChannel = CHANNELS[0];
+    let hlsInstance = null;
+
+    function setServer(srvNum) {
+      activeServer = srvNum;
+      document.querySelectorAll("#serverBar .btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.srv) === srvNum);
+      });
+      if (activeChannel) {
+        playChannelWithServer(activeChannel, srvNum);
+      }
+    }
+
+    function switchToNextServer() {
+      const next = activeServer >= 3 ? 1 : activeServer + 1;
+      setServer(next);
+    }
+
+    function populateJumpSelect() {
+      const sel = document.getElementById("numJump");
+      CHANNELS.forEach((ch) => {
+        const opt = document.createElement("option");
+        opt.value = ch.id;
+        opt.textContent = `#${ch.id} - ${ch.name} (${ch.catLabel})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function jumpByNumber(val) {
+      const n = Number(val);
+      if (!n) return;
+      const found = CHANNELS.find((c) => c.id === n);
+      if (found) {
+        activeChannel = found;
+        renderChannels();
+        playChannelWithServer(found, activeServer);
+      }
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("catBar");
+      bar.innerHTML = "";
+      CATEGORIES.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn" + (c.id === activeCat ? " gold" : "");
+        btn.textContent = c.label;
+        btn.onclick = () => {
+          activeCat = c.id;
+          renderCategories();
+          renderChannels();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderChannels() {
+      const grid = document.getElementById("channelGrid");
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      grid.innerHTML = "";
+
+      const list = CHANNELS.filter((ch) => {
+        const catOk = activeCat === "all" || ch.cat === activeCat;
+        const searchOk = !q || ch.name.toLowerCase().includes(q) || ch.catLabel.toLowerCase().includes(q) || String(ch.id) === q;
+        return catOk && searchOk;
+      });
+
+      list.forEach((ch) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ch-btn" + (activeChannel && activeChannel.id === ch.id ? " active" : "");
+        btn.textContent = `[${ch.id}] ${ch.name}`;
+        btn.onclick = () => {
+          activeChannel = ch;
+          renderChannels();
+          playChannelWithServer(ch, activeServer);
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function playUrlOnVideo(url, label) {
+      const video = document.getElementById("tvVideo");
+      const status = document.getElementById("tvStatus");
+      const extBox = document.getElementById("extBox");
+      const extLink = document.getElementById("extLink");
+      const extText = document.getElementById("extText");
+
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+
+      const isDirectStream = /\.(m3u8|mp4)(\?.*)?$/i.test(url);
+      if (!isDirectStream) {
+        video.pause();
+        video.removeAttribute("src");
+        extText.textContent = `${label} — لە سێرڤەری ${activeServer} بەستەری پەخش ئامادەیە:`;
+        extLink.href = url;
+        extBox.classList.add("show");
+        status.textContent = `بەستەری ${label} (سێرڤەری ${activeServer}) ئامادەیە بۆ کردنەوە.`;
+        return;
+      }
+
+      extBox.classList.remove("show");
+      status.textContent = `خەریکی پەخشکردنی ${label} لە سێرڤەری ${activeServer}...`;
+
+      if (url.includes(".m3u8") && window.Hls && window.Hls.isSupported()) {
+        hlsInstance = new window.Hls();
+        hlsInstance.loadSource(url);
+        hlsInstance.attachMedia(video);
+        hlsInstance.on(window.Hls.Events.MANIFEST_PARSED, () => {
+          video.play().catch(() => {});
+          status.textContent = `پەخش دەکرێت: ${label} (سێرڤەری ${activeServer})`;
+        });
+        hlsInstance.on(window.Hls.Events.ERROR, () => {
+          status.textContent = `سێرڤەری ${activeServer} وەڵامی نەدایەوە؛ سێرڤەرێکی تر تاقی بکەرەوە.`;
+        });
+      } else {
+        video.src = url;
+        video.play().then(() => {
+          status.textContent = `پەخش دەکرێت: ${label} (سێرڤەری ${activeServer})`;
+        }).catch(() => {
+          status.textContent = `لینک بار کرا؛ ئەگەر دەستی پێ نەکرد Play دابگرە یان سێرڤەر بگۆڕە.`;
+        });
+      }
+    }
+
+    function playChannelWithServer(ch, srvNum) {
+      const chosenUrl = srvNum === 1 ? ch.s1 : (srvNum === 2 ? ch.s2 : ch.s3);
+      playUrlOnVideo(chosenUrl, `#${ch.id} ${ch.name}`);
+    }
+
+    function playCustomTv() {
+      const val = document.getElementById("customTvInput").value.trim();
+      if (!val) return;
+      playUrlOnVideo(val, "لینکی تایبەت");
+    }
+
+    function initMixedSongRadio() {
+      const bar = document.getElementById("radioBar");
+      const audio = document.getElementById("radioAudio");
+      const status = document.getElementById("radioStatus");
+      bar.innerHTML = "";
+      MIXED_SONG_RADIOS.forEach((st) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn";
+        btn.textContent = st.name;
+        btn.onclick = () => {
+          status.textContent = `خەریکی لێدانی گۆرانیی تێکەڵ: ${st.name}...`;
+          audio.src = st.url;
+          audio.play().then(() => {
+            status.textContent = `گۆرانی لێ دەدرێت: ${st.name}`;
+          }).catch(() => {
+            status.textContent = `وێستگەی ${st.name} ئامادەیە؛ Play دابگرە.`;
+          });
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function playCustomRadio() {
+      const val = document.getElementById("customRadioInput").value.trim();
+      if (!val) return;
+      const audio = document.getElementById("radioAudio");
+      const status = document.getElementById("radioStatus");
+      status.textContent = "خەریکی پەیوەستبوونە بە وێستگەی گۆرانیی تێکەڵ...";
+      audio.src = val;
+      audio.play().then(() => {
+        status.textContent = "گۆرانی لێ دەدرێت.";
+      }).catch(() => {
+        status.textContent = "لینک بار کرا؛ ئەگەر دەنگی نەبوو دوگمەی Play دابگرە.";
+      });
+    }
+
+    populateJumpSelect();
+    renderCategories();
+    renderChannels();
+    initMixedSongRadio();
+  </script>
+</body>
+</html>
