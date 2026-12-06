@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-patente — یەک فایلی تەواو (پەڕەی ١ تا ٥ + تەلەفزیۆن و ڕادیۆ و پێشنیار و ڕەخنە)</title>
+  <style>
+    :root {
+      --bg: #07090d;
+      --card: #12161f;
+      --card-2: #191f2c;
+      --gold: #f5b921;
+      --gold-soft: rgba(245, 185, 33, 0.14);
+      --border: rgba(245, 185, 33, 0.35);
+      --text: #f8fafc;
+      --muted: #9ca3af;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .app-shell {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+    }
+    .top-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .nav-btn {
+      background: var(--card-2);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--gold);
+      color: #0b0e14;
+    }
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sub-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex: 1;
+      text-align: center;
+    }
+    .panel {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .banner-box {
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+      background: rgba(255,255,255,0.02);
+      margin-bottom: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .gold-btn {
+      background: #0d1017;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .gold-btn.primary {
+      background: var(--gold);
+      color: #0b0e14;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #0b0e14;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .input-row input, .input-row select {
+      flex: 1;
+      min-width: 140px;
+      width: auto;
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      margin-top: 8px;
+    }
+    .bidi-auto {
+      unicode-bidi: plaintext;
+      text-align: start;
+    }
+    .q-box {
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .q-title {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .media-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #12161f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .status-ok {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #86efac;
+    }
+    .status-err {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #fca5a5;
+    }
+    .hidden { display: none !important; }
+    .owner-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .avatar-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- هێڵی پەڕەکان -->
+    <div class="top-nav">
+      <button type="button" class="nav-btn" id="btnPage1" onclick="showPage(1)">پەڕەی یەک</button>
+      <button type="button" class="nav-btn" id="btnPage2" onclick="showPage(2)">پەڕەی دوو</button>
+      <button type="button" class="nav-btn" id="btnPage3" onclick="showPage(3)">پەڕەی سێ</button>
+    </div>
+    <div class="top-nav">
+      <button type="button" class="nav-btn" id="btnPage4" onclick="showPage(4)">پەڕەی چوار (VIP)</button>
+      <button type="button" class="nav-btn" id="btnPage5" onclick="showPage(5)">پەڕەی پێنج (ئاخر)</button>
+      <button type="button" class="nav-btn" onclick="showPage(1)">گەڕانەوە پەڕەی ١</button>
+    </div>
+
+    <div class="meta-strip">
+      <span id="clockText" class="bidi-auto">11:29:00</span>
+      <span id="dateText" class="bidi-auto">06/12/2026</span>
+      <span id="modeBadge" class="bidi-auto">ADMIN • UNLIMITED</span>
+    </div>
+
+    <div class="sub-strip">
+      <div class="pill">🌐 زمان: کوردی / سۆرانی</div>
+      <div class="pill" id="currentPagePill">پەڕەی یەکەم</div>
+    </div>
+
+    <!-- پەڕەی یەکەم -->
+    <section id="page1" class="panel">
+      <div class="banner-box">
+        <div style="color:var(--gold); font-weight:800; font-size:1.1rem;" class="bidi-auto">K-patente</div>
+        <div style="color:var(--muted); font-size:0.88rem;">پەڕەی یەکەم — شوێنی ڕەمز و هەڵبژاردنی پەڕەکان</div>
+      </div>
+
+      <div class="q-box">
+        <div class="q-title">🔐 داخڵکردنی ڕەمز لە پەڕەی یەکەم</div>
+        <div class="input-row">
+          <input type="text" class="bidi-auto" id="p1CodeInput" placeholder="ڕەمزەکە لێرە بنووسە..." />
+          <button type="button" class="gold-btn primary" onclick="submitPage1Code()">چالاککردنی ڕەمز</button>
+          <button type="button" class="gold-btn" onclick="adminQuickLogin()">چوونەژوورەوەی ئەدمین</button>
+        </div>
+        <div id="p1CodeStatus" class="status-ok bidi-auto">بارودۆخ: ئامادەیە بۆ داخڵکردنی ڕەمز.</div>
+      </div>
+
+      <div class="grid-2">
+        <button type="button" class="gold-btn primary bidi-auto" onclick="showPage(2)">02 • پەڕەی دوو (3,000 پرسیار)</button>
+        <button type="button" class="gold-btn bidi-auto" onclick="showPage(3)">03 • پەڕەی سێ (ڕەمز و ئەدمین)</button>
+        <button type="button" class="gold-btn bidi-auto" onclick="showPage(4)">04 • پەڕەی چوار (VIP • 7,146)</button>
+        <button type="button" class="gold-btn bidi-auto" onclick="showPage(5)">05 • پەڕەی ئاخر (TV، ڕادیۆ، پێشنیار و ڕەخنە)</button>
+      </div>
+    </section>
+
+    <!-- پەڕەی دووەم: 3,000 پرسیار -->
+    <section id="page2" class="panel hidden">
+      <div class="q-title">📖 بەشی فری — 3,000 پرسیار (پەڕەی دووەم)</div>
+      <div class="input-row">
+        <input type="text" class="bidi-auto" inputmode="numeric" id="jumpQ2Input" placeholder="ژمارە بە کوردی (٥٠٠) یان ئینگلیزی (500)..." onkeydown="if(event.key==='Enter') jumpToQ2()" />
+        <button type="button" class="gold-btn primary" onclick="jumpToQ2()">بڕۆ</button>
+        <button type="button" class="gold-btn" onclick="resetQ2()">هەرەمەکی</button>
+      </div>
+
+      <div class="q-box">
+        <div class="q-title bidi-auto" id="p2Counter">پرسیاری 1 لە 3000</div>
+        <div class="q-text bidi-auto" id="p2QuestionText"></div>
+        <div class="grid-2">
+          <button type="button" class="gold-btn bidi-auto" onclick="answerQ2(true)">VERO (ڕاست) ✅</button>
+          <button type="button" class="gold-btn bidi-auto" onclick="answerQ2(false)">FALSO (هەڵە) ❌</button>
+        </div>
+        <div id="p2Feedback" class="status-ok bidi-auto"></div>
+        <div class="grid-2">
+          <button type="button" class="gold-btn" onclick="prevQ2()">◀ پێشوو</button>
+          <button type="button" class="gold-btn primary" onclick="nextQ2()">دواتر ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- پەڕەی سێیەم: سەربەخۆ بۆ بەڕێوەبەر و ڕەمز -->
+    <section id="page3" class="panel hidden">
+      <div class="q-title">🛡️ پەڕەی سێیەم — ژووری بەڕێوەبەر و ڕەمز</div>
+      <p style="color:var(--muted); font-size:0.9rem;">ئەم پەڕەیە سەربەخۆیە لە پەڕەی یەکەم و ڕەمزی تایبەت بە بەڕێوەبەر لێرە چالاک دەکرێت.</p>
+      <div class="input-row">
+        <input type="text" class="bidi-auto" id="p3CodeInput" placeholder="ڕەمزی پەڕەی سێ بنووسە..." />
+        <button type="button" class="gold-btn primary" onclick="activatePage3Code()">کارکردنی ڕەمز</button>
+      </div>
+      <div id="p3Status" class="status-ok bidi-auto">چاوەڕوانی داخڵکردنی ڕەمز لە پەڕەی سێیەم...</div>
+    </section>
+
+    <!-- پەڕەی چوارەم: 7,146 پرسیار VIP -->
+    <section id="page4" class="panel hidden">
+      <div class="q-title">👑 تاقیکردنەوە و پرسیارەکان (VIP • پەڕەی چوار • 7,146 پرسیار)</div>
+      <div class="input-row">
+        <input type="text" class="bidi-auto" inputmode="numeric" id="jumpQ4Input" placeholder="ژمارە بە کوردی (١٢٠) یان ئینگلیزی (120)..." onkeydown="if(event.key==='Enter') jumpToQ4()" />
+        <button type="button" class="gold-btn primary" onclick="jumpToQ4()">بڕۆ</button>
+      </div>
+
+      <div class="q-box">
+        <div class="q-title bidi-auto" id="p4Counter">پرسیار 1 / 7,146</div>
+        <div class="q-text bidi-auto" id="p4QuestionText"></div>
+        <div class="grid-2">
+          <button type="button" class="gold-btn bidi-auto" onclick="answerQ4(true)">VERO (ڕاست) ✅</button>
+          <button type="button" class="gold-btn bidi-auto" onclick="answerQ4(false)">FALSO (هەڵە) ❌</button>
+        </div>
+        <div id="p4Feedback" class="status-ok bidi-auto"></div>
+        <div class="grid-3">
+          <button type="button" class="gold-btn" onclick="prevQ4()">◀ پێشوو</button>
+          <button type="button" class="gold-btn" onclick="clearQ4Feedback()">ڕاگرتن</button>
+          <button type="button" class="gold-btn primary" onclick="nextQ4()">دواتر ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- پەڕەی پێنجەم (پەڕەی ئاخر): تەلەفزیۆن + ڕادیۆ + پێشنیار و ڕەخنە بۆ واتسئاپ + گەڕانەوە -->
+    <section id="page5" class="panel hidden">
+      <div class="q-title">📡 پەڕەی ئاخر (پەڕەی پێنجەم) — تەلەفزیۆن، ڕادیۆ، پێشنیار و ڕەخنە</div>
+
+      <!-- 1. بەشی تەلەفزیۆن -->
+      <div class="q-box">
+        <div class="q-title">📺 بەشی تەلەفزیۆن (TV)</div>
+        <div class="media-item">
+          <div>
+            <strong class="bidi-auto">NRT Sport HD</strong>
+            <div style="color:var(--muted); font-size:0.82rem;">پەخشی ڕاستەوخۆی وەرزشی و هەواڵ</div>
+          </div>
+          <button type="button" class="gold-btn primary" onclick="selectChannel('تەلەفزیۆن: NRT Sport HD')">پەخشکردن</button>
+        </div>
+        <div class="media-item">
+          <div>
+            <strong class="bidi-auto">Ava Sport Live</strong>
+            <div style="color:var(--muted); font-size:0.82rem;">پەخشی ڕاستەوخۆی یاری و خولەکان</div>
+          </div>
+          <button type="button" class="gold-btn primary" onclick="selectChannel('تەلەفزیۆن: Ava Sport Live')">پەخشکردن</button>
+        </div>
+      </div>
+
+      <!-- 2. بەشی ڕادیۆ -->
+      <div class="q-box">
+        <div class="q-title">📻 بەشی ڕادیۆ (Radio)</div>
+        <div class="media-item">
+          <div>
+            <strong class="bidi-auto">ڕادیۆی کوردی — K-patente FM</strong>
+            <div style="color:var(--muted); font-size:0.82rem;">پەخشی دەنگی بەردەوام و ڕێنمایی هاتوچۆ</div>
+          </div>
+          <button type="button" class="gold-btn" onclick="selectChannel('ڕادیۆ: K-patente FM')">گوێگرتن</button>
+        </div>
+        <div class="media-item">
+          <div>
+            <strong class="bidi-auto">ڕادیۆی وەرزش و هەواڵ</strong>
+            <div style="color:var(--muted); font-size:0.82rem;">بڵاوکردنەوەی دەنگی ڕاستەوخۆ</div>
+          </div>
+          <button type="button" class="gold-btn" onclick="selectChannel('ڕادیۆ: وەرزش و هەواڵ')">گوێگرتن</button>
+        </div>
+        <div id="mediaNowPlaying" class="status-ok bidi-auto">هیچ کەناڵێک هەڵنەبژێردراوە.</div>
+      </div>
+
+      <!-- 3. بەشی پێشنیار و ڕەخنە (ناردن بۆ مۆبایلی بەڕێوەبەر لە واتسئاپ) -->
+      <div class="q-box">
+        <div class="q-title">✉️ بەشی پێشنیار و ڕەخنە (ناردن بۆ واتسئاپی مۆبایلت)</div>
+        <div class="input-row">
+          <select id="fbTypeSelect" class="bidi-auto">
+            <option value="پێشنیار">پێشنیار</option>
+            <option value="ڕەخنە">ڕەخنە</option>
+          </select>
+          <input type="text" class="bidi-auto" id="fbSenderName" placeholder="ناوی نێرەر (ئارەزوومەندانە)..." />
+          <input type="tel" class="bidi-auto" id="waTargetPhone" placeholder="ژمارەی واتسئاپت (بۆ نموونە: 393...)" />
+        </div>
+        <textarea id="fbMessageText" class="bidi-auto" placeholder="پێشنیار یان ڕەخنەکەت لێرە بنووسە..."></textarea>
+        <div class="grid-2">
+          <button type="button" class="gold-btn primary" onclick="sendFeedbackToWhatsApp()">ناردن بۆ واتسئاپ (مۆبایل)</button>
+          <button type="button" class="gold-btn" onclick="clearFeedbackForm()">پاککردنەوە</button>
+        </div>
+        <div id="fbStatus" class="status-ok bidi-auto">پێشنیار و ڕەخنەکان ڕاستەوخۆ بۆ واتسئاپی مۆبایلی تۆ دەنێردرێن.</div>
+      </div>
+
+      <div class="grid-2">
+        <button type="button" class="gold-btn primary" onclick="showPage(1)">🏠 گەڕانەوە بۆ پەڕەی یەکەم</button>
+        <button type="button" class="gold-btn bidi-auto" onclick="showPage(4)">👑 پەڕەی چوار (VIP)</button>
+      </div>
+    </section>
+
+    <div class="owner-card">
+      <div>
+        <div style="color:var(--gold); font-weight:800; font-size:1rem;" class="bidi-auto">Ismael Hamadameen</div>
+        <div style="color:var(--muted); font-size:0.85rem;">خاوەنی بیرۆکە و داهێنان</div>
+      </div>
+      <div class="avatar-circle">IH</div>
+    </div>
+  </div>
+
+  <script>
+    const TOPICS_KU = [
+      "پێشینە لە یەکتربڕی بێ هێما کاتێک ئۆتۆمبێلێک لە لای ڕاستەوە بێت",
+      "چرا و ئاماژەکانی ڕێگا و ڕێنمایی پۆلیسی هاتوچۆ",
+      "خێرایی ڕێگەپێدراو لە ناو شار و ڕێگا خێراکاندا",
+      "تێپەڕاندن و گۆڕینی ئاراستە بە بەکارهێنانی ئاماژە (Freccia)",
+      "وەستان و ڕاگرتن لە نزیک وێستگە و پێچەکان",
+      "مەودای سەلامەتی نێوان ئۆتۆمبێلەکان لە کەشوهەوای باراناویدا"
+    ];
+
+    const P2_TOTAL = 3000;
+    const P4_TOTAL = 7146;
+
+    let q2Idx = 0;
+    let q4Idx = 0;
+
+    function normalizeDigitsToEnglish(raw) {
+      if (!raw) return NaN;
+      const map = {
+        "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4",
+        "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9",
+        "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4",
+        "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9"
+      };
+      const cleaned = String(raw).trim().replace(/[٠-٩۰-۹]/g, ch => map[ch] || ch).replace(/[^\d]/g, "");
+      if (!cleaned) return NaN;
+      return parseInt(cleaned, 10);
+    }
+
+    function fmtNum(n) {
+      return String(n);
+    }
+
+    function getQ2Item(idx) {
+      const n = idx + 1;
+      const topic = TOPICS_KU[idx % TOPICS_KU.length];
+      return {
+        num: n,
+        text: `پرسیاری فری ژمارە ${fmtNum(n)} لە ${fmtNum(P2_TOTAL)}: ${topic} (نموونەی ژمارە ${fmtNum(n)}).`,
+        ans: (n % 2 === 1)
+      };
+    }
+
+    function getQ4Item(idx) {
+      const n = idx + 1;
+      const topic = TOPICS_KU[(idx + 2) % TOPICS_KU.length];
+      return {
+        num: n,
+        text: `پرسیاری VIP ژمارە ${fmtNum(n)} لە ${fmtNum(P4_TOTAL)}: ${topic} (پرسیاری پەڕەی چوار ژمارە ${fmtNum(n)}).`,
+        ans: (n % 3 !== 0)
+      };
+    }
+
+    function showPage(pageNum) {
+      const allPages = [1, 2, 3, 4, 5];
+      allPages.forEach(p => {
+        const el = document.getElementById("page" + p);
+        if (el) el.classList.toggle("hidden", p !== pageNum);
+
+        const btn = document.getElementById("btnPage" + p);
+        if (btn) btn.classList.toggle("active", p === pageNum);
+      });
+
+      const names = {
+        1: "پەڕەی یەکەم",
+        2: "پەڕەی دووەم (3,000 پرسیار)",
+        3: "پەڕەی سێیەم (بەڕێوەبەر)",
+        4: "پەڕەی چوارەم (VIP • 7,146 پرسیار)",
+        5: "پەڕەی ئاخر (TV، ڕادیۆ، پێشنیار و ڕەخنە)"
+      };
+      document.getElementById("currentPagePill").textContent = names[pageNum] || "پەڕەی یەکەم";
+
+      if (pageNum === 2) renderQ2();
+      if (pageNum === 4) renderQ4();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function submitPage1Code() {
+      const code = document.getElementById("p1CodeInput").value.trim();
+      const statusEl = document.getElementById("p1CodeStatus");
+      if (!code) {
+        statusEl.className = "status-err bidi-auto";
+        statusEl.textContent = "تکایە سەرەتا ڕەمزەکە بنووسە.";
+        return;
+      }
+      statusEl.className = "status-ok bidi-auto";
+      statusEl.textContent = `ڕەمزی (${code}) بە سەرکەوتوویی چالاک کرا.`;
+      document.getElementById("modeBadge").textContent = "CODE ACTIVE • " + code;
+    }
+
+    function adminQuickLogin() {
+      document.getElementById("p1CodeInput").value = "ADMIN-ISMAEL";
+      submitPage1Code();
+    }
+
+    function renderQ2() {
+      const item = getQ2Item(q2Idx);
+      document.getElementById("p2Counter").textContent = `پرسیاری ${fmtNum(item.num)} لە ${fmtNum(P2_TOTAL)}`;
+      document.getElementById("p2QuestionText").textContent = item.text;
+      document.getElementById("p2Feedback").textContent = "";
+    }
+
+    function nextQ2() {
+      q2Idx = (q2Idx + 1) % P2_TOTAL;
+      renderQ2();
+    }
+
+    function prevQ2() {
+      q2Idx = (q2Idx - 1 + P2_TOTAL) % P2_TOTAL;
+      renderQ2();
+    }
+
+    function jumpToQ2() {
+      const raw = document.getElementById("jumpQ2Input").value;
+      const val = normalizeDigitsToEnglish(raw);
+      const fb = document.getElementById("p2Feedback");
+      if (!val || val < 1 || val > P2_TOTAL) {
+        fb.className = "status-err bidi-auto";
+        fb.textContent = `تکایە ژمارەیەک لە 1 تا ${fmtNum(P2_TOTAL)} (بە کوردی یان ئینگلیزی) بنووسە.`;
+        return;
+      }
+      q2Idx = val - 1;
+      renderQ2();
+      fb.className = "status-ok bidi-auto";
+      fb.textContent = `گەیشتیتە پرسیاری ژمارە ${fmtNum(val)}.`;
+    }
+
+    function resetQ2() {
+      q2Idx = Math.floor(Math.random() * P2_TOTAL);
+      renderQ2();
+    }
+
+    function answerQ2(choice) {
+      const item = getQ2Item(q2Idx);
+      const fb = document.getElementById("p2Feedback");
+      if (choice === item.ans) {
+        fb.className = "status-ok bidi-auto";
+        fb.textContent = `وەڵامی پرسیاری ${fmtNum(item.num)} ڕاستە.`;
+      } else {
+        fb.className = "status-err bidi-auto";
+        fb.textContent = `وەڵامی پرسیاری ${fmtNum(item.num)} هەڵەیە؛ وەڵامی دروست ${item.ans ? "VERO (ڕاست)" : "FALSO (هەڵە)"}ـە.`;
+      }
+    }
+
+    function activatePage3Code() {
+      const val = document.getElementById("p3CodeInput").value.trim();
+      const st = document.getElementById("p3Status");
+      if (!val) {
+        st.className = "status-err bidi-auto";
+        st.textContent = "تکایە ڕەمزی پەڕەی سێیەم بنووسە.";
+        return;
+      }
+      st.className = "status-ok bidi-auto";
+      st.textContent = `ڕەمزی پەڕەی سێیەم (${val}) کار دەکات بۆ بەڕێوەبەر Ismael Hamadameen.`;
+    }
+
+    function renderQ4() {
+      const item = getQ4Item(q4Idx);
+      document.getElementById("p4Counter").textContent = `پرسیار ${fmtNum(item.num)} / 7,146`;
+      document.getElementById("p4QuestionText").textContent = item.text;
+      document.getElementById("p4Feedback").textContent = "";
+    }
+
+    function nextQ4() {
+      q4Idx = (q4Idx + 1) % P4_TOTAL;
+      renderQ4();
+    }
+
+    function prevQ4() {
+      q4Idx = (q4Idx - 1 + P4_TOTAL) % P4_TOTAL;
+      renderQ4();
+    }
+
+    function jumpToQ4() {
+      const raw = document.getElementById("jumpQ4Input").value;
+      const val = normalizeDigitsToEnglish(raw);
+      const fb = document.getElementById("p4Feedback");
+      if (!val || val < 1 || val > P4_TOTAL) {
+        fb.className = "status-err bidi-auto";
+        fb.textContent = `تکایە ژمارەیەک لە 1 تا ${fmtNum(P4_TOTAL)} (بە کوردی یان ئینگلیزی) بنووسە.`;
+        return;
+      }
+      q4Idx = val - 1;
+      renderQ4();
+      fb.className = "status-ok bidi-auto";
+      fb.textContent = `گەیشتیتە پرسیاری VIP ژمارە ${fmtNum(val)}.`;
+    }
+
+    function clearQ4Feedback() {
+      document.getElementById("p4Feedback").textContent = "وەڵامدانەوە ڕاگیرا.";
+    }
+
+    function answerQ4(choice) {
+      const item = getQ4Item(q4Idx);
+      const fb = document.getElementById("p4Feedback");
+      if (choice === item.ans) {
+        fb.className = "status-ok bidi-auto";
+        fb.textContent = `پرسیاری VIP ژمارە ${fmtNum(item.num)}: وەڵامەکەت ڕاستە.`;
+      } else {
+        fb.className = "status-err bidi-auto";
+        fb.textContent = `پرسیاری VIP ژمارە ${fmtNum(item.num)}: وەڵامەکەت هەڵەیە (${item.ans ? "VERO" : "FALSO"}).`;
+      }
+    }
+
+    // بەشی تەلەفزیۆن و ڕادیۆ لە پەڕەی ئاخر
+    function selectChannel(label) {
+      document.getElementById("mediaNowPlaying").className = "status-ok bidi-auto";
+      document.getElementById("mediaNowPlaying").textContent = `چالاک بوو: ${label}`;
+    }
+
+    // ناردنی پێشنیار و ڕەخنە بۆ واتسئاپی مۆبایل
+    function sendFeedbackToWhatsApp() {
+      const type = document.getElementById("fbTypeSelect").value;
+      const sender = document.getElementById("fbSenderName").value.trim() || "بەکارهێنەر";
+      const rawPhone = document.getElementById("waTargetPhone").value.trim();
+      const phone = String(normalizeDigitsToEnglish(rawPhone) || "");
+      const msg = document.getElementById("fbMessageText").value.trim();
+      const st = document.getElementById("fbStatus");
+
+      if (!msg) {
+        st.className = "status-err bidi-auto";
+        st.textContent = "تکایە سەرەتا دەقی پێشنیار یان ڕەخنەکە بنووسە.";
+        return;
+      }
+
+      const fullText = `K-patente (${type})
+نێرەر: ${sender}
+دەق: ${msg}`;
+      const encoded = encodeURIComponent(fullText);
+      const waUrl = phone
+        ? `https://wa.me/${phone}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+
+      st.className = "status-ok bidi-auto";
+      st.textContent = phone
+        ? `واتسئاپ بۆ ژمارەی ${phone} ئامادە کرا و دەکرێتەوە.`
+        : "واتسئاپ بە دەقی پێشنیار/ڕەخنە ئامادە کرا و دەکرێتەوە.";
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function clearFeedbackForm() {
+      document.getElementById("fbSenderName").value = "";
+      document.getElementById("fbMessageText").value = "";
+      document.getElementById("fbStatus").className = "status-ok bidi-auto";
+      document.getElementById("fbStatus").textContent = "فۆرمەکە پاک کرایەوە.";
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clockText").textContent = now.toLocaleTimeString("en-GB");
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    showPage(1);
+  </script>
+</body>
+</html>
