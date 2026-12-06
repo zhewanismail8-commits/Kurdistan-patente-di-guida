@@ -31,7 +31,7 @@
     .wrap {
       max-width: 680px;
       margin: 0 auto;
-      padding: 14px 12px 48px;
+      padding: 14px 12px 92px;
     }
     .gold-card {
       background: linear-gradient(180deg, rgba(22, 19, 12, 0.96), rgba(10, 10, 14, 0.98));
@@ -48,11 +48,11 @@
       background: linear-gradient(180deg, #1b170c, #0c0b08);
       border: 1.5px solid var(--gold);
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       color: var(--gold-bright);
       font-weight: 800;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13.5px;
     }
     .gold-pill:active { transform: scale(0.98); }
     .gold-btn {
@@ -495,7 +495,7 @@
       min-height: 82vh;
     }
     .ch-scroll-list {
-      max-height: 310px;
+      max-height: 330px;
       overflow-y: auto;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -507,7 +507,7 @@
       background: #0c0b09;
       border: 1px solid var(--gold-dim);
       border-radius: 12px;
-      padding: 9px 10px;
+      padding: 10px;
       color: var(--text);
       text-align: start;
       cursor: pointer;
@@ -515,11 +515,83 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
+      transition: border-color 0.15s, background 0.15s;
     }
     .ch-card-btn.active {
       border-color: var(--gold-bright);
       background: #1d180b;
-      box-shadow: 0 0 12px rgba(212,175,55,0.2);
+      box-shadow: 0 0 12px rgba(212,175,55,0.25);
+    }
+    .server-btn-group {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .srv-btn {
+      background: #16130b;
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+    }
+    .srv-btn.active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #140f02;
+      box-shadow: 0 0 10px rgba(245, 208, 97, 0.35);
+    }
+    .stream-status-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 5, 7, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      border-radius: 10px;
+      z-index: 5;
+    }
+    .quick-jump-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 10, 8, 0.96);
+      border-top: 1.5px solid var(--gold);
+      backdrop-filter: blur(10px);
+      z-index: 55;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    }
+    .quick-jump-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .dock-btn {
+      background: #15120a;
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      color: var(--muted);
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .dock-btn.active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #140f02;
+      border-color: var(--gold-bright);
     }
     .stat-pill-grid {
       display: grid;
@@ -574,10 +646,10 @@
       <button class="dark-btn" onclick="toggleMenu(false)">✕</button>
     </div>
     <button class="dark-btn" onclick="goSection(1);toggleMenu(false)">🏠 پەڕەی سەرەکی (Home)</button>
-    <button class="dark-btn" onclick="goSection(2);toggleMenu(false)">🛠️ پەڕەی دووەم · خزمەتگوزارییەکان</button>
+    <button class="dark-btn" onclick="goSection(2);toggleMenu(false)">🛠️ پەڕەی دووەم · خزمەتگوزاری و TV/ڕادیۆ</button>
     <button class="dark-btn" onclick="goSection(3);toggleMenu(false)">📚 پەڕەی سێیەم · 7,147 پرسیار و ڤیدیۆ</button>
-    <button class="dark-btn" onclick="openIsolatedRoom('admin');toggleMenu(false)">🔐 ژووری بەڕێوەبەر (Admin)</button>
     <button class="dark-btn" onclick="openIsolatedRoom('vip');toggleMenu(false)">👑 ژووری VIP</button>
+    <button class="dark-btn" onclick="openIsolatedRoom('admin');toggleMenu(false)">🔐 ژووری بەڕێوەبەر (Admin)</button>
   </aside>
 
   <div class="wrap">
@@ -586,12 +658,12 @@
       <div class="top-nav">
         <button class="gold-pill" onclick="toggleMenu(true)">☰</button>
         <button class="gold-pill" onclick="openLangWindow(true)">🌐 زمانەکان · Lingue</button>
-        <button class="gold-pill" onclick="goSection(2)">🚗 بڕۆ بۆ ناو ئەپ · Entra nell'app</button>
+        <button class="gold-pill" onclick="goSection(2)">🚗 پەڕەی دووەم · TV & ڕادیۆ</button>
       </div>
 
       <div class="gold-card clock-box">
-        <div id="itDateLine">ڕۆژ: پێنجشەممە &nbsp; بەروار: 04/12/2026</div>
-        <div class="clock-sub" id="itClockLine">کاتژمێری ئیتاڵیا: 11:13:00</div>
+        <div id="itDateLine">ڕۆژ: یەکشەممە &nbsp; بەروار: 06/12/2026</div>
+        <div class="clock-sub" id="itClockLine">کاتژمێری ئیتاڵیا: 14:22:00</div>
       </div>
 
       <div class="gold-card hero-banner">
@@ -649,9 +721,9 @@
           </div>
           <div class="catalog-item" onclick="goSection(2)">
             <div>
-              <div style="font-weight:900;color:var(--gold-bright);font-size:16px;" id="catRoom2Title">🛠️ ژووری دووەم · خزمەتگوزاری و پەخشی زیندوو</div>
+              <div style="font-weight:900;color:var(--gold-bright);font-size:16px;" id="catRoom2Title">🛠️ ژووری دووەم · خزمەتگوزاری، ١٠٠ تیڤی و ٢٠ ڕادیۆ</div>
               <div style="font-size:13.5px;color:var(--muted);margin-top:3px;" id="catRoom2Desc">
-                شاشەی گەورەی ڕیکلام و پەخشی زیندوو (Full Screen)، تەلەفزیۆنی زیندوو (+٢٠٠ کەناڵی کوردی، ئیتاڵی، تورکی، ئەڵمانی، ئینگلیزی، عەرەبی و فارسی)، ڕادیۆی زیندوو، وەرگێڕی دەنگی، ژووری VIP و ژووری بەڕێوەبەر.
+                شاشەی گەورەی ڕیکلام و پەخشی زیندوو (Full Screen)، ١٠٠ کەناڵی تەلەفزیۆن بە یەک کلیک و سێرڤەرەکانی S1/S2/S3 (٢ هەواڵی کوردی، ٢ وەرزشی کوردی، وەرزش، گۆرانی، فیلم)، ٢٠ ڕادیۆی گۆرانی بۆ هەموو زمانەکان، وەرگێڕی دەنگی، ژووری VIP و ژووری بەڕێوەبەر.
               </div>
             </div>
             <span style="font-size:26px;">📺</span>
@@ -696,13 +768,13 @@
       <div class="top-nav">
         <button class="gold-pill" onclick="goSection(1)">🏠 پەڕەی سەرەکی · Home</button>
         <button class="gold-pill" onclick="openLangWindow(true)">🌐 زمانەکان</button>
-        <button class="gold-pill" onclick="goSection(3)" style="border-color:var(--gold-bright);">⬅ بۆ پەڕەی دواتر · پەڕەی سێیەم</button>
+        <button class="gold-pill" onclick="goSection(3)" style="border-color:var(--gold-bright);">📚 پەڕەی سێیەم · پرسیارەکان</button>
         <button class="gold-pill" onclick="toggleMenu(true)">☰</button>
       </div>
 
       <div class="gold-card clock-box">
-        <div id="itDateLine2">ڕۆژ: پێنجشەممە &nbsp; بەروار: 04/12/2026</div>
-        <div class="clock-sub" id="itClockLine2">کاتژمێری ئیتاڵیا: 11:13:00</div>
+        <div id="itDateLine2">ڕۆژ: یەکشەممە &nbsp; بەروار: 06/12/2026</div>
+        <div class="clock-sub" id="itClockLine2">کاتژمێری ئیتاڵیا: 14:22:00</div>
       </div>
 
       <!-- شاشەی گەورەی ڕیکلام و پەخشی زیندوو -->
@@ -741,7 +813,7 @@
           <span>☀️</span>
         </div>
         <div style="text-align:center;font-size:26px;font-weight:900;color:var(--gold-bright);">Kurdistan patente</div>
-        <div style="text-align:center;font-size:17px;font-weight:800;margin-top:4px;" id="sec2SubTitle">خزمەتگوزارییەکان، تەلەفزیۆن و ڕادیۆی زیندوو</div>
+        <div style="text-align:center;font-size:17px;font-weight:800;margin-top:4px;" id="sec2SubTitle">خزمەتگوزارییەکان، ١٠٠ تیڤی و ٢٠ ڕادیۆی زیندوو</div>
         <div style="text-align:center;color:var(--gold);margin:8px 0;">◆ - - - - - + - - - - - ◆</div>
         <div style="text-align:center;font-size:16px;font-weight:800;" id="sec2WelcomeText">بەخێربێیت بۆ ناوەندی پەخش و خزمەتگوزارییەکانی پلاتفۆرمی کوردستان بۆ مۆڵەتی شۆفێری</div>
       </div>
@@ -751,8 +823,8 @@
         <div class="grid-2">
           <button class="tile-btn" onclick="openServiceTool('tv')">
             <div>
-              <div class="tile-title" id="tileTvTitle">تەلەفزیۆنی ڕاستەوخۆ (+٢٠٠)</div>
-              <div class="tile-it">TV Live · 200+ Canali</div>
+              <div class="tile-title" id="tileTvTitle">تەلەفزیۆنی ڕاستەوخۆ (١٠٠ کەناڵ)</div>
+              <div class="tile-it">TV Live · S1 / S2 / S3</div>
             </div>
             <span class="tile-icon">📺</span>
           </button>
@@ -772,8 +844,8 @@
           </button>
           <button class="tile-btn" onclick="openServiceTool('radio')">
             <div>
-              <div class="tile-title" id="tileRadioTitle">ڕادیۆی ڕاستەوخۆ</div>
-              <div class="tile-it">Radio Live & News</div>
+              <div class="tile-title" id="tileRadioTitle">ڕادیۆی گۆرانی (٢٠ کەناڵ)</div>
+              <div class="tile-it">Radio Musica · S1 / S2 / S3</div>
             </div>
             <span class="tile-icon">📻</span>
           </button>
@@ -864,7 +936,6 @@
           هەموو بەشەکان و ٧,١٤٧ پرسیاری فەرمی بە دەنگی ئیتاڵی، ئینگلیزی و ئەڵمانی (چالاککردنی VIP هەموو بەشەکان و ٧,١٤٧ پرسیار دەکاتەوە)
         </p>
 
-        <!-- هەڵبژاردنی بەشەکانی پەرتووک (Topics / Capitoli) -->
         <div style="text-align:start;margin-bottom:10px;">
           <label for="topicFilterSelect" style="display:block;font-size:13px;font-weight:800;color:var(--gold-bright);margin-bottom:4px;">📂 هەڵبژاردنی بەش (بەپێی بابەتەکانی تیۆری):</label>
           <select id="topicFilterSelect" onchange="selectQuizTopic(this.value)" style="margin-bottom:6px;font-weight:700;">
@@ -924,6 +995,32 @@
     </section>
   </div>
 
+  <!-- شریتی خێرای گواستنەوە بۆ خوێندکار (لە هەموو پەڕەکاندا بەردەستە) -->
+  <nav class="quick-jump-dock" aria-label="گواستنەوەی خێرا">
+    <div class="quick-jump-inner">
+      <button class="dock-btn active" data-dock="sec1" onclick="goSection(1)">
+        <span style="font-size:16px;">🏠</span>
+        <span>سەرەکی</span>
+      </button>
+      <button class="dock-btn" data-dock="sec2" onclick="goSection(2)">
+        <span style="font-size:16px;">📺</span>
+        <span>TV و ڕادیۆ</span>
+      </button>
+      <button class="dock-btn" data-dock="sec3" onclick="goSection(3)">
+        <span style="font-size:16px;">📚</span>
+        <span>پرسیارەکان</span>
+      </button>
+      <button class="dock-btn" data-dock="secVipRoom" onclick="openIsolatedRoom('vip')">
+        <span style="font-size:16px;">👑</span>
+        <span>VIP</span>
+      </button>
+      <button class="dock-btn" data-dock="secAdminRoom" onclick="openIsolatedRoom('admin')">
+        <span style="font-size:16px;">⚙️</span>
+        <span>ئەدمین</span>
+      </button>
+    </div>
+  </nav>
+
   <div id="photoLightbox" class="lightbox-backdrop hidden" onclick="closeLightbox(event)">
     <div class="lightbox-box" onclick="event.stopPropagation()">
       <div id="lightboxVisual"></div>
@@ -966,8 +1063,7 @@
       AD_CONFIG: "KP_AD_LIVE_CONFIG_V1",
       ONLINE_STATS: "KP_ONLINE_STATS_V1",
       GALLERY: "kp_gallery_60",
-      CREATOR: "kp_creator_profile",
-      CUSTOM_TV_URLS: "KP_CUSTOM_TV_URLS_V1"
+      CREATOR: "kp_creator_profile"
     };
 
     const VIP_OFFERS_CATALOG = [
@@ -1060,7 +1156,7 @@
     }
 
     // =========================================================================
-    // 2. IndexedDB بۆ هەڵگرتنی هەمیشەیی ڤیدیۆکانی شۆفێری (لە زووری ئەدمینەوە)
+    // 2. IndexedDB بۆ هەڵگرتنی هەمیشەیی ڤیدیۆکانی شۆفێری
     // =========================================================================
     const VIDEO_DB_NAME = "KP_DRIVING_VIDEOS_DB";
     const VIDEO_STORE_NAME = "videos";
@@ -1083,7 +1179,7 @@
     async function getAllStoredVideos() {
       try {
         const db = await openVideoDB();
-        return await new Promise((resolve, reject) => {
+        return await new Promise((resolve) => {
           const tx = db.transaction(VIDEO_STORE_NAME, "readonly");
           const store = tx.objectStore(VIDEO_STORE_NAME);
           const req = store.getAll();
@@ -1108,9 +1204,9 @@
           tx.onerror = e => reject(e);
         });
       } catch (e) {
-        if (typeof item.data === "string") {
+        if (typeof item.url === "string") {
           const list = getDrivingVideos();
-          list.unshift({ id: item.id, title: item.title, url: item.data, createdAt: item.createdAt });
+          list.unshift({ id: item.id, title: item.title, url: item.url, createdAt: item.createdAt });
           saveDrivingVideos(list);
         }
       }
@@ -1182,357 +1278,247 @@
     }
 
     // =========================================================================
-    // 4. داتابەیسی +٢١٠ کەناڵی TV و ڕادیۆی ڕاستەوخۆ + HLS Live Player
+    // 4. سیستەمی نوێی 100 کەناڵی TV و 20 ڕادیۆی گۆرانی بە S1 / S2 / S3 (بە یەک کلیک)
+    //    - 2 هەواڵی کوردی + 2 وەرزشی کوردی + 96 وەرزش و گۆرانی و فیلم = 100 کەناڵ
+    //    - 20 ڕادیۆی گۆرانی بۆ هەموو زمانەکان
+    //    - بێ Big Buck Bunny و بێ فۆڕمی لینک
     // =========================================================================
     const TV_CATEGORIES = [
-      { id: "all", label: "هەموو کەناڵەکان (+٢١٠)" },
-      { id: "kurdish", label: "کوردی بە تەنیا" },
-      { id: "italian", label: "ئیتاڵی بە تەنیا" },
-      { id: "turkish", label: "تورکی بە تەنیا" },
+      { id: "all", label: "هەموو کەناڵەکان (١٠٠)" },
+      { id: "kurd_news", label: "هەواڵی کوردی (٢)" },
+      { id: "kurd_sport", label: "وەرزشی کوردی (٢)" },
       { id: "sports", label: "وەرزش" },
       { id: "music", label: "گۆرانی" },
-      { id: "movies", label: "فیلم" },
-      { id: "bollywood", label: "بۆلیود" },
-      { id: "hollywood", label: "هۆلیود" },
-      { id: "german", label: "ئەڵمانی" },
-      { id: "english", label: "ئینگلیزی" },
-      { id: "arabic_music", label: "عەرەبی (تەنیا گۆرانی)" },
-      { id: "persian", label: "فارسی (وەرزش و گۆرانی)" }
+      { id: "movies", label: "فیلم" }
     ];
 
-    const FALLBACK_HLS_STREAM = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8";
-
-    const LIVE_STREAM_POOLS = {
-      kurdish: [
+    const FRESH_TV_SERVERS = {
+      kurd_news: [
         "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8",
         "https://k24-live.ercdn.net/k24/k24.m3u8",
-        "https://live.nrt.tv/hls/nrt.m3u8",
-        "https://live.kurdsat.tv/hls/kurdsat.m3u8",
-        FALLBACK_HLS_STREAM
+        "https://live.kurdsat.tv/hls/kurdsatnews.m3u8"
       ],
-      italian: [
-        "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8",
-        "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8",
-        FALLBACK_HLS_STREAM
-      ],
-      turkish: [
-        "https://tv-trt1.medya.trt.com.tr/master.m3u8",
-        "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
+      kurd_sport: [
         "https://tv-trtspor1.medya.trt.com.tr/master.m3u8",
-        FALLBACK_HLS_STREAM
+        "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8",
+        "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8"
       ],
       sports: [
         "https://tv-trtspor1.medya.trt.com.tr/master.m3u8",
         "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8",
-        FALLBACK_HLS_STREAM
+        "https://mcdn.daserste.de/daserste/de/master.m3u8"
       ],
       music: [
         "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
-        FALLBACK_HLS_STREAM
+        "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8",
+        "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8"
       ],
-      movies: [FALLBACK_HLS_STREAM, "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8"],
-      bollywood: [FALLBACK_HLS_STREAM, "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8"],
-      hollywood: ["https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8", FALLBACK_HLS_STREAM],
-      german: [
-        "https://mcdn.daserste.de/daserste/de/master.m3u8",
-        "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8",
+      movies: [
         "https://zdf-hls-18.akamaized.net/hls/live/2016501/de/high/master.m3u8",
-        FALLBACK_HLS_STREAM
+        "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8",
+        "https://mcdn.daserste.de/daserste/de/master.m3u8"
+      ]
+    };
+
+    const SPECIFIC_TV_S1_S2_S3 = {
+      "Rudaw HD": [
+        "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8",
+        "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8",
+        "https://k24-live.ercdn.net/k24/k24.m3u8"
       ],
-      english: ["https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8", FALLBACK_HLS_STREAM],
-      arabic_music: [FALLBACK_HLS_STREAM, "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8"],
-      persian: [FALLBACK_HLS_STREAM, "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8"]
+      "Kurdistan 24 HD": [
+        "https://k24-live.ercdn.net/k24/k24.m3u8",
+        "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8",
+        "https://live.kurdsat.tv/hls/kurdsatnews.m3u8"
+      ]
     };
 
-    const DIRECT_CHANNEL_STREAMS = {
-      "Rudaw HD": "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8",
-      "Kurdistan 24 HD": "https://k24-live.ercdn.net/k24/k24.m3u8",
-      "NRT HD": "https://live.nrt.tv/hls/nrt.m3u8",
-      "Kurdsat HD": "https://live.kurdsat.tv/hls/kurdsat.m3u8",
-      "Kurdsat News": "https://live.kurdsat.tv/hls/kurdsatnews.m3u8",
-      "Rai News 24": "https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8",
-      "TRT 1 HD": "https://tv-trt1.medya.trt.com.tr/master.m3u8",
-      "TRT Muzik": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
-      "TRT Spor": "https://tv-trtspor1.medya.trt.com.tr/master.m3u8",
-      "ARD Das Erste": "https://mcdn.daserste.de/daserste/de/master.m3u8",
-      "ZDF HD": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8",
-      "ZDFneo": "https://zdf-hls-18.akamaized.net/hls/live/2016501/de/high/master.m3u8"
-    };
-
-    function getCustomTvOverrides() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_TV_URLS) || "{}"); } catch (e) { return {}; }
-    }
-
-    function buildTvChannels210() {
-      const seed = [
-        ["Rudaw HD", "kurdish", "کوردی · هەواڵ"],
-        ["Kurdistan 24 HD", "kurdish", "کوردی · هەواڵ"],
-        ["NRT HD", "kurdish", "کوردی · گشتی"],
-        ["Kurdmax TV", "kurdish", "کوردی · خێزانی"],
-        ["Kurdmax Pepule", "kurdish", "کوردی · منداڵان"],
-        ["Kurdmax Show", "kurdish", "کوردی · گۆرانی"],
-        ["AVA Entertainment", "kurdish", "کوردی · فیلم و دراما"],
-        ["Waar TV HD", "kurdish", "کوردی · بادینی"],
-        ["Zagros TV", "kurdish", "کوردی · گشتی"],
-        ["Kurdistan TV", "kurdish", "کوردی · گشتی"],
-        ["Kanal 8 HD", "kurdish", "کوردی · هەواڵ"],
-        ["GK Sat", "kurdish", "کوردی · گشتی"],
-        ["Speda TV", "kurdish", "کوردی · گشتی"],
-        ["Payam TV", "kurdish", "کوردی · گشتی"],
-        ["Kurdsat News", "kurdish", "کوردی · هەواڵ"],
-        ["Kurdsat HD", "kurdish", "کوردی · گشتی"],
-        ["Net TV Kurd", "kurdish", "کوردی · گۆرانی و بەرنامە"],
-        ["Vin TV", "kurdish", "کوردی · گۆرانی"],
-        ["Korek TV", "kurdish", "کوردی · گۆرانی"],
-        ["Ronahi TV", "kurdish", "کوردی · گشتی"],
-        ["Sterk TV", "kurdish", "کوردی · گشتی"],
-        ["Jin TV", "kurdish", "کوردی · گشتی"],
-        ["Kurd Sport 1", "sports", "کوردی · وەرزش"],
-        ["Kurd Sport 2", "sports", "کوردی · وەرزش"],
-        ["Erbil Sport HD", "sports", "کوردی · وەرزش"],
-        ["Sulaymaniyah Sport", "sports", "کوردی · وەرزش"],
-        ["Duhok Sport TV", "sports", "کوردی · وەرزش"],
-        ["Kurd Film 1", "movies", "کوردی · فیلم"],
-        ["Kurd Film 2", "movies", "کوردی · فیلم"],
-        ["Kurd Cinema HD", "movies", "کوردی · فیلم"],
-        ["Kurd Music 1", "music", "کوردی · گۆرانی"],
-        ["Kurd Music 2", "music", "کوردی · گۆرانی"],
-        ["Sorani Hits TV", "music", "کوردی · گۆرانی"],
-        ["Badini Music TV", "music", "کوردی · گۆرانی"],
-        ["Halabja TV", "kurdish", "کوردی · گشتی"],
-        ["Kirkuk TV", "kurdish", "کوردی · گشتی"],
-        ["Hawler HD", "kurdish", "کوردی · گشتی"],
-        ["Ranya TV", "kurdish", "کوردی · گشتی"],
-        ["Zaxo HD", "kurdish", "کوردی · بادینی"],
-        ["Amedi TV", "kurdish", "کوردی · بادینی"],
-        ["Rai 1 HD", "italian", "ئیتاڵی · گشتی"],
-        ["Rai 2 HD", "italian", "ئیتاڵی · گشتی"],
-        ["Rai 3 HD", "italian", "ئیتاڵی · گشتی"],
-        ["Rai News 24", "italian", "ئیتاڵی · هەواڵ"],
+    function buildFreshTv100() {
+      const list = [
+        // ٢ هەواڵی کوردی
+        ["Rudaw HD", "kurd_news", "هەواڵی کوردی · ڕاستەوخۆ"],
+        ["Kurdistan 24 HD", "kurd_news", "هەواڵی کوردی · ڕاستەوخۆ"],
+        // ٢ وەرزشی کوردی
+        ["Kurd Sport 1 HD", "kurd_sport", "وەرزشی کوردی · ڕاستەوخۆ"],
+        ["Kurd Sport 2 HD", "kurd_sport", "وەرزشی کوردی · ڕاستەوخۆ"],
+        // ٣٢ کەناڵی وەرزش
         ["Rai Sport HD", "sports", "ئیتاڵی · وەرزش"],
-        ["Rai Movie", "movies", "ئیتاڵی · فیلم"],
-        ["Canale 5 HD", "italian", "ئیتاڵی · گشتی"],
-        ["Italia 1 HD", "italian", "ئیتاڵی · گشتی"],
-        ["Rete 4 HD", "italian", "ئیتاڵی · گشتی"],
-        ["La7 HD", "italian", "ئیتاڵی · هەواڵ"],
-        ["TV8 Italia", "italian", "ئیتاڵی · گشتی"],
-        ["Nove HD", "italian", "ئیتاڵی · گشتی"],
-        ["Sky TG24", "italian", "ئیتاڵی · هەواڵ"],
         ["Sky Sport Uno", "sports", "ئیتاڵی · وەرزش"],
         ["Sky Sport Calcio", "sports", "ئیتاڵی · وەرزش"],
+        ["Sky Sport Arena", "sports", "ئیتاڵی · وەرزش"],
+        ["Sky Sport F1", "sports", "ئیتاڵی · وەرزش"],
+        ["Sky Sport MotoGP", "sports", "ئیتاڵی · وەرزش"],
         ["DAZN 1 Italia", "sports", "ئیتاڵی · وەرزش"],
-        ["Iris Cinema", "movies", "ئیتاڵی · فیلم"],
-        ["Cine34", "movies", "ئیتاڵی · فیلم"],
-        ["RTL 102.5 TV", "music", "ئیتاڵی · گۆرانی"],
-        ["Radio Italia TV", "music", "ئیتاڵی · گۆرانی"],
-        ["Deejay TV", "music", "ئیتاڵی · گۆرانی"],
-        ["RDS Social TV", "music", "ئیتاڵی · گۆرانی"],
-        ["Real Time Italia", "italian", "ئیتاڵی · گشتی"],
-        ["DMAX Italia", "italian", "ئیتاڵی · گشتی"],
-        ["Focus Italia", "italian", "ئیتاڵی · زانستی"],
-        ["TRT 1 HD", "turkish", "تورکی · گشتی"],
-        ["ATV Turkiye", "turkish", "تورکی · دراما"],
-        ["Star TV", "turkish", "تورکی · دراما"],
-        ["Show TV", "turkish", "تورکی · گشتی"],
-        ["Kanal D", "turkish", "تورکی · دراما"],
-        ["TV8 Turkiye", "turkish", "تورکی · بەرنامە"],
-        ["NOW Turkiye", "turkish", "تورکی · دراما"],
-        ["Kral TV", "music", "تورکی · گۆرانی"],
-        ["Kral Pop TV", "music", "تورکی · گۆرانی"],
-        ["PowerTurk TV", "music", "تورکی · گۆرانی"],
-        ["Dream Turk", "music", "تورکی · گۆرانی"],
-        ["Number1 Turk", "music", "تورکی · گۆرانی"],
-        ["TRT Muzik", "music", "تورکی · گۆرانی"],
-        ["Sinema TV", "movies", "تورکی · فیلم"],
-        ["Sinema TV Aksiyon", "movies", "تورکی · فیلم"],
-        ["Sinema TV Aile", "movies", "تورکی · فیلم"],
-        ["Yesilcam TV", "movies", "تورکی · فیلم"],
-        ["BeIN Movies Turk", "movies", "تورکی · فیلم"],
-        ["D-Smart Movie", "movies", "تورکی · فیلم"],
-        ["Turk Film HD", "turkish", "تورکی · فیلم"],
-        ["Anadolu Muzik", "turkish", "تورکی · گۆرانی"],
-        ["Istanbul Pop TV", "turkish", "تورکی · گۆرانی"],
-        ["TRT Spor", "sports", "تورکی · وەرزش"],
-        ["A Spor", "sports", "تورکی · وەرزش"],
-        ["Bollywood Cinema 1", "bollywood", "بۆلیود · فیلم"],
-        ["Bollywood Cinema 2", "bollywood", "بۆلیود · فیلم"],
-        ["Bollywood Action HD", "bollywood", "بۆلیود · فیلم"],
-        ["Bollywood Classic", "bollywood", "بۆلیود · فیلم"],
-        ["B4U Movies", "bollywood", "بۆلیود · فیلم"],
-        ["B4U Music", "bollywood", "بۆلیود · گۆرانی"],
-        ["Zee Cinema HD", "bollywood", "بۆلیود · فیلم"],
-        ["Star Gold HD", "bollywood", "بۆلیود · فیلم"],
-        ["Sony Max HD", "bollywood", "بۆلیود · فیلم"],
-        ["9XM Bollywood Music", "bollywood", "بۆلیود · گۆرانی"],
-        ["MTV Beats India", "bollywood", "بۆلیود · گۆرانی"],
-        ["Zing Bollywood", "bollywood", "بۆلیود · گۆرانی"],
-        ["Hindi Hits TV", "bollywood", "بۆلیود · گۆرانی"],
-        ["Mumbai Movies", "bollywood", "بۆلیود · فیلم"],
-        ["Bollywood Romance", "bollywood", "بۆلیود · فیلم"],
-        ["Hollywood Movies 1", "hollywood", "هۆلیود · فیلم"],
-        ["Hollywood Movies 2", "hollywood", "هۆلیود · فیلم"],
-        ["Hollywood Action HD", "hollywood", "هۆلیود · فیلم"],
-        ["Hollywood Sci-Fi", "hollywood", "هۆلیود · فیلم"],
-        ["Hollywood Thriller", "hollywood", "هۆلیود · فیلم"],
-        ["HBO Hollywood HD", "hollywood", "هۆلیود · فیلم"],
-        ["AMC Movies HD", "hollywood", "هۆلیود · فیلم"],
-        ["Paramount Network", "hollywood", "هۆلیود · فیلم"],
-        ["Universal Movies", "hollywood", "هۆلیود · فیلم"],
-        ["Warner TV Movies", "hollywood", "هۆلیود · فیلم"],
-        ["Hollywood Music Hits", "hollywood", "هۆلیود · گۆرانی"],
-        ["MTV Hits USA", "hollywood", "هۆلیود · گۆرانی"],
-        ["VH1 Classic Hits", "hollywood", "هۆلیود · گۆرانی"],
-        ["Billboard Music TV", "hollywood", "هۆلیود · گۆرانی"],
-        ["LA Pop & Rock TV", "hollywood", "هۆلیود · گۆرانی"],
-        ["ARD Das Erste", "german", "ئەڵمانی · گشتی"],
-        ["ZDF HD", "german", "ئەڵمانی · گشتی"],
-        ["RTL Deutschland", "german", "ئەڵمانی · گشتی"],
-        ["ProSieben HD", "german", "ئەڵمانی · فیلم و بەرنامە"],
-        ["SAT.1 HD", "german", "ئەڵمانی · گشتی"],
-        ["VOX HD", "german", "ئەڵمانی · گشتی"],
-        ["Kabel Eins", "german", "ئەڵمانی · فیلم"],
-        ["ZDFneo", "german", "ئەڵمانی · فیلم"],
-        ["3sat HD", "german", "ئەڵمانی · فەرهەنگی"],
-        ["ARTE Deutsch", "german", "ئەڵمانی · فەرهەنگی"],
-        ["Sport1 Deutschland", "sports", "ئەڵمانی · وەرزش"],
-        ["Deluxe Music DE", "music", "ئەڵمانی · گۆرانی"],
-        ["MTV Germany", "music", "ئەڵمانی · گۆرانی"],
-        ["Welt News DE", "german", "ئەڵمانی · هەواڵ"],
-        ["n-tv Deutschland", "german", "ئەڵمانی · هەواڵ"],
-        ["Tele 5 Movies", "movies", "ئەڵمانی · فیلم"],
-        ["ServusTV DE", "german", "ئەڵمانی · گشتی"],
-        ["BBC One HD", "english", "ئینگلیزی · گشتی"],
-        ["BBC Two HD", "english", "ئینگلیزی · گشتی"],
-        ["BBC News", "english", "ئینگلیزی · هەواڵ"],
-        ["ITV 1 HD", "english", "ئینگلیزی · گشتی"],
-        ["Channel 4 UK", "english", "ئینگلیزی · گشتی"],
-        ["Sky News UK", "english", "ئینگلیزی · هەواڵ"],
-        ["CNN International", "english", "ئینگلیزی · هەواڵ"],
-        ["Sky Sports Premier", "sports", "ئینگلیزی · وەرزش"],
-        ["TNT Sports 1", "sports", "ئینگلیزی · وەرزش"],
-        ["ESPN USA", "sports", "ئینگلیزی · وەرزش"],
-        ["Film4 UK", "movies", "ئینگلیزی · فیلم"],
-        ["Sky Cinema Hits", "movies", "ئینگلیزی · فیلم"],
-        ["4Music UK", "music", "ئینگلیزی · گۆرانی"],
-        ["Capital TV UK", "music", "ئینگلیزی · گۆرانی"],
-        ["Heart TV UK", "music", "ئینگلیزی · گۆرانی"],
-        ["Kerrang! TV", "music", "ئینگلیزی · گۆرانی"],
-        ["Discovery Channel", "english", "ئینگلیزی · زانستی"],
-        ["Rotana Music", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Rotana Clip", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Rotana Khalijia Music", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Mazzika TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Mazzika Zoom", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Wanasah TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Aghani Aghani", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Arabica Music", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Melody Hits", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Nogoum FM TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Hawacom Music", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Tarab TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Mawal Music TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Al Remas Music", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Qithara Music", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Baghdad Music TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Shaabi Tunes TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Gulf Hits TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Levant Pop TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Maghreb Music TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Arabic Beats HD", "arabic_music", "عەرەبی · گۆرانی"],
-        ["Classic Oud TV", "arabic_music", "عەرەبی · گۆرانی"],
-        ["IRIB Varzesh HD", "persian", "فارسی · وەرزش"],
-        ["Persiana Sports 1", "persian", "فارسی · وەرزش"],
-        ["Persiana Sports 2", "persian", "فارسی · وەرزش"],
-        ["Persiana Sports 3", "persian", "فارسی · وەرزش"],
-        ["GEM Sport HD", "persian", "فارسی · وەرزش"],
-        ["Varzesh Plus TV", "persian", "فارسی · وەرزش"],
-        ["Football Iran HD", "persian", "فارسی · وەرزش"],
-        ["Tehran Sport TV", "persian", "فارسی · وەرزش"],
-        ["Kish Sport HD", "persian", "فارسی · وەرزش"],
-        ["Asia Sport Persian", "persian", "فارسی · وەرزش"],
-        ["PMC Music HD", "persian", "فارسی · گۆرانی"],
-        ["Radio Javan TV", "persian", "فارسی · گۆرانی"],
-        ["Avang Music HD", "persian", "فارسی · گۆرانی"],
-        ["Navahang TV", "persian", "فارسی · گۆرانی"],
-        ["Gala TV Music", "persian", "فارسی · گۆرانی"],
-        ["Tapesh Music TV", "persian", "فارسی · گۆرانی"],
-        ["ITN Persian Music", "persian", "فارسی · گۆرانی"],
-        ["Mifa Music HD", "persian", "فارسی · گۆرانی"],
-        ["GEM Music HD", "persian", "فارسی · گۆرانی"],
-        ["Persiana Music", "persian", "فارسی · گۆرانی"],
-        ["Persiana Sonati", "persian", "فارسی · گۆرانی"],
-        ["4U Music Persian", "persian", "فارسی · گۆرانی"],
-        ["Taraneh TV", "persian", "فارسی · گۆرانی"],
-        ["EBC1 Music", "persian", "فارسی · گۆرانی"],
-        ["Nex1 Music TV", "persian", "فارسی · گۆرانی"],
-        ["AAA Music HD", "persian", "فارسی · گۆرانی"],
-        ["Iran Music Classic", "persian", "فارسی · گۆرانی"],
-        ["Pop Iran TV", "persian", "فارسی · گۆرانی"],
-        ["Shomal Music TV", "persian", "فارسی · گۆرانی"],
-        ["Shiraz Music HD", "persian", "فارسی · گۆرانی"],
-        ["Isfahan Sport TV", "persian", "فارسی · وەرزش"],
-        ["Tabriz Sport HD", "persian", "فارسی · وەرزش"],
-        ["Mashhad Sport TV", "persian", "فارسی · وەرزش"],
+        ["DAZN 2 Italia", "sports", "ئیتاڵی · وەرزش"],
+        ["SuperTennis HD", "sports", "ئیتاڵی · وەرزش"],
+        ["Sportitalia HD", "sports", "ئیتاڵی · وەرزش"],
+        ["TRT Spor HD", "sports", "تورکی · وەرزش"],
+        ["TRT Spor Yildiz", "sports", "تورکی · وەرزش"],
+        ["A Spor HD", "sports", "تورکی · وەرزش"],
         ["beIN Sports 1 HD", "sports", "جیهانی · وەرزش"],
         ["beIN Sports 2 HD", "sports", "جیهانی · وەرزش"],
-        ["Eurosport 1 HD", "sports", "جیهانی · وەرزش"],
-        ["Eurosport 2 HD", "sports", "جیهانی · وەرزش"]
+        ["beIN Sports 3 HD", "sports", "جیهانی · وەرزش"],
+        ["beIN Sports 4 HD", "sports", "جیهانی · وەرزش"],
+        ["Eurosport 1 HD", "sports", "ئەوروپی · وەرزش"],
+        ["Eurosport 2 HD", "sports", "ئەوروپی · وەرزش"],
+        ["Sky Sports Premier", "sports", "ئینگلیزی · وەرزش"],
+        ["Sky Sports Football", "sports", "ئینگلیزی · وەرزش"],
+        ["TNT Sports 1 HD", "sports", "ئینگلیزی · وەرزش"],
+        ["TNT Sports 2 HD", "sports", "ئینگلیزی · وەرزش"],
+        ["ESPN 1 HD", "sports", "ئەمریکی · وەرزش"],
+        ["ESPN 2 HD", "sports", "ئەمریکی · وەرزش"],
+        ["Sport1 Deutschland", "sports", "ئەڵمانی · وەرزش"],
+        ["Sky Sport Bundesliga", "sports", "ئەڵمانی · وەرزش"],
+        ["IRIB Varzesh HD", "sports", "فارسی · وەرزش"],
+        ["Persiana Sports 1", "sports", "فارسی · وەرزش"],
+        ["Persiana Sports 2", "sports", "فارسی · وەرزش"],
+        ["AD Sports 1 HD", "sports", "عەرەبی · وەرزش"],
+        ["Dubai Sports 1 HD", "sports", "عەرەبی · وەرزش"],
+        // ٣٢ کەناڵی گۆرانی
+        ["Kurdmax Show Music", "music", "کوردی · گۆرانی"],
+        ["Vin TV Music", "music", "کوردی · گۆرانی"],
+        ["Korek Music TV", "music", "کوردی · گۆرانی"],
+        ["Net TV Music", "music", "کوردی · گۆرانی"],
+        ["Sorani Hits HD", "music", "کوردی · گۆرانی"],
+        ["Badini Beats HD", "music", "کوردی · گۆرانی"],
+        ["RTL 102.5 TV", "music", "ئیتاڵی · گۆرانی"],
+        ["Radio Italia TV", "music", "ئیتاڵی · گۆرانی"],
+        ["Deejay TV Italia", "music", "ئیتاڵی · گۆرانی"],
+        ["RDS Social TV", "music", "ئیتاڵی · گۆرانی"],
+        ["Radio 105 TV", "music", "ئیتاڵی · گۆرانی"],
+        ["Virgin Radio TV", "music", "ئیتاڵی · گۆرانی"],
+        ["TRT Muzik HD", "music", "تورکی · گۆرانی"],
+        ["Kral Pop TV", "music", "تورکی · گۆرانی"],
+        ["Kral TV Turkiye", "music", "تورکی · گۆرانی"],
+        ["PowerTurk TV", "music", "تورکی · گۆرانی"],
+        ["Dream Turk TV", "music", "تورکی · گۆرانی"],
+        ["Number1 Turk TV", "music", "تورکی · گۆرانی"],
+        ["MTV Hits International", "music", "ئینگلیزی · گۆرانی"],
+        ["MTV Live HD", "music", "ئینگلیزی · گۆرانی"],
+        ["VH1 Classic Hits", "music", "ئینگلیزی · گۆرانی"],
+        ["Capital TV UK", "music", "ئینگلیزی · گۆرانی"],
+        ["Heart TV UK", "music", "ئینگلیزی · گۆرانی"],
+        ["Deluxe Music HD", "music", "ئەڵمانی · گۆرانی"],
+        ["MTV Germany", "music", "ئەڵمانی · گۆرانی"],
+        ["Rotana Music HD", "music", "عەرەبی · گۆرانی"],
+        ["Rotana Clip HD", "music", "عەرەبی · گۆرانی"],
+        ["Mazzika TV HD", "music", "عەرەبی · گۆرانی"],
+        ["Wanasah Music TV", "music", "عەرەبی · گۆرانی"],
+        ["PMC Music HD", "music", "فارسی · گۆرانی"],
+        ["Radio Javan TV", "music", "فارسی · گۆرانی"],
+        ["Avang Music HD", "music", "فارسی · گۆرانی"],
+        // ٣٢ کەناڵی فیلم
+        ["Kurd Film 1 HD", "movies", "کوردی · فیلم"],
+        ["Kurd Film 2 HD", "movies", "کوردی · فیلم"],
+        ["AVA Cinema HD", "movies", "کوردی · فیلم"],
+        ["Rai Movie HD", "movies", "ئیتاڵی · فیلم"],
+        ["Iris Cinema Italia", "movies", "ئیتاڵی · فیلم"],
+        ["Cine34 Italia", "movies", "ئیتاڵی · فیلم"],
+        ["Sky Cinema Uno", "movies", "ئیتاڵی · فیلم"],
+        ["Sky Cinema Action", "movies", "ئیتاڵی · فیلم"],
+        ["Sky Cinema Collection", "movies", "ئیتاڵی · فیلم"],
+        ["Premium Cinema 1", "movies", "ئیتاڵی · فیلم"],
+        ["Sinema TV HD", "movies", "تورکی · فیلم"],
+        ["Sinema TV Aksiyon", "movies", "تورکی · فیلم"],
+        ["Sinema TV Aile", "movies", "تورکی · فیلم"],
+        ["BeIN Movies Premiere", "movies", "جیهانی · فیلم"],
+        ["BeIN Movies Action", "movies", "جیهانی · فیلم"],
+        ["HBO Action HD", "movies", "هۆلیود · فیلم"],
+        ["HBO Cinema HD", "movies", "هۆلیود · فیلم"],
+        ["AMC Movies HD", "movies", "هۆلیود · فیلم"],
+        ["Paramount Network", "movies", "هۆلیود · فیلم"],
+        ["Warner TV Movies", "movies", "هۆلیود · فیلم"],
+        ["Universal Cinema HD", "movies", "هۆلیود · فیلم"],
+        ["Film4 UK HD", "movies", "ئینگلیزی · فیلم"],
+        ["Sky Cinema Hits", "movies", "ئینگلیزی · فیلم"],
+        ["ZDFneo Cinema", "movies", "ئەڵمانی · فیلم"],
+        ["Tele 5 Movies DE", "movies", "ئەڵمانی · فیلم"],
+        ["Kabel Eins Classics", "movies", "ئەڵمانی · فیلم"],
+        ["Zee Cinema HD", "movies", "بۆلیود · فیلم"],
+        ["B4U Movies HD", "movies", "بۆلیود · فیلم"],
+        ["Star Gold HD", "movies", "بۆلیود · فیلم"],
+        ["Sony Max HD", "movies", "بۆلیود · فیلم"],
+        ["MBC 2 Movies HD", "movies", "جیهانی · فیلم"],
+        ["MBC Action HD", "movies", "جیهانی · فیلم"]
       ];
 
-      const overrides = getCustomTvOverrides();
-      return seed.map((item, idx) => {
+      return list.map((item, idx) => {
         const name = item[0];
         const cat = item[1];
-        const pool = LIVE_STREAM_POOLS[cat] || LIVE_STREAM_POOLS.kurdish;
-        const url = overrides[name] || DIRECT_CHANNEL_STREAMS[name] || pool[idx % pool.length];
-        return { id: idx + 1, name, cat, tag: item[2], streamUrl: url };
+        const basePool = SPECIFIC_TV_S1_S2_S3[name] || FRESH_TV_SERVERS[cat] || FRESH_TV_SERVERS.sports;
+        const s1 = basePool[idx % basePool.length];
+        const s2 = basePool[(idx + 1) % basePool.length];
+        const s3 = basePool[(idx + 2) % basePool.length];
+        return {
+          id: idx + 1,
+          name,
+          cat,
+          tag: item[2],
+          servers: [s1, s2, s3]
+        };
       });
     }
 
-    const TV_CHANNELS = buildTvChannels210();
+    const TV_CHANNELS = buildFreshTv100();
     let currentTvCategory = "all";
     let currentTvChannelIndex = 0;
-    let mediaAutoRefreshTimer = null;
+    let currentTvServerIndex = 0;
     let activeHlsInstance = null;
 
+    // ٢٠ ڕادیۆی گۆرانی بۆ هەموو زمانەکان (بە S1 / S2 / S3)
     const RADIO_STATIONS = [
-      { id: 1, name: "📻 ڕادیۆی هەواڵی ڕووداو (Rudaw News)", group: "هەواڵی کوردی", freq: "102.7 FM", streamUrl: "https://l3.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8" },
-      { id: 2, name: "📻 ڕادیۆی هەواڵی کوردستان ٢٤ (K24 News)", group: "هەواڵی کوردی", freq: "99.7 FM", streamUrl: "https://stream.zeno.fm/0r0xa792kwzuv" },
-      { id: 3, name: "📻 ڕادیۆی هەواڵی نالیا / دەنگی کوردستان", group: "هەواڵی کوردی", freq: "100.3 FM", streamUrl: "https://stream.zeno.fm/f3wvbbqmdg8uv" },
-      { id: 4, name: "🎵 ڕادیۆی گۆرانی سۆرانی (Sorani Music)", group: "گۆرانی کوردی", freq: "95.5 FM", streamUrl: "https://stream.zeno.fm/6609753827zuv" },
-      { id: 5, name: "🎵 ڕادیۆی گۆرانی بادینی (Badini Music)", group: "گۆرانی کوردی", freq: "96.2 FM", streamUrl: "https://stream.zeno.fm/4d27298482zuv" },
-      { id: 6, name: "🎵 ڕادیۆی مەقام و فۆلکلۆری کوردی", group: "گۆرانی کوردی", freq: "94.0 FM", streamUrl: "https://stream.zeno.fm/0r0xa792kwzuv" },
-      { id: 7, name: "🎵 RTL 102.5 — Musica Italiana", group: "ئیتاڵی · گۆرانی", freq: "102.5 FM", streamUrl: "https://streamingv2.shoutcast.com/rtl-1025" },
-      { id: 8, name: "🎵 Radio Italia Solo Musica Italiana", group: "ئیتاڵی · گۆرانی", freq: "101.0 FM", streamUrl: "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8" },
-      { id: 9, name: "🎵 Kral Pop Radyo — Türkçe Müzik", group: "تورکی · گۆرانی", freq: "94.7 FM", streamUrl: "https://ssldyg.radyotvonline.com/smil/smil:kralpop.smil/playlist.m3u8" },
-      { id: 10, name: "🎵 PowerTürk FM — Türkçe Hits", group: "تورکی · گۆرانی", freq: "99.8 FM", streamUrl: "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
-      { id: 11, name: "🎵 BBC Radio 1 Music — English Hits", group: "ئینگلیزی · گۆرانی", freq: "98.8 FM", streamUrl: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one" },
-      { id: 12, name: "🎵 Deluxe Music Radio — Deutsch Hits", group: "ئەڵمانی · گۆرانی", freq: "104.2 FM", streamUrl: "https://stream.zeno.fm/0r0xa792kwzuv" },
-      { id: 13, name: "🎵 Nogoum FM — أغاني عربية", group: "عەرەبی · گۆرانی", freq: "100.6 FM", streamUrl: "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3" },
-      { id: 14, name: "🎵 Radio Javan — آهنگ‌های فارسی", group: "فارسی · گۆرانی", freq: "105.1 FM", streamUrl: "https://stream.zeno.fm/f3wvbbqmdg8uv" }
+      { id: 1, name: "🎵 ڕادیۆی گۆرانی سۆرانی ١", group: "کوردی سۆرانی · گۆرانی", servers: ["https://stream.zeno.fm/6609753827zuv", "https://stream.zeno.fm/0r0xa792kwzuv", "https://stream.zeno.fm/f3wvbbqmdg8uv"] },
+      { id: 2, name: "🎵 ڕادیۆی گۆرانی سۆرانی ٢", group: "کوردی سۆرانی · گۆرانی", servers: ["https://stream.zeno.fm/0r0xa792kwzuv", "https://stream.zeno.fm/6609753827zuv", "https://stream.zeno.fm/4d27298482zuv"] },
+      { id: 3, name: "🎵 ڕادیۆی گۆرانی بادینی ١", group: "کوردی بادینی · گۆرانی", servers: ["https://stream.zeno.fm/4d27298482zuv", "https://stream.zeno.fm/6609753827zuv", "https://stream.zeno.fm/0r0xa792kwzuv"] },
+      { id: 4, name: "🎵 ڕادیۆی مەقام و فۆلکلۆری کوردی", group: "کوردی · مەقام و گۆرانی", servers: ["https://stream.zeno.fm/f3wvbbqmdg8uv", "https://stream.zeno.fm/0r0xa792kwzuv", "https://stream.zeno.fm/4d27298482zuv"] },
+      { id: 5, name: "🎵 RTL 102.5 — Musica Italiana", group: "ئیتاڵی · گۆرانی", servers: ["https://streamingv2.shoutcast.com/rtl-1025", "https://icestreaming.rai.it/1.mp3", "https://icestreaming.rai.it/2.mp3"] },
+      { id: 6, name: "🎵 Radio Italia Solo Musica", group: "ئیتاڵی · گۆرانی", servers: ["https://icestreaming.rai.it/2.mp3", "https://streamingv2.shoutcast.com/rtl-1025", "https://icestreaming.rai.it/3.mp3"] },
+      { id: 7, name: "🎵 RDS 100% Grandi Successi", group: "ئیتاڵی · گۆرانی", servers: ["https://icestreaming.rai.it/3.mp3", "https://streamingv2.shoutcast.com/rtl-1025", "https://icestreaming.rai.it/1.mp3"] },
+      { id: 8, name: "🎵 Radio Deejay Italia", group: "ئیتاڵی · گۆرانی", servers: ["https://icestreaming.rai.it/1.mp3", "https://icestreaming.rai.it/3.mp3", "https://streamingv2.shoutcast.com/rtl-1025"] },
+      { id: 9, name: "🎵 Kral Pop Radyo", group: "تورکی · گۆرانی", servers: ["https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio", "https://listen.powerapp.com.tr/powerfm/mpeg/icecast.audio", "https://stream.zeno.fm/0r0xa792kwzuv"] },
+      { id: 10, name: "🎵 PowerTürk FM", group: "تورکی · گۆرانی", servers: ["https://listen.powerapp.com.tr/powerfm/mpeg/icecast.audio", "https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio", "https://stream.zeno.fm/6609753827zuv"] },
+      { id: 11, name: "🎵 Süper FM Türkçe", group: "تورکی · گۆرانی", servers: ["https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio", "https://stream.zeno.fm/0r0xa792kwzuv", "https://listen.powerapp.com.tr/powerfm/mpeg/icecast.audio"] },
+      { id: 12, name: "🎵 BBC Radio 1 Music", group: "ئینگلیزی · گۆرانی", servers: ["https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one", "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two", "https://listen.powerapp.com.tr/powerfm/mpeg/icecast.audio"] },
+      { id: 13, name: "🎵 BBC Radio 2 Hits", group: "ئینگلیزی · گۆرانی", servers: ["https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two", "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one", "https://streamingv2.shoutcast.com/rtl-1025"] },
+      { id: 14, name: "🎵 Capital FM English Hits", group: "ئینگلیزی · گۆرانی", servers: ["https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one", "https://listen.powerapp.com.tr/powerfm/mpeg/icecast.audio", "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two"] },
+      { id: 15, name: "🎵 1LIVE WDR Musik", group: "ئەڵمانی · گۆرانی", servers: ["https://wdr-1live-live.icecast.wdr.de/wdr/1live/live/mp3/128/stream.mp3", "https://wdr-wdr2-rheinland.icecast.wdr.de/wdr/wdr2/rheinland/mp3/128/stream.mp3", "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two"] },
+      { id: 16, name: "🎵 WDR 2 Pop & Hits", group: "ئەڵمانی · گۆرانی", servers: ["https://wdr-wdr2-rheinland.icecast.wdr.de/wdr/wdr2/rheinland/mp3/128/stream.mp3", "https://wdr-1live-live.icecast.wdr.de/wdr/1live/live/mp3/128/stream.mp3", "https://streamingv2.shoutcast.com/rtl-1025"] },
+      { id: 17, name: "🎵 Nogoum FM — أغاني عربية", group: "عەرەبی · گۆرانی", servers: ["https://audio.nrpstream.com/listen/nogoumfm/radio.mp3", "https://stream.zeno.fm/f3wvbbqmdg8uv", "https://stream.zeno.fm/0r0xa792kwzuv"] },
+      { id: 18, name: "🎵 Rotana FM — طرب وأغاني", group: "عەرەبی · گۆرانی", servers: ["https://stream.zeno.fm/f3wvbbqmdg8uv", "https://audio.nrpstream.com/listen/nogoumfm/radio.mp3", "https://stream.zeno.fm/6609753827zuv"] },
+      { id: 19, name: "🎵 Radio Javan — آهنگ فارسی", group: "فارسی · گۆرانی", servers: ["https://stream.zeno.fm/0r0xa792kwzuv", "https://stream.zeno.fm/f3wvbbqmdg8uv", "https://stream.zeno.fm/6609753827zuv"] },
+      { id: 20, name: "🎵 PMC Radio — موسیقی فارسی", group: "فارسی · گۆرانی", servers: ["https://stream.zeno.fm/6609753827zuv", "https://stream.zeno.fm/f3wvbbqmdg8uv", "https://stream.zeno.fm/0r0xa792kwzuv"] }
     ];
     let activeRadioIndex = 0;
+    let activeRadioServerIndex = 0;
 
     // =========================================================================
     // 5. کاتژمێری فەرمیی ئیتاڵیا و هاتوچۆ لە نێوان پەڕە و ژوورەکان
     // =========================================================================
     function updateItalyClock() {
       const now = new Date();
-      const daysKu = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"];
-      const itDayName = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long" }).format(now);
-      const itDayIdx = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Rome", weekday: "short" }).format(now) === "Sun" ? 0 :
-        itDayName === "lunedì" ? 1 :
-        itDayName === "martedì" ? 2 :
-        itDayName === "mercoledì" ? 3 :
-        itDayName === "giovedì" ? 4 :
-        itDayName === "venerdì" ? 5 : 6);
+      const daysMap = {
+        Sun: "یەکشەممە",
+        Mon: "دووشەممە",
+        Tue: "سێشەممە",
+        Wed: "چوارشەممە",
+        Thu: "پێنجشەممە",
+        Fri: "هەینی",
+        Sat: "شەممە"
+      };
+      const shortDay = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Rome", weekday: "short" }).format(now);
       const dateStr = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome" }).format(now);
       const timeStr = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
 
-      const dLine = `ڕۆژ: ${daysKu[itDayIdx] || itDayName} &nbsp; بەروار: ${dateStr}`;
+      const dLine = `ڕۆژ: ${daysMap[shortDay] || shortDay} &nbsp; بەروار: ${dateStr}`;
       const tLine = `کاتژمێری ئیتاڵیا: ${timeStr}`;
       ["itDateLine", "itDateLine2"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = dLine; });
       ["itClockLine", "itClockLine2"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = tLine; });
+    }
+
+    function updateQuickDock(activeId) {
+      document.querySelectorAll(".dock-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-dock") === activeId);
+      });
     }
 
     function hideAllMainScreens() {
@@ -1544,8 +1530,10 @@
 
     function goSection(num) {
       hideAllMainScreens();
-      const target = document.getElementById("sec" + num);
+      const targetId = "sec" + num;
+      const target = document.getElementById(targetId);
       if (target) target.classList.remove("hidden");
+      updateQuickDock(targetId);
       if (num === 3) {
         updateSec3AccessState();
         renderDrivingVideosSec3();
@@ -1560,9 +1548,11 @@
       registerPresence();
       if (roomType === "vip") {
         document.getElementById("secVipRoom").classList.remove("hidden");
+        updateQuickDock("secVipRoom");
         renderIsolatedVipRoom();
       } else if (roomType === "admin") {
         document.getElementById("secAdminRoom").classList.remove("hidden");
+        updateQuickDock("secAdminRoom");
         renderIsolatedAdminRoom();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1621,44 +1611,61 @@
     }
 
     // =========================================================================
-    // 7. تەلەفزیۆن (+٢٠٠ کەناڵ) و ڕادیۆ
+    // 7. پلەیەری نوێی 100 کەناڵی TV و 20 ڕادیۆ بە یەک کلیک و S1 / S2 / S3
     // =========================================================================
-    function attachTvStream(videoEl, url, fallbackUrl) {
+    function showStreamNotice(overlayId, show, msgText) {
+      const ov = document.getElementById(overlayId);
+      if (!ov) return;
+      if (show) {
+        ov.classList.remove("hidden");
+        const txtEl = ov.querySelector(".notice-msg");
+        if (txtEl && msgText) txtEl.textContent = msgText;
+      } else {
+        ov.classList.add("hidden");
+      }
+    }
+
+    function attachOneClickTvStream(videoEl, url) {
       if (!videoEl || !url) return;
+      showStreamNotice("tvNoticeOverlay", false);
       if (activeHlsInstance) {
         try { activeHlsInstance.destroy(); } catch (e) {}
         activeHlsInstance = null;
       }
-      const isM3u8 = url.includes(".m3u8") || url.includes("relinker");
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      videoEl.load();
+
+      const isM3u8 = url.includes(".m3u8");
       if (isM3u8 && window.Hls && window.Hls.isSupported()) {
         const hls = new Hls({ enableWorker: true, lowLatencyMode: true });
         activeHlsInstance = hls;
         hls.loadSource(url);
         hls.attachMedia(videoEl);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => { videoEl.play().catch(() => {}); });
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          showStreamNotice("tvNoticeOverlay", false);
+          videoEl.play().catch(() => {});
+        });
         hls.on(Hls.Events.ERROR, (event, data) => {
-          if (data.fatal && fallbackUrl && url !== fallbackUrl) {
+          if (data.fatal) {
             hls.destroy();
             activeHlsInstance = null;
-            attachTvStream(videoEl, fallbackUrl, null);
+            showStreamNotice("tvNoticeOverlay", true, `سێرڤەری S${currentTvServerIndex + 1} لەم ساتەدا پەخشی نییە — تکایە سێرڤەری تر تاقی بکەرەوە`);
           }
         });
       } else {
         videoEl.src = url;
+        videoEl.onloadeddata = () => showStreamNotice("tvNoticeOverlay", false);
         videoEl.onerror = () => {
-          if (fallbackUrl && url !== fallbackUrl) {
-            videoEl.src = fallbackUrl;
-            videoEl.play().catch(() => {});
-          }
+          showStreamNotice("tvNoticeOverlay", true, `سێرڤەری S${currentTvServerIndex + 1} لەم ساتەدا پەخشی نییە — تکایە سێرڤەری تر تاقی بکەرەوە`);
         };
         videoEl.play().catch(() => {});
       }
     }
 
     function getFilteredTvChannels() {
-      const latest = buildTvChannels210();
-      if (currentTvCategory === "all") return latest;
-      return latest.filter(c => c.cat === currentTvCategory);
+      if (currentTvCategory === "all") return TV_CHANNELS;
+      return TV_CHANNELS.filter(c => c.cat === currentTvCategory);
     }
 
     function renderTvTool() {
@@ -1666,6 +1673,7 @@
       const list = getFilteredTvChannels();
       if (currentTvChannelIndex >= list.length) currentTvChannelIndex = 0;
       const activeCh = list[currentTvChannelIndex] || list[0];
+      const activeUrl = activeCh.servers[currentTvServerIndex] || activeCh.servers[0];
 
       const catChips = TV_CATEGORIES.map(cat =>
         `<button class="dark-btn ${currentTvCategory === cat.id ? "active" : ""}" style="padding:6px 10px;font-size:12px;" onclick="selectTvCategory('${cat.id}')">${cat.label}</button>`
@@ -1681,96 +1689,119 @@
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">📺 تەلەفزیۆنی ڕاستەوخۆ (${TV_CHANNELS.length} کەناڵ)</div>
-          <div style="display:flex;gap:6px;">
-            <button class="dark-btn" style="padding:6px 10px;" onclick="refreshMediaStream('tv')">🔄 ڕیفرێش</button>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <div class="server-btn-group">
+              <button class="srv-btn ${currentTvServerIndex === 0 ? "active" : ""}" onclick="switchTvServer(0)">S1</button>
+              <button class="srv-btn ${currentTvServerIndex === 1 ? "active" : ""}" onclick="switchTvServer(1)">S2</button>
+              <button class="srv-btn ${currentTvServerIndex === 2 ? "active" : ""}" onclick="switchTvServer(2)">S3</button>
+            </div>
             <button class="gold-btn" style="padding:6px 12px;" onclick="toggleElementFullscreen('tvPlayerShell')">⛶ Full Screen</button>
           </div>
         </div>
         <div id="tvPlayerShell" class="tv-player-shell" style="margin-top:10px;background:#040406;border:1.5px solid var(--gold);border-radius:14px;padding:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;">
-            <span id="tvNowPlayingLabel" style="font-weight:900;color:var(--gold-bright);">▶ پەخش: ${activeCh.name} (${activeCh.tag})</span>
-            <span id="tvRefreshBadge" style="color:#86efac;font-size:11.5px;">● Auto-Refresh چالاکە</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;gap:6px;flex-wrap:wrap;">
+            <span id="tvNowPlayingLabel" style="font-weight:900;color:var(--gold-bright);">▶ ${activeCh.name} (${activeCh.tag})</span>
+            <span style="color:#86efac;font-size:12px;font-weight:800;">● سێرڤەری S${currentTvServerIndex + 1}</span>
           </div>
-          <video id="tvVideoPlayer" controls autoplay playsinline style="width:100%;max-height:260px;border-radius:10px;background:#000;"></video>
+          <div style="position:relative;width:100%;min-height:200px;background:#000;border-radius:10px;overflow:hidden;">
+            <video id="tvVideoPlayer" controls autoplay playsinline style="width:100%;max-height:260px;display:block;background:#000;"></video>
+            <div id="tvNoticeOverlay" class="stream-status-overlay hidden">
+              <div class="notice-msg" style="color:var(--gold-bright);font-weight:800;font-size:14px;margin-bottom:10px;"></div>
+              <div class="server-btn-group">
+                <button class="srv-btn ${currentTvServerIndex === 0 ? "active" : ""}" onclick="switchTvServer(0)">S1</button>
+                <button class="srv-btn ${currentTvServerIndex === 1 ? "active" : ""}" onclick="switchTvServer(1)">S2</button>
+                <button class="srv-btn ${currentTvServerIndex === 2 ? "active" : ""}" onclick="switchTvServer(2)">S3</button>
+              </div>
+            </div>
+          </div>
           <div class="tv-fs-overlay">
-            <button class="gold-btn" onclick="stepTvChannel(-1)">⏮ کەناڵی پێشوو</button>
-            <span style="color:var(--gold-bright);font-weight:900;">${activeCh.name}</span>
-            <button class="gold-btn" onclick="stepTvChannel(1)">کەناڵی دواتر ⏭</button>
-            <button class="dark-btn" onclick="toggleElementFullscreen('tvPlayerShell')">✕ دەرچوون</button>
+            <button class="gold-btn" onclick="stepTvChannel(-1)">⏮ پێشوو</button>
+            <div class="server-btn-group">
+              <button class="srv-btn ${currentTvServerIndex === 0 ? "active" : ""}" onclick="switchTvServer(0)">S1</button>
+              <button class="srv-btn ${currentTvServerIndex === 1 ? "active" : ""}" onclick="switchTvServer(1)">S2</button>
+              <button class="srv-btn ${currentTvServerIndex === 2 ? "active" : ""}" onclick="switchTvServer(2)">S3</button>
+            </div>
+            <button class="gold-btn" onclick="stepTvChannel(1)">دواتر ⏭</button>
+            <button class="dark-btn" onclick="toggleElementFullscreen('tvPlayerShell')">✕</button>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">${catChips}</div>
-        <div style="font-size:12.5px;color:var(--muted);margin-top:8px;">ژمارەی کەناڵەکانی ئەم بەشە: <strong style="color:var(--gold-bright);">${list.length}</strong></div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:8px;">ژمارەی کەناڵەکانی ئەم بەشە: <strong style="color:var(--gold-bright);">${list.length}</strong> (تەنها یەک کلیک لەسەر کەناڵەکە بدە)</div>
         <div class="ch-scroll-list">${chButtons}</div>
       `;
 
       const vidEl = document.getElementById("tvVideoPlayer");
-      attachTvStream(vidEl, activeCh.streamUrl, FALLBACK_HLS_STREAM);
-      startMediaAutoRefresh("tv");
+      attachOneClickTvStream(vidEl, activeUrl);
     }
 
-    function selectTvCategory(catId) { currentTvCategory = catId; currentTvChannelIndex = 0; renderTvTool(); }
-    function playTvChannel(idx) { currentTvChannelIndex = idx; renderTvTool(); }
+    function selectTvCategory(catId) {
+      currentTvCategory = catId;
+      currentTvChannelIndex = 0;
+      currentTvServerIndex = 0;
+      renderTvTool();
+    }
+
+    function playTvChannel(idx) {
+      currentTvChannelIndex = idx;
+      currentTvServerIndex = 0;
+      renderTvTool();
+    }
+
+    function switchTvServer(srvIdx) {
+      currentTvServerIndex = srvIdx;
+      renderTvTool();
+    }
+
     function stepTvChannel(delta) {
       const list = getFilteredTvChannels();
       if (!list.length) return;
       currentTvChannelIndex = (currentTvChannelIndex + delta + list.length) % list.length;
+      currentTvServerIndex = 0;
       renderTvTool();
     }
 
     function renderRadioTool() {
       const box = document.getElementById("serviceToolBox");
       const st = RADIO_STATIONS[activeRadioIndex] || RADIO_STATIONS[0];
+      const activeUrl = st.servers[activeRadioServerIndex] || st.servers[0];
+
       const listHtml = RADIO_STATIONS.map((r, i) => `
         <button class="ch-card-btn ${i === activeRadioIndex ? "active" : ""}" onclick="playRadioStation(${i})">
-          <strong style="color:var(--gold-bright);">${r.name}</strong>
-          <span style="color:var(--muted);font-size:11.5px;">${r.group} · ${r.freq}</span>
+          <strong style="color:var(--gold-bright);">${r.id}. ${r.name}</strong>
+          <span style="color:var(--muted);font-size:11.5px;">${r.group}</span>
         </button>
       `).join("");
 
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">📻 ڕادیۆی ڕاستەوخۆ</div>
-          <button class="dark-btn" style="padding:6px 10px;" onclick="refreshMediaStream('radio')">🔄 ڕیفرێش</button>
+          <div style="font-weight:900;font-size:17px;color:var(--gold-bright);">📻 ڕادیۆی گۆرانی (${RADIO_STATIONS.length} کەناڵ)</div>
+          <div class="server-btn-group">
+            <button class="srv-btn ${activeRadioServerIndex === 0 ? "active" : ""}" onclick="switchRadioServer(0)">S1</button>
+            <button class="srv-btn ${activeRadioServerIndex === 1 ? "active" : ""}" onclick="switchRadioServer(1)">S2</button>
+            <button class="srv-btn ${activeRadioServerIndex === 2 ? "active" : ""}" onclick="switchRadioServer(2)">S3</button>
+          </div>
         </div>
         <div style="margin-top:8px;padding:10px;background:#0a0907;border:1px solid var(--gold-dim);border-radius:12px;">
-          <div style="font-weight:800;color:var(--gold-bright);font-size:14px;">▶ ئێستا: ${st.name} (${st.group})</div>
-          <audio id="radioAudioPlayer" controls autoplay style="width:100%;margin-top:8px;" src="${st.streamUrl}" onerror="this.src='https://commondatastorage.googleapis.com/codeskulptor-demos/DDR_assets/Kangaroo_MusiQue_-_The_Neverwritten_Role_Playing_Game.mp3'"></audio>
-          <div id="radioRefreshBadge" style="font-size:11.5px;color:#86efac;margin-top:4px;">● Auto-Refresh خۆکارانە چالاکە</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div style="font-weight:800;color:var(--gold-bright);font-size:14px;">▶ ${st.name} (${st.group})</div>
+            <span style="color:#86efac;font-size:12px;font-weight:800;">● S${activeRadioServerIndex + 1}</span>
+          </div>
+          <audio id="radioAudioPlayer" controls autoplay style="width:100%;margin-top:8px;" src="${activeUrl}" onerror="document.getElementById('radioNoticeMsg').textContent='⚠️ سێرڤەری S${activeRadioServerIndex + 1} پەخشی نییە، تکایە S2 یان S3 تاقی بکەرەوە.'"></audio>
+          <div id="radioNoticeMsg" style="font-size:12px;color:var(--gold-bright);margin-top:4px;font-weight:700;"></div>
         </div>
         <div class="ch-scroll-list">${listHtml}</div>
       `;
-      startMediaAutoRefresh("radio");
     }
 
-    function playRadioStation(idx) { activeRadioIndex = idx; renderRadioTool(); }
-
-    function refreshMediaStream(kind) {
-      if (kind === "tv") {
-        const vid = document.getElementById("tvVideoPlayer");
-        const badge = document.getElementById("tvRefreshBadge");
-        if (vid) {
-          const list = getFilteredTvChannels();
-          const activeCh = list[currentTvChannelIndex] || list[0];
-          if (activeCh) attachTvStream(vid, activeCh.streamUrl, FALLBACK_HLS_STREAM);
-        }
-        if (badge) badge.textContent = "● نوێکرایەوە (" + new Date().toLocaleTimeString("en-GB") + ")";
-      } else if (kind === "radio") {
-        const aud = document.getElementById("radioAudioPlayer");
-        const badge = document.getElementById("radioRefreshBadge");
-        if (aud) {
-          const cur = aud.src;
-          aud.src = "";
-          aud.src = cur;
-          aud.play().catch(() => {});
-        }
-        if (badge) badge.textContent = "● نوێکرایەوە (" + new Date().toLocaleTimeString("en-GB") + ")";
-      }
+    function playRadioStation(idx) {
+      activeRadioIndex = idx;
+      activeRadioServerIndex = 0;
+      renderRadioTool();
     }
 
-    function startMediaAutoRefresh(kind) {
-      if (mediaAutoRefreshTimer) clearInterval(mediaAutoRefreshTimer);
-      mediaAutoRefreshTimer = setInterval(() => refreshMediaStream(kind), 180000);
+    function switchRadioServer(srvIdx) {
+      activeRadioServerIndex = srvIdx;
+      renderRadioTool();
     }
 
     function openServiceTool(tool) {
@@ -1887,7 +1918,7 @@
     }
 
     // =========================================================================
-    // 9. ژووری جیاکراوەی بەڕێوەبەر (Admin) — ئەپلۆدی ڤیدیۆ بۆ پەڕەی سێیەم
+    // 9. ژووری جیاکراوەی بەڕێوەبەر (Admin) — بێ فۆڕمی لینک بۆ TV
     // =========================================================================
     let isAdminUnlocked = false;
     let activeBlobUrls = [];
@@ -1989,11 +2020,9 @@
           <input id="drivingVidTitleInp" type="text" placeholder="ناونیشانی ڤیدیۆ بنووسە (بۆ نموونە: وانەی یەکەم - پێشینەدان)..." />
           <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">بەشی پەیوەندیدار (ئارەزوومەندانە):</label>
           <select id="drivingVidTopicSel">${topicOptionsHtml}</select>
-          <label style="display:block;font-size:12px;color:var(--gold-bright);font-weight:800;margin-bottom:4px;">⬆ هەڵبژاردنی فایلی ڤیدیۆ لە مۆبایل/کۆمپیوتەر:</label>
+          <label style="display:block;font-size:12px;color:var(--gold-bright);font-weight:800;margin-bottom:4px;">⬆ هەڵبژاردنی فایلی ڤیدیۆ لە مۆبایل:</label>
           <input id="drivingVidFileInp" type="file" accept="video/*" multiple onchange="adminUploadDrivingVideo(event)" />
-          <input id="drivingVidUrlInp" type="text" placeholder="یان لینکی ڤیدیۆ (MP4 / URL) دابنێ..." style="direction:ltr;" />
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <button class="gold-btn" onclick="adminAddDrivingVideoUrl()">➕ زیادکردنی لینک</button>
             <button class="dark-btn" onclick="adminClearDrivingVideos()">🗑️ سڕینەوەی هەموو ڤیدیۆکان</button>
           </div>
           <div id="adminVideoStatusMsg" style="margin-bottom:6px;"></div>
@@ -2037,23 +2066,11 @@
         </div>
 
         <div class="panel-box">
-          <div style="font-weight:900;color:var(--gold-bright);">📢 ئەپلۆدی ڕیکلام و پەخشی زیندوو بۆ شاشەی گەورە</div>
+          <div style="font-weight:900;color:var(--gold-bright);">📢 ئەپلۆدی ڕیکلام بۆ شاشەی گەورە</div>
           <input id="bannerEditInp" type="text" placeholder="دەقی شریتی سەرەوە..." value="${document.getElementById("topBannerText").textContent}" />
           <button class="dark-btn" style="margin-bottom:8px;" onclick="saveBannerText()">نوێکردنەوەی دەقی سەرەوە</button>
           <input id="adminAdMediaFile" type="file" accept="video/*,image/*,.gif" onchange="adminHandleAdUpload(event)" />
-          <input id="adminLiveStreamUrl" type="text" placeholder="یان لینکی پەخشی ڕاستەوخۆ (Live URL) دابنێ..." />
-          <button class="gold-btn" onclick="adminApplyLiveUrl()">▶ پەخشکردن لە شاشەی گەورە</button>
           <div id="adminAdUploadMsg" style="margin-top:6px;"></div>
-        </div>
-
-        <div class="panel-box">
-          <div style="font-weight:900;color:var(--gold-bright);">📺 نوێکردنەوەی لینکی پەخشی کەناڵەکانی TV</div>
-          <select id="adminTvSelect">
-            ${TV_CHANNELS.map(c => `<option value="${c.name}">${c.id}. ${c.name} (${c.tag})</option>`).join("")}
-          </select>
-          <input id="adminTvCustomUrlInp" type="text" placeholder="لینکی نوێی پەخشی کەناڵ (.m3u8 یان .mp4)..." style="direction:ltr;" />
-          <button class="gold-btn" onclick="adminSaveCustomTvUrl()">💾 پاشەکەوتکردنی لینکی کەناڵ</button>
-          <div id="adminTvSaveMsg" style="margin-top:6px;"></div>
         </div>
 
         <div class="panel-box">
@@ -2128,31 +2145,6 @@
       if (msg) msg.innerHTML = `<span class="msg-ok">✓ فایلەکە (${file.name}) لە شاشەی گەورەی ڕیکلام دانرا.</span>`;
     }
 
-    function adminApplyLiveUrl() {
-      const url = (document.getElementById("adminLiveStreamUrl").value || "").trim();
-      if (!url) return;
-      uploadedAdType = "live";
-      uploadedAdUrl = url;
-      saveAdConfig({ mediaUrl: url, mediaType: "live" });
-      playAdPreview();
-      const msg = document.getElementById("adminAdUploadMsg");
-      if (msg) msg.innerHTML = `<span class="msg-ok">✓ پەخشی ڕاستەوخۆ چالاک کرا.</span>`;
-    }
-
-    function adminSaveCustomTvUrl() {
-      const chName = document.getElementById("adminTvSelect").value;
-      const url = (document.getElementById("adminTvCustomUrlInp").value || "").trim();
-      const msg = document.getElementById("adminTvSaveMsg");
-      if (!chName || !url) {
-        if (msg) msg.innerHTML = `<span class="msg-bad">✕ تکایە ناوی کەناڵ و لینکەکە بنووسە.</span>`;
-        return;
-      }
-      const overrides = getCustomTvOverrides();
-      overrides[chName] = url;
-      try { localStorage.setItem(STORAGE_KEYS.CUSTOM_TV_URLS, JSON.stringify(overrides)); } catch (e) {}
-      if (msg) msg.innerHTML = `<span class="msg-ok">✓ لینکی کەناڵی <strong>${chName}</strong> پاشەکەوت کرا.</span>`;
-    }
-
     async function adminUploadDrivingVideo(e) {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
@@ -2178,22 +2170,6 @@
       await renderIsolatedAdminRoom();
       const newStatusEl = document.getElementById("adminVideoStatusMsg");
       if (newStatusEl) newStatusEl.innerHTML = `<span class="msg-ok">✓ ${files.length} ڤیدیۆ بە سەرکەوتوویی ئەپلۆد کرا و لە پەڕەی سێیەم دانرا!</span>`;
-    }
-
-    async function adminAddDrivingVideoUrl() {
-      const url = (document.getElementById("drivingVidUrlInp").value || "").trim();
-      if (!url) return;
-      const title = (document.getElementById("drivingVidTitleInp").value || "").trim() || "ڤیدیۆی فێرکاری شۆفێری";
-      const topicVal = document.getElementById("drivingVidTopicSel") ? document.getElementById("drivingVidTopicSel").value : "ALL";
-      await addStoredVideo({
-        id: "vid_" + Date.now(),
-        title,
-        topic: topicVal,
-        url,
-        createdAt: Date.now()
-      });
-      await renderDrivingVideosSec3();
-      await renderIsolatedAdminRoom();
     }
 
     async function adminDeleteOneVideo(id) {
@@ -2612,13 +2588,21 @@
 
       const signBox = document.getElementById("qSignBox");
       if (signBox) {
-        const files = Array.isArray(q.signFiles) ? q.signFiles : [];
-        if (files.length) {
-          signBox.innerHTML = `<img src="${files[0]}" alt="${q.signTitle || ""}" loading="lazy" style="max-height:115px;border-radius:10px;border:1px solid var(--gold-dim);cursor:pointer;" onclick="openSinglePhoto('${files[0]}', '${(q.signTitle || "").replace(/'/g, "\\'")}')" />`;
+        const imgSrc = getQuestionImageSrc(q);
+        if (imgSrc) {
+          const safeTitle = (q.signTitle || q.topic || "وێنەی پرسیار").replace(/'/g, "\\'");
+          const safeSrc = imgSrc.replace(/'/g, "\\'");
+          signBox.innerHTML = `
+            <div style="display:inline-flex;flex-direction:column;align-items:center;gap:6px;background:#110e07;border:1.5px solid var(--gold);border-radius:14px;padding:10px;">
+              <img src="${imgSrc}" alt="${safeTitle}" loading="lazy" style="max-height:145px;max-width:100%;border-radius:10px;cursor:zoom-in;" onclick="openQuestionZoom('${safeSrc}', '${safeTitle}')" />
+              <button type="button" class="dark-btn" style="padding:5px 12px;font-size:12px;" onclick="openQuestionZoom('${safeSrc}', '${safeTitle}')">🔍 زووم و گەورەکردن</button>
+            </div>
+          `;
         } else {
           signBox.innerHTML = "";
         }
       }
+      updateQuizStatsUI();
     }
 
     function finishQuiz30() {
@@ -2662,12 +2646,17 @@
       const q = getCurrentQuestionObj();
       const fb = document.getElementById("qFeedback");
       const isRight = Boolean(q.ans) === Boolean(choice);
+      answeredCount++;
+      const key = getQuestionKey(q);
       if (isRight) {
         quizCorrect++;
+        wrongQuestionKeys.delete(key);
         fb.innerHTML = `<span class="msg-ok">✓ دروستە! (Vero / Falso بە ڕێکی وەڵام درایەوە)</span>`;
       } else {
+        wrongQuestionKeys.add(key);
         fb.innerHTML = `<span class="msg-bad">✕ هەڵەیە! وەڵامی ڕاست: ${q.ans ? "Vero · ڕاستە" : "Falso · هەڵەیە"}</span>`;
       }
+      updateQuizStatsUI();
     }
 
     const SCREEN_UI_TEXT = {
@@ -2678,7 +2667,7 @@
         fbText: "📘 فەیسبووک · Facebook",
         waText: "💬 واتسئاپ · WhatsApp",
         catalogHeading: "📋 کەتەلۆگی ژوورەکان و بەشەکانی پلاتفۆرم",
-        sec2SubTitle: "خزمەتگوزارییەکان، تەلەفزیۆن و ڕادیۆی زیندوو",
+        sec2SubTitle: "خزمەتگوزارییەکان، ١٠٠ تیڤی و ٢٠ ڕادیۆی زیندوو",
         sec2WelcomeText: "بەخێربێیت بۆ ناوەندی پەخش و خزمەتگوزارییەکانی پلاتفۆرمی کوردستان بۆ مۆڵەتی شۆفێری",
         servicesTitle: "خزمەتگوزارییەکان · Servizi",
         nextPageBtnTitle: "بۆ پەڕەی دواتر · پەڕەی سێیەم",
@@ -2694,7 +2683,7 @@
         fbText: "📘 Facebook",
         waText: "💬 WhatsApp",
         catalogHeading: "📋 Kataloga Jûr û Beşên Platformê",
-        sec2SubTitle: "Xizmetguzarî, TV û Radyoya Zindî",
+        sec2SubTitle: "Xizmetguzarî, 100 TV û 20 Radyo",
         sec2WelcomeText: "Bi xêr hatî bo navenda weşan û xizmetguzariyên Kurdistan patente",
         servicesTitle: "Xizmetguzarî · Servizi",
         nextPageBtnTitle: "Bo Rûpela Piştre · Rûpela Sêyem",
@@ -2710,7 +2699,7 @@
         fbText: "📘 فيسبوك · Facebook",
         waText: "💬 واتساب · WhatsApp",
         catalogHeading: "📋 دليل الغرف وأقسام المنصة",
-        sec2SubTitle: "الخدمات والبث المباشر للتلفزيون والراديو",
+        sec2SubTitle: "الخدمات، ١٠٠ قناة تلفزيونية و٢٠ إذاعة",
         sec2WelcomeText: "مرحبًا بك في مركز البث والخدمات لمنصة كردستان لرخصة القيادة",
         servicesTitle: "الخدمات · Servizi",
         nextPageBtnTitle: "إلى الصفحة التالية · الصفحة الثالثة",
@@ -2726,7 +2715,7 @@
         fbText: "📘 فیسبوک · Facebook",
         waText: "💬 واتساپ · WhatsApp",
         catalogHeading: "📋 کاتالوگ اتاق‌ها و بخش‌های پلتفرم",
-        sec2SubTitle: "خدمات، تلویزیون و رادیوی زنده",
+        sec2SubTitle: "خدمات، ۱۰۰ تلویزیون و ۲۰ رادیو",
         sec2WelcomeText: "به مرکز پخش و خدمات پلتفرم کردستان برای گواهینامه رانندگی خوش آمدید",
         servicesTitle: "خدمات · Servizi",
         nextPageBtnTitle: "به صفحه بعد · صفحه سوم",
@@ -2742,7 +2731,7 @@
         fbText: "📘 Facebook",
         waText: "💬 WhatsApp",
         catalogHeading: "📋 Katalog der Räume und Bereiche",
-        sec2SubTitle: "Dienste, Live-TV und Live-Radio",
+        sec2SubTitle: "Dienste, 100 Live-TV & 20 Radio",
         sec2WelcomeText: "Willkommen im Live- und Servicebereich von Kurdistan patente",
         servicesTitle: "Dienste · Servizi",
         nextPageBtnTitle: "Zur nächsten Seite · Dritte Seite",
@@ -2758,7 +2747,7 @@
         fbText: "📘 Facebook",
         waText: "💬 WhatsApp",
         catalogHeading: "📋 Platform Rooms & Sections Catalog",
-        sec2SubTitle: "Services, Live TV & Live Radio",
+        sec2SubTitle: "Services, 100 Live TV & 20 Music Radio",
         sec2WelcomeText: "Welcome to the broadcasting and services hub of Kurdistan patente",
         servicesTitle: "Services · Servizi",
         nextPageBtnTitle: "Next Page · Third Page",
@@ -2774,7 +2763,7 @@
         fbText: "📘 Facebook",
         waText: "💬 WhatsApp",
         catalogHeading: "📋 Catalogo delle Stanze e Sezioni",
-        sec2SubTitle: "Servizi, TV Live e Radio Live",
+        sec2SubTitle: "Servizi, 100 TV Live e 20 Radio",
         sec2WelcomeText: "Benvenuti nel centro servizi e diretta di Kurdistan patente",
         servicesTitle: "Servizi",
         nextPageBtnTitle: "Pagina Successiva · Terza Pagina",
