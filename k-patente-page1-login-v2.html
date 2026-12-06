@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-patente — چوونەژوورەوە و پەڕەی یەکەم</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .login-gate {
+      background: #0f172a;
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .login-gate h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    .login-gate p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input {
+      flex: 1;
+      min-width: 190px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    button.ok-btn {
+      background: var(--ok);
+      color: #052e16;
+    }
+    button.sec-btn {
+      background: #334155;
+      color: var(--text);
+    }
+    button.lock-btn {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #86efac;
+    }
+    .error {
+      color: #fca5a5;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .q-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+    .footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>K-patente</h1>
+        <p style="color: var(--muted); font-size: 0.9rem;">خاوەنی بیرۆکە و داهێنان: Ismael Hamadameen</p>
+      </div>
+      <span class="badge" id="topBadge">پەڕەی چوونەژوورەوە • ڕەمز</span>
+    </div>
+
+    <!-- قۆناغی یەکەم: سەرەتا تەنها ڕەمز دێتە پێشەوە -->
+    <div class="login-gate" id="loginGate">
+      <h2>سەرەتا ڕەمزەکەت داخڵ بکە</h2>
+      <p>پێش چوونەناو پەڕەی یەکەم، تکایە ڕەمزی VIP بنووسە یان وەک ئەدمین بچۆ ژوورەوە.</p>
+      <div class="row">
+        <input type="text" id="codeInput" placeholder="ڕەمزەکە لێرە بنووسە..." />
+        <button type="button" class="ok-btn" onclick="submitCode()">داخڵکردنی ڕەمز و چوونەژوورەوە</button>
+        <button type="button" class="sec-btn" onclick="enterAsAdmin()">چوونەژوورەوەی ئەدمین</button>
+      </div>
+      <div class="status" id="loginMsg"></div>
+    </div>
+
+    <!-- قۆناغی دووەم: پەڕەی یەکەم (پاش داخڵکردنی ڕەمز دەکرێتەوە) -->
+    <div id="pageOneArea" class="hidden">
+      <div class="nav-bar">
+        <div>
+          <strong id="activeUserLabel">پەڕەی یەکەم</strong>
+          <div style="font-size: 0.84rem; color: var(--muted);" id="pageCounter">پرسیارەکانی 1 تا 10 لە کۆی 3,000 پرسیار</div>
+        </div>
+        <div class="row">
+          <button type="button" class="sec-btn" onclick="goPrev()">پێشوو</button>
+          <button type="button" class="ok-btn" onclick="goNext()">بەرەوژوور / دواتر</button>
+          <button type="button" class="lock-btn" onclick="lockBack()">داخستن و گەڕانەوە بۆ ڕەمز</button>
+        </div>
+      </div>
+
+      <div id="questionsBox"></div>
+    </div>
+
+    <div class="footer">
+      <span>خاوەنی بیرۆکە و داهێنان: Ismael Hamadameen</span>
+      <span>پەڕەی یەکەم • 3,000 پرسیار</span>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_Q = 3000;
+    const PER_PAGE = 10;
+    let currentIndex = 0;
+
+    // 3,000 پرسیاری پەڕەی یەکەم
+    const page1Questions = Array.from({ length: TOTAL_Q }, (_, idx) => {
+      const n = idx + 1;
+      return {
+        id: n,
+        ku: `پرسیاری ژمارە ${n} لە پەڕەی یەکەم (کۆی ${TOTAL_Q} پرسیار).`,
+        it: `Domanda n. ${n} di ${TOTAL_Q} - Pagina 1.`
+      };
+    });
+
+    function submitCode() {
+      const code = document.getElementById("codeInput").value.trim();
+      const msg = document.getElementById("loginMsg");
+      if (!code) {
+        msg.className = "status error";
+        msg.textContent = "تکایە سەرەتا ڕەمزەکە بنووسە ئینجا دوگمەکە دابگرە.";
+        return;
+      }
+      msg.className = "status";
+      msg.textContent = "";
+      openPageOne(`بەشداربووی VIP (${code})`);
+    }
+
+    function enterAsAdmin() {
+      document.getElementById("loginMsg").textContent = "";
+      openPageOne("ئەدمین: Ismael Hamadameen");
+    }
+
+    function openPageOne(label) {
+      document.getElementById("loginGate").classList.add("hidden");
+      document.getElementById("pageOneArea").classList.remove("hidden");
+      document.getElementById("topBadge").textContent = "پەڕەی یەکەم • 3,000 پرسیار";
+      document.getElementById("activeUserLabel").textContent = `پەڕەی یەکەم — ${label}`;
+      currentIndex = 0;
+      renderQuestions();
+    }
+
+    function lockBack() {
+      document.getElementById("pageOneArea").classList.add("hidden");
+      document.getElementById("loginGate").classList.remove("hidden");
+      document.getElementById("topBadge").textContent = "پەڕەی چوونەژوورەوە • ڕەمز";
+      document.getElementById("codeInput").value = "";
+    }
+
+    function goNext() {
+      if (currentIndex + PER_PAGE < TOTAL_Q) {
+        currentIndex += PER_PAGE;
+      } else {
+        currentIndex = 0;
+      }
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goPrev() {
+      if (currentIndex - PER_PAGE >= 0) {
+        currentIndex -= PER_PAGE;
+      } else {
+        currentIndex = 0;
+      }
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestions() {
+      const slice = page1Questions.slice(currentIndex, currentIndex + PER_PAGE);
+      const startNum = currentIndex + 1;
+      const endNum = Math.min(currentIndex + PER_PAGE, TOTAL_Q);
+
+      document.getElementById("pageCounter").textContent =
+        `پرسیارەکانی ${startNum} تا ${endNum} لە کۆی ${TOTAL_Q} پرسیار`;
+
+      document.getElementById("questionsBox").innerHTML = slice.map(q => `
+        <div class="q-card">
+          <div class="q-meta">
+            <span>پرسیار #${q.id} / ${TOTAL_Q}</span>
+            <span>پەڕەی یەکەم</span>
+          </div>
+          <div>${q.ku}</div>
+          <div style="color: var(--muted); font-size: 0.85rem; margin-top: 4px;">${q.it}</div>
+        </div>
+      `).join("");
+    }
+  </script>
+</body>
+</html>
