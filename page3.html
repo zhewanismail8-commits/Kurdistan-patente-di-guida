@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-patente - پەڕەی سێ (VIP، ژووری بەڕێوەبەر و ڕیکلام)</title>
+    <style>
+        :root {
+            --bg-color: #111317;
+            --card-bg: #1c1f26;
+            --btn-bg: #000000;
+            --btn-text: #FFD700;
+            --btn-border: #FFD700;
+            --text-light: #f3f4f6;
+            --accent-gold: #FFD700;
+            --muted-text: #cbd5e1;
+            --panel-inner: #12151b;
+            --ok-green: #4ade80;
+            --warn-red: #f87171;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 9px 11px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Top Navigation Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 6px 9px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            gap: 5px;
+        }
+
+        .nav-arrow-btn {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1.5px solid var(--btn-border);
+            padding: 5px 8px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+        }
+
+        .page-indicator {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--accent-gold);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* Clock & Calendar Strip */
+        .clock-cal-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--accent-gold);
+            gap: 6px;
+        }
+
+        .clock-val {
+            direction: ltr;
+            background: var(--btn-bg);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            padding: 3px 8px;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        /* Sub-bar: Tier badge & Language */
+        .sub-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 6px 9px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            gap: 6px;
+        }
+
+        .tier-badge {
+            background-color: var(--btn-bg);
+            color: var(--accent-gold);
+            border: 1px solid var(--btn-border);
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .lang-select {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1.5px solid var(--btn-border);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        /* Large Ad Screen on Page 3 */
+        .ad-screen-card {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-gold);
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.16);
+        }
+
+        .ad-screen-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .ad-big-stage {
+            width: 100%;
+            min-height: 175px;
+            background: var(--panel-inner);
+            border: 1.5px dashed rgba(255, 215, 0, 0.55);
+            border-radius: 11px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
+            gap: 6px;
+        }
+
+        .ad-big-stage img,
+        .ad-big-stage video {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .ad-caption-text {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+
+        /* Switcher Tabs */
+        .tab-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 5px;
+            background: var(--card-bg);
+            padding: 5px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+        }
+
+        .tab-btn {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 8px;
+            padding: 7px 5px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tab-btn.active-tab {
+            background-color: #1c1804;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.35);
+        }
+
+        /* Cards */
+        .panel-card {
+            background: var(--card-bg);
+            border: 1.5px solid rgba(255, 215, 0, 0.32);
+            border-radius: 13px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .panel-title {
+            font-size: 14.5px;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-align: center;
+        }
+
+        .panel-sub {
+            font-size: 11.5px;
+            color: var(--muted-text);
+            text-align: center;
+            line-height: 1.45;
+        }
+
+        /* VIP Offers Grid */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+        }
+
+        .offer-box {
+            background: var(--panel-inner);
+            border: 1.5px solid rgba(255, 215, 0, 0.4);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .offer-dur {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+
+        .offer-price {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--accent-gold);
+        }
+
+        /* VIP Activation Row */
+        .code-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .code-input,
+        .text-input {
+            flex: 1;
+            min-width: 0;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .gold-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .gold-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Manager Room Online Free & VIP */
+        .online-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+        }
+
+        .online-box {
+            background: var(--panel-inner);
+            border: 1.5px solid rgba(255, 215, 0, 0.35);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .online-label {
+            font-size: 12px;
+            color: var(--muted-text);
+            font-weight: 800;
+        }
+
+        .online-count {
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .online-badge-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--panel-inner);
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            border-radius: 9px;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .action-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .media-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .media-item {
+            background: var(--panel-inner);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 8px;
+            padding: 7px 9px;
+            font-size: 11.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Creator Identity Card */
+        .creator-card {
+            background: var(--card-bg);
+            border: 1.5px solid rgba(255, 215, 0, 0.35);
+            border-radius: 13px;
+            padding: 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .creator-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .creator-avatar-box {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-gold);
+            background: var(--panel-inner);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .creator-avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .creator-name {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--accent-gold);
+        }
+
+        .creator-title {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .creator-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+        }
+
+        .social-link {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 8px;
+            padding: 7px 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .status-msg {
+            min-height: 18px;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 8px;
+            text-align: center;
+            font-size: 11.5px;
+            color: #94a3b8;
+        }
+
+        .footer strong {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Navigation: Back to Page 2 & Jump to Page 4 -->
+    <div class="top-bar">
+        <a href="page2.html" class="nav-arrow-btn">
+            <span>◀</span>
+            <span id="prevPageText">پەڕەی دوو</span>
+        </a>
+        <div class="page-indicator" id="currentPageTitle">پەڕەی سێ</div>
+        <a href="page4.html" class="nav-arrow-btn">
+            <span id="nextPageText">بەشی چوار</span>
+            <span>▶</span>
+        </a>
+    </div>
+
+    <!-- Clock & Calendar -->
+    <div class="clock-cal-bar">
+        <span id="calendarDisplay">📅 --/--/----</span>
+        <span class="clock-val" id="clockDisplay">🕒 --:--:--</span>
+    </div>
+
+    <!-- Tier Badge & Language Selector -->
+    <div class="sub-bar">
+        <span class="tier-badge" id="tierBadge">ADMIN • UNLIMITED</span>
+        <select id="languageSelect" class="lang-select" onchange="changeLanguage(this.value)">
+            <option value="ckb">سۆرانی</option>
+            <option value="bad">بادینی</option>
+            <option value="fa">فارسی</option>
+            <option value="ar">عەرەبی</option>
+            <option value="en">ئینگلیزی</option>
+        </select>
+    </div>
+
+    <!-- Large Ad Screen on Page 3 -->
+    <div class="ad-screen-card" id="adScreenCard">
+        <div class="ad-screen-header">
+            <span id="adScreenBadge">📢 شاشەی گەورەی ڕیکلام</span>
+            <button class="gold-btn" style="padding:3px 8px;font-size:11px;" id="cycleAdBtn" onclick="cycleAdItem()">گۆڕینی ڕیکلام</button>
+        </div>
+        <div class="ad-big-stage" id="adBigStage">
+            <div class="ad-caption-text" id="adBigCaption">شوێنی نمایشی گەورەی ڕیکلام، وێنە و ڤیدیۆی K-patente</div>
+            <div class="panel-sub" id="adBigHint">لە بەشی کارگێڕی (ڤیدیۆ، وێنە و ڕیکلام) دەتوانیت وێنە و ڤیدیۆ و دەقی ڕیکلام زیاد بکەیت</div>
+        </div>
+    </div>
+
+    <!-- 3-Tab Switcher: Admin Room, Work/Ads Studio, VIP -->
+    <div class="tab-grid-3">
+        <button class="tab-btn active-tab" id="adminTabBtn" onclick="switchTab('admin')">🛡️ بەڕێوەبەر</button>
+        <button class="tab-btn" id="workTabBtn" onclick="switchTab('work')">🎬 ڤیدیۆ و ڕیکلام</button>
+        <button class="tab-btn" id="vipTabBtn" onclick="switchTab('vip')">👑 بەشی VIP</button>
+    </div>
+
+    <!-- Manager Room: Online Free vs Online VIP -->
+    <div class="panel-card" id="adminPanel">
+        <div class="panel-title" id="adminTitle">ژووری بەڕێوەبەر (دۆخی ئۆنلاین: فری و VIP)</div>
+        <div class="panel-sub" id="adminSub">دەستڕاگەیشتنی بێسنووری ئەدمین بەبێ کۆد و بینینی ئۆنلاینە فری و VIPـەکان</div>
+
+        <div class="online-badge-row">
+            <span id="netStatusLabel">🌐 هێڵی ئینتەرنێت:</span>
+            <span id="netStatusVal" style="color:var(--ok-green);">پشکنین...</span>
+        </div>
+
+        <div class="online-grid">
+            <div class="online-box">
+                <div class="online-label" id="onlineFreeLabel">ئۆنلاین (فری)</div>
+                <div class="online-count" id="onlineFreeVal" style="color:var(--ok-green);">0</div>
+            </div>
+            <div class="online-box">
+                <div class="online-label" id="onlineVipLabel">ئۆنلاین (VIP)</div>
+                <div class="online-count" id="onlineVipVal" style="color:var(--accent-gold);">0</div>
+            </div>
+        </div>
+
+        <div class="action-grid-2">
+            <button class="gold-btn" id="addOnlineFreeBtn" onclick="adjustOnline('free', 1)">+ ئۆنلاینی فری</button>
+            <button class="gold-btn" id="addOnlineVipBtn" onclick="adjustOnline('vip', 1)">+ ئۆنلاینی VIP</button>
+        </div>
+        <div class="status-msg" id="adminStatusMsg"></div>
+    </div>
+
+    <!-- Work / Media / Ad Uploader Section -->
+    <div class="panel-card" id="workPanel" style="display:none;">
+        <div class="panel-title" id="workTitle">بەشەکاری: ئەپلۆدکردنی ڤیدیۆ، ڕەسم و ڕیکلام</div>
+        <div class="panel-sub" id="workSub">وێنە، ڤیدیۆ یان ڕیکلام زیاد بکە بۆ نمایشکردن لە شاشە گەورەکە</div>
+
+        <div class="action-grid-2">
+            <label class="gold-btn" for="uploadPhotoFile" id="uploadImageBtn">🖼️ دانانی ڕەسم</label>
+            <input type="file" id="uploadPhotoFile" accept="image/*" style="display:none;" onchange="handleMediaUpload(event, 'image')">
+
+            <label class="gold-btn" for="uploadVideoFile" id="uploadVideoBtn">🎥 ئەپلۆدکردنی ڤیدیۆ</label>
+            <input type="file" id="uploadVideoFile" accept="video/*" style="display:none;" onchange="handleMediaUpload(event, 'video')">
+        </div>
+
+        <div class="code-row">
+            <input type="text" id="adTextInput" class="text-input" placeholder="دەقی ڕیکلام بنووسە">
+            <button class="gold-btn" id="publishAdTextBtn" onclick="addTextAd()">دانانی ڕیکلام</button>
+        </div>
+
+        <div class="media-list" id="mediaListContainer"></div>
+        <div class="status-msg" id="workStatusMsg"></div>
+    </div>
+
+    <!-- VIP Section -->
+    <div class="panel-card" id="vipPanel" style="display:none;">
+        <div class="panel-title" id="vipTitle">ئۆفەرەکانی بەشداری VIP</div>
+        <div class="panel-sub" id="vipSub">تەنها بەشی VIP کۆدی چالاککردن و خۆتۆمارکردنی هەیە</div>
+
+        <div class="offers-grid">
+            <div class="offer-box">
+                <div class="offer-dur" id="dur1m">١ مانگ</div>
+                <div class="offer-price">٢٥ یۆرۆ</div>
+            </div>
+            <div class="offer-box">
+                <div class="offer-dur" id="dur2m">٢ مانگ</div>
+                <div class="offer-price">٤٠ یۆرۆ</div>
+            </div>
+            <div class="offer-box">
+                <div class="offer-dur" id="dur3m">٣ مانگ</div>
+                <div class="offer-price">٦٠ یۆرۆ</div>
+            </div>
+            <div class="offer-box">
+                <div class="offer-dur" id="dur1y">١ ساڵ</div>
+                <div class="offer-price">٩٠ یۆرۆ</div>
+            </div>
+        </div>
+
+        <div class="code-row">
+            <input type="text" id="vipCodeInput" class="code-input" placeholder="کۆدی VIP بنووسە">
+            <button class="gold-btn" id="activateVipBtn" onclick="activateVipCode()">چالاککردنی VIP</button>
+        </div>
+        <div class="status-msg" id="vipStatusMsg"></div>
+    </div>
+
+    <!-- Creator Identity Card -->
+    <div class="creator-card">
+        <div class="creator-top">
+            <div class="creator-avatar-box">
+                <img id="creatorAvatarImg" src="" alt="Ismael Hamadameen" style="display:none;">
+                <span id="creatorAvatarFallback" style="font-size:22px;color:#FFD700;font-weight:900;">IH</span>
+            </div>
+            <div>
+                <div class="creator-name">Ismael Hamadameen</div>
+                <div class="creator-title" id="creatorRole">خاوەنی بیرۆکە و داهێنان</div>
+            </div>
+        </div>
+
+        <div class="creator-actions">
+            <label class="social-link" for="avatarUploadInput" id="uploadPhotoLabel">📷 وێنە دابنێ</label>
+            <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+            <a href="https://wa.me/" target="_blank" rel="noopener" class="social-link" id="whatsappBtn">💬 واتسئەپ</a>
+            <a href="https://facebook.com/" target="_blank" rel="noopener" class="social-link" id="facebookBtn">📘 فەیسبووک</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <strong>Ismael Hamadameen</strong> — <span id="footerRole">خاوەنی بیرۆکە و داهێنان</span>
+    </div>
+</div>
+
+<script>
+    const ONLINE_KEY = "kpatente_online_free_vip_v1";
+    const ADS_KEY = "kpatente_ads_media_v1";
+    const AVATAR_KEY = "kpatente_creator_avatar_v1";
+
+    let currentLang = localStorage.getItem("app_selected_lang") || "ckb";
+    let currentAdIndex = 0;
+
+    const localeMap = {
+        ckb: "ckb-IQ",
+        bad: "ckb-IQ",
+        fa: "fa-IR",
+        ar: "ar-EG",
+        en: "en-GB"
+    };
+
+    const i18n = {
+        ckb: {
+            dir: "rtl",
+            prevPage: "پەڕەی دوو",
+            currentPage: "پەڕەی سێ",
+            nextPage: "بەشی چوار",
+            tierBadge: "ADMIN • UNLIMITED",
+            adScreenBadge: "📢 شاشەی گەورەی ڕیکلام",
+            cycleAdBtn: "گۆڕینی ڕیکلام",
+            defaultAdCaption: "شوێنی نمایشی گەورەی ڕیکلام، وێنە و ڤیدیۆی K-patente",
+            defaultAdHint: "لە بەشی ڤیدیۆ و ڕیکلام دەتوانیت وێنە، ڤیدیۆ و ڕیکلام زیاد بکەیت",
+            adminTab: "🛡️ بەڕێوەبەر",
+            workTab: "🎬 ڤیدیۆ و ڕیکلام",
+            vipTab: "👑 بەشی VIP",
+            adminTitle: "ژووری بەڕێوەبەر (دۆخی ئۆنلاین: فری و VIP)",
+            adminSub: "دەستڕاگەیشتنی بێسنووری ئەدمین بەبێ کۆد و بینینی ئۆنلاینە فری و VIPـەکان",
+            netStatusLabel: "🌐 هێڵی ئینتەرنێت:",
+            onlineYes: "ئۆنلاینە (Online)",
+            onlineNo: "ئۆفلاینە (Offline)",
+            onlineFreeLabel: "ئۆنلاین (فری)",
+            onlineVipLabel: "ئۆنلاین (VIP)",
+            addOnlineFreeBtn: "+ ئۆنلاینی فری",
+            addOnlineVipBtn: "+ ئۆنلاینی VIP",
+            freeUpdated: "ژمارەی ئۆنلاینی فری نوێ کرایەوە.",
+            vipUpdated: "ژمارەی ئۆنلاینی VIP نوێ کرایەوە.",
+            workTitle: "بەشەکاری: ئەپلۆدکردنی ڤیدیۆ، ڕەسم و ڕیکلام",
+            workSub: "وێنە، ڤیدیۆ یان ڕیکلام زیاد بکە بۆ نمایشکردن لە شاشە گەورەکە",
+            uploadImageBtn: "🖼️ دانانی ڕەسم",
+            uploadVideoBtn: "🎥 ئەپلۆدکردنی ڤیدیۆ",
+            adTextPlaceholder: "دەقی ڕیکلام بنووسە",
+            publishAdTextBtn: "دانانی ڕیکلام",
+            adAdded: "بابەتەکە بۆ ڕیکلام زیاد کرا.",
+            adEmptyError: "تکایە دەقی ڕیکلام بنووسە.",
+            vipTitle: "ئۆفەرەکانی بەشداری VIP",
+            vipSub: "تەنها بەشی VIP کۆدی چالاککردن و خۆتۆمارکردنی هەیە",
+            dur1m: "١ مانگ",
+            dur2m: "٢ مانگ",
+            dur3m: "٣ مانگ",
+            dur1y: "١ ساڵ",
+            codePlaceholder: "کۆدی VIP بنووسە",
+            activateVipBtn: "چالاککردنی VIP",
+            vipActivated: "بەشداری VIP بە سەرکەوتوویی چالاک کرا.",
+            vipInvalid: "تکایە کۆدێکی دروستی VIP بنووسە.",
+            creatorRole: "خاوەنی بیرۆکە و داهێنان",
+            uploadPhotoLabel: "📷 وێنە دابنێ",
+            whatsappBtn: "💬 واتسئەپ",
+            facebookBtn: "📘 فەیسبووک"
+        },
+        bad: {
+            dir: "rtl",
+            prevPage: "لاپەڕێ دوو",
+            currentPage: "لاپەڕێ سێ",
+            nextPage: "پشکا چارێ",
+            tierBadge: "ADMIN • UNLIMITED",
+            adScreenBadge: "📢 شاشا مەزن یا ریکلامان",
+            cycleAdBtn: "گوهۆڕینا ریکلامێ",
+            defaultAdCaption: "جهێ نیشاندانا مەزن یێ ریکلام، وێنە و ڤیدیۆیێن K-patente",
+            defaultAdHint: "د پشکا ڤیدیۆ و ریکلامان دا دکاری وێنە، ڤیدیۆ و ریکلامان زێدە بکەی",
+            adminTab: "🛡️ رێڤەبەر",
+            workTab: "🎬 ڤیدیۆ و ریکلام",
+            vipTab: "👑 پشکا VIP",
+            adminTitle: "ژوورا رێڤەبەری (رەوشا ئۆنلاین: فری و VIP)",
+            adminSub: "دەستگەهشتنا بێسنوور یا ئەدمینی بێ کۆد و دیتنا ئۆنلاینێن فری و VIP",
+            netStatusLabel: "🌐 هێلا ئینتەرنێتێ:",
+            onlineYes: "ئۆنلاینە (Online)",
+            onlineNo: "ئۆفلاینە (Offline)",
+            onlineFreeLabel: "ئۆنلاین (فری)",
+            onlineVipLabel: "ئۆنلاین (VIP)",
+            addOnlineFreeBtn: "+ ئۆنلاینێ فری",
+            addOnlineVipBtn: "+ ئۆنلاینێ VIP",
+            freeUpdated: "هژمارا ئۆنلاینێ فری هاتە نویکرن.",
+            vipUpdated: "هژمارا ئۆنلاینێ VIP هاتە نویکرن.",
+            workTitle: "پشکاکاری: ئەپلۆدکرنا ڤیدیۆ، وێنە و ریکلام",
+            workSub: "وێنە، ڤیدیۆ یان ریکلامێ زێدە بکە دا د شاشا مەزن دا بهێنە نیشاندان",
+            uploadImageBtn: "🖼️ دانانا وێنەی",
+            uploadVideoBtn: "🎥 ئەپلۆدکرنا ڤیدیۆیێ",
+            adTextPlaceholder: "دەقێ ریکلامێ بنڤیسە",
+            publishAdTextBtn: "دانانا ریکلامێ",
+            adAdded: "بابەت بۆ ریکلامێ هاتە زێدەکرن.",
+            adEmptyError: "هیڤیە دەقێ ریکلامێ بنڤیسە.",
+            vipTitle: "ئۆفەرێن پشکداریا VIP",
+            vipSub: "بتنێ پشکا VIP کۆدێ چالاککرنێ و خۆتۆمارکرنێ هەیە",
+            dur1m: "١ هەیڤ",
+            dur2m: "٢ هەیڤ",
+            dur3m: "٣ هەیڤ",
+            dur1y: "١ سال",
+            codePlaceholder: "کۆدێ VIP بنڤیسە",
+            activateVipBtn: "چالاککرنا VIP",
+            vipActivated: "پشکداریا VIP ب سەرکەوتوویی هاتە چالاککرن.",
+            vipInvalid: "هیڤیە کۆدەکێ دروست یێ VIP بنڤیسە.",
+            creatorRole: "خودانێ هزر و داهێنانێ",
+            uploadPhotoLabel: "📷 وێنەی دابنێ",
+            whatsappBtn: "💬 واتسئەپ",
+            facebookBtn: "📘 فەیسبووک"
+        },
+        fa: {
+            dir: "rtl",
+            prevPage: "صفحه دو",
+            currentPage: "صفحه سه",
+            nextPage: "بخش چهار",
+            tierBadge: "ADMIN • UNLIMITED",
+            adScreenBadge: "📢 نمایشگر بزرگ تبلیغات",
+            cycleAdBtn: "تغییر تبلیغ",
+            defaultAdCaption: "محل نمایش بزرگ تبلیغات، عکس و ویدیوی K-patente",
+            defaultAdHint: "در بخش ویدیو و تبلیغات می‌توانید عکس، ویدیو و تبلیغ اضافه کنید",
+            adminTab: "🛡️ مدیر",
+            workTab: "🎬 ویدیو و تبلیغ",
+            vipTab: "👑 بخش VIP",
+            adminTitle: "اتاق مدیر (وضعیت آنلاین: رایگان و VIP)",
+            adminSub: "دسترسی نامحدود مدیر بدون کد و مشاهده آنلاین‌های رایگان و VIP",
+            netStatusLabel: "🌐 وضعیت اینترنت:",
+            onlineYes: "آنلاین (Online)",
+            onlineNo: "آفلاین (Offline)",
+            onlineFreeLabel: "آنلاین (رایگان)",
+            onlineVipLabel: "آنلاین (VIP)",
+            addOnlineFreeBtn: "+ آنلاین رایگان",
+            addOnlineVipBtn: "+ آنلاین VIP",
+            freeUpdated: "تعداد آنلاین رایگان به‌روز شد.",
+            vipUpdated: "تعداد آنلاین VIP به‌روز شد.",
+            workTitle: "بخش کاری: آپلود ویدیو، عکس و تبلیغ",
+            workSub: "عکس، ویدیو یا تبلیغ اضافه کنید تا در نمایشگر بزرگ پخش شود",
+            uploadImageBtn: "🖼️ قرار دادن عکس",
+            uploadVideoBtn: "🎥 آپلود ویدیو",
+            adTextPlaceholder: "متن تبلیغ را بنویسید",
+            publishAdTextBtn: "ثبت تبلیغ",
+            adAdded: "مورد تبلیغاتی اضافه شد.",
+            adEmptyError: "لطفاً متن تبلیغ را وارد کنید.",
+            vipTitle: "طرح‌های اشتراک VIP",
+            vipSub: "فقط بخش VIP دارای کد فعال‌سازی و ثبت‌نام است",
+            dur1m: "۱ ماهه",
+            dur2m: "۲ ماهه",
+            dur3m: "۳ ماهه",
+            dur1y: "۱ ساله",
+            codePlaceholder: "کد VIP را وارد کنید",
+            activateVipBtn: "فعال‌سازی VIP",
+            vipActivated: "اشتراک VIP با موفقیت فعال شد.",
+            vipInvalid: "لطفاً یک کد معتبر VIP وارد کنید.",
+            creatorRole: "صاحب ایده و نوآوری",
+            uploadPhotoLabel: "📷 انتخاب عکس",
+            whatsappBtn: "💬 واتساپ",
+            facebookBtn: "📘 فیسبوک"
+        },
+        ar: {
+            dir: "rtl",
+            prevPage: "الصفحة الثانية",
+            currentPage: "الصفحة الثالثة",
+            nextPage: "الجزء الرابع",
+            tierBadge: "ADMIN • UNLIMITED",
+            adScreenBadge: "📢 شاشة الإعلانات الكبيرة",
+            cycleAdBtn: "تبديل الإعلان",
+            defaultAdCaption: "شاشة عرض كبيرة للإعلانات والصور والفيديو في K-patente",
+            defaultAdHint: "من قسم الفيديو والإعلانات يمكنك إضافة صور وفيديو وإعلانات",
+            adminTab: "🛡️ المدير",
+            workTab: "🎬 فيديو وإعلان",
+            vipTab: "👑 قسم VIP",
+            adminTitle: "غرفة المدير (حالة الأونلاين: مجاني و VIP)",
+            adminSub: "وصول غير محدود للمدير بدون رمز وعرض المتصلين المجانيين و VIP",
+            netStatusLabel: "🌐 حالة الإنترنت:",
+            onlineYes: "متصل أونلاين (Online)",
+            onlineNo: "غير متصل (Offline)",
+            onlineFreeLabel: "أونلاين (مجاني)",
+            onlineVipLabel: "أونلاين (VIP)",
+            addOnlineFreeBtn: "+ أونلاين مجاني",
+            addOnlineVipBtn: "+ أونلاين VIP",
+            freeUpdated: "تم تحديث عدد الأونلاين المجاني.",
+            vipUpdated: "تم تحديث عدد الأونلاين VIP.",
+            workTitle: "قسم العمل: رفع الفيديو والصور والإعلانات",
+            workSub: "أضف صورة أو فيديو أو إعلان للعرض على الشاشة الكبيرة",
+            uploadImageBtn: "🖼️ وضع صورة",
+            uploadVideoBtn: "🎥 رفع فيديو",
+            adTextPlaceholder: "اكتب نص الإعلان",
+            publishAdTextBtn: "نشر الإعلان",
+            adAdded: "تمت إضافة الإعلان بنجاح.",
+            adEmptyError: "يرجى كتابة نص الإعلان.",
+            vipTitle: "باقات اشتراك VIP",
+            vipSub: "قسم VIP فقط يحتوي على رمز التفعيل والاشتراك",
+            dur1m: "شهر واحد",
+            dur2m: "شهران",
+            dur3m: "٣ أشهر",
+            dur1y: "سنة كاملة",
+            codePlaceholder: "أدخل رمز VIP",
+            activateVipBtn: "تفعيل VIP",
+            vipActivated: "تم تفعيل اشتراك VIP بنجاح.",
+            vipInvalid: "يرجى إدخال رمز VIP صحيح.",
+            creatorRole: "صاحب الفكرة والابتكار",
+            uploadPhotoLabel: "📷 وضع صورة",
+            whatsappBtn: "💬 واتساب",
+            facebookBtn: "📘 فيسبوك"
+        },
+        en: {
+            dir: "ltr",
+            prevPage: "Page Two",
+            currentPage: "Page Three",
+            nextPage: "Part Four",
+            tierBadge: "ADMIN • UNLIMITED",
+            adScreenBadge: "📢 Large Ad Screen",
+            cycleAdBtn: "Switch Ad",
+            defaultAdCaption: "Large display screen for K-patente ads, photos, and videos",
+            defaultAdHint: "Use the Video & Ads section to add photos, videos, and ad copy",
+            adminTab: "🛡️ Manager",
+            workTab: "🎬 Video & Ads",
+            vipTab: "👑 VIP Section",
+            adminTitle: "Manager Room (Online: Free & VIP)",
+            adminSub: "Unlimited code-free admin access and live Free vs VIP online counts",
+            netStatusLabel: "🌐 Internet Line:",
+            onlineYes: "Online",
+            onlineNo: "Offline",
+            onlineFreeLabel: "Online (Free)",
+            onlineVipLabel: "Online (VIP)",
+            addOnlineFreeBtn: "+ Online Free",
+            addOnlineVipBtn: "+ Online VIP",
+            freeUpdated: "Online Free count updated.",
+            vipUpdated: "Online VIP count updated.",
+            workTitle: "Workspace: Upload Video, Photo & Ads",
+            workSub: "Add a photo, video, or ad to display on the large screen",
+            uploadImageBtn: "🖼️ Add Photo",
+            uploadVideoBtn: "🎥 Upload Video",
+            adTextPlaceholder: "Write ad text",
+            publishAdTextBtn: "Post Ad",
+            adAdded: "Ad item added.",
+            adEmptyError: "Please enter ad text.",
+            vipTitle: "VIP Subscription Offers",
+            vipSub: "Only VIP has activation codes and sign-up",
+            dur1m: "1 Month",
+            dur2m: "2 Months",
+            dur3m: "3 Months",
+            dur1y: "1 Year",
+            codePlaceholder: "Enter VIP code",
+            activateVipBtn: "Activate VIP",
+            vipActivated: "VIP access activated successfully.",
+            vipInvalid: "Please enter a valid VIP code.",
+            creatorRole: "Founder & Creator",
+            uploadPhotoLabel: "📷 Set Photo",
+            whatsappBtn: "💬 WhatsApp",
+            facebookBtn: "📘 Facebook"
+        }
+    };
+
+    function loadOnlineCounts() {
+        const raw = localStorage.getItem(ONLINE_KEY);
+        if (!raw) return { free: 6, vip: 4 };
+        try {
+            const p = JSON.parse(raw);
+            return {
+                free: Math.max(0, Number(p.free) || 0),
+                vip: Math.max(0, Number(p.vip) || 0)
+            };
+        } catch (_) {
+            return { free: 0, vip: 0 };
+        }
+    }
+
+    function saveOnlineCounts(data) {
+        localStorage.setItem(ONLINE_KEY, JSON.stringify(data));
+    }
+
+    function updateNetStatus() {
+        const p = i18n[currentLang] || i18n.ckb;
+        const el = document.getElementById("netStatusVal");
+        if (!el) return;
+        const isOnline = navigator.onLine !== false;
+        el.textContent = isOnline ? p.onlineYes : p.onlineNo;
+        el.style.color = isOnline ? "#4ade80" : "#f87171";
+    }
+
+    function renderOnlineCounts() {
+        const data = loadOnlineCounts();
+        document.getElementById("onlineFreeVal").textContent = data.free;
+        document.getElementById("onlineVipVal").textContent = data.vip;
+        updateNetStatus();
+    }
+
+    function adjustOnline(tier, delta) {
+        const p = i18n[currentLang] || i18n.ckb;
+        const data = loadOnlineCounts();
+        if (tier === "free") {
+            data.free = Math.max(0, data.free + delta);
+            document.getElementById("adminStatusMsg").style.color = "#4ade80";
+            document.getElementById("adminStatusMsg").textContent = p.freeUpdated;
+        } else {
+            data.vip = Math.max(0, data.vip + delta);
+            document.getElementById("adminStatusMsg").style.color = "#FFD700";
+            document.getElementById("adminStatusMsg").textContent = p.vipUpdated;
+        }
+        saveOnlineCounts(data);
+        renderOnlineCounts();
+    }
+
+    function loadAds() {
+        const raw = localStorage.getItem(ADS_KEY);
+        if (!raw) return [];
+        try {
+            const arr = JSON.parse(raw);
+            return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function saveAds(arr) {
+        try {
+            localStorage.setItem(ADS_KEY, JSON.stringify(arr));
+        } catch (_) {
+            // Large video files may exceed localStorage quota; keep in-memory fallback
+            window.__kpatenteSessionAds = arr;
+        }
+    }
+
+    function getActiveAdsList() {
+        const stored = loadAds();
+        if (stored.length > 0) return stored;
+        if (Array.isArray(window.__kpatenteSessionAds) && window.__kpatenteSessionAds.length > 0) {
+            return window.__kpatenteSessionAds;
+        }
+        return [];
+    }
+
+    function renderBigAdScreen() {
+        const p = i18n[currentLang] || i18n.ckb;
+        const stage = document.getElementById("adBigStage");
+        const list = getActiveAdsList();
+
+        if (!list.length) {
+            stage.innerHTML = `
+                <div class="ad-caption-text">${p.defaultAdCaption}</div>
+                <div class="panel-sub">${p.defaultAdHint}</div>
+            `;
+            return;
+        }
+
+        if (currentAdIndex >= list.length) currentAdIndex = 0;
+        const item = list[currentAdIndex];
+
+        if (item.type === "image" && item.src) {
+            stage.innerHTML = `
+                <img src="${item.src}" alt="${item.title || "Ad"}">
+                <div class="ad-caption-text">${item.title || ""}</div>
+            `;
+        } else if (item.type === "video" && item.src) {
+            stage.innerHTML = `
+                <video src="${item.src}" controls playsinline></video>
+                <div class="ad-caption-text">${item.title || ""}</div>
+            `;
+        } else {
+            stage.innerHTML = `
+                <div class="ad-caption-text" style="font-size:15px;color:#FFD700;">${item.title || ""}</div>
+            `;
+        }
+    }
+
+    function renderMediaList() {
+        const container = document.getElementById("mediaListContainer");
+        const list = getActiveAdsList();
+        if (!list.length) {
+            container.innerHTML = "";
+            return;
+        }
+        container.innerHTML = list.map((item, idx) => `
+            <div class="media-item">
+                <span>${idx + 1}. [${item.type}] ${item.title || "Media"}</span>
+                <button class="gold-btn" style="padding:3px 7px;font-size:11px;" onclick="selectAd(${idx})">نمایش</button>
+            </div>
+        `).join("");
+    }
+
+    function selectAd(idx) {
+        currentAdIndex = idx;
+        renderBigAdScreen();
+    }
+
+    function cycleAdItem() {
+        const list = getActiveAdsList();
+        if (!list.length) return;
+        currentAdIndex = (currentAdIndex + 1) % list.length;
+        renderBigAdScreen();
+    }
+
+    function handleMediaUpload(event, mediaType) {
+        const p = i18n[currentLang] || i18n.ckb;
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const list = getActiveAdsList();
+            list.unshift({
+                type: mediaType,
+                title: file.name,
+                src: e.target.result
+            });
+            currentAdIndex = 0;
+            saveAds(list);
+            renderBigAdScreen();
+            renderMediaList();
+            const msg = document.getElementById("workStatusMsg");
+            msg.style.color = "#4ade80";
+            msg.textContent = p.adAdded;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function addTextAd() {
+        const p = i18n[currentLang] || i18n.ckb;
+        const input = document.getElementById("adTextInput");
+        const msg = document.getElementById("workStatusMsg");
+        const text = (input.value || "").trim();
+        if (!text) {
+            msg.style.color = "#f87171";
+            msg.textContent = p.adEmptyError;
+            return;
+        }
+        const list = getActiveAdsList();
+        list.unshift({
+            type: "text",
+            title: text,
+            src: ""
+        });
+        input.value = "";
+        currentAdIndex = 0;
+        saveAds(list);
+        renderBigAdScreen();
+        renderMediaList();
+        msg.style.color = "#4ade80";
+        msg.textContent = p.adAdded;
+    }
+
+    function activateVipCode() {
+        const p = i18n[currentLang] || i18n.ckb;
+        const input = document.getElementById("vipCodeInput");
+        const msgEl = document.getElementById("vipStatusMsg");
+        const code = (input.value || "").trim();
+
+        if (!code || code.length < 4) {
+            msgEl.style.color = "#f87171";
+            msgEl.textContent = p.vipInvalid;
+            return;
+        }
+
+        localStorage.setItem("kpatente_vip_active_code", code);
+        msgEl.style.color = "#4ade80";
+        msgEl.textContent = p.vipActivated;
+    }
+
+    function switchTab(tab) {
+        document.getElementById("adminTabBtn").classList.toggle("active-tab", tab === "admin");
+        document.getElementById("workTabBtn").classList.toggle("active-tab", tab === "work");
+        document.getElementById("vipTabBtn").classList.toggle("active-tab", tab === "vip");
+
+        document.getElementById("adminPanel").style.display = tab === "admin" ? "flex" : "none";
+        document.getElementById("workPanel").style.display = tab === "work" ? "flex" : "none";
+        document.getElementById("vipPanel").style.display = tab === "vip" ? "flex" : "none";
+    }
+
+    function handleAvatarUpload(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const dataUrl = e.target.result;
+            localStorage.setItem(AVATAR_KEY, dataUrl);
+            applyAvatar(dataUrl);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function applyAvatar(dataUrl) {
+        const img = document.getElementById("creatorAvatarImg");
+        const fallback = document.getElementById("creatorAvatarFallback");
+        if (dataUrl) {
+            img.src = dataUrl;
+            img.style.display = "block";
+            fallback.style.display = "none";
+        } else {
+            img.style.display = "none";
+            fallback.style.display = "block";
+        }
+    }
+
+    function formatClockAndCalendar() {
+        const now = new Date();
+        const loc = localeMap[currentLang] || "en-GB";
+        const dateStr = now.toLocaleDateString(loc, {
+            weekday: "short",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        });
+        const timeStr = now.toLocaleTimeString(loc, {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+        document.getElementById("calendarDisplay").textContent = `📅 ${dateStr}`;
+        document.getElementById("clockDisplay").textContent = `🕒 ${timeStr}`;
+    }
+
+    function changeLanguage(lang) {
+        currentLang = i18n[lang] ? lang : "ckb";
+        const p = i18n[currentLang];
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = p.dir;
+        localStorage.setItem("app_selected_lang", currentLang);
+
+        document.getElementById("prevPageText").textContent = p.prevPage;
+        document.getElementById("currentPageTitle").textContent = p.currentPage;
+        document.getElementById("nextPageText").textContent = p.nextPage;
+        document.getElementById("tierBadge").textContent = p.tierBadge;
+        document.getElementById("adScreenBadge").textContent = p.adScreenBadge;
+        document.getElementById("cycleAdBtn").textContent = p.cycleAdBtn;
+        document.getElementById("adminTabBtn").textContent = p.adminTab;
+        document.getElementById("workTabBtn").textContent = p.workTab;
+        document.getElementById("vipTabBtn").textContent = p.vipTab;
+        document.getElementById("adminTitle").textContent = p.adminTitle;
+        document.getElementById("adminSub").textContent = p.adminSub;
+        document.getElementById("netStatusLabel").textContent = p.netStatusLabel;
+        document.getElementById("onlineFreeLabel").textContent = p.onlineFreeLabel;
+        document.getElementById("onlineVipLabel").textContent = p.onlineVipLabel;
+        document.getElementById("addOnlineFreeBtn").textContent = p.addOnlineFreeBtn;
+        document.getElementById("addOnlineVipBtn").textContent = p.addOnlineVipBtn;
+        document.getElementById("workTitle").textContent = p.workTitle;
+        document.getElementById("workSub").textContent = p.workSub;
+        document.getElementById("uploadImageBtn").textContent = p.uploadImageBtn;
+        document.getElementById("uploadVideoBtn").textContent = p.uploadVideoBtn;
+        document.getElementById("adTextInput").placeholder = p.adTextPlaceholder;
+        document.getElementById("publishAdTextBtn").textContent = p.publishAdTextBtn;
+        document.getElementById("vipTitle").textContent = p.vipTitle;
+        document.getElementById("vipSub").textContent = p.vipSub;
+        document.getElementById("dur1m").textContent = p.dur1m;
+        document.getElementById("dur2m").textContent = p.dur2m;
+        document.getElementById("dur3m").textContent = p.dur3m;
+        document.getElementById("dur1y").textContent = p.dur1y;
+        document.getElementById("vipCodeInput").placeholder = p.codePlaceholder;
+        document.getElementById("activateVipBtn").textContent = p.activateVipBtn;
+        document.getElementById("creatorRole").textContent = p.creatorRole;
+        document.getElementById("footerRole").textContent = p.creatorRole;
+        document.getElementById("uploadPhotoLabel").textContent = p.uploadPhotoLabel;
+        document.getElementById("whatsappBtn").textContent = p.whatsappBtn;
+        document.getElementById("facebookBtn").textContent = p.facebookBtn;
+
+        formatClockAndCalendar();
+        renderOnlineCounts();
+        renderBigAdScreen();
+        renderMediaList();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("languageSelect").value = currentLang;
+        applyAvatar(localStorage.getItem(AVATAR_KEY));
+        formatClockAndCalendar();
+        setInterval(formatClockAndCalendar, 1000);
+        window.addEventListener("online", updateNetStatus);
+        window.addEventListener("offline", updateNetStatus);
+        changeLanguage(currentLang);
+    });
+</script>
+
+</body>
+</html>
