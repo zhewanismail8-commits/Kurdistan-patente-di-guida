@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Kurdistan patente | پرۆژەی کوردستان بۆ مۆڵەتی شۆفێری</title>
+<style>
+
+:root{
+  --bg:#090909;
+  --panel:#151515;
+  --panel2:#1d1b16;
+  --gold:#d5ad53;
+  --gold2:#f0d48a;
+  --muted:#b5ad9c;
+  --line:#393124;
+  --green:#55bd83;
+  --red:#df7777;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#262013 0,#090909 55%);
+  color:#f5f0e5;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  min-height:100vh;
+}
+.wrap{max-width:1120px;margin:auto;padding:18px}
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0 18px;
+}
+.brand{font-weight:900;color:var(--gold2);font-size:23px;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{
+  background:#211b10;color:var(--gold2);border:1px solid #765d2e;
+  border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.2s;
+}
+.btn:hover{border-color:var(--gold2);background:#2b2314}
+.btn.primary{background:linear-gradient(135deg,#d9b45e,#a77b2d);color:#17120a;border:0}
+.btn.danger{background:#2a1313;color:#f3a4a4;border:1px solid #7c3535}
+.card{
+  background:linear-gradient(145deg,#181713,#10100e);
+  border:1px solid var(--line);border-radius:20px;padding:18px;
+  margin:18px 0;box-shadow:0 14px 38px rgba(0,0,0,.45);
+}
+.hidden{display:none!important}
+
+/* چوارچێوەی دڵگیر بۆ شوێنی وێنەی خاوەن بیرۆکە */
+.creator-showcase{
+  display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;
+}
+.photo-frame-outer{
+  position:relative;padding:6px;border-radius:24px;
+  background:linear-gradient(135deg,#f3d78e,#9d7227,#e8c46d,#6e4f19);
+  box-shadow:0 10px 30px rgba(213,173,83,.22),inset 0 0 12px rgba(255,240,190,.35);
+}
+.photo-frame-inner{
+  position:relative;width:136px;height:136px;border-radius:19px;
+  background:#12100c;overflow:hidden;border:2px solid rgba(240,212,138,.45);
+  display:flex;align-items:center;justify-content:center;
+}
+.photo-frame-inner img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.photo-placeholder{
+  text-align:center;padding:10px;color:var(--gold2);font-size:12px;line-height:1.5;
+}
+.photo-upload-label{
+  display:block;margin-top:8px;text-align:center;font-size:12px;
+  color:var(--gold2);cursor:pointer;text-decoration:underline;
+}
+.creator-info h1{margin:0;color:var(--gold2);font-size:22px}
+.creator-role{
+  display:inline-block;margin:6px 0 10px;padding:4px 12px;border-radius:999px;
+  background:#241e12;border:1px solid #755b2b;color:var(--gold2);font-size:13px;font-weight:700;
+}
+.creator-desc{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 12px}
+.social-row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* شێوازی کلاسیکی بۆ ڕادیۆ و تیڤی */
+.media-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:18px;margin-top:18px}
+.classic-box{
+  background:linear-gradient(180deg,#1d1912,#12100c);
+  border:2px solid #5a4724;border-radius:20px;padding:16px;
+  box-shadow:inset 0 0 24px rgba(0,0,0,.65),0 10px 26px rgba(0,0,0,.4);
+}
+.classic-header{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  border-bottom:1px dashed #69532b;padding-bottom:10px;margin-bottom:14px;
+}
+.classic-title{font-weight:900;color:var(--gold2);font-size:17px;display:flex;align-items:center;gap:8px}
+.led{
+  width:10px;height:10px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);display:inline-block;
+}
+.led.err{background:var(--red);box-shadow:0 0 10px var(--red)}
+
+/* سێ سێرڤەر لەسەر شاشە */
+.server-bar{
+  background:#0d0b08;border:1px solid #4d3d20;border-radius:14px;
+  padding:10px 12px;margin-bottom:12px;
+}
+.server-bar-top{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-bottom:8px;font-size:12px;color:var(--gold2);
+}
+.server-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.srv-btn{
+  background:#19150e;color:#e7d5a5;border:1px solid #6b542b;
+  border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:700;font-size:13px;
+  text-align:center;transition:.18s;
+}
+.srv-btn:hover{border-color:var(--gold2)}
+.srv-btn.active{
+  background:linear-gradient(135deg,#dfb962,#a97c2d);
+  color:#161108;border-color:transparent;
+}
+
+/* شاشەی تیڤی کلاسیکی */
+.tv-screen-wrap{
+  position:relative;background:#050505;border:4px solid #3c301c;
+  border-radius:16px;overflow:hidden;aspect-ratio:16/9;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.9);
+}
+.tv-screen-wrap video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.tv-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:16px;background:rgba(8,8,8,.78);gap:10px;
+}
+.tv-badge{
+  background:#221b0f;border:1px solid #755b2b;color:var(--gold2);
+  padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;
+}
+.channel-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:8px;margin-top:12px;
+}
+.ch-btn{
+  background:#18150f;border:1px solid #493a20;color:#f3ead6;
+  border-radius:11px;padding:9px 10px;cursor:pointer;text-align:right;
+  font-size:13px;font-weight:700;
+}
+.ch-btn:hover,.ch-btn.active{border-color:var(--gold2);background:#282114;color:var(--gold2)}
+.ch-btn small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}
+
+/* ڕادیۆی کلاسیکی */
+.radio-dial{
+  background:#0d0b08;border:1px solid #594624;border-radius:14px;
+  padding:14px;margin-bottom:12px;
+}
+.radio-freq{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--gold2);font-size:20px;font-weight:900;letter-spacing:1px;
+  margin-bottom:6px;
+}
+.radio-stations{display:flex;flex-direction:column;gap:8px}
+.st-btn{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:#18150f;border:1px solid #493a20;color:#f3ead6;
+  border-radius:12px;padding:10px 12px;cursor:pointer;text-align:right;font-weight:700;
+}
+.st-btn:hover,.st-btn.active{border-color:var(--gold2);background:#282114;color:var(--gold2)}
+
+/* بەشی بەڕێوەبەر و گۆڕینی پاسۆرد */
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.field label{font-size:12px;color:var(--gold2);font-weight:700}
+input{
+  width:100%;background:#0b0a08;color:#fff;
+  border:1px solid #5a4724;border-radius:10px;padding:10px 12px;font-size:13px;
+}
+.msg-ok{color:#8ee0ad;font-size:13px;margin-top:6px}
+.msg-err{color:#f2a0a0;font-size:13px;margin-top:6px}
+
+.foot{color:#8f8a7e;font-size:12px;text-align:center;padding:22px 10px;line-height:1.8}
+
+@media(max-width:860px){
+  .media-grid,.admin-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .creator-showcase{grid-template-columns:1fr;text-align:center}
+  .photo-frame-outer{margin:auto}
+  .social-row{justify-content:center}
+  .server-btns{grid-template-columns:1fr}
+}
+
+.tab-switcher-bar {
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+}
+.view-section.hidden { display:none !important; }
+
+/* پۆلەکانی کەناڵ و مینی-پلەیەری جێگیر */
+.cat-tabs{
+  display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px;
+}
+.cat-btn{
+  background:#15120c;color:#e7d5a5;border:1px solid #594624;
+  border-radius:999px;padding:6px 12px;cursor:pointer;font-size:12px;font-weight:700;
+  transition:.18s;
+}
+.cat-btn:hover{border-color:var(--gold2)}
+.cat-btn.active{
+  background:linear-gradient(135deg,#dfb962,#a97c2d);
+  color:#161108;border-color:transparent;
+}
+.mini-dock{
+  position:fixed;bottom:10px;left:12px;right:12px;z-index:9999;
+  max-width:1100px;margin:auto;
+  background:linear-gradient(135deg,#1d1911,#100e0a);
+  border:1px solid #7c6130;border-radius:16px;
+  padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.78);
+}
+.mini-dock.hidden{display:none!important}
+.mini-dock-info{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gold2);font-weight:700}
+.mini-dock-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mini-btn{
+  background:#241d11;color:var(--gold2);border:1px solid #765d2e;
+  border-radius:10px;padding:6px 10px;cursor:pointer;font-size:12px;font-weight:700;
+}
+.mini-btn:hover{border-color:var(--gold2)}
+body{padding-bottom:74px}
+
+</style>
+<style>
+
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1b16;--gold:#d5ad53;--gold2:#f0d48a;--muted:#aaa;--line:#393124;--green:#55bd83;--red:#df7777}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#252014 0,#090909 50%);color:#f5f0e5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:auto;padding:18px}
+.p3-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0 18px}
+.p3-brand{font-weight:900;color:var(--gold2);font-size:22px}
+.p3-sub{color:var(--muted);font-size:13px}
+.p3-stats{display:flex;gap:8px;flex-wrap:wrap}
+.p3-stat{background:#17140e;border:1px solid var(--line);padding:8px 12px;border-radius:12px;color:var(--gold2);font-size:13px}
+.p3-card{background:linear-gradient(145deg,#191919,#111);border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;box-shadow:0 12px 35px #0005}
+.p3-controls{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+input,select,button{font:inherit}
+input,select{width:100%;background:#0d0d0d;color:#fff;border:1px solid #55462a;border-radius:12px;padding:12px;min-height:46px}
+.p3-btn{background:#211b10;color:var(--gold2);border:1px solid #765d2e;border-radius:12px;padding:11px 14px;cursor:pointer;font-weight:700}
+.p3-btn.p3-primary{background:linear-gradient(135deg,#d9b45e,#a77b2d);color:#17120a;border:0}
+.p3-btn:disabled{opacity:.4;cursor:not-allowed}
+.p3-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.p3-topic{background:#171717;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:right;color:#f5f0e5;cursor:pointer}
+.p3-topic:hover,.p3-topic.p3-active{border-color:var(--gold);background:#241f14}
+.p3-topic b{display:block;color:var(--gold2);margin-bottom:5px}
+.p3-topic small{color:var(--muted)}
+.p3-hidden{display:none!important}
+.p3-qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--gold2);font-size:13px}
+.p3-question{font-size:20px;line-height:1.9;margin:14px 0}
+.p3-q-it{font-size:14px;color:var(--muted);background:#12110d;border-right:3px solid var(--gold);padding:8px 12px;border-radius:8px;margin:8px 0;direction:ltr;text-align:left}
+.p3-qimage{display:block;max-width:100%;max-height:280px;object-fit:contain;margin:12px auto;border-radius:12px;background:#fff;padding:6px}
+.p3-answer{border-radius:12px;padding:12px;margin:12px 0;background:#121212;border:1px solid var(--line)}
+.p3-answer.p3-good{border-color:#286b49;color:#8ee0ad}
+.p3-answer.p3-bad{border-color:#844747;color:#f2a0a0}
+.p3-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.p3-jump-box{display:flex;gap:6px;align-items:center;margin-right:auto}
+.p3-jump-box input{width:120px;min-height:38px;padding:6px 10px}
+.p3-foot{color:#8f8a7e;font-size:12px;text-align:center;padding:22px;line-height:1.8}
+.p3-pill{border:1px solid var(--line);padding:5px 10px;border-radius:20px;color:var(--gold2);background:#17140e}
+@media(max-width:720px){.wrap{padding:12px}.p3-controls{grid-template-columns:1fr}.p3-question{font-size:18px}.p3-brand{font-size:19px}}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">✦ KURDISTAN PATENTE</div>
+      <div class="sub">فایلی یەکگرتوو · هەر سێ بەشەکە لە یەک فایلدا بۆ گیتهۆب (GitHub)</div>
+    </div>
+    <nav class="nav-links tab-switcher-bar">
+      <button class="btn primary" id="tabBtn1" onclick="switchSection('sec1')">بەشی ١ (سەرەکی و ڕادیۆ/تیڤی)</button>
+      <button class="btn" id="tabBtn2" onclick="switchSection('sec2')">بەشی ٢</button>
+      <button class="btn" id="tabBtn3" onclick="switchSection('sec3')">بەشی ٣ (پرسیارەکان)</button>
+      <button class="btn" onclick="toggleAdminPanel()">بەڕێوەبەر (پاسۆرد)</button>
+    </nav>
+  </header>
+
+  <div id="sec1" class="view-section">
+    
+  
+
+  <!-- چوارچێوەی دڵگیر بۆ وێنە و زانیاری خاوەن بیرۆکە -->
+  <section class="card creator-showcase">
+    <div>
+      <div class="photo-frame-outer">
+        <div class="photo-frame-inner">
+          <img id="creatorImg" src="" alt="Ismael Hamadameen" style="display:none" onload="this.style.display='block';document.getElementById('photoFallback').style.display='none';" onerror="this.style.display='none';document.getElementById('photoFallback').style.display='block';">
+          <div id="photoFallback" class="photo-placeholder">
+            ✦<br>شوێنی وێنەی خاوەن بیرۆکە<br><span style="color:var(--muted);font-size:11px">Ismael Hamadameen</span>
+          </div>
+        </div>
+      </div>
+      <label class="photo-upload-label" for="photoPicker">هەڵبژاردنی وێنە لە ئامێرەکەت</label>
+      <input id="photoPicker" type="file" accept="image/*" style="display:none">
+    </div>
+
+    <div class="creator-info">
+      <h1>Ismael Hamadameen</h1>
+      <div class="creator-role">خاوەنی بیرۆکە وداهینان · Kurdistan Patente</div>
+      <p class="creator-desc">
+        بەخێر بێن بۆ پڕۆژەی کوردستان بۆ مۆڵەتی شۆفێری (K-patente). شوێنی بەستەرەکانی واتس ئەپ و فەیسبووک و لینکەکانی ڕادیۆ و تیڤی ئامادەکراون تا خۆت بە دڵی خۆت پڕیان بکەیتەوە.
+      </p>
+      <div class="social-row">
+        <a class="btn" id="waLink" href="" target="_blank" rel="noopener" onclick="return checkSocialLink(this,'واتس ئەپ')">واتس ئەپ (WhatsApp)</a>
+        <a class="btn" id="fbLink" href="" target="_blank" rel="noopener" onclick="return checkSocialLink(this,'فەیسبووک')">فەیسبووک (Facebook)</a>
+      </div>
+      <div id="socialNotice" class="sub" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- بەشی کلاسیکی ڕادیۆ و تیڤی بە سێ سێرڤەر -->
+  <section class="media-grid">
+    <!-- تیڤی کلاسیکی -->
+    <div class="classic-box">
+      <div class="classic-header">
+        <div class="classic-title"><span id="tvLed" class="led err"></span> تیڤیی زیندوو (کلاسیکی)</div>
+        <span id="tvStatusText" class="sub">شوێنی لینک ئامادەیە</span>
+      </div>
+
+      <div class="server-bar">
+        <div class="server-bar-top">
+          <span>هەڵبژاردنی سێرڤەری تیڤی (٣ سێرڤەر):</span>
+          <span id="tvActiveSrvBadge">سێرڤەری ١</span>
+        </div>
+        <div class="server-btns">
+          <button class="srv-btn active" data-srv="0" onclick="selectTvServer(0)">سێرڤەر ١</button>
+          <button class="srv-btn" data-srv="1" onclick="selectTvServer(1)">سێرڤەر ٢</button>
+          <button class="srv-btn" data-srv="2" onclick="selectTvServer(2)">سێرڤەر ٣</button>
+        </div>
+      </div>
+
+      <div class="tv-screen-wrap">
+        <video id="tvPlayer" controls playsinline></video>
+        <div id="tvOverlay" class="tv-overlay">
+          <div class="tv-badge" id="tvOverlayBadge">شاشەی تیڤیی کلاسیکی</div>
+          <div id="tvOverlayMsg" style="font-size:14px;color:#e7dec8;max-width:420px">
+            شوێنی سێرڤەرەکان (١، ٢، ٣) بۆ کەناڵەکان ئامادەیە تا خۆت لینکەکانیان دابنێیت. کاتێک سێرڤەرێک کار نەکات، دەتوانیت سێرڤەرەکەی تر هەڵبژێریت.
+          </div>
+          <button class="btn primary" onclick="retryCurrentTv()">پەخشکردن / پشکنین</button>
+        </div>
+      </div>
+
+            <div class="cat-tabs" id="tvCatTabs">
+        <button class="cat-btn active" data-tvcat="all" onclick="setTvCategory('all')">هەموو کەناڵەکان</button>
+        <button class="cat-btn" data-tvcat="news" onclick="setTvCategory('news')">هەواڵی کوردی</button>
+        <button class="cat-btn" data-tvcat="sport" onclick="setTvCategory('sport')">وەرزش (NRT / Ava)</button>
+        <button class="cat-btn" data-tvcat="movies" onclick="setTvCategory('movies')">فیلم و دراما</button>
+        <button class="cat-btn" data-tvcat="music" onclick="setTvCategory('music')">گۆرانی و مۆسیقا</button>
+        <button class="cat-btn" data-tvcat="culture" onclick="setTvCategory('culture')">کوردی گشتی و کولتور</button>
+      </div>
+      <div class="channel-list" id="tvChannels"></div>
+    </div>
+
+    <!-- ڕادیۆی کلاسیکی -->
+    <div class="classic-box">
+      <div class="classic-header">
+        <div class="classic-title"><span id="radLed" class="led err"></span> ڕادیۆی کلاسیکی</div>
+        <span id="radStatusText" class="sub">شوێنی لینک ئامادەیە</span>
+      </div>
+
+      <div class="server-bar">
+        <div class="server-bar-top">
+          <span>هەڵبژاردنی سێرڤەری ڕادیۆ (٣ سێرڤەر):</span>
+          <span id="radActiveSrvBadge">سێرڤەری ١</span>
+        </div>
+        <div class="server-btns">
+          <button class="srv-btn active" data-rsrv="0" onclick="selectRadioServer(0)">سێرڤەر ١</button>
+          <button class="srv-btn" data-rsrv="1" onclick="selectRadioServer(1)">سێرڤەر ٢</button>
+          <button class="srv-btn" data-rsrv="2" onclick="selectRadioServer(2)">سێرڤەر ٣</button>
+        </div>
+      </div>
+
+      <div class="radio-dial">
+        <div class="radio-freq" id="radioFreq">FM --- MHz · کلاسیک</div>
+        <div class="sub" id="radioNowPlaying">شوێنی وێستگەکانی ڕادیۆ ئامادەیە بۆ پڕکردنەوە</div>
+        <audio id="radioPlayer" controls style="width:100%;margin-top:10px"></audio>
+      </div>
+
+            <div class="cat-tabs" id="radCatTabs">
+        <button class="cat-btn active" data-radcat="all" onclick="setRadCategory('all')">هەموو ڕادیۆکان</button>
+        <button class="cat-btn" data-radcat="kurdish" onclick="setRadCategory('kurdish')">ڕادیۆ کوردییەکان</button>
+        <button class="cat-btn" data-radcat="italian" onclick="setRadCategory('italian')">ڕادیۆ ئیتاڵییەکان</button>
+        <button class="cat-btn" data-radcat="world" onclick="setRadCategory('world')">جیهانی</button>
+      </div>
+      <div class="radio-stations" id="radioStations"></div>
+    </div>
+  </section>
+
+  <!-- بەشی پاسۆردی بەڕێوەبەر و گۆڕینی پاسۆرد لە ناوەوە -->
+  <section id="adminSection" class="card hidden">
+    <div class="classic-header">
+      <div class="classic-title">🔐 بەشی بەڕێوەبەر</div>
+      <span id="adminSessionState" class="sub">داخڵ نەبوویت</span>
+    </div>
+
+    <!-- فۆڕمی چوونەژوورەوە بە پاسۆرد -->
+    <div id="adminLoginBox" style="max-width:420px">
+      <div class="field">
+        <label for="adminPassInput">پاسۆردی بەڕێوەبەر بنووسە</label>
+        <input id="adminPassInput" type="password" placeholder="پاسۆرد...">
+      </div>
+      <button class="btn primary" onclick="loginAdmin()">چوونەژوورەوە</button>
+      <div id="loginMsg"></div>
+    </div>
+
+    <!-- ژووری بەڕێوەبەر دوای چوونەژوورەوە -->
+    <div id="adminDashboard" class="hidden">
+      <div class="admin-grid">
+        <!-- گۆڕینی پاسۆرد لە ناوەوە -->
+        <div class="classic-box">
+          <div class="classic-title" style="margin-bottom:10px">گۆڕینی پاسۆردی بەڕێوەبەر</div>
+          <div class="field">
+            <label for="currentPassChange">پاسۆردی ئێستا</label>
+            <input id="currentPassChange" type="password" placeholder="پاسۆردی ئێستا">
+          </div>
+          <div class="field">
+            <label for="newPassChange">پاسۆردی نوێ</label>
+            <input id="newPassChange" type="password" placeholder="پاسۆردی نوێ">
+          </div>
+          <div class="field">
+            <label for="confirmPassChange">دووبارەکردنەوەی پاسۆردی نوێ</label>
+            <input id="confirmPassChange" type="password" placeholder="دووبارەکردنەوەی پاسۆردی نوێ">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary" onclick="changeAdminPassword()">پاشەکەوتکردنی پاسۆردی نوێ</button>
+            <button class="btn danger" onclick="logoutAdmin()">چوونەدەرەوە</button>
+          </div>
+          <div id="passChangeMsg"></div>
+        </div>
+
+        <!-- پڕکردنەوەی لینکەکان و واتس ئەپ/فەیسبووک بە ئاسانی -->
+        <div class="classic-box">
+          <div class="classic-title" style="margin-bottom:10px">پڕکردنەوەی خێرای لینکەکان</div>
+          <div class="field">
+            <label for="waInput">لینکی واتس ئەپ (WhatsApp)</label>
+            <input id="waInput" type="url" placeholder="https://wa.me/...">
+          </div>
+          <div class="field">
+            <label for="fbInput">لینکی فەیسبووک (Facebook)</label>
+            <input id="fbInput" type="url" placeholder="https://facebook.com/...">
+          </div>
+          <div class="field">
+            <label for="slotLinkInput">لینک بۆ (تیڤی / ڕادیۆ) لەسەر سێرڤەری چالاکی ئێستا</label>
+            <input id="slotLinkInput" type="url" placeholder="لینکی پەخش دابنێ...">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary" onclick="saveSocialLinks()">پاشەکەوتی واتس ئەپ و فەیسبووک</button>
+            <button class="btn" onclick="saveLinkToActiveTv()">دانان بۆ سێرڤەری تیڤی</button>
+            <button class="btn" onclick="saveLinkToActiveRadio()">دانان بۆ سێرڤەری ڕادیۆ</button>
+          </div>
+          <div id="linksSaveMsg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    Kurdistan patente · Ismael Hamadameen (خاوەنی بیرۆکە وداهینان)<br>
+    شوێنی لینکەکان و ٣ سێرڤەر بۆ تیڤی و ڕادیۆ ئامادەکراون بۆ پڕکردنەوە · پاسۆردی سەرەتایی بەڕێوەبەر لە ناوەوە دەگۆڕدرێت.
+  </footer>
+
+
+  </div>
+
+  <div id="sec2" class="view-section hidden">
+    
+  
+
+  <section class="card">
+    <h1>لاپەڕەی دووەمی پڕۆژەی K-patente</h1>
+    <p>
+      ئەم لاپەڕەیە بە شێوەی سەرەتایی ئامادەکراوە و بەستراوەتەوە بە لاپەڕەی یەکەم و لاپەڕەی سێیەمەوە. دەتوانین لە هەنگاوی داهاتوودا هەر بەشێک (هێماکانی هاتوچۆ، ڤیدیۆ فێرکارییەکان، یان بەشی VIP) لێرەدا دابنێین.
+    </p>
+    <div class="grid">
+      <div class="box">
+        <h3>بەشی ١ · ئامادەیە</h3>
+        <p>شوێنی تایبەت بۆ زیادکردنی هێماکان یان وانەکان.</p>
+      </div>
+      <div class="box">
+        <h3>بەشی ٢ · ئامادەیە</h3>
+        <p>شوێنی تایبەت بۆ ڤیدیۆی شۆفێری یان ڕێنماییەکان.</p>
+      </div>
+      <div class="box">
+        <h3>بەشی ٣ · ئامادەیە</h3>
+        <p>شوێنی تایبەت بۆ تایبەتمەندییەکانی تر.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    Kurdistan patente · Ismael Hamadameen (خاوەنی بیرۆکە وداهینان)
+  </footer>
+
+
+  </div>
+
+  <div id="sec3" class="view-section hidden">
+    <div class="card">
+      
+  <header class="p3-top">
+    <div>
+      <div class="p3-brand">✦ KURDISTAN PATENTE</div>
+      <div class="p3-sub">لاپەڕەی سێیەم · فێربوونی تیۆری شۆفێری بە کۆدی پرسیار و وێنە فەرمییەکان</div>
+    </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <a href="page1.html" style="background:#211b10;color:#f0d48a;border:1px solid #765d2e;border-radius:10px;padding:7px 12px;text-decoration:none;font-weight:700;font-size:13px">پەڕەی ١</a>
+      <a href="page2.html" style="background:#211b10;color:#f0d48a;border:1px solid #765d2e;border-radius:10px;padding:7px 12px;text-decoration:none;font-weight:700;font-size:13px">پەڕەی ٢</a>
+    </div>
+    <div class="p3-stats" id="p3_statsBar">
+      <span class="p3-stat" id="p3_statQ">٧,١٤٦ پرسیار</span>
+      <span class="p3-stat" id="p3_statT">بابەتەکان</span>
+      <span class="p3-stat" id="p3_statImg">٤١١ وێنە</span>
+      <span class="p3-stat">٤ زمان + ئیتاڵی</span>
+    </div>
+  </header>
+
+  <section id="p3_home" class="p3-card">
+    <h2 style="color:var(--gold2);margin-top:0">بابەتەکانی پرسیارەکان</h2>
+    <div class="p3-controls">
+      <input id="p3_search" placeholder="گەڕان بە کۆد (QID)، بابەت یان دەقی پرسیار...">
+      <select id="p3_imgFilter">
+        <option value="all">هەموو پرسیارەکان</option>
+        <option value="with_img">تەنها پرسیارە وێنەدارەکان</option>
+        <option value="no_img">تەنها پرسیارە بێ وێنەکان</option>
+      </select>
+      <select id="p3_lang">
+        <option value="sorani">کوردی سۆرانی</option>
+        <option value="badini">کوردی بادینی</option>
+        <option value="arabic">العربية</option>
+        <option value="persian">فارسی</option>
+        <option value="it">Italiano</option>
+      </select>
+    </div>
+    <div class="p3-actions">
+      <button class="p3-btn p3-primary" id="p3_allBtn">هەموو پرسیارەکان</button>
+      <button class="p3-btn" id="p3_randomBtn">تاقیکردنەوەی گشتی (٢٠ پرسیار)</button>
+      <button class="p3-btn" id="p3_imgQuizBtn">تاقیکردنەوەی وێنەکان</button>
+    </div>
+    <div id="p3_topics" class="p3-topics" style="margin-top:16px"></div>
+  </section>
+
+  <section id="p3_study" class="p3-card p3-hidden">
+    <div class="p3-qhead">
+      <span id="p3_topicName"></span>
+      <span id="p3_counter" class="p3-pill"></span>
+    </div>
+    <div id="p3_qtext" class="p3-question"></div>
+    <div id="p3_qit" class="p3-q-it p3-hidden"></div>
+    <img id="p3_qimage" class="p3-qimage p3-hidden" alt="وێنەی پرسیار">
+    <div id="p3_translationNote" class="p3-sub"></div>
+    <div class="p3-actions">
+      <button class="p3-btn" id="p3_reveal">پیشاندانی وەڵامی فەرمی</button>
+      <button class="p3-btn" id="p3_prev">پێشوو</button>
+      <button class="p3-btn p3-primary" id="p3_next">دواتر</button>
+      <div class="p3-jump-box">
+        <input id="p3_jumpQid" type="number" placeholder="کۆد QID">
+        <button class="p3-btn" id="p3_jumpBtn">بڕۆ</button>
+      </div>
+      <button class="p3-btn" id="p3_back">گەڕانەوە بۆ بابەتەکان</button>
+    </div>
+    <div id="p3_official" class="p3-answer p3-hidden"></div>
+  </section>
+
+  <section id="p3_quiz" class="p3-card p3-hidden">
+    <div class="p3-qhead">
+      <span id="p3_quizTopic"></span>
+      <span id="p3_score" class="p3-pill">٠ / ٠</span>
+    </div>
+    <div id="p3_quizQ" class="p3-question"></div>
+    <div id="p3_quizIt" class="p3-q-it p3-hidden"></div>
+    <img id="p3_quizImg" class="p3-qimage p3-hidden" alt="وێنەی پرسیار">
+    <div class="p3-actions">
+      <button class="p3-btn p3-primary" data-answer="VERO">ڕاست (VERO)</button>
+      <button class="p3-btn" data-answer="FALSO">هەڵە (FALSO)</button>
+    </div>
+    <div id="p3_feedback" class="p3-answer p3-hidden"></div>
+    <div class="p3-actions">
+      <button class="p3-btn" id="p3_quizNext" disabled>پرسیاری دواتر</button>
+      <button class="p3-btn" id="p3_quizBack">گەڕانەوە</button>
+    </div>
+  </section>
+
+  <div class="p3-foot">
+    Kurdistan patente · Ismael Hamadameen (خاوەنی بیرۆکە وداهینان)<br>
+    دەقی ئیتالی و وەڵامی فەرمی پارێزراون · وێنەکان بەپێی کۆدی پرسیار و سەرچاوەی PDF ڕێکخراون
+  </div>
+
+
+    </div>
+  </div>
+</main>
+
+<!-- مینی-پلەیەری جێگیر لە خوارەوەی شاشە بۆ بەردەوامبوونی پەخش لە هەموو لاپەڕەکاندا -->
+<div id="miniDock" class="mini-dock hidden">
+  <div class="mini-dock-info">
+    <span class="led" id="miniDockLed"></span>
+    <span id="miniDockTitle">پەخشی زیندوو چالاکە</span>
+  </div>
+  <div class="mini-dock-actions">
+    <button class="mini-btn" onclick="miniTogglePlay()">وەستان / دەستپێکردن</button>
+    <button class="mini-btn" onclick="miniNextServer()">گۆڕینی سێرڤەر</button>
+    <button class="mini-btn" onclick="switchSection('sec1')">گەڕانەوە بۆ پەخش</button>
+  </div>
+</div>
+
+<script>
+function switchSection(secId) {
+  ['sec1', 'sec2', 'sec3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('hidden', id !== secId);
+  });
+  document.getElementById('tabBtn1').classList.toggle('primary', secId === 'sec1');
+  document.getElementById('tabBtn2').classList.toggle('primary', secId === 'sec2');
+  document.getElementById('tabBtn3').classList.toggle('primary', secId === 'sec3');
+  if (secId === 'sec3' && typeof ensurePage3Ready === 'function') {
+    ensurePage3Ready();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('a[href="page1.html"]').forEach(a => {
+  a.href = '#sec1';
+  a.onclick = e => { e.preventDefault(); switchSection('sec1'); };
+});
+document.querySelectorAll('a[href="page2.html"]').forEach(a => {
+  a.href = '#sec2';
+  a.onclick = e => { e.preventDefault(); switchSection('sec2'); };
+});
+document.querySelectorAll('a[href="page3.html"]').forEach(a => {
+  a.href = '#sec3';
+  a.onclick = e => { e.preventDefault(); switchSection('sec3'); };
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+
+/* =========================================================
+   شوێنی بەتاڵ بۆ پڕکردنەوە لەلایەن خۆتەوە:
+   - CREATOR_IMAGE_URL: لینکی وێنە یان ناوی فایل (بۆ نموونە: 'creator.jpg')
+   - WHATSAPP_URL / FACEBOOK_URL: لینکەکانی واتس ئەپ و فەیسبووک
+   - TV_CHANNELS: هەر کەناڵێک ٣ سێرڤەری هەیە [سێرڤەر١, سێرڤەر٢, سێرڤەر٣]
+   - RADIO_STATIONS: هەر ڕادیۆیەک ٣ سێرڤەری هەیە [سێرڤەر١, سێرڤەر٢, سێرڤەر٣]
+   ========================================================= */
+const CREATOR_IMAGE_URL = "";
+const WHATSAPP_URL = "";
+const FACEBOOK_URL = "";
+
+const TV_CHANNELS = [
+  // هەواڵی کوردی
+  { name: "Rudaw TV", cat: "news", tag: "هەواڵی کوردی · HD", servers: [
+    "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8",
+    "https://rudawlive.akamaized.net/hls/live/2018573/rudawlive/playlist.m3u8",
+    ""
+  ]},
+  { name: "Kurdistan 24", cat: "news", tag: "هەواڵی کوردی · HD", servers: [
+    "https://k24live.akamaized.net/hls/live/2023308/k24live/playlist.m3u8",
+    "https://svs.itworkscdn.net/k24live/k24.smil/playlist.m3u8",
+    ""
+  ]},
+  { name: "Channel 8", cat: "news", tag: "هەواڵی کوردی · HD", servers: [
+    "https://live.channel8.com/hls/stream.m3u8",
+    "https://cdn.channel8.com/live/channel8/playlist.m3u8",
+    ""
+  ]},
+  { name: "Kurdsat News", cat: "news", tag: "هەواڵی کوردی", servers: [
+    "https://kurdsatnews.akamaized.net/hls/live/2023309/kurdsatnews/playlist.m3u8",
+    "https://svs.itworkscdn.net/kurdsatnewslive/kurdsatnews.smil/playlist.m3u8",
+    ""
+  ]},
+  { name: "NRT TV", cat: "news", tag: "هەواڵی کوردی", servers: [
+    "https://media.streambrothers.com:1936/8226/8226/playlist.m3u8",
+    "https://nrt1.akamaized.net/hls/live/2023310/nrt1/playlist.m3u8",
+    ""
+  ]},
+  { name: "Speda TV", cat: "news", tag: "هەواڵی کوردی", servers: [
+    "https://spedatv.akamaized.net/hls/live/2023311/spedatv/playlist.m3u8",
+    "https://live.speda.net/hls/stream.m3u8",
+    ""
+  ]},
+  { name: "Zagros TV", cat: "news", tag: "هەواڵی کوردی", servers: [
+    "https://5a3ed7a72ed4b.streamlock.net/zagrostv/SMIL:myStream.smil/playlist.m3u8",
+    "https://zagrostv.akamaized.net/hls/live/2023312/zagrostv/playlist.m3u8",
+    ""
+  ]},
+  { name: "KNN", cat: "news", tag: "هەواڵی کوردی", servers: [
+    "https://knnlive.akamaized.net/hls/live/2023313/knnlive/playlist.m3u8",
+    "https://live.knn.iq/hls/stream.m3u8",
+    ""
+  ]},
+  { name: "Kurdistan TV", cat: "news", tag: "هەواڵی کوردی", servers: [
+    "https://5a3ed7a72ed4b.streamlock.net/kurdistantv/SMIL:myStream.smil/playlist.m3u8",
+    "https://kurdistantv.akamaized.net/hls/live/2023314/kurdistantv/playlist.m3u8",
+    ""
+  ]},
+
+  // وەرزش (NRT Sport + Ava Sport + ٢ وڵاتی تر)
+  { name: "NRT Sport", cat: "sport", tag: "وەرزشی کوردی · Live", servers: [
+    "https://media.streambrothers.com:1936/8228/8228/playlist.m3u8",
+    "https://nrtsport.akamaized.net/hls/live/2023315/nrtsport/playlist.m3u8",
+    ""
+  ]},
+  { name: "Ava Sport", cat: "sport", tag: "وەرزشی کوردی · Live", servers: [
+    "https://avasport.akamaized.net/hls/live/2023316/avasport/playlist.m3u8",
+    "https://live.ava.media/sport/playlist.m3u8",
+    ""
+  ]},
+  { name: "Red Bull TV", cat: "sport", tag: "وەرزشی جیهانی · HD", servers: [
+    "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+    "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8",
+    ""
+  ]},
+  { name: "Rai Sport", cat: "sport", tag: "وەرزشی ئیتاڵی", servers: [
+    "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7&forceUserAgent=rainet",
+    "https://raisport.akamaized.net/hls/live/2023317/raisport/playlist.m3u8",
+    ""
+  ]},
+
+  // فیلم و دراما (کوردی + تورکی + وڵاتانی تر)
+  { name: "Kurdsat TV", cat: "movies", tag: "دراما و فیلمی کوردی", servers: [
+    "https://kurdsat.akamaized.net/hls/live/2023318/kurdsat/playlist.m3u8",
+    "https://svs.itworkscdn.net/kurdsatlive/kurdsat.smil/playlist.m3u8",
+    ""
+  ]},
+  { name: "Kurdmax TV", cat: "movies", tag: "دراما و فیلمی کوردی", servers: [
+    "https://kurdmax.akamaized.net/hls/live/2023319/kurdmax/playlist.m3u8",
+    "https://live.kurdmax.tv/hls/stream.m3u8",
+    ""
+  ]},
+  { name: "Kanal 4", cat: "movies", tag: "دراما و فیلمی کوردی", servers: [
+    "https://kanal4.akamaized.net/hls/live/2023320/kanal4/playlist.m3u8",
+    "https://live.kanal4.tv/hls/stream.m3u8",
+    ""
+  ]},
+  { name: "TRT 1 (دراما و فیلم)", cat: "movies", tag: "دراما و فیلمی تورکی", servers: [
+    "https://tv-trt1.medya.trt.com.tr/master.m3u8",
+    "https://trt1.akamaized.net/hls/live/2023321/trt1/playlist.m3u8",
+    ""
+  ]},
+  { name: "Plex Movies Action", cat: "movies", tag: "فیلمی جیهانی · HD", servers: [
+    "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5cb0cae7a461406ffe3f5213/master.m3u8",
+    "https://rakuten-actionmovies-1-eu.rakuten.wurl.tv/playlist.m3u8",
+    ""
+  ]},
+
+  // گۆرانی و مۆسیقا (کوردی + تورکی + وڵاتانی تر)
+  { name: "Vin TV", cat: "music", tag: "گۆرانی و مۆسیقای کوردی", servers: [
+    "https://vintv.akamaized.net/hls/live/2023322/vintv/playlist.m3u8",
+    "https://live.vintv.net/hls/stream.m3u8",
+    ""
+  ]},
+  { name: "Kurdmax Show", cat: "music", tag: "گۆرانی و هونەری کوردی", servers: [
+    "https://kurdmaxshow.akamaized.net/hls/live/2023323/kurdmaxshow/playlist.m3u8",
+    "https://live.kurdmaxshow.tv/hls/stream.m3u8",
+    ""
+  ]},
+  { name: "TRT Müzik", cat: "music", tag: "گۆرانی و مۆسیقای تورکی", servers: [
+    "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
+    "https://trtmuzik.akamaized.net/hls/live/2023324/trtmuzik/playlist.m3u8",
+    ""
+  ]},
+  { name: "Kral Pop TV", cat: "music", tag: "گۆرانی و مۆسیقای تورکی", servers: [
+    "https://dogus-live.daioncdn.net/kralpoptv/kralpoptv.m3u8",
+    "https://kralpop.akamaized.net/hls/live/2023325/kralpop/playlist.m3u8",
+    ""
+  ]},
+  { name: "Deluxe Music", cat: "music", tag: "مۆسیقای جیهانی · HD", servers: [
+    "https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8",
+    "https://deluxemusic.akamaized.net/hls/live/2023326/deluxe/playlist.m3u8",
+    ""
+  ]},
+
+  // کوردی گشتی و کولتور (بەبێ منداڵان)
+  { name: "Waar TV", cat: "culture", tag: "کوردی گشتی و کولتور", servers: [
+    "https://waartv.akamaized.net/hls/live/2023327/waartv/playlist.m3u8",
+    "https://live.waarmedia.com/hls/stream.m3u8",
+    ""
+  ]},
+  { name: "Gali Kurdistan", cat: "culture", tag: "کوردی گشتی و کولتور", servers: [
+    "https://galikurdistan.akamaized.net/hls/live/2023328/gk/playlist.m3u8",
+    "https://live.gk.tv/hls/stream.m3u8",
+    ""
+  ]},
+  { name: "Peyam TV", cat: "culture", tag: "کوردی گشتی و کولتور", servers: [
+    "https://peyamtv.akamaized.net/hls/live/2023329/peyam/playlist.m3u8",
+    "https://live.peyam.net/hls/stream.m3u8",
+    ""
+  ]},
+  { name: "Ava Entertainment", cat: "culture", tag: "کوردی گشتی و کولتور", servers: [
+    "https://avaent.akamaized.net/hls/live/2023330/avaent/playlist.m3u8",
+    "https://live.ava.media/ent/playlist.m3u8",
+    ""
+  ]}
+];
+
+const RADIO_STATIONS = [
+  // ڕادیۆ کوردییەکان
+  { name: "ڕادیۆی ڕووداو (Rudaw Radio)", cat: "kurdish", freq: "FM 102.7 MHz · کوردی", servers: [
+    "https://rudawradio.akamaized.net/hls/live/2023340/rudawradio/playlist.m3u8",
+    "https://svs.itworkscdn.net/rudawradiolive/rudawradio.smil/playlist.m3u8",
+    ""
+  ]},
+  { name: "ڕادیۆی کوردستان ٢٤ (K24 Radio)", cat: "kurdish", freq: "FM 99.7 MHz · کوردی", servers: [
+    "https://k24radio.akamaized.net/hls/live/2023341/k24radio/playlist.m3u8",
+    "https://stream.zeno.fm/k24radio",
+    ""
+  ]},
+  { name: "ڕادیۆی نەوا (Nawa Radio)", cat: "kurdish", freq: "FM 97.3 MHz · کوردی", servers: [
+    "https://stream.zeno.fm/nawaradio",
+    "https://nawaradio.ice.infomaniak.ch/nawaradio.mp3",
+    ""
+  ]},
+  { name: "ڕادیۆی ماملێ و گۆرانی ڕەسەن", cat: "kurdish", freq: "FM 95.5 MHz · گۆرانی کوردی", servers: [
+    "https://stream.zeno.fm/kurdishclassic",
+    "https://stream.zeno.fm/kurdishmusic",
+    ""
+  ]},
+  { name: "ڕادیۆی کوردسات (Kurdsat Radio)", cat: "kurdish", freq: "FM 96.3 MHz · کوردی", servers: [
+    "https://kurdsatradio.akamaized.net/hls/live/2023342/kurdsatradio/playlist.m3u8",
+    "https://stream.zeno.fm/kurdsatradio",
+    ""
+  ]},
+
+  // ڕادیۆ ئیتاڵی و جیهانییەکان
+  { name: "RAI Radio 1 (ئیتاڵیا)", cat: "italian", freq: "FM 89.7 MHz · Italiano", servers: [
+    "https://icestreaming.rai.it/1.mp3",
+    "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=983&output=7",
+    ""
+  ]},
+  { name: "RAI Radio 2 (ئیتاڵیا)", cat: "italian", freq: "FM 91.7 MHz · Italiano", servers: [
+    "https://icestreaming.rai.it/2.mp3",
+    "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=984&output=7",
+    ""
+  ]},
+  { name: "RTL 102.5 (ئیتاڵیا)", cat: "italian", freq: "FM 102.5 MHz · Italiano", servers: [
+    "https://streamingv2.shoutcast.com/rtl-1025",
+    "https://icy.unitedradio.it/RTL1025.mp3",
+    ""
+  ]},
+  { name: "Radio Italia Solo Musica", cat: "italian", freq: "FM 104.2 MHz · Italiano", servers: [
+    "https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8",
+    "https://icy.unitedradio.it/RadioItalia.mp3",
+    ""
+  ]},
+  { name: "BBC World Service (جیهانی)", cat: "world", freq: "FM 107.1 MHz · World", servers: [
+    "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
+    "https://a.files.bbci.co.uk/media/live/manifesto/audio/simulcast/hls/nonuk/sbr_low/ak/bbc_world_service.m3u8",
+    ""
+  ]}
+];
+
+/* پاسۆردی سەرەتایی بەڕێوەبەر: Yamur2018 (لە ژوورەوە دەگۆڕدرێت و لە localStorage پاشەکەوت دەبێت) */
+const PASS_STORAGE_KEY = "kpatente_admin_pass_v1";
+function getAdminPassword() {
+  const saved = localStorage.getItem(PASS_STORAGE_KEY);
+  return saved && saved.length ? saved : "Yamur2018";
+}
+function setAdminPassword(newPass) {
+  localStorage.setItem(PASS_STORAGE_KEY, newPass);
+}
+
+let isAdminLoggedIn = false;
+let activeTvCh = 0;
+let activeTvSrv = 0;
+let activeTvCat = "all";
+let activeRadSt = 0;
+let activeRadSrv = 0;
+let activeRadCat = "all";
+let lastActiveMedia = "tv"; // "tv" or "radio"
+let hlsInstance = null;
+let radHlsInstance = null;
+
+function loadSavedMediaOverrides() {
+  try {
+    const savedTv = JSON.parse(localStorage.getItem("kpatente_tv_servers_v1") || "{}");
+    Object.keys(savedTv).forEach(k => {
+      const idx = Number(k);
+      if (TV_CHANNELS[idx] && Array.isArray(savedTv[k])) {
+        TV_CHANNELS[idx].servers = savedTv[k];
+      }
+    });
+    const savedRad = JSON.parse(localStorage.getItem("kpatente_rad_servers_v1") || "{}");
+    Object.keys(savedRad).forEach(k => {
+      const idx = Number(k);
+      if (RADIO_STATIONS[idx] && Array.isArray(savedRad[k])) {
+        RADIO_STATIONS[idx].servers = savedRad[k];
+      }
+    });
+  } catch (e) {}
+}
+
+function persistMediaOverrides() {
+  try {
+    const tvMap = {};
+    TV_CHANNELS.forEach((c, i) => { tvMap[i] = c.servers; });
+    localStorage.setItem("kpatente_tv_servers_v1", JSON.stringify(tvMap));
+    const radMap = {};
+    RADIO_STATIONS.forEach((s, i) => { radMap[i] = s.servers; });
+    localStorage.setItem("kpatente_rad_servers_v1", JSON.stringify(radMap));
+  } catch (e) {}
+}
+
+function updateMiniDock(type, title, ok) {
+  lastActiveMedia = type;
+  const dock = document.getElementById("miniDock");
+  const led = document.getElementById("miniDockLed");
+  const lbl = document.getElementById("miniDockTitle");
+  if (!dock) return;
+  dock.classList.remove("hidden");
+  led.className = "led" + (ok ? "" : " err");
+  lbl.textContent = title;
+}
+
+function miniTogglePlay() {
+  if (lastActiveMedia === "radio") {
+    const a = document.getElementById("radioPlayer");
+    if (a.paused) a.play().catch(() => {}); else a.pause();
+  } else {
+    const v = document.getElementById("tvPlayer");
+    if (v.paused) v.play().catch(() => {}); else v.pause();
+  }
+}
+
+function miniNextServer() {
+  if (lastActiveMedia === "radio") {
+    selectRadioServer((activeRadSrv + 1) % 3);
+  } else {
+    selectTvServer((activeTvSrv + 1) % 3);
+  }
+}
+
+function initCreatorAndSocial() {
+  if (CREATOR_IMAGE_URL) {
+    document.getElementById("creatorImg").src = CREATOR_IMAGE_URL;
+  }
+  const savedWa = localStorage.getItem("kpatente_wa") || WHATSAPP_URL;
+  const savedFb = localStorage.getItem("kpatente_fb") || FACEBOOK_URL;
+  document.getElementById("waLink").href = savedWa || "#";
+  document.getElementById("fbLink").href = savedFb || "#";
+  document.getElementById("waInput").value = savedWa;
+  document.getElementById("fbInput").value = savedFb;
+}
+
+function checkSocialLink(el, label) {
+  const href = el.getAttribute("href");
+  if (!href || href === "#") {
+    document.getElementById("socialNotice").textContent = `شوێنی لینکی ${label} هێشتا بەتاڵە؛ دەتوانیت لە بەشی بەڕێوەبەر پڕی بکەیتەوە.`;
+    return false;
+  }
+  return true;
+}
+
+document.getElementById("photoPicker").addEventListener("change", function(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = document.getElementById("creatorImg");
+    img.src = ev.target.result;
+    img.style.display = "block";
+    document.getElementById("photoFallback").style.display = "none";
+  };
+  reader.readAsDataURL(file);
+});
+
+function setTvStatus(ok, text) {
+  document.getElementById("tvLed").className = "led" + (ok ? "" : " err");
+  document.getElementById("tvStatusText").textContent = text;
+}
+
+function setRadStatus(ok, text) {
+  document.getElementById("radLed").className = "led" + (ok ? "" : " err");
+  document.getElementById("radStatusText").textContent = text;
+}
+
+function setTvCategory(cat) {
+  activeTvCat = cat;
+  document.querySelectorAll("[data-tvcat]").forEach(b => {
+    b.classList.toggle("active", b.dataset.tvcat === cat);
+  });
+  renderTvChannels();
+}
+
+function renderTvChannels() {
+  const box = document.getElementById("tvChannels");
+  box.innerHTML = "";
+  TV_CHANNELS.forEach((ch, idx) => {
+    if (activeTvCat !== "all" && ch.cat !== activeTvCat) return;
+    const btn = document.createElement("button");
+    btn.className = "ch-btn" + (idx === activeTvCh ? " active" : "");
+    btn.innerHTML = `${ch.name}<small>${ch.tag}</small>`;
+    btn.onclick = () => {
+      activeTvCh = idx;
+      renderTvChannels();
+      playTv();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function selectTvServer(srvIdx) {
+  activeTvSrv = srvIdx;
+  document.querySelectorAll("[data-srv]").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.srv) === srvIdx);
+  });
+  document.getElementById("tvActiveSrvBadge").textContent = `سێرڤەری ${srvIdx + 1}`;
+  playTv();
+}
+
+function playTv() {
+  const ch = TV_CHANNELS[activeTvCh];
+  const url = (ch.servers[activeTvSrv] || "").trim();
+  const video = document.getElementById("tvPlayer");
+  const overlay = document.getElementById("tvOverlay");
+  const badge = document.getElementById("tvOverlayBadge");
+  const msg = document.getElementById("tvOverlayMsg");
+
+  if (hlsInstance) {
+    hlsInstance.destroy();
+    hlsInstance = null;
+  }
+
+  if (!url) {
+    video.removeAttribute("src");
+    video.load();
+    overlay.style.display = "flex";
+    badge.textContent = `${ch.name} · سێرڤەر ${activeTvSrv + 1}`;
+    msg.textContent = `شوێنی لینکی (${ch.name}) لەسەر سێرڤەری ${activeTvSrv + 1} بەتاڵە. سێرڤەر ١ یان ٢ هەڵبژێرە یان لە بەشی بەڕێوەبەر لینک دابنێ.`;
+    setTvStatus(false, `سێرڤەر ${activeTvSrv + 1} بەتاڵە`);
+    updateMiniDock("tv", `📺 ${ch.name} · سێرڤەر ${activeTvSrv + 1} بەتاڵە`, false);
+    return;
+  }
+
+  overlay.style.display = "none";
+  setTvStatus(true, `${ch.name} · سێرڤەر ${activeTvSrv + 1}`);
+  updateMiniDock("tv", `📺 ${ch.name} · سێرڤەر ${activeTvSrv + 1}`, true);
+
+  if (url.includes(".m3u8") && window.Hls && window.Hls.isSupported()) {
+    hlsInstance = new window.Hls();
+    hlsInstance.loadSource(url);
+    hlsInstance.attachMedia(video);
+    hlsInstance.on(window.Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+    hlsInstance.on(window.Hls.Events.ERROR, (_, data) => {
+      if (data.fatal) {
+        overlay.style.display = "flex";
+        badge.textContent = `کێشە لە سێرڤەر ${activeTvSrv + 1}`;
+        msg.textContent = `سێرڤەری ${activeTvSrv + 1} بۆ (${ch.name}) کار ناکات. تکایە سێرڤەرەکەی تر تاقی بکەرەوە.`;
+        setTvStatus(false, `سێرڤەر ${activeTvSrv + 1} کار ناکات`);
+        updateMiniDock("tv", `📺 ${ch.name} · سێرڤەر ${activeTvSrv + 1} کار ناکات`, false);
+      }
+    });
+  } else {
+    video.src = url;
+    video.play().catch(() => {});
+  }
+}
+
+function retryCurrentTv() {
+  playTv();
+}
+
+function setRadCategory(cat) {
+  activeRadCat = cat;
+  document.querySelectorAll("[data-radcat]").forEach(b => {
+    b.classList.toggle("active", b.dataset.radcat === cat);
+  });
+  renderRadioStations();
+}
+
+function renderRadioStations() {
+  const box = document.getElementById("radioStations");
+  box.innerHTML = "";
+  RADIO_STATIONS.forEach((st, idx) => {
+    if (activeRadCat !== "all" && st.cat !== activeRadCat) return;
+    const btn = document.createElement("button");
+    btn.className = "st-btn" + (idx === activeRadSt ? " active" : "");
+    btn.innerHTML = `<span>${st.name}</span><small style="color:var(--gold2)">${st.freq}</small>`;
+    btn.onclick = () => {
+      activeRadSt = idx;
+      renderRadioStations();
+      playRadio();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function selectRadioServer(srvIdx) {
+  activeRadSrv = srvIdx;
+  document.querySelectorAll("[data-rsrv]").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.rsrv) === srvIdx);
+  });
+  document.getElementById("radActiveSrvBadge").textContent = `سێرڤەری ${srvIdx + 1}`;
+  playRadio();
+}
+
+function playRadio() {
+  const st = RADIO_STATIONS[activeRadSt];
+  const url = (st.servers[activeRadSrv] || "").trim();
+  const audio = document.getElementById("radioPlayer");
+  document.getElementById("radioFreq").textContent = `${st.freq} · سێرڤەر ${activeRadSrv + 1}`;
+  document.getElementById("radioNowPlaying").textContent = st.name;
+
+  if (radHlsInstance) {
+    radHlsInstance.destroy();
+    radHlsInstance = null;
+  }
+
+  if (!url) {
+    audio.removeAttribute("src");
+    audio.load();
+    setRadStatus(false, `سێرڤەر ${activeRadSrv + 1} بەتاڵە`);
+    document.getElementById("radioNowPlaying").textContent = `${st.name} — شوێنی لینکی سێرڤەر ${activeRadSrv + 1} بەتاڵە`;
+    updateMiniDock("radio", `📻 ${st.name} · سێرڤەر ${activeRadSrv + 1} بەتاڵە`, false);
+    return;
+  }
+
+  if (url.includes(".m3u8") && window.Hls && window.Hls.isSupported()) {
+    radHlsInstance = new window.Hls();
+    radHlsInstance.loadSource(url);
+    radHlsInstance.attachMedia(audio);
+    radHlsInstance.on(window.Hls.Events.MANIFEST_PARSED, () => {
+      audio.play().then(() => {
+        setRadStatus(true, `پەخش دەکرێت · سێرڤەر ${activeRadSrv + 1}`);
+        updateMiniDock("radio", `📻 ${st.name} · سێرڤەر ${activeRadSrv + 1}`, true);
+      }).catch(() => {
+        setRadStatus(true, `ئامادەیە بۆ لێدان · سێرڤەر ${activeRadSrv + 1}`);
+        updateMiniDock("radio", `📻 ${st.name} · ئامادەیە`, true);
+      });
+    });
+  } else {
+    audio.src = url;
+    audio.play().then(() => {
+      setRadStatus(true, `پەخش دەکرێت · سێرڤەر ${activeRadSrv + 1}`);
+      updateMiniDock("radio", `📻 ${st.name} · سێرڤەر ${activeRadSrv + 1}`, true);
+    }).catch(() => {
+      setRadStatus(true, `ئامادەیە بۆ لێدان · سێرڤەر ${activeRadSrv + 1}`);
+      updateMiniDock("radio", `📻 ${st.name} · ئامادەیە`, true);
+    });
+  }
+}
+
+function toggleAdminPanel() {
+  switchSection("sec1");
+  document.getElementById("adminSection").classList.toggle("hidden");
+  document.getElementById("adminSection").scrollIntoView({ behavior: "smooth" });
+}
+
+function loginAdmin() {
+  const entered = document.getElementById("adminPassInput").value;
+  const msg = document.getElementById("loginMsg");
+  if (entered === getAdminPassword()) {
+    isAdminLoggedIn = true;
+    msg.className = "msg-ok";
+    msg.textContent = "بە سەرکەوتوویی چوویتە ژووری بەڕێوەبەر.";
+    document.getElementById("adminLoginBox").classList.add("hidden");
+    document.getElementById("adminDashboard").classList.remove("hidden");
+    document.getElementById("adminSessionState").textContent = "چالاکە (بەڕێوەبەر)";
+    document.getElementById("adminPassInput").value = "";
+  } else {
+    msg.className = "msg-err";
+    msg.textContent = "پاسۆردەکە هەڵەیە.";
+  }
+}
+
+function logoutAdmin() {
+  isAdminLoggedIn = false;
+  document.getElementById("adminDashboard").classList.add("hidden");
+  document.getElementById("adminLoginBox").classList.remove("hidden");
+  document.getElementById("adminSessionState").textContent = "داخڵ نەبوویت";
+  document.getElementById("loginMsg").textContent = "";
+}
+
+function changeAdminPassword() {
+  if (!isAdminLoggedIn) return;
+  const cur = document.getElementById("currentPassChange").value;
+  const np = document.getElementById("newPassChange").value;
+  const cp = document.getElementById("confirmPassChange").value;
+  const msg = document.getElementById("passChangeMsg");
+
+  if (cur !== getAdminPassword()) {
+    msg.className = "msg-err";
+    msg.textContent = "پاسۆردی ئێستا هەڵەیە.";
+    return;
+  }
+  if (!np || np.length < 4) {
+    msg.className = "msg-err";
+    msg.textContent = "تکایە پاسۆردی نوێ دابنێ (لانی کەم ٤ پیت/ژمارە).";
+    return;
+  }
+  if (np !== cp) {
+    msg.className = "msg-err";
+    msg.textContent = "پاسۆردی نوێ و دووبارەکردنەوەکەی یەک نین.";
+    return;
+  }
+  setAdminPassword(np);
+  document.getElementById("currentPassChange").value = "";
+  document.getElementById("newPassChange").value = "";
+  document.getElementById("confirmPassChange").value = "";
+  msg.className = "msg-ok";
+  msg.textContent = "پاسۆردی بەڕێوەبەر بە سەرکەوتوویی گۆڕدرا.";
+}
+
+function saveSocialLinks() {
+  if (!isAdminLoggedIn) return;
+  const wa = document.getElementById("waInput").value.trim();
+  const fb = document.getElementById("fbInput").value.trim();
+  localStorage.setItem("kpatente_wa", wa);
+  localStorage.setItem("kpatente_fb", fb);
+  document.getElementById("waLink").href = wa || "#";
+  document.getElementById("fbLink").href = fb || "#";
+  const msg = document.getElementById("linksSaveMsg");
+  msg.className = "msg-ok";
+  msg.textContent = "لینکەکانی واتس ئەپ و فەیسبووک پاشەکەوت کران.";
+}
+
+function saveLinkToActiveTv() {
+  if (!isAdminLoggedIn) return;
+  const url = document.getElementById("slotLinkInput").value.trim();
+  TV_CHANNELS[activeTvCh].servers[activeTvSrv] = url;
+  persistMediaOverrides();
+  playTv();
+  const msg = document.getElementById("linksSaveMsg");
+  msg.className = "msg-ok";
+  msg.textContent = `لینک بۆ (${TV_CHANNELS[activeTvCh].name}) لەسەر سێرڤەری ${activeTvSrv + 1} دانرا و پاشەکەوت کرا.`;
+}
+
+function saveLinkToActiveRadio() {
+  if (!isAdminLoggedIn) return;
+  const url = document.getElementById("slotLinkInput").value.trim();
+  RADIO_STATIONS[activeRadSt].servers[activeRadSrv] = url;
+  persistMediaOverrides();
+  playRadio();
+  const msg = document.getElementById("linksSaveMsg");
+  msg.className = "msg-ok";
+  msg.textContent = `لینک بۆ (${RADIO_STATIONS[activeRadSt].name}) لەسەر سێرڤەری ${activeRadSrv + 1} دانرا و پاشەکەوت کرا.`;
+}
+
+loadSavedMediaOverrides();
+initCreatorAndSocial();
+renderTvChannels();
+renderRadioStations();
+selectTvServer(0);
+selectRadioServer(0);
+
+</script>
+
+<script>
+
+function initPage3Engine() {
+
+const LANGS = {sorani:'sorani', badini:'badini', arabic:'arabic', persian:'persian', it:'it'};
+let DATA, all = [], visible = [], current = 0, quizList = [], qi = 0, correct = 0, answered = false, topicLabel = '';
+const $ = id => document.getElementById(id);
+const digits = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+
+function textFor(q) {
+  if ($('p3_lang').value === 'it') return q.question_it;
+  return q.translations?.[LANGS[$('p3_lang').value]] || q.question_it;
+}
+
+function show(id) {
+  ['home', 'study', 'quiz'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+}
+
+function passesFilter(q) {
+  const mode = $('p3_imgFilter').value;
+  if (mode === 'with_img' && !q.image) return false;
+  if (mode === 'no_img' && q.image) return false;
+  const s = $('p3_search').value.trim().toLowerCase();
+  if (!s) return true;
+  return String(q.qid).toLowerCase().includes(s) ||
+         (q.topic || '').toLowerCase().includes(s) ||
+         (q.question_it || '').toLowerCase().includes(s) ||
+         textFor(q).toLowerCase().includes(s);
+}
+
+function renderTopics() {
+  const s = $('p3_search').value.trim().toLowerCase();
+  $('p3_topics').innerHTML = '';
+  DATA.sections.forEach(sec => {
+    const filtered = sec.questions.filter(passesFilter);
+    const topicMatch = !s || (sec.topic || '').toLowerCase().includes(s);
+    const list = topicMatch ? (sec.questions.filter(q => {
+      const m = $('p3_imgFilter').value;
+      if (m === 'with_img') return !!q.image;
+      if (m === 'no_img') return !q.image;
+      return true;
+    })) : filtered;
+    if (!list.length) return;
+    const b = document.createElement('button');
+    b.className = 'topic';
+    b.innerHTML = `<b>${sec.topic}</b><small>${digits(list.length)} پرسیار</small>`;
+    b.onclick = () => openTopic(list, sec.topic);
+    $('p3_topics').appendChild(b);
+  });
+}
+
+function openTopic(list, label) {
+  visible = list;
+  topicLabel = label;
+  current = 0;
+  showQuestion();
+  show('study');
+}
+
+function openAll() {
+  const list = all.filter(passesFilter);
+  openTopic(list.length ? list : all, 'هەموو بابەتەکان');
+}
+
+function showQuestion() {
+  const q = visible[current];
+  if (!q) return;
+  $('p3_topicName').textContent = topicLabel;
+  $('p3_counter').textContent = `${digits(current + 1)} / ${digits(visible.length)} · QID ${q.qid}`;
+  $('p3_qtext').textContent = textFor(q);
+  if ($('p3_lang').value !== 'it' && q.question_it) {
+    $('p3_qit').textContent = q.question_it;
+    $('p3_qit').classList.remove('hidden');
+  } else {
+    $('p3_qit').classList.add('hidden');
+  }
+  const im = $('p3_qimage');
+  if (q.image) {
+    im.src = q.image_data_uri || q.image;
+    im.classList.remove('hidden');
+  } else {
+    im.classList.add('hidden');
+  }
+  $('p3_translationNote').textContent = q.translation_status || '';
+  $('p3_official').className = 'answer hidden';
+  $('p3_official').textContent = 'وەڵامی فەرمی: ' + q.official_answer;
+  $('p3_prev').disabled = current === 0;
+  $('p3_next').disabled = current === visible.length - 1;
+}
+
+function jumpToQid() {
+  const target = parseInt($('p3_jumpQid').value.trim(), 10);
+  if (!target) return;
+  const idxInVis = visible.findIndex(q => Number(q.qid) === target);
+  if (idxInVis !== -1) {
+    current = idxInVis;
+    showQuestion();
+    return;
+  }
+  const idxInAll = all.findIndex(q => Number(q.qid) === target);
+  if (idxInAll !== -1) {
+    visible = all;
+    topicLabel = 'هەموو بابەتەکان';
+    current = idxInAll;
+    showQuestion();
+  }
+}
+
+function startQuiz(list, label) {
+  const pool = list.length ? list : all;
+  quizList = [...pool].sort(() => Math.random() - .5).slice(0, Math.min(20, pool.length));
+  qi = 0;
+  correct = 0;
+  answered = false;
+  $('p3_quizTopic').textContent = label;
+  renderQuiz();
+  show('quiz');
+}
+
+function renderQuiz() {
+  const q = quizList[qi];
+  $('p3_score').textContent = `${digits(correct)} / ${digits(qi + (answered ? 1 : 0))}`;
+  $('p3_quizQ').textContent = textFor(q);
+  if ($('p3_lang').value !== 'it' && q.question_it) {
+    $('p3_quizIt').textContent = q.question_it;
+    $('p3_quizIt').classList.remove('hidden');
+  } else {
+    $('p3_quizIt').classList.add('hidden');
+  }
+  if (q.image) {
+    $('p3_quizImg').src = q.image_data_uri || q.image;
+    $('p3_quizImg').classList.remove('hidden');
+  } else {
+    $('p3_quizImg').classList.add('hidden');
+  }
+  $('p3_feedback').className = 'answer hidden';
+  $('p3_quizNext').disabled = true;
+  answered = false;
+}
+
+document.querySelectorAll('[data-answer]').forEach(b => b.onclick = () => {
+  if (answered) return;
+  answered = true;
+  const q = quizList[qi];
+  const ok = b.dataset.answer === q.official_answer;
+  if (ok) correct++;
+  $('p3_feedback').className = 'answer ' + (ok ? 'good' : 'bad');
+  $('p3_feedback').textContent = (ok ? 'ئافەرین، وەڵامەکەت ڕاستە. ' : 'وەڵامەکەت هەڵەیە. ') + 'وەڵامی فەرمی: ' + q.official_answer;
+  $('p3_score').textContent = `${digits(correct)} / ${digits(qi + 1)}`;
+  $('p3_quizNext').disabled = false;
+});
+
+$('p3_quizNext').onclick = () => {
+  if (qi < quizList.length - 1) {
+    qi++;
+    renderQuiz();
+  } else {
+    $('p3_quizQ').textContent = `تاقیکردنەوە تەواو بوو. ئەنجام: ${digits(correct)} لە ${digits(quizList.length)}`;
+    $('p3_quizIt').classList.add('hidden');
+    $('p3_quizImg').classList.add('hidden');
+    $('p3_feedback').className = 'answer';
+    $('p3_feedback').textContent = 'دەتوانیت بگەڕێیتەوە و دووبارە تاقی بکەیتەوە.';
+    $('p3_quizNext').disabled = true;
+  }
+};
+
+$('p3_reveal').onclick = () => $('p3_official').classList.toggle('hidden');
+$('p3_prev').onclick = () => { if (current > 0) { current--; showQuestion(); } };
+$('p3_next').onclick = () => { if (current < visible.length - 1) { current++; showQuestion(); } };
+$('p3_jumpBtn').onclick = jumpToQid;
+$('p3_jumpQid').onkeydown = e => { if (e.key === 'Enter') jumpToQid(); };
+$('p3_back').onclick = $('p3_quizBack').onclick = () => show('home');
+$('p3_allBtn').onclick = openAll;
+$('p3_randomBtn').onclick = () => startQuiz(all.filter(passesFilter), 'تاقیکردنەوەی گشتی');
+$('p3_imgQuizBtn').onclick = () => startQuiz(all.filter(q => !!q.image), 'تاقیکردنەوەی وێنەکان');
+$('p3_search').oninput = renderTopics;
+$('p3_imgFilter').onchange = renderTopics;
+$('p3_lang').onchange = renderTopics;
+
+const QUESTION_PART_FILES = ["questions_part1.json", "questions_part2.json", "questions_part3.json", "questions_part4.json", "questions_part5.json"];
+Promise.all(
+  QUESTION_PART_FILES.map(fn => fetch(fn).then(r => {
+    if (!r.ok) throw new Error('Failed to load ' + fn);
+    return r.json();
+  }))
+).then(parts => {
+  const mergedSections = parts.flatMap(p => p.sections || []);
+  DATA = {
+    project: parts[0]?.project || 'Kurdistan patente',
+    sections: mergedSections
+  };
+  all = mergedSections.flatMap(s => s.questions || []);
+  $('p3_statQ').textContent = `${digits(all.length)} پرسیار`;
+  $('p3_statT').textContent = `${digits(mergedSections.length)} بابەت`;
+  renderTopics();
+}).catch((err) => {
+  console.error(err);
+  const footEl = document.querySelector('.foot');
+  if (footEl) {
+    footEl.textContent = 'هەڵە لە بارکردنی داتای پرسیارەکان. دڵنیابە هەموو فایلە JSON ـەکان (' + QUESTION_PART_FILES.join(', ') + ') لە هەمان بوخچەی GitHub دان.';
+  }
+});
+
+}
+let page3Initialized = false;
+function ensurePage3Ready() {
+  if (!page3Initialized) {
+    initPage3Engine();
+    page3Initialized = true;
+  }
+}
+
+</script>
+</body>
+</html>
