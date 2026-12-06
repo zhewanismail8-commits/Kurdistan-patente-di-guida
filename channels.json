@@ -1,0 +1,28 @@
+{
+  "channels": [
+    {
+      "id": "radio-kurd-1",
+      "name": "Radio NRT",
+      "type": "radio",
+      "category": "kurdish",
+      "streamUrl": "https://stream.zeno.fm/example-radio",
+      "webUrl": "https://www.nrttv.com"
+    },
+    {
+      "id": "tv-sample-1",
+      "name": "Kurdish News Live",
+      "type": "tv",
+      "category": "kurdish",
+      "streamUrl": "",
+      "webUrl": "https://www.rudaw.net/kurmanci/live"
+    },
+    {
+      "id": "tv-sample-2",
+      "name": "Rai News 24",
+      "type": "tv",
+      "category": "news",
+      "streamUrl": "",
+      "webUrl": "https://www.rainews.it"
+    }
+  ]
+}
