@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-patente — پەڕەی پێنجەم • ڕێنماییەکان</title>
+    <style>
+        :root {
+            --bg-color: #111317;
+            --card-bg: #1c1f26;
+            --inner-bg: #12151b;
+            --btn-bg: #000000;
+            --btn-text: #FFD700;
+            --btn-border: #FFD700;
+            --text-light: #f3f4f6;
+            --muted-text: #cbd5e1;
+            --accent-gold: #FFD700;
+            --ok-green: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 9px 11px 24px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 7px 9px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            gap: 5px;
+        }
+
+        .nav-btn {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1.5px solid var(--btn-border);
+            padding: 5px 9px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .page-title {
+            font-size: 12.5px;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-align: center;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1.5px solid rgba(255, 215, 0, 0.32);
+            border-radius: 13px;
+            padding: 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-heading {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--accent-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sub-note {
+            font-size: 11.5px;
+            color: var(--muted-text);
+            line-height: 1.5;
+        }
+
+        .guide-box {
+            background: var(--inner-bg);
+            border: 1px solid rgba(255, 215, 0, 0.24);
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .guide-title {
+            font-size: 12.5px;
+            font-weight: 900;
+            color: var(--accent-gold);
+        }
+
+        .guide-body {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .safari-box {
+            background: var(--inner-bg);
+            border: 1.5px solid rgba(255, 215, 0, 0.42);
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .safari-step {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.55;
+        }
+
+        .safari-link-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .jump-link {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 9px;
+            padding: 7px 4px;
+            font-size: 11px;
+            font-weight: 800;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            padding-top: 4px;
+        }
+
+        .footer strong {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Navigation -->
+    <div class="top-bar">
+        <a href="page4.html" class="nav-btn">◀ پەڕەی چوارەم</a>
+        <div class="page-title">پەڕەی پێنجەم • ڕێنماییەکان</div>
+        <a href="page1.html" class="nav-btn">پەڕەی یەکەم ▶</a>
+    </div>
+
+    <!-- Safari Kurdistan App Download Guide Card -->
+    <div class="card">
+        <div class="card-heading">
+            <span>🚩 دابەزاندنی لینک وەک ئەپ لە سەفاری (ئایکۆنی کوردستان)</span>
+            <button class="nav-btn" onclick="speakSafariGuide()">🔊 دەنگ</button>
+        </div>
+        <div class="sub-note">بۆ ئەوەی بە ئایکۆنی ئاڵای کوردستان لینکەکە وەک ئەپ لەسەر شاشەی سەرەکی مۆبایلەکەت دابنێیت، ئەم هەنگاوانە جێبەجێ بکە:</div>
+
+        <div class="safari-box" id="safari-guide">
+            <div class="safari-step">١. لینک یان فایلی ئەپەکە (<code>kpatente-kurdistan-app.html</code>) لە وێبگەڕی <strong>Safari</strong> لەسەر مۆبایلەکەت بکەرەوە.</div>
+            <div class="safari-step">٢. لە خوارەوەی شاشەی سەفاری دوگمەی <strong>Share (هاوبەشکردن ↑)</strong> دابگرە.</div>
+            <div class="safari-step">٣. لە لیستەکەدا <strong>Add to Home Screen (زیادکردن بۆ شاشەی سەرەکی)</strong> هەڵبژێرە.</div>
+            <div class="safari-step">٤. دڵنیا ببەرەوە کە ئایکۆنی <strong>ئاڵای کوردستان</strong> و ناوی <strong>K-patente</strong> دیارن، پاشان <strong>Add</strong> دابگرە تا وەک ئەپ لە ناو مۆبایلەکەت دابنرێت.</div>
+            <div class="safari-link-row">
+                <a href="kpatente-kurdistan-app.html" class="nav-btn">📲 کردنەوەی پەڕەی ئایکۆنی کوردستان</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guides Header Card -->
+    <div class="card">
+        <div class="card-heading">
+            <span>📘 ڕێنماییەکانی شۆفێری و تاقیکردنەوە</span>
+            <button class="nav-btn" onclick="speakAllGuides()">🔊 دەنگ</button>
+        </div>
+        <div class="sub-note">ڕێنماییە گرنگەکانی هاتوچۆ، خوێندنەوەی تابلۆکان، و خۆئامادەکردن بۆ تاقیکردنەوەی مۆڵەتی شۆفێری.</div>
+
+        <div class="guide-box">
+            <div class="guide-title">١. ڕێنمایی پێشینە لە یەکتربڕەکان</div>
+            <div class="guide-body" id="g1">پێش گەیشتن بە یەکتربڕ خێرایی کەم بکەرەوە، سەیری لای ڕاست و چەپ بکە، و ئەگەر هیچ هێمای پێشینە نەبوو پێشینە بدە بە لای ڕاست.</div>
+        </div>
+
+        <div class="guide-box">
+            <div class="guide-title">٢. ڕێنمایی خێرایی و مەودای سەلامەتی</div>
+            <div class="guide-body" id="g2">مەودایەکی گونجاو لە نێوان خۆت و ئۆتۆمبێلی پێشەوە بهێڵەرەوە، بەتایبەت لە کاتی باران، تەم، یان ڕێگای خلیسکاودا.</div>
+        </div>
+
+        <div class="guide-box">
+            <div class="guide-title">٣. ڕێنمایی تێپەڕاندن و گۆڕینی ئاڕاستە</div>
+            <div class="guide-body" id="g3">هەمیشە پێش سوڕانەوە یان تێپەڕاندن ئاوێنەکان بپشکنە، ئیشارەت (Indicatore) لێ بدە، و دڵنیا ببەرەوە کە ڕێگاکە چۆڵ و سەلامەتە.</div>
+        </div>
+
+        <div class="guide-box">
+            <div class="guide-title">٤. ڕێنمایی وەڵامدانەوەی پرسیارەکانی تاقیکردنەوە</div>
+            <div class="guide-body" id="g4">بە هێمنی تەواوی ڕستەکە بخوێنەرەوە؛ وشەکانی وەک (sempre، mai، solo، esclusivamente) زۆر جار مانای ڕستەکە دەگۆڕن.</div>
+        </div>
+    </div>
+
+    <!-- Pages 1, 2, 3, 4 Navigation -->
+    <div class="card">
+        <div class="card-heading">
+            <span>🧭 پەڕەکان</span>
+        </div>
+        <div class="grid-4">
+            <a href="page1.html" class="jump-link">پەڕەی یەکەم</a>
+            <a href="page2.html" class="jump-link">پەڕەی دووەم</a>
+            <a href="page3.html" class="jump-link">پەڕەی سێیەم</a>
+            <a href="page4.html" class="jump-link">پەڕەی چوارەم</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <strong>Ismael Hamadameen</strong> — خاوەنی بیرۆکە و داهێنان • پەڕەی پێنجەم (ڕێنماییەکان)
+    </div>
+</div>
+
+<script>
+    function speakSafariGuide() {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const text = "بۆ دابەزاندنی لینک وەک ئەپ لە سەفاری بە ئایکۆنی کوردستان: لینکەکە لە سەفاری بکەرەوە، دوگمەی هاوبەشکردن دابگرە، Add to Home Screen هەڵبژێرە، و پاشان Add بکە.";
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "ckb-IQ";
+        window.speechSynthesis.speak(utter);
+    }
+
+    function speakAllGuides() {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const combined = [
+            document.getElementById("g1").textContent,
+            document.getElementById("g2").textContent,
+            document.getElementById("g3").textContent,
+            document.getElementById("g4").textContent
+        ].join(" ");
+        const utter = new SpeechSynthesisUtterance(combined);
+        utter.lang = "ckb-IQ";
+        window.speechSynthesis.speak(utter);
+    }
+</script>
+
+</body>
+</html>
