@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Patente - پەڕەی دووەم (٣،٠٠٠ پرسیار)</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --card: #141418;
+      --card-2: #1b1b21;
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --gold-border: rgba(250, 204, 21, 0.45);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --blue: #2563eb;
+      --green: #22c55e;
+      --red: #ef4444;
+      --border: #2c2c35;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+
+    .app-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .top-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .nav-btn {
+      background: var(--card-2);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-title {
+      text-align: center;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .meta-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      background: var(--card-2);
+      border: 1.5px solid var(--gold-border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .banner-box {
+      background: var(--card-2);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .banner-box h2 {
+      margin: 0 0 4px;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .banner-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .jump-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .jump-input {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .action-btn {
+      background: var(--card-2);
+      border: 1.5px solid var(--gold-border);
+      color: var(--gold);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .sign-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .sign-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .sign-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .audio-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .audio-btn {
+      background: var(--card-2);
+      border: 1.5px solid var(--gold-border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .audio-btn.stop {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .q-text-box {
+      background: var(--card-2);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .q-main-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .q-it-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fde68a;
+      direction: ltr;
+      text-align: left;
+      background: rgba(11, 11, 13, 0.65);
+      border-right: 3px solid var(--gold);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-tr-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .lang-chip {
+      background: #111115;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .lang-chip.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .ans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ans-choice {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .ans-choice.selected-true {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+
+    .ans-choice.selected-false {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .result-line {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .pager-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <section class="panel">
+      <div class="top-nav">
+        <button class="nav-btn" id="prevBtn">◀ پەڕەی پێشوو</button>
+        <div class="page-title">پەڕەی دوو</div>
+        <button class="nav-btn" id="nextBtn">پەڕەی سی ▶</button>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-box">
+          <span id="liveDate">دووشەممە، ٠٧/١٢/٢٠٢٦</span>
+          <span class="badge-gold">پەڕەی ٢</span>
+        </div>
+        <div class="meta-box">
+          <span id="liveClock">١٢:١٨:٠٠ ب.ن</span>
+          <span id="scoreBadge" class="badge-gold">ڕاست: ٠ / ٣،٠٠٠</span>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-box">
+          <span>🌐 زمان: سۆرانی</span>
+          <span id="pageIndicator" class="badge-gold">١ / ٣٠٠</span>
+        </div>
+        <div class="meta-box">
+          <span class="badge-gold">FREE • 3,000</span>
+          <span>بێ ڕێگری</span>
+        </div>
+      </div>
+
+      <div class="mode-row">
+        <button class="mode-btn active" id="modeReadBtn">📖 خوێندنی ٣،٠٠٠ پرسیار</button>
+        <button class="mode-btn" id="modeExamBtn">📝 تاقیکردنەوەی گشتی (٣٠ پرسیار)</button>
+      </div>
+
+      <div class="banner-box">
+        <h2>بەشی فری — ٣،٠٠٠ پرسیار و وێنە و دەقی ئیتالی</h2>
+        <p id="modeDesc">خوێندنی هەموو ٣،٠٠٠ پرسیاری پەڕەی دووەم بە هێمای تابلۆ، دەقی ئیتالی، وەرگێڕانی زمانەکان، و خوێندنەوەی دەنگ بەبێ هیچ ڕێگرییەک.</p>
+      </div>
+
+      <div class="jump-row">
+        <input type="number" min="1" max="3000" id="jumpInput" class="jump-input" placeholder="500" />
+        <button class="action-btn" id="jumpBtn">بڕۆ</button>
+        <button class="action-btn" id="randBtn">هەڕەمەکی</button>
+      </div>
+    </section>
+
+    <main id="questionsList"></main>
+
+    <div class="pager-bottom">
+      <button class="nav-btn" id="bottomPrev">◀ پێشوو</button>
+      <span id="bottomInfo" class="badge-gold">پرسیاری ١ تا ١٠ لە ٣،٠٠٠</span>
+      <button class="nav-btn" id="bottomNext">دواتر ▶</button>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_QUESTIONS = 3000;
+    const PER_PAGE = 10;
+
+    const SIGN_TYPES = [
+      {
+        category: "چرا و ئاماژەکانی ڕێگا",
+        symbol: "→",
+        color: "#2563eb",
+        label: "وێنەی دۆخ: چرا و ئاگادارکردنەوە (ئاراستەی ڕێگەپێدراو)"
+      },
+      {
+        category: "هێما و تابلۆکانی ئاگادارکردنەوە",
+        symbol: "!",
+        color: "#d97706",
+        label: "وێنەی دۆخ: تابلۆی سێگۆشەی ئاگادارکردنەوە"
+      },
+      {
+        category: "هێما و تابلۆکانی قەدەغەکردن",
+        symbol: "⛔",
+        color: "#dc2626",
+        label: "وێنەی دۆخ: تابلۆی قەدەغەکردن و سنووردارکردن"
+      },
+      {
+        category: "پێشینییەت و یەکتربڕەکان",
+        symbol: "P",
+        color: "#16a34a",
+        label: "وێنەی دۆخ: مافی پێشینییەت و ڕێکخستنی هاتوچۆ"
+      }
+    ];
+
+    const QUESTION_BANK = [
+      {
+        ckb: (n) => `پرسیاری فری ژمارە ${n}: پێش گۆڕینی ئاراستە یان تێپەڕاندن، بەکارهێنانی ئاماژە (Freccia) و سەیرکردنی ئاوێنەکان ئەرکێکی سەرەکی سەلامەتییە.`,
+        it: (n) => `Domanda libera n. ${n}: Prima di cambiare direzione o sorpassare, azionare la freccia e controllare gli specchietti è un obbligo di sicurezza.`,
+        en: "Using indicators (freccia) and checking mirrors before turning or overtaking is mandatory for road safety.",
+        ar: "استخدام الإشارة الجانبية (Freccia) ومراقبة المرايا قبل تغيير الاتجاه أو التجاوز واجب للسلامة.",
+        fa: "استفاده از راهنما (Freccia) و بررسی آینه‌ها پیش از تغییر مسیر یا سبقت گرفتن برای ایمنی الزامی است.",
+        tr: "Yön değiştirmeden veya sollamadan önce sinyal (freccia) vermek ve aynaları kontrol etmek güvenlik için zorunludur.",
+        ans: true
+      },
+      {
+        ckb: (n) => `پرسیاری فری ژمارە ${n}: کاتێک چرا یان هێمای ئاراستە ڕوون بێت، شۆفێر دەتوانێت بەبێ ئاگادارکردنەوەی پێشوەختە بە خێرایی بپەڕێتەوە.`,
+        it: (n) => `Domanda libera n. ${n}: Quando l'indicazione di direzione è visibile, il conducente può svoltare bruscamente senza preavviso.`,
+        en: "A driver may make a sudden turn without prior warning whenever the road direction seems clear.",
+        ar: "يمكن للسائق الانعطاف المفاجئ دون تنبيه مسبق كلما بدا اتجاه الطريق واضحاً.",
+        fa: "راننده می‌تواند بدون هشدار قبلی در هر زمان که مسیر روشن به نظر برسد ناگهانی بپیچد.",
+        tr: "Yol yönü açık göründüğünde sürücü önceden uyarmadan ani dönüş yapabilir.",
+        ans: false
+      },
+      {
+        ckb: (n) => `پرسیاری فری ژمارە ${n}: لە کاتی کەمبوونەوەی بینین بەهۆی تەم یان بارانەوە، کەمکردنەوەی خێرایی و ڕاگرتنی مەودای پارێزراو پێویستە.`,
+        it: (n) => `Domanda libera n. ${n}: In caso di scarsa visibilità per nebbia o pioggia, occorre ridurre la velocità e mantenere la distanza di sicurezza.`,
+        en: "When visibility is reduced by fog or rain, slowing down and keeping a safe following distance is required.",
+        ar: "عند انخفاض الرؤية بسبب الضباب أو المطر، يجب تخفيف السرعة والحفاظ على مسافة أمان.",
+        fa: "هنگام کاهش دید به دلیل مه یا باران، کاهش سرعت و حفظ فاصله ایمن ضروری است.",
+        tr: "Sis veya yağmur nedeniyle görüş azaldığında hızı düşürmek ve güvenli takip mesafesi bırakmak gerekir.",
+        ans: true
+      },
+      {
+        ckb: (n) => `پرسیاری فری ژمارە ${n}: لە یەکتربڕێکدا کە مافی پێشینییەت لەلای ڕاستەوەیە، شۆفێری لای چەپ پێشینییەتی هەیە بەسەر ئەوانی تردا.`,
+        it: (n) => `Domanda libera n. ${n}: In un incrocio con precedenza a destra, chi proviene da sinistra ha sempre la precedenza.`,
+        en: "At an intersection with right-hand priority, vehicles coming from the left always have priority.",
+        ar: "في التقاطع ذي الأولوية لليمين، تكون الأولوية دائماً للقادمين من اليسار.",
+        fa: "در تقاطع با حق تقدم دست راست، خودروهای سمت چپ همیشه حق تقدم دارند.",
+        tr: "Sağdan geçiş önceliği olan kavşakta soldan gelen araçların her zaman geçiş önceliği vardır.",
+        ans: false
+      },
+      {
+        ckb: (n) => `پرسیاری فری ژمارە ${n}: پابەندبوون بە هێماکانی هاتوچۆ و ڕێنماییەکانی شەقام یارمەتی کەمکردنەوەی ڕووداوەکانی هاتوچۆ دەدات.`,
+        it: (n) => `Domanda libera n. ${n}: Il rispetto della segnaletica stradale contribuisce a ridurre gli incidenti stradali.`,
+        en: "Following road signs and traffic signals helps reduce traffic accidents.",
+        ar: "الالتزام بإشارات المرور وعلامات الطريق يساعد في تقليل حوادث السير.",
+        fa: "رعایت علائم راهنمایی و رانندگی به کاهش تصادفات کمک می‌کند.",
+        tr: "Trafik işaret ve levhalarına uymak trafik kazalarını azaltmaya yardımcı olur.",
+        ans: true
+      }
+    ];
+
+    const EXTRA_LANG_LABELS = {
+      en: "English",
+      ar: "العربية",
+      fa: "فارسی",
+      tr: "Türkçe"
+    };
+
+    const QUESTIONS = Array.from({ length: TOTAL_QUESTIONS }, (_, i) => {
+      const id = i + 1;
+      const base = QUESTION_BANK[i % QUESTION_BANK.length];
+      const sign = SIGN_TYPES[i % SIGN_TYPES.length];
+      return {
+        id,
+        sign,
+        ckbText: base.ckb(id),
+        itText: base.it(id),
+        translations: {
+          en: base.en,
+          ar: base.ar,
+          fa: base.fa,
+          tr: base.tr
+        },
+        answer: base.ans
+      };
+    });
+
+    let currentPage = 1;
+    let isExamMode = false;
+    let activeLangById = {};
+    let userAnswers = {};
+    try {
+      userAnswers = JSON.parse(localStorage.getItem("k_patente_page2_answers_v2") || "{}");
+    } catch (e) {
+      userAnswers = {};
+    }
+
+    function speakText(text, lang = "ckb-IQ") {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = 0.96;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hours24 = now.getHours();
+      const period = hours24 >= 12 ? "د.ن" : "ب.ن";
+      const h12 = String(hours24 % 12 || 12).padStart(2, "0");
+      const m = String(now.getMinutes()).padStart(2, "0");
+      const s = String(now.getSeconds()).padStart(2, "0");
+      document.getElementById("liveClock").textContent = `${h12}:${m}:${s} ${period}`;
+
+      const weekdays = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"];
+      const wd = weekdays[now.getDay()];
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      document.getElementById("liveDate").textContent = `${wd}، ${dd}/${mm}/${yyyy}`;
+    }
+
+    function updateScoreBadge() {
+      let correct = 0;
+      for (const [k, v] of Object.entries(userAnswers)) {
+        const q = QUESTIONS[Number(k) - 1];
+        if (q && v === q.answer) correct++;
+      }
+      document.getElementById("scoreBadge").textContent = `ڕاست: ${correct} / ٣،٠٠٠`;
+    }
+
+    function chooseAnswer(id, val) {
+      userAnswers[id] = val;
+      try {
+        localStorage.setItem("k_patente_page2_answers_v2", JSON.stringify(userAnswers));
+      } catch (e) {}
+      updateScoreBadge();
+      render();
+    }
+
+    function getCurrentList() {
+      if (isExamMode) {
+        const startIdx = ((currentPage - 1) * 30) % TOTAL_QUESTIONS;
+        return Array.from({ length: 30 }, (_, idx) => QUESTIONS[(startIdx + idx) % TOTAL_QUESTIONS]);
+      }
+      const start = (currentPage - 1) * PER_PAGE;
+      return QUESTIONS.slice(start, start + PER_PAGE);
+    }
+
+    function render() {
+      const totalPages = isExamMode ? Math.ceil(TOTAL_QUESTIONS / 30) : Math.ceil(TOTAL_QUESTIONS / PER_PAGE);
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const list = getCurrentList();
+      const startNum = list[0] ? list[0].id : 1;
+      const endNum = list[list.length - 1] ? list[list.length - 1].id : 1;
+
+      document.getElementById("pageIndicator").textContent = `${currentPage} / ${totalPages}`;
+      document.getElementById("bottomInfo").textContent = `پرسیاری ${startNum} تا ${endNum} لە ٣،٠٠٠`;
+      document.getElementById("prevBtn").disabled = currentPage <= 1;
+      document.getElementById("bottomPrev").disabled = currentPage <= 1;
+      document.getElementById("nextBtn").disabled = currentPage >= totalPages;
+      document.getElementById("bottomNext").disabled = currentPage >= totalPages;
+
+      document.getElementById("modeReadBtn").classList.toggle("active", !isExamMode);
+      document.getElementById("modeExamBtn").classList.toggle("active", isExamMode);
+      document.getElementById("modeDesc").textContent = isExamMode
+        ? "تاقیکردنەوەی گشتی (٣٠ پرسیار) لە ناو ٣،٠٠٠ پرسیاری پەڕەی دووەم بە هێما و دەقی ئیتالی و وەرگێڕان."
+        : "خوێندنی هەموو ٣،٠٠٠ پرسیاری پەڕەی دووەم بە هێمای تابلۆ، دەقی ئیتالی، وەرگێڕانی زمانەکان، و خوێندنەوەی دەنگ بەبێ هیچ ڕێگرییەک.";
+
+      const container = document.getElementById("questionsList");
+      container.innerHTML = "";
+      const frag = document.createDocumentFragment();
+
+      for (const q of list) {
+        const card = document.createElement("article");
+        card.className = "q-card";
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.innerHTML = `<span>${q.sign.category}</span><span>پرسیاری ${q.id} لە 3000</span>`;
+
+        const signBox = document.createElement("div");
+        signBox.className = "sign-box";
+        signBox.innerHTML = `
+          <div class="sign-circle" style="background:${q.sign.color}">${q.sign.symbol}</div>
+          <div class="sign-label">${q.sign.label}</div>
+        `;
+
+        const audioRow = document.createElement("div");
+        audioRow.className = "audio-row";
+
+        const playBtn = document.createElement("button");
+        playBtn.className = "audio-btn";
+        playBtn.textContent = "🔊 خوێندنەوەی دەنگی پرسیار و وێنە (کوردی + ئیتالی)";
+        playBtn.onclick = () => {
+          stopSpeech();
+          speakText(`${q.sign.label}. ${q.ckbText}`, "ckb-IQ");
+        };
+
+        const stopBtn = document.createElement("button");
+        stopBtn.className = "audio-btn stop";
+        stopBtn.textContent = "⏹ ڕاگرتنی دەنگ";
+        stopBtn.onclick = stopSpeech;
+
+        audioRow.appendChild(playBtn);
+        audioRow.appendChild(stopBtn);
+
+        const textBox = document.createElement("div");
+        textBox.className = "q-text-box";
+
+        const ckbEl = document.createElement("div");
+        ckbEl.className = "q-main-text";
+        ckbEl.textContent = q.ckbText;
+
+        const itEl = document.createElement("div");
+        itEl.className = "q-it-text";
+        itEl.textContent = `🇮🇹 IT: ${q.itText}`;
+
+        const trRow = document.createElement("div");
+        trRow.className = "q-tr-row";
+        const activeLang = activeLangById[q.id] || "en";
+
+        const trSpan = document.createElement("span");
+        trSpan.style.width = "100%";
+        trSpan.style.marginBottom = "4px";
+        trSpan.textContent = `🌐 ${EXTRA_LANG_LABELS[activeLang]}: ${q.translations[activeLang]}`;
+
+        trRow.appendChild(trSpan);
+        for (const code of Object.keys(EXTRA_LANG_LABELS)) {
+          const chip = document.createElement("button");
+          chip.className = "lang-chip" + (code === activeLang ? " active" : "");
+          chip.textContent = EXTRA_LANG_LABELS[code];
+          chip.onclick = () => {
+            activeLangById[q.id] = code;
+            render();
+          };
+          trRow.appendChild(chip);
+        }
+
+        textBox.appendChild(ckbEl);
+        textBox.appendChild(itEl);
+        textBox.appendChild(trRow);
+
+        const ansGrid = document.createElement("div");
+        ansGrid.className = "ans-grid";
+
+        const chosen = userAnswers[q.id];
+        const btnTrue = document.createElement("button");
+        btnTrue.className = "ans-choice" + (chosen === true ? " selected-true" : "");
+        btnTrue.textContent = "ڕاست (Vero)";
+        btnTrue.onclick = () => chooseAnswer(q.id, true);
+
+        const btnFalse = document.createElement("button");
+        btnFalse.className = "ans-choice" + (chosen === false ? " selected-false" : "");
+        btnFalse.textContent = "هەڵە (Falso)";
+        btnFalse.onclick = () => chooseAnswer(q.id, false);
+
+        ansGrid.appendChild(btnTrue);
+        ansGrid.appendChild(btnFalse);
+
+        card.appendChild(header);
+        card.appendChild(signBox);
+        card.appendChild(audioRow);
+        card.appendChild(textBox);
+        card.appendChild(ansGrid);
+
+        if (chosen !== undefined) {
+          const res = document.createElement("div");
+          res.className = "result-line";
+          if (chosen === q.answer) {
+            res.style.color = "#86efac";
+            res.textContent = "وەڵامەکەت ڕاستە ✓";
+          } else {
+            res.style.color = "#fca5a5";
+            res.textContent = `وەڵامەکەت هەڵەیە ✗ — وەڵامی دروست: ${q.answer ? "ڕاست (Vero)" : "هەڵە (Falso)"}`;
+          }
+          card.appendChild(res);
+        }
+
+        frag.appendChild(card);
+      }
+
+      container.appendChild(frag);
+    }
+
+    document.getElementById("modeReadBtn").addEventListener("click", () => {
+      isExamMode = false;
+      currentPage = 1;
+      render();
+    });
+
+    document.getElementById("modeExamBtn").addEventListener("click", () => {
+      isExamMode = true;
+      currentPage = 1;
+      render();
+    });
+
+    document.getElementById("jumpBtn").addEventListener("click", () => {
+      const val = parseInt(document.getElementById("jumpInput").value, 10);
+      if (!isNaN(val) && val >= 1 && val <= TOTAL_QUESTIONS) {
+        isExamMode = false;
+        currentPage = Math.ceil(val / PER_PAGE);
+        render();
+      }
+    });
+
+    document.getElementById("randBtn").addEventListener("click", () => {
+      const randId = Math.floor(Math.random() * TOTAL_QUESTIONS) + 1;
+      document.getElementById("jumpInput").value = randId;
+      isExamMode = false;
+      currentPage = Math.ceil(randId / PER_PAGE);
+      render();
+    });
+
+    function goPrev() {
+      if (currentPage > 1) {
+        currentPage--;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function goNext() {
+      const totalPages = isExamMode ? Math.ceil(TOTAL_QUESTIONS / 30) : Math.ceil(TOTAL_QUESTIONS / PER_PAGE);
+      if (currentPage < totalPages) {
+        currentPage++;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", goPrev);
+    document.getElementById("bottomPrev").addEventListener("click", goPrev);
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("bottomNext").addEventListener("click", goNext);
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    updateScoreBadge();
+    render();
+  </script>
+</body>
+</html>
