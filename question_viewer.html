@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Patente Question Viewer</title>
+  <style>
+    body { font-family: sans-serif; padding: 16px; background: #f8f9fa; }
+    #qBox { background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .img-wrap { overflow: auto; text-align: center; margin: 12px 0; max-height: 60vh; }
+    #qImg { max-width: 100%; transform: scale(1); transform-origin: center top; transition: transform 0.2s; }
+    .controls { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; background: #1a73e8; color: #fff; font-size: 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="qBox">
+    <p id="qText"></p>
+    <div class="img-wrap">
+      <img id="qImg" src="" alt="">
+    </div>
+    <div class="controls">
+      <button type="button" onclick="zoomImg(0.25)">Zoom +</button>
+      <button type="button" onclick="zoomImg(-0.25)">Zoom -</button>
+      <button type="button" onclick="resetZoom()">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    let currentZoom = 1;
+
+    function canAccessQuestion(question, isVipUser) {
+      const qId = Number(question.id || 0);
+      if (qId <= 3000) return true;
+      return Boolean(isVipUser);
+    }
+
+    function renderQuestion(question, isVipUser) {
+      if (!canAccessQuestion(question, isVipUser)) {
+        document.getElementById("qText").textContent = "ئەم پرسیارە تایبەتە بە بەشی VIP.";
+        document.getElementById("qImg").removeAttribute("src");
+        document.getElementById("qImg").style.display = "none";
+        return;
+      }
+      resetZoom();
+      document.getElementById("qText").textContent = question.q || question.text || "";
+      const imgEl = document.getElementById("qImg");
+      if (question.image) {
+        imgEl.src = question.image;
+        imgEl.style.display = "inline-block";
+      } else {
+        imgEl.removeAttribute("src");
+        imgEl.style.display = "none";
+      }
+    }
+
+    function zoomImg(step) {
+      currentZoom = Math.min(3, Math.max(1, Number((currentZoom + step).toFixed(2))));
+      document.getElementById("qImg").style.transform = `scale(${currentZoom})`;
+    }
+
+    function resetZoom() {
+      currentZoom = 1;
+      document.getElementById("qImg").style.transform = "scale(1)";
+    }
+  </script>
+</body>
+</html>
