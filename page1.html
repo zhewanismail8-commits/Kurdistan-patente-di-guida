@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-patente</title>
+    <style>
+        :root {
+            --bg-color: #090a0d;
+            --card-bg: #15171c;
+            --btn-bg: #000000;
+            --btn-text: #FFD700;
+            --btn-border: #FFD700;
+            --text-light: #f3f4f6;
+            --accent-gold: #FFD700;
+            --muted-text: #cbd5e1;
+            --banner-bg: #2c2f36;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 12px 18px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        /* Top Bar: Language + Admin Room */
+        .top-controls-card {
+            background: var(--card-bg);
+            border: 1.5px solid rgba(255, 215, 0, 0.35);
+            border-radius: 16px;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .pill-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 12px;
+            padding: 9px 10px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        /* Banner Card with Photo Slot Space Preserved */
+        .banner-card {
+            background: var(--card-bg);
+            border: 1.5px solid rgba(255, 215, 0, 0.35);
+            border-radius: 18px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .banner-photo-slot {
+            position: relative;
+            background: var(--banner-bg);
+            border: 1.5px dashed rgba(255, 215, 0, 0.45);
+            border-radius: 12px;
+            min-height: 165px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .banner-photo-slot img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            display: none;
+        }
+
+        .banner-corner-tag {
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e5e7eb;
+            opacity: 0.9;
+            z-index: 2;
+        }
+
+        .photo-slot-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--accent-gold);
+            font-size: 13px;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        .photo-slot-hint {
+            font-size: 11px;
+            color: var(--muted-text);
+            font-weight: 600;
+        }
+
+        .brand-center {
+            text-align: center;
+            padding: 2px 0 0;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--accent-gold);
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: var(--muted-text);
+            margin-top: 2px;
+        }
+
+        /* Compact 4 Small Room Buttons (01, 02, 03, 04) */
+        .rooms-4-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .room-tile {
+            background: var(--btn-bg);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 13px;
+            padding: 9px 8px;
+            min-height: 62px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            text-decoration: none;
+            color: var(--accent-gold);
+            cursor: pointer;
+        }
+
+        .room-num {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .room-label {
+            font-size: 14px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        /* Equal Dual Flags Brought Down Below the 4 Sections */
+        .equal-flags-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .equal-flag-btn {
+            background: var(--card-bg);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 13px;
+            padding: 8px 10px;
+            color: var(--accent-gold);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 900;
+            min-height: 50px;
+        }
+
+        .flag-svg {
+            width: 34px;
+            height: 22px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            flex-shrink: 0;
+        }
+
+        /* Two Small Gallery Windows at Bottom */
+        .mini-galleries-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .mini-gallery-window {
+            background: var(--card-bg);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 13px;
+            padding: 8px 8px;
+            color: var(--accent-gold);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-weight: 900;
+            font-size: 13px;
+        }
+
+        .mini-gallery-sub {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--muted-text);
+        }
+
+        /* Gallery Window Modal */
+        .gallery-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(7, 8, 11, 0.96);
+            padding: 12px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .gallery-modal.open {
+            display: flex;
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 12px;
+            padding: 9px 12px;
+        }
+
+        .modal-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--accent-gold);
+        }
+
+        .small-gold-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1.5px solid var(--btn-border);
+            border-radius: 9px;
+            padding: 6px 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .gallery-grid {
+            flex: 1;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+            padding-bottom: 14px;
+        }
+
+        .g-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 11px;
+            padding: 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .g-card img {
+            width: 100%;
+            height: 82px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #0d0f14;
+        }
+
+        .g-card-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(4, 5, 7, 0.98);
+            padding: 14px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            width: 100%;
+            max-height: 62vh;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1.5px solid var(--btn-border);
+            margin: auto;
+            background: #0d0f14;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #d1d5db;
+            padding-top: 2px;
+        }
+
+        .footer strong {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Controls: Language & Admin Room -->
+    <div class="top-controls-card">
+        <button class="pill-btn" id="langToggleBtn" onclick="cycleLanguage()">
+            <span>🌐</span>
+            <span id="langLabel">زمان: کوردی</span>
+        </button>
+        <a href="admin.html" class="pill-btn">
+            <span>⚙️</span>
+            <span id="adminRoomText">ژووری بەڕێوەبەر</span>
+        </a>
+    </div>
+
+    
+    <!-- Code / Password Box on Page 1 -->
+    <div class="banner-card" id="codeBoxCard">
+        <div id="codeBoxTitle" style="font-size:13.5px;font-weight:900;color:var(--accent-gold);text-align:right;">🔐 ڕەمزی چوونەژوورەوە</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="p1CodeInput" placeholder="ڕەمزەکە لێرە بنووسە..." style="flex:1;min-width:160px;background:#000;color:#FFD700;border:1.5px solid #FFD700;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;outline:none;unicode-bidi:plaintext;" onkeydown="if(event.key==='Enter') activateP1Code()">
+            <button type="button" class="pill-btn" id="p1ActivateBtn" onclick="activateP1Code()">چالاککردن</button>
+            <button type="button" class="pill-btn" id="p1AdminBtn" onclick="quickAdminCode()">ئەدمین</button>
+        </div>
+        <div id="p1CodeStatus" style="font-size:12px;font-weight:700;color:#86efac;text-align:right;unicode-bidi:plaintext;">ئامادەیە بۆ داخڵکردنی ڕەمز.</div>
+    </div>
+
+    <!-- Banner Card with Preserved Photo Slot Space -->
+    <div class="banner-card">
+        <label class="banner-photo-slot" for="bannerPhotoInput" title="کلیک بکە بۆ دانانی وێنە">
+            <span class="banner-corner-tag">Banner</span>
+            <img id="bannerPhotoPreview" src="" alt="وێنەی بانەر">
+            <div class="photo-slot-placeholder" id="bannerPhotoPlaceholder">
+                <span>🖼️ شوێنی وێنەی ناوەوە</span>
+                <span class="photo-slot-hint">کلیک بکە بۆ دانانی وێنەی خۆت</span>
+            </div>
+        </label>
+        <input type="file" id="bannerPhotoInput" accept="image/*" style="display:none;" onchange="handleBannerPhoto(event)">
+
+        <div class="brand-center">
+            <div class="brand-title">K-patente</div>
+            <div class="brand-subtitle" id="welcomeSub">بەخێربێن — تکایە ژوورێک هەڵبژێرن</div>
+        </div>
+    </div>
+
+    <!-- Compact 4 Small Room Buttons (01, 02, 03, 04) -->
+    <div class="rooms-4-grid">
+        <a href="page1.html" class="room-tile">
+            <span class="room-num">01</span>
+            <span class="room-label" id="room1Label">ژووری یەک</span>
+        </a>
+        <a href="page2.html" class="room-tile">
+            <span class="room-num">02</span>
+            <span class="room-label" id="room2Label">ژووری دوو</span>
+        </a>
+        <a href="page3.html" class="room-tile">
+            <span class="room-num">03</span>
+            <span class="room-label" id="room3Label">ژووری سێ</span>
+        </a>
+        <a href="page4.html" class="room-tile">
+            <span class="room-num">04</span>
+            <span class="room-label" id="room4Label">ژووری چوار</span>
+        </a>
+    </div>
+
+    <!-- Two Equal Flags Brought Down Below the 4 Sections -->
+    <div class="equal-flags-row">
+        <button class="equal-flag-btn" onclick="setAppLang('ckb')">
+            <svg class="flag-svg" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg">
+                <rect width="90" height="20" y="0" fill="#d92626"/>
+                <rect width="90" height="20" y="20" fill="#ffffff"/>
+                <rect width="90" height="20" y="40" fill="#278a3b"/>
+                <circle cx="45" cy="30" r="8.5" fill="#f5b800"/>
+                <g stroke="#f5b800" stroke-width="1.6">
+                    <line x1="45" y1="16" x2="45" y2="44"/>
+                    <line x1="31" y1="30" x2="59" y2="30"/>
+                    <line x1="35" y1="20" x2="55" y2="40"/>
+                    <line x1="55" y1="20" x2="35" y2="40"/>
+                </g>
+            </svg>
+            <span id="kurdistanFlagText">کوردستان</span>
+        </button>
+
+        <button class="equal-flag-btn" onclick="setAppLang('it')">
+            <svg class="flag-svg" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg">
+                <rect width="30" height="60" x="0" y="0" fill="#009246"/>
+                <rect width="30" height="60" x="30" y="0" fill="#ffffff"/>
+                <rect width="30" height="60" x="60" y="0" fill="#ce2b37"/>
+            </svg>
+            <span id="italyFlagText">ئیتالیا</span>
+        </button>
+    </div>
+
+    <!-- Two Small Gallery Windows at Bottom -->
+    <div class="mini-galleries-row">
+        <button class="mini-gallery-window" onclick="openGallery('signs')">
+            <span id="galSignsTitle">گالێری</span>
+            <span class="mini-gallery-sub" id="galSignsSub">هێماکان (٥٠ وێنە)</span>
+        </button>
+        <button class="mini-gallery-window" onclick="openGallery('nice')">
+            <span id="galNiceTitle">گالێری</span>
+            <span class="mini-gallery-sub" id="galNiceSub">وێنەی جوان (٥٠ وێنە)</span>
+        </button>
+    </div>
+
+    <!-- Footer Credit -->
+    <div class="footer">
+        <strong>Ismael Hamadameen</strong> — <span id="creatorRoleP1">خاوەنی بیرۆکە و داهێنان</span>
+    </div>
+</div>
+
+<!-- Gallery Modal -->
+<div class="gallery-modal" id="galleryModal">
+    <div class="modal-top">
+        <div class="modal-title" id="galleryModalTitle">گالێری</div>
+        <div style="display:flex;gap:6px;">
+            <label class="small-gold-btn" id="addNiceBtn" style="display:none;cursor:pointer;" for="nicePhotoInput">+ وێنە</label>
+            <input type="file" id="nicePhotoInput" accept="image/*" multiple style="display:none;" onchange="addNicePhotos(event)">
+            <button class="small-gold-btn" onclick="closeGallery()">✕</button>
+        </div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <div class="modal-top">
+        <div class="modal-title" id="lightboxTitle">وێنە</div>
+        <button class="small-gold-btn" onclick="closeLightbox()">✕</button>
+    </div>
+    <img id="lightboxImg" src="" alt="">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="small-gold-btn" onclick="moveLightbox(-1)">◀ پێشوو</button>
+        <button class="small-gold-btn" onclick="moveLightbox(1)">دواتر ▶</button>
+    </div>
+</div>
+
+<script>
+    const BANNER_PHOTO_KEY = "kpatente_index_banner_photo_v1";
+    const NICE_GALLERY_KEY = "kpatente_index_nice_gallery_50_v1";
+    const langs = ["ckb", "bad", "it", "en", "ar", "fa"];
+    const langNames = {
+        ckb: "زمان: کوردی",
+        it: "Lingua: Italiano",
+        en: "Language: English",
+        ar: "اللغة: العربية",
+        fa: "زبان: فارسی"
+    };
+
+    let currentLang = localStorage.getItem("app_selected_lang") || "ckb";
+    let currentMode = "signs";
+    let currentList = [];
+    let lbIndex = 0;
+
+    function setAppLang(lang) {
+        currentLang = lang;
+        localStorage.setItem("app_selected_lang", lang);
+        applyFullUiLanguage(lang);
+    }
+
+    function cycleLanguage() {
+        const idx = langs.indexOf(currentLang);
+        const next = langs[(idx + 1) % langs.length];
+        setAppLang(next);
+    }
+
+    function handleBannerPhoto(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            try {
+                localStorage.setItem(BANNER_PHOTO_KEY, ev.target.result);
+            } catch (_) {}
+            renderBannerPhoto(ev.target.result);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function renderBannerPhoto(src) {
+        const img = document.getElementById("bannerPhotoPreview");
+        const ph = document.getElementById("bannerPhotoPlaceholder");
+        if (src) {
+            img.src = src;
+            img.style.display = "block";
+            ph.style.display = "none";
+        } else {
+            img.style.display = "none";
+            ph.style.display = "flex";
+        }
+    }
+
+    function makeSignSvg(n) {
+        const labels = ["پێشینە", "هۆشداری", "قەدەغە", "ناچاری", "خێرایی", "وەستان", "تێپەڕاندن", "یەکتربڕ"];
+        const lbl = labels[(n - 1) % labels.length];
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="90" viewBox="0 0 300 90">
+            <rect width="300" height="90" rx="10" fill="#0d0f14"/>
+            <polygon points="58,15 88,68 28,68" fill="#181b22" stroke="#FFD700" stroke-width="3"/>
+            <text x="58" y="54" fill="#FFD700" font-size="13" font-weight="bold" text-anchor="middle">${n}</text>
+            <text x="192" y="42" fill="#FFD700" font-size="14" font-weight="bold" text-anchor="middle">هێمای #${n}</text>
+            <text x="192" y="62" fill="#e5e7eb" font-size="12" text-anchor="middle">${lbl}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function makeNiceSvg(n) {
+        const titles = ["دیمەنی جوان", "ڕێگای ئارام", "ئاسۆی زێڕین", "باخچەی ڕووناک", "شەوی ئەستێرە", "بەیانی تازە"];
+        const t = titles[(n - 1) % titles.length];
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="90" viewBox="0 0 300 90">
+            <rect width="300" height="90" rx="10" fill="#12151d"/>
+            <circle cx="58" cy="45" r="22" fill="none" stroke="#FFD700" stroke-width="2.5"/>
+            <circle cx="58" cy="45" r="9" fill="#FFD700"/>
+            <text x="192" y="42" fill="#FFD700" font-size="14" font-weight="bold" text-anchor="middle">وێنەی جوان #${n}</text>
+            <text x="192" y="62" fill="#e5e7eb" font-size="12" text-anchor="middle">${t}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function getSigns50() {
+        const arr = [];
+        for (let i = 1; i <= 50; i++) {
+            arr.push({ title: `هێمای ژمارە ${i}`, src: makeSignSvg(i) });
+        }
+        return arr;
+    }
+
+    function getNice50() {
+        let saved = [];
+        try {
+            saved = JSON.parse(localStorage.getItem(NICE_GALLERY_KEY) || "[]");
+        } catch (_) {
+            saved = [];
+        }
+        const arr = [];
+        for (let i = 1; i <= 50; i++) {
+            const item = saved[i - 1];
+            arr.push({
+                title: item && item.title ? item.title : `وێنەی جوانی ژمارە ${i}`,
+                src: item && item.src ? item.src : makeNiceSvg(i)
+            });
+        }
+        return arr;
+    }
+
+    const signs50 = getSigns50();
+
+    function openGallery(mode) {
+        currentMode = mode;
+        currentList = mode === "signs" ? signs50 : getNice50();
+        document.getElementById("galleryModalTitle").textContent =
+            mode === "signs" ? "گالێری — هێماکان (٥٠ وێنە)" : "گالێری — وێنەی جوان (٥٠ وێنە)";
+        document.getElementById("addNiceBtn").style.display = mode === "nice" ? "inline-flex" : "none";
+
+        const grid = document.getElementById("galleryGrid");
+        grid.innerHTML = "";
+        currentList.forEach((item, idx) => {
+            const card = document.createElement("div");
+            card.className = "g-card";
+            card.onclick = () => openLightbox(idx);
+            card.innerHTML = `<img src="${item.src}" alt="${item.title}"><div class="g-card-title">${item.title}</div>`;
+            grid.appendChild(card);
+        });
+
+        document.getElementById("galleryModal").classList.add("open");
+    }
+
+    function closeGallery() {
+        document.getElementById("galleryModal").classList.remove("open");
+    }
+
+    function addNicePhotos(e) {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        let saved = [];
+        try {
+            saved = JSON.parse(localStorage.getItem(NICE_GALLERY_KEY) || "[]");
+        } catch (_) {
+            saved = [];
+        }
+
+        let done = 0;
+        files.forEach((f, idx) => {
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const pos = (saved.length + idx) % 50;
+                saved[pos] = { title: `وێنەی خۆم #${pos + 1}`, src: ev.target.result };
+                done += 1;
+                if (done === files.length) {
+                    try {
+                        localStorage.setItem(NICE_GALLERY_KEY, JSON.stringify(saved.slice(0, 50)));
+                    } catch (_) {}
+                    openGallery("nice");
+                }
+            };
+            reader.readAsDataURL(f);
+        });
+    }
+
+    function openLightbox(idx) {
+        lbIndex = idx;
+        const item = currentList[lbIndex];
+        document.getElementById("lightboxTitle").textContent = item.title;
+        document.getElementById("lightboxImg").src = item.src;
+        document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function moveLightbox(step) {
+        if (!currentList.length) return;
+        lbIndex = (lbIndex + step + currentList.length) % currentList.length;
+        openLightbox(lbIndex);
+    }
+
+    
+    const uiPackP1 = {
+        ckb: {
+            dir: "rtl",
+            langBtn: "زمان: کوردی",
+            adminRoom: "ژووری بەڕێوەبەر",
+            codeTitle: "🔐 ڕەمزی چوونەژوورەوە",
+            codePlaceholder: "ڕەمزەکە لێرە بنووسە...",
+            activateBtn: "چالاککردن",
+            adminBtn: "ئەدمین",
+            codeReady: "ئامادەیە بۆ داخڵکردنی ڕەمز.",
+            codeEmpty: "تکایە سەرەتا ڕەمزەکە بنووسە.",
+            codeActive: (c) => `ڕەمزی (${c}) چالاک کرا.`,
+            photoSlot: "🖼️ شوێنی وێنەی ناوەوە",
+            photoHint: "کلیک بکە بۆ دانانی وێنەی خۆت",
+            welcomeSub: "بەخێربێن — تکایە ژوورێک هەڵبژێرن",
+            r1: "ژووری یەک",
+            r2: "ژووری دوو",
+            r3: "ژووری سێ",
+            r4: "ژووری چوار",
+            kurdistan: "کوردستان",
+            italy: "ئیتالیا",
+            galTitle: "گالێری",
+            signsSub: "هێماکان (٥٠ وێنە)",
+            niceSub: "وێنەی جوان (٥٠ وێنە)",
+            creator: "خاوەنی بیرۆکە و داهێنان"
+        },
+        bad: {
+            dir: "rtl",
+            langBtn: "زمان: بادینی",
+            adminRoom: "ژوورا رێڤەبەری",
+            codeTitle: "🔐 رەمزا چوونا ژۆر",
+            codePlaceholder: "رەمزێ ل ڤێرێ بنڤیسە...",
+            activateBtn: "چالاککرن",
+            adminBtn: "رێڤەبەر",
+            codeReady: "بۆ نڤیسینا رەمزێ یێ ئامادەیە.",
+            codeEmpty: "هیڤیە ئێکێ رەمزێ بنڤیسە.",
+            codeActive: (c) => `رەمزا (${c}) هاتە چالاککرن.`,
+            photoSlot: "🖼️ جهێ وێنەیێ ناڤێ",
+            photoHint: "کلیک بکە دا وێنەیێ خۆ دانی",
+            welcomeSub: "بخێر هاتن — هیڤیە ژۆرەکێ هەلبژێرن",
+            r1: "ژوورا ئێک",
+            r2: "ژوورا دوو",
+            r3: "ژوورا سێ",
+            r4: "ژوورا چار",
+            kurdistan: "کوردستان",
+            italy: "ئیتالیا",
+            galTitle: "گالێری",
+            signsSub: "هێما (٥٠ وێنە)",
+            niceSub: "وێنەیێن جوان (٥٠ وێنە)",
+            creator: "خودانێ هزر و داهێنانێ"
+        },
+        it: {
+            dir: "ltr",
+            langBtn: "Lingua: Italiano",
+            adminRoom: "Stanza Admin",
+            codeTitle: "🔐 Codice di Accesso",
+            codePlaceholder: "Inserisci il codice qui...",
+            activateBtn: "Attiva",
+            adminBtn: "Admin",
+            codeReady: "Pronto per inserire il codice.",
+            codeEmpty: "Inserisci prima un codice.",
+            codeActive: (c) => `Codice (${c}) attivato.`,
+            photoSlot: "🖼️ Spazio Foto Banner",
+            photoHint: "Clicca per caricare la tua foto",
+            welcomeSub: "Benvenuti — Seleziona una stanza",
+            r1: "Stanza Uno",
+            r2: "Stanza Due",
+            r3: "Stanza Tre",
+            r4: "Stanza Quattro",
+            kurdistan: "Kurdistan",
+            italy: "Italia",
+            galTitle: "Galleria",
+            signsSub: "Segnali (50 Foto)",
+            niceSub: "Foto Belle (50 Foto)",
+            creator: "Ideatore e Creatore"
+        },
+        en: {
+            dir: "ltr",
+            langBtn: "Language: English",
+            adminRoom: "Admin Room",
+            codeTitle: "🔐 Access Code",
+            codePlaceholder: "Enter code here...",
+            activateBtn: "Activate",
+            adminBtn: "Admin",
+            codeReady: "Ready to enter code.",
+            codeEmpty: "Please enter a code first.",
+            codeActive: (c) => `Code (${c}) activated.`,
+            photoSlot: "🖼️ Banner Photo Slot",
+            photoHint: "Click to set your photo",
+            welcomeSub: "Welcome — Please select a room",
+            r1: "Room One",
+            r2: "Room Two",
+            r3: "Room Three",
+            r4: "Room Four",
+            kurdistan: "Kurdistan",
+            italy: "Italy",
+            galTitle: "Gallery",
+            signsSub: "Signs (50 Photos)",
+            niceSub: "Nice Photos (50 Photos)",
+            creator: "Founder & Creator"
+        },
+        ar: {
+            dir: "rtl",
+            langBtn: "اللغة: العربية",
+            adminRoom: "غرفة المدير",
+            codeTitle: "🔐 رمز الدخول",
+            codePlaceholder: "اكتب الرمز هنا...",
+            activateBtn: "تفعيل",
+            adminBtn: "المدير",
+            codeReady: "جاهز لإدخال الرمز.",
+            codeEmpty: "يرجى كتابة الرمز أولاً.",
+            codeActive: (c) => `تم تفعيل الرمز (${c}).`,
+            photoSlot: "🖼️ مساحة صورة البانر",
+            photoHint: "انقر لوضع صورتك",
+            welcomeSub: "أهلاً بكم — يرجى اختيار غرفة",
+            r1: "الغرفة الأولى",
+            r2: "الغرفة الثانية",
+            r3: "الغرفة الثالثة",
+            r4: "الغرفة الرابعة",
+            kurdistan: "كردستان",
+            italy: "إيطاليا",
+            galTitle: "المعرض",
+            signsSub: "الإشارات (50 صورة)",
+            niceSub: "صور جميلة (50 صورة)",
+            creator: "صاحب الفكرة والابتكار"
+        },
+        fa: {
+            dir: "rtl",
+            langBtn: "زبان: فارسی",
+            adminRoom: "اتاق مدیر",
+            codeTitle: "🔐 رمز ورود",
+            codePlaceholder: "رمز را اینجا بنویسید...",
+            activateBtn: "فعال‌سازی",
+            adminBtn: "مدیر",
+            codeReady: "آماده برای وارد کردن رمز.",
+            codeEmpty: "لطفاً ابتدا رمز را وارد کنید.",
+            codeActive: (c) => `رمز (${c}) فعال شد.`,
+            photoSlot: "🖼️ محل عکس بنر",
+            photoHint: "برای قرار دادن عکس کلیک کنید",
+            welcomeSub: "خوش آمدید — لطفاً یک اتاق انتخاب کنید",
+            r1: "اتاق یک",
+            r2: "اتاق دو",
+            r3: "اتاق سه",
+            r4: "اتاق چهار",
+            kurdistan: "کردستان",
+            italy: "ایتالیا",
+            galTitle: "گالری",
+            signsSub: "علائم (50 عکس)",
+            niceSub: "عکس‌های زیبا (50 عکس)",
+            creator: "صاحب ایده و نوآوری"
+        }
+    };
+
+    function activateP1Code() {
+        const pack = uiPackP1[currentLang] || uiPackP1.ckb;
+        const val = (document.getElementById("p1CodeInput").value || "").trim();
+        const st = document.getElementById("p1CodeStatus");
+        if (!val) {
+            st.style.color = "#fca5a5";
+            st.textContent = pack.codeEmpty;
+            return;
+        }
+        st.style.color = "#86efac";
+        st.textContent = pack.codeActive(val);
+        try { localStorage.setItem("kpatente_p1_code", val); } catch (_) {}
+    }
+
+    function quickAdminCode() {
+        document.getElementById("p1CodeInput").value = "ADMIN-KPATENTE";
+        activateP1Code();
+    }
+
+    function applyFullUiLanguage(lang) {
+        const pack = uiPackP1[lang] || uiPackP1.ckb;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = pack.dir;
+        document.getElementById("langLabel").textContent = pack.langBtn;
+        document.getElementById("adminRoomText").textContent = pack.adminRoom;
+        document.getElementById("codeBoxTitle").textContent = pack.codeTitle;
+        document.getElementById("p1CodeInput").placeholder = pack.codePlaceholder;
+        document.getElementById("p1ActivateBtn").textContent = pack.activateBtn;
+        document.getElementById("p1AdminBtn").textContent = pack.adminBtn;
+        document.getElementById("p1CodeStatus").textContent = pack.codeReady;
+        document.getElementById("photoSlotLabel").textContent = pack.photoSlot;
+        document.getElementById("photoSlotHint").textContent = pack.photoHint;
+        document.getElementById("welcomeSub").textContent = pack.welcomeSub;
+        document.getElementById("room1Label").textContent = pack.r1;
+        document.getElementById("room2Label").textContent = pack.r2;
+        document.getElementById("room3Label").textContent = pack.r3;
+        document.getElementById("room4Label").textContent = pack.r4;
+        document.getElementById("kurdistanFlagText").textContent = pack.kurdistan;
+        document.getElementById("italyFlagText").textContent = pack.italy;
+        document.getElementById("galSignsTitle").textContent = pack.galTitle;
+        document.getElementById("galNiceTitle").textContent = pack.galTitle;
+        document.getElementById("galSignsSub").textContent = pack.signsSub;
+        document.getElementById("galNiceSub").textContent = pack.niceSub;
+        document.getElementById("creatorRoleP1").textContent = pack.creator;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        setAppLang(currentLang);
+        try {
+            renderBannerPhoto(localStorage.getItem(BANNER_PHOTO_KEY));
+        } catch (_) {}
+    });
+</script>
+
+</body>
+</html>
