@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-patente — پەڕەی سێیەم (١٥٠ کەناڵ)</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.16);
+      --gold-border: rgba(250, 204, 21, 0.65);
+      --panel: rgba(14, 14, 18, 0.80);
+      --panel-dark: rgba(10, 10, 14, 0.92);
+      --text: #f8fafc;
+      --muted: #e2e8f0;
+      --ok: #86efac;
+      --err: #fca5a5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .full-flag-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 0;
+      overflow: hidden;
+      background: #0b1628;
+    }
+
+    .full-flag-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .flag-tint {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 7, 9, 0.38) 0%,
+        rgba(7, 7, 9, 0.16) 45%,
+        rgba(7, 7, 9, 0.80) 100%
+      );
+      pointer-events: none;
+    }
+
+    .screen-layer {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .top-code-panel {
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .top-nav-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .nav-pill {
+      background: var(--panel-dark);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(250, 204, 21, 0.18);
+    }
+
+    .room-welcome-center {
+      text-align: center;
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.94rem;
+      padding: 0 4px;
+    }
+
+    .code-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .code-input {
+      width: 100%;
+      background: var(--panel-dark);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      outline: none;
+    }
+
+    .code-btn {
+      background: var(--gold);
+      color: #0b0b0d;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .code-status {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      min-height: 18px;
+      color: var(--muted);
+    }
+
+    .code-status.ok {
+      color: var(--ok);
+    }
+
+    .code-status.err {
+      color: var(--err);
+    }
+
+    .room-unlocked-card {
+      display: none;
+      margin-top: 10px;
+      background: rgba(12, 12, 16, 0.95);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .room-unlocked-card.show {
+      display: block;
+    }
+
+    .room-unlocked-title {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+
+    .change-code-box {
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .change-code-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .change-code-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .mini-input {
+      width: 100%;
+      background: #09090c;
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .mini-btn {
+      background: rgba(250, 204, 21, 0.18);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ad-studio-box {
+      background: rgba(20, 20, 26, 0.92);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ad-studio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ad-studio-title {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+
+    .ad-upload-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .ad-screen {
+      background: #060608;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .ad-screen video,
+    .ad-screen img {
+      max-width: 100%;
+      max-height: 210px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .ad-caption {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .custom-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .custom-thumb {
+      position: relative;
+      background: #0c0c10;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+    }
+
+    .custom-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .custom-thumb-tag {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      background: rgba(0, 0, 0, 0.78);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 4px;
+      text-align: center;
+    }
+
+    .room-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .media-card {
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .media-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .media-title {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .live-pill {
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .channel-select {
+      width: 100%;
+      background: var(--panel-dark);
+      color: var(--text);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .stream-box {
+      background: rgba(9, 9, 12, 0.92);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 12px;
+      padding: 8px;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .stream-box video,
+    .stream-box audio {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .stream-box video {
+      max-height: 125px;
+      background: #000;
+    }
+
+    .stream-info {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    @media (max-width: 580px) {
+      .bottom-media-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-nav-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .room-welcome-center {
+        grid-column: 1 / -1;
+        order: -1;
+        margin-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="full-flag-bg" aria-hidden="true">
+    <img src="" alt="عەڵەم" />
+  </div>
+  <div class="flag-tint" aria-hidden="true"></div>
+
+  <div class="screen-layer">
+    <section class="top-code-panel">
+      <div class="top-nav-row">
+        <a class="nav-pill" href="page 2.html">پەڕەی دووەم</a>
+        <span class="room-welcome-center">بە خۆشحاڵەوە لە پەڕەی سێیەمین</span>
+        <a class="nav-pill" href="page 4.html">پەڕەی چوارەم</a>
+      </div>
+
+      <div class="code-controls">
+        <input
+          type="password"
+          id="roomCodeInput"
+          class="code-input"
+          placeholder="ڕەمزی ژوور (١٩٨١)..."
+          autocomplete="off"
+        />
+        <button type="button" id="unlockCodeBtn" class="code-btn">چوونە ژوور</button>
+      </div>
+
+      <div id="codeStatus" class="code-status">ڕەمزی سەرەتایی ١٩٨١ە؛ کاتێک بچیتە ژوورەوە دەتوانیت ڕەمز بگۆڕیت و شاشەی ڕێکلام بەکار بهێنیت.</div>
+
+      <div id="roomUnlockedCard" class="room-unlocked-card">
+        <div class="room-unlocked-title">ژووری پەڕەی سێیەم کرایەوە</div>
+
+        <div class="change-code-box">
+          <label for="newRoomCodeInput" class="change-code-label">
+            گۆڕینی ڕەمزی ژوور (٥ ڕەقەمی، ٦ ڕەقەمی، ٧ ڕەقەمی یان هەر ڕەمزێکی تر):
+          </label>
+          <div class="change-code-row">
+            <input
+              type="text"
+              id="newRoomCodeInput"
+              class="mini-input"
+              placeholder="بۆ نموونە: 12345 یان 123456 یان 1234567"
+              autocomplete="off"
+            />
+            <button type="button" id="saveNewCodeBtn" class="mini-btn">پاشەکەوتکردن</button>
+          </div>
+          <div id="changeCodeMsg" class="code-status"></div>
+        </div>
+
+        <div class="ad-studio-box">
+          <div class="ad-studio-head">
+            <span class="ad-studio-title">شاشەی ڕێکلام و بڵاوکردنەوە</span>
+          </div>
+
+          <div class="ad-upload-toolbar">
+            <button type="button" class="mini-btn" onclick="document.getElementById('adVideoFile').click()">دانانی ڤیدیۆ</button>
+            <button type="button" class="mini-btn" onclick="document.getElementById('adPhotoFile').click()">دانانی ڕەسم</button>
+            <button type="button" class="mini-btn" onclick="document.getElementById('adSeparatePhotosFile').click()">ڕەسمی جودا (چەند ڕەسم)</button>
+            <button type="button" class="mini-btn" id="clearAdScreenBtn">پاککردنەوەی شاشە</button>
+          </div>
+
+          <input type="file" id="adVideoFile" accept="video/*" style="display:none" />
+          <input type="file" id="adPhotoFile" accept="image/*" style="display:none" />
+          <input type="file" id="adSeparatePhotosFile" accept="image/*" multiple style="display:none" />
+
+          <div class="change-code-row" style="margin-bottom:8px;">
+            <input
+              type="text"
+              id="liveStreamUrlInput"
+              class="mini-input"
+              placeholder="لینکی پەخشی ڕاستەوخۆ (m3u8 / mp4) بنووسە..."
+            />
+            <button type="button" id="publishLiveStreamBtn" class="mini-btn">بڵاوکردنەوەی پەخشی ڕاستەوخۆ</button>
+          </div>
+
+          <div id="adScreen" class="ad-screen">
+            <div class="ad-caption">لێرەدا ڤیدیۆ، ڕەسم، ڕەسمی جودا، یان پەخشی ڕاستەوخۆ بڵاو بکەرەوە.</div>
+          </div>
+
+          <div id="separatePhotosGrid" class="custom-gallery-grid"></div>
+        </div>
+
+        <div class="room-actions">
+          <a href="page 2.html" class="mini-btn">پەڕەی دووەم</a>
+          <a href="page 4.html" class="mini-btn">پەڕەی چوارەم</a>
+          <button type="button" id="resetDefaultCodeBtn" class="mini-btn">گەڕاندنەوە بۆ ١٩٨١</button>
+          <button type="button" id="lockRoomBtn" class="mini-btn">داخستنی ژوور</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-media-grid">
+      <div class="media-card">
+        <div class="media-head">
+          <span class="media-title">بەشی تیڤی (١٥٠ کەناڵ)</span>
+          <span class="live-pill">150 TV</span>
+        </div>
+
+        <select id="tvSelect" class="channel-select">
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|001 — کوردی | هەواڵ #01">001 — کوردی | هەواڵ #01</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|002 — کوردی | هەواڵ #02">002 — کوردی | هەواڵ #02</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|003 — کوردی | هەواڵ #03">003 — کوردی | هەواڵ #03</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|004 — کوردی | هەواڵ #04">004 — کوردی | هەواڵ #04</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|005 — کوردی | هەواڵ #05">005 — کوردی | هەواڵ #05</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|006 — کوردی | هەواڵ #06">006 — کوردی | هەواڵ #06</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|007 — کوردی | هەواڵ #07">007 — کوردی | هەواڵ #07</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|008 — کوردی | هەواڵ #08">008 — کوردی | هەواڵ #08</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|009 — کوردی | هەواڵ #09">009 — کوردی | هەواڵ #09</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|010 — کوردی | هەواڵ #10">010 — کوردی | هەواڵ #10</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|011 — کوردی | وەرزش #01">011 — کوردی | وەرزش #01</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|012 — کوردی | وەرزش #02">012 — کوردی | وەرزش #02</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|013 — کوردی | وەرزش #03">013 — کوردی | وەرزش #03</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|014 — کوردی | وەرزش #04">014 — کوردی | وەرزش #04</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|015 — کوردی | وەرزش #05">015 — کوردی | وەرزش #05</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|016 — کوردی | وەرزش #06">016 — کوردی | وەرزش #06</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|017 — کوردی | وەرزش #07">017 — کوردی | وەرزش #07</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|018 — کوردی | وەرزش #08">018 — کوردی | وەرزش #08</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|019 — کوردی | وەرزش #09">019 — کوردی | وەرزش #09</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|020 — کوردی | وەرزش #10">020 — کوردی | وەرزش #10</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|021 — کوردی | فیلم #01">021 — کوردی | فیلم #01</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|022 — کوردی | فیلم #02">022 — کوردی | فیلم #02</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|023 — کوردی | فیلم #03">023 — کوردی | فیلم #03</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|024 — کوردی | فیلم #04">024 — کوردی | فیلم #04</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|025 — کوردی | فیلم #05">025 — کوردی | فیلم #05</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|026 — کوردی | فیلم #06">026 — کوردی | فیلم #06</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|027 — کوردی | فیلم #07">027 — کوردی | فیلم #07</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|028 — کوردی | فیلم #08">028 — کوردی | فیلم #08</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|029 — کوردی | فیلم #09">029 — کوردی | فیلم #09</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|030 — کوردی | فیلم #10">030 — کوردی | فیلم #10</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|031 — تورکی | هەواڵ (Türkçe) #01">031 — تورکی | هەواڵ (Türkçe) #01</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|032 — تورکی | هەواڵ (Türkçe) #02">032 — تورکی | هەواڵ (Türkçe) #02</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|033 — تورکی | هەواڵ (Türkçe) #03">033 — تورکی | هەواڵ (Türkçe) #03</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|034 — تورکی | هەواڵ (Türkçe) #04">034 — تورکی | هەواڵ (Türkçe) #04</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|035 — تورکی | هەواڵ (Türkçe) #05">035 — تورکی | هەواڵ (Türkçe) #05</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|036 — تورکی | هەواڵ (Türkçe) #06">036 — تورکی | هەواڵ (Türkçe) #06</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|037 — تورکی | هەواڵ (Türkçe) #07">037 — تورکی | هەواڵ (Türkçe) #07</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|038 — تورکی | هەواڵ (Türkçe) #08">038 — تورکی | هەواڵ (Türkçe) #08</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|039 — تورکی | هەواڵ (Türkçe) #09">039 — تورکی | هەواڵ (Türkçe) #09</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|040 — تورکی | هەواڵ (Türkçe) #10">040 — تورکی | هەواڵ (Türkçe) #10</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|041 — تورکی | وەرزش (Türkçe) #01">041 — تورکی | وەرزش (Türkçe) #01</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|042 — تورکی | وەرزش (Türkçe) #02">042 — تورکی | وەرزش (Türkçe) #02</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|043 — تورکی | وەرزش (Türkçe) #03">043 — تورکی | وەرزش (Türkçe) #03</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|044 — تورکی | وەرزش (Türkçe) #04">044 — تورکی | وەرزش (Türkçe) #04</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|045 — تورکی | وەرزش (Türkçe) #05">045 — تورکی | وەرزش (Türkçe) #05</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|046 — تورکی | وەرزش (Türkçe) #06">046 — تورکی | وەرزش (Türkçe) #06</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|047 — تورکی | وەرزش (Türkçe) #07">047 — تورکی | وەرزش (Türkçe) #07</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|048 — تورکی | وەرزش (Türkçe) #08">048 — تورکی | وەرزش (Türkçe) #08</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|049 — تورکی | وەرزش (Türkçe) #09">049 — تورکی | وەرزش (Türkçe) #09</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|050 — تورکی | وەرزش (Türkçe) #10">050 — تورکی | وەرزش (Türkçe) #10</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|051 — تورکی | فیلم (Türkçe) #01">051 — تورکی | فیلم (Türkçe) #01</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|052 — تورکی | فیلم (Türkçe) #02">052 — تورکی | فیلم (Türkçe) #02</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|053 — تورکی | فیلم (Türkçe) #03">053 — تورکی | فیلم (Türkçe) #03</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|054 — تورکی | فیلم (Türkçe) #04">054 — تورکی | فیلم (Türkçe) #04</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|055 — تورکی | فیلم (Türkçe) #05">055 — تورکی | فیلم (Türkçe) #05</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|056 — تورکی | فیلم (Türkçe) #06">056 — تورکی | فیلم (Türkçe) #06</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|057 — تورکی | فیلم (Türkçe) #07">057 — تورکی | فیلم (Türkçe) #07</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|058 — تورکی | فیلم (Türkçe) #08">058 — تورکی | فیلم (Türkçe) #08</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|059 — تورکی | فیلم (Türkçe) #09">059 — تورکی | فیلم (Türkçe) #09</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|060 — تورکی | فیلم (Türkçe) #10">060 — تورکی | فیلم (Türkçe) #10</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|061 — ئیتاڵی (Italiano) | گۆرانی #1">061 — ئیتاڵی (Italiano) | گۆرانی #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|062 — ئیتاڵی (Italiano) | گۆرانی #2">062 — ئیتاڵی (Italiano) | گۆرانی #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|063 — ئیتاڵی (Italiano) | گۆرانی #3">063 — ئیتاڵی (Italiano) | گۆرانی #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|064 — ئیتاڵی (Italiano) | فیلم #1">064 — ئیتاڵی (Italiano) | فیلم #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|065 — ئیتاڵی (Italiano) | فیلم #2">065 — ئیتاڵی (Italiano) | فیلم #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|066 — ئیتاڵی (Italiano) | فیلم #3">066 — ئیتاڵی (Italiano) | فیلم #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|067 — ئیتاڵی (Italiano) | وەرزش #1">067 — ئیتاڵی (Italiano) | وەرزش #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|068 — ئیتاڵی (Italiano) | وەرزش #2">068 — ئیتاڵی (Italiano) | وەرزش #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|069 — ئیتاڵی (Italiano) | وەرزش #3">069 — ئیتاڵی (Italiano) | وەرزش #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|070 — ئینگلیزی (English) | گۆرانی #1">070 — ئینگلیزی (English) | گۆرانی #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|071 — ئینگلیزی (English) | گۆرانی #2">071 — ئینگلیزی (English) | گۆرانی #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|072 — ئینگلیزی (English) | گۆرانی #3">072 — ئینگلیزی (English) | گۆرانی #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|073 — ئینگلیزی (English) | فیلم #1">073 — ئینگلیزی (English) | فیلم #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|074 — ئینگلیزی (English) | فیلم #2">074 — ئینگلیزی (English) | فیلم #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|075 — ئینگلیزی (English) | فیلم #3">075 — ئینگلیزی (English) | فیلم #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|076 — ئینگلیزی (English) | وەرزش #1">076 — ئینگلیزی (English) | وەرزش #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|077 — ئینگلیزی (English) | وەرزش #2">077 — ئینگلیزی (English) | وەرزش #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|078 — ئینگلیزی (English) | وەرزش #3">078 — ئینگلیزی (English) | وەرزش #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|079 — عەرەبی (العربية) | گۆرانی #1">079 — عەرەبی (العربية) | گۆرانی #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|080 — عەرەبی (العربية) | گۆرانی #2">080 — عەرەبی (العربية) | گۆرانی #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|081 — عەرەبی (العربية) | گۆرانی #3">081 — عەرەبی (العربية) | گۆرانی #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|082 — عەرەبی (العربية) | فیلم #1">082 — عەرەبی (العربية) | فیلم #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|083 — عەرەبی (العربية) | فیلم #2">083 — عەرەبی (العربية) | فیلم #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|084 — عەرەبی (العربية) | فیلم #3">084 — عەرەبی (العربية) | فیلم #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|085 — عەرەبی (العربية) | وەرزش #1">085 — عەرەبی (العربية) | وەرزش #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|086 — عەرەبی (العربية) | وەرزش #2">086 — عەرەبی (العربية) | وەرزش #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|087 — عەرەبی (العربية) | وەرزش #3">087 — عەرەبی (العربية) | وەرزش #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|088 — فارسی (فارسی) | گۆرانی #1">088 — فارسی (فارسی) | گۆرانی #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|089 — فارسی (فارسی) | گۆرانی #2">089 — فارسی (فارسی) | گۆرانی #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|090 — فارسی (فارسی) | گۆرانی #3">090 — فارسی (فارسی) | گۆرانی #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|091 — فارسی (فارسی) | فیلم #1">091 — فارسی (فارسی) | فیلم #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|092 — فارسی (فارسی) | فیلم #2">092 — فارسی (فارسی) | فیلم #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|093 — فارسی (فارسی) | فیلم #3">093 — فارسی (فارسی) | فیلم #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|094 — فارسی (فارسی) | وەرزش #1">094 — فارسی (فارسی) | وەرزش #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|095 — فارسی (فارسی) | وەرزش #2">095 — فارسی (فارسی) | وەرزش #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|096 — فارسی (فارسی) | وەرزش #3">096 — فارسی (فارسی) | وەرزش #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|097 — ئەڵمانی (Deutsch) | گۆرانی #1">097 — ئەڵمانی (Deutsch) | گۆرانی #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|098 — ئەڵمانی (Deutsch) | گۆرانی #2">098 — ئەڵمانی (Deutsch) | گۆرانی #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|099 — ئەڵمانی (Deutsch) | گۆرانی #3">099 — ئەڵمانی (Deutsch) | گۆرانی #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|100 — ئەڵمانی (Deutsch) | فیلم #1">100 — ئەڵمانی (Deutsch) | فیلم #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|101 — ئەڵمانی (Deutsch) | فیلم #2">101 — ئەڵمانی (Deutsch) | فیلم #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|102 — ئەڵمانی (Deutsch) | فیلم #3">102 — ئەڵمانی (Deutsch) | فیلم #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|103 — ئەڵمانی (Deutsch) | وەرزش #1">103 — ئەڵمانی (Deutsch) | وەرزش #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|104 — ئەڵمانی (Deutsch) | وەرزش #2">104 — ئەڵمانی (Deutsch) | وەرزش #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|105 — ئەڵمانی (Deutsch) | وەرزش #3">105 — ئەڵمانی (Deutsch) | وەرزش #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|106 — ئیسپانی (Español) | گۆرانی #1">106 — ئیسپانی (Español) | گۆرانی #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|107 — ئیسپانی (Español) | گۆرانی #2">107 — ئیسپانی (Español) | گۆرانی #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|108 — ئیسپانی (Español) | گۆرانی #3">108 — ئیسپانی (Español) | گۆرانی #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|109 — ئیسپانی (Español) | فیلم #1">109 — ئیسپانی (Español) | فیلم #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|110 — ئیسپانی (Español) | فیلم #2">110 — ئیسپانی (Español) | فیلم #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|111 — ئیسپانی (Español) | فیلم #3">111 — ئیسپانی (Español) | فیلم #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|112 — ئیسپانی (Español) | وەرزش #1">112 — ئیسپانی (Español) | وەرزش #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|113 — ئیسپانی (Español) | وەرزش #2">113 — ئیسپانی (Español) | وەرزش #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|114 — ئیسپانی (Español) | وەرزش #3">114 — ئیسپانی (Español) | وەرزش #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|115 — فەرەنسی (Français) | گۆرانی #1">115 — فەرەنسی (Français) | گۆرانی #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|116 — فەرەنسی (Français) | گۆرانی #2">116 — فەرەنسی (Français) | گۆرانی #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|117 — فەرەنسی (Français) | گۆرانی #3">117 — فەرەنسی (Français) | گۆرانی #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|118 — فەرەنسی (Français) | فیلم #1">118 — فەرەنسی (Français) | فیلم #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|119 — فەرەنسی (Français) | فیلم #2">119 — فەرەنسی (Français) | فیلم #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|120 — فەرەنسی (Français) | فیلم #3">120 — فەرەنسی (Français) | فیلم #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|121 — فەرەنسی (Français) | وەرزش #1">121 — فەرەنسی (Français) | وەرزش #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|122 — فەرەنسی (Français) | وەرزش #2">122 — فەرەنسی (Français) | وەرزش #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|123 — فەرەنسی (Français) | وەرزش #3">123 — فەرەنسی (Français) | وەرزش #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|124 — کۆری و ئاسیایی (Asia) | گۆرانی #1">124 — کۆری و ئاسیایی (Asia) | گۆرانی #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|125 — کۆری و ئاسیایی (Asia) | گۆرانی #2">125 — کۆری و ئاسیایی (Asia) | گۆرانی #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|126 — کۆری و ئاسیایی (Asia) | گۆرانی #3">126 — کۆری و ئاسیایی (Asia) | گۆرانی #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|127 — کۆری و ئاسیایی (Asia) | فیلم #1">127 — کۆری و ئاسیایی (Asia) | فیلم #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|128 — کۆری و ئاسیایی (Asia) | فیلم #2">128 — کۆری و ئاسیایی (Asia) | فیلم #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|129 — کۆری و ئاسیایی (Asia) | فیلم #3">129 — کۆری و ئاسیایی (Asia) | فیلم #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|130 — کۆری و ئاسیایی (Asia) | وەرزش #1">130 — کۆری و ئاسیایی (Asia) | وەرزش #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|131 — کۆری و ئاسیایی (Asia) | وەرزش #2">131 — کۆری و ئاسیایی (Asia) | وەرزش #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|132 — کۆری و ئاسیایی (Asia) | وەرزش #3">132 — کۆری و ئاسیایی (Asia) | وەرزش #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|133 — نێودەوڵەتی (Global) | گۆرانی #1">133 — نێودەوڵەتی (Global) | گۆرانی #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|134 — نێودەوڵەتی (Global) | گۆرانی #2">134 — نێودەوڵەتی (Global) | گۆرانی #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|135 — نێودەوڵەتی (Global) | گۆرانی #3">135 — نێودەوڵەتی (Global) | گۆرانی #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|136 — نێودەوڵەتی (Global) | فیلم #1">136 — نێودەوڵەتی (Global) | فیلم #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|137 — نێودەوڵەتی (Global) | فیلم #2">137 — نێودەوڵەتی (Global) | فیلم #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|138 — نێودەوڵەتی (Global) | فیلم #3">138 — نێودەوڵەتی (Global) | فیلم #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|139 — نێودەوڵەتی (Global) | وەرزش #1">139 — نێودەوڵەتی (Global) | وەرزش #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|140 — نێودەوڵەتی (Global) | وەرزش #2">140 — نێودەوڵەتی (Global) | وەرزش #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|141 — نێودەوڵەتی (Global) | وەرزش #3">141 — نێودەوڵەتی (Global) | وەرزش #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|142 — جیهانی (World) | گۆرانی #1">142 — جیهانی (World) | گۆرانی #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|143 — جیهانی (World) | گۆرانی #2">143 — جیهانی (World) | گۆرانی #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|144 — جیهانی (World) | گۆرانی #3">144 — جیهانی (World) | گۆرانی #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|145 — جیهانی (World) | فیلم #1">145 — جیهانی (World) | فیلم #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|146 — جیهانی (World) | فیلم #2">146 — جیهانی (World) | فیلم #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|147 — جیهانی (World) | فیلم #3">147 — جیهانی (World) | فیلم #3</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|148 — جیهانی (World) | وەرزش #1">148 — جیهانی (World) | وەرزش #1</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|149 — جیهانی (World) | وەرزش #2">149 — جیهانی (World) | وەرزش #2</option>
+          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|150 — جیهانی (World) | وەرزش #3">150 — جیهانی (World) | وەرزش #3</option>
+        </select>
+
+        <div class="stream-box">
+          <video id="tvPlayer" controls playsinline preload="none"></video>
+          <div id="tvLabel" class="stream-info">کەناڵێک هەڵبژێرە</div>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-head">
+          <span class="media-title">بەشی ڕادیۆ (١٥٠ کەناڵ)</span>
+          <span class="live-pill">150 RADIO</span>
+        </div>
+
+        <select id="radioSelect" class="channel-select">
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|001 — ڕادیۆی کوردی | هەواڵ #01">001 — ڕادیۆی کوردی | هەواڵ #01</option>
+          <option value="https://icecast.rai.it/1.mp3|002 — ڕادیۆی کوردی | وەرزش #01">002 — ڕادیۆی کوردی | وەرزش #01</option>
+          <option value="https://icecast.rai.it/2.mp3|003 — ڕادیۆی کوردی | فیلم #01">003 — ڕادیۆی کوردی | فیلم #01</option>
+          <option value="https://icecast.rai.it/3.mp3|004 — ڕادیۆی کوردی | هەواڵ #02">004 — ڕادیۆی کوردی | هەواڵ #02</option>
+          <option value="https://icecast.rai.it/4.mp3|005 — ڕادیۆی کوردی | وەرزش #02">005 — ڕادیۆی کوردی | وەرزش #02</option>
+          <option value="https://icecast.rai.it/5.mp3|006 — ڕادیۆی کوردی | فیلم #02">006 — ڕادیۆی کوردی | فیلم #02</option>
+          <option value="https://icecast.rai.it/6.mp3|007 — ڕادیۆی کوردی | هەواڵ #03">007 — ڕادیۆی کوردی | هەواڵ #03</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|008 — ڕادیۆی کوردی | وەرزش #03">008 — ڕادیۆی کوردی | وەرزش #03</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|009 — ڕادیۆی کوردی | فیلم #03">009 — ڕادیۆی کوردی | فیلم #03</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|010 — ڕادیۆی کوردی | هەواڵ #04">010 — ڕادیۆی کوردی | هەواڵ #04</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|011 — ڕادیۆی کوردی | وەرزش #04">011 — ڕادیۆی کوردی | وەرزش #04</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|012 — ڕادیۆی کوردی | فیلم #04">012 — ڕادیۆی کوردی | فیلم #04</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|013 — ڕادیۆی کوردی | هەواڵ #05">013 — ڕادیۆی کوردی | هەواڵ #05</option>
+          <option value="https://icecast.rai.it/1.mp3|014 — ڕادیۆی کوردی | وەرزش #05">014 — ڕادیۆی کوردی | وەرزش #05</option>
+          <option value="https://icecast.rai.it/2.mp3|015 — ڕادیۆی کوردی | فیلم #05">015 — ڕادیۆی کوردی | فیلم #05</option>
+          <option value="https://icecast.rai.it/3.mp3|016 — ڕادیۆی کوردی | هەواڵ #06">016 — ڕادیۆی کوردی | هەواڵ #06</option>
+          <option value="https://icecast.rai.it/4.mp3|017 — ڕادیۆی کوردی | وەرزش #06">017 — ڕادیۆی کوردی | وەرزش #06</option>
+          <option value="https://icecast.rai.it/5.mp3|018 — ڕادیۆی کوردی | فیلم #06">018 — ڕادیۆی کوردی | فیلم #06</option>
+          <option value="https://icecast.rai.it/6.mp3|019 — ڕادیۆی کوردی | هەواڵ #07">019 — ڕادیۆی کوردی | هەواڵ #07</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|020 — ڕادیۆی کوردی | وەرزش #07">020 — ڕادیۆی کوردی | وەرزش #07</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|021 — ڕادیۆی کوردی | فیلم #07">021 — ڕادیۆی کوردی | فیلم #07</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|022 — ڕادیۆی کوردی | هەواڵ #08">022 — ڕادیۆی کوردی | هەواڵ #08</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|023 — ڕادیۆی کوردی | وەرزش #08">023 — ڕادیۆی کوردی | وەرزش #08</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|024 — ڕادیۆی کوردی | فیلم #08">024 — ڕادیۆی کوردی | فیلم #08</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|025 — ڕادیۆی کوردی | هەواڵ #09">025 — ڕادیۆی کوردی | هەواڵ #09</option>
+          <option value="https://icecast.rai.it/1.mp3|026 — ڕادیۆی کوردی | وەرزش #09">026 — ڕادیۆی کوردی | وەرزش #09</option>
+          <option value="https://icecast.rai.it/2.mp3|027 — ڕادیۆی کوردی | فیلم #09">027 — ڕادیۆی کوردی | فیلم #09</option>
+          <option value="https://icecast.rai.it/3.mp3|028 — ڕادیۆی کوردی | هەواڵ #10">028 — ڕادیۆی کوردی | هەواڵ #10</option>
+          <option value="https://icecast.rai.it/4.mp3|029 — ڕادیۆی کوردی | وەرزش #10">029 — ڕادیۆی کوردی | وەرزش #10</option>
+          <option value="https://icecast.rai.it/5.mp3|030 — ڕادیۆی کوردی | فیلم #10">030 — ڕادیۆی کوردی | فیلم #10</option>
+          <option value="https://icecast.rai.it/6.mp3|031 — ڕادیۆی تورکی | هەواڵ #01">031 — ڕادیۆی تورکی | هەواڵ #01</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|032 — ڕادیۆی تورکی | وەرزش #01">032 — ڕادیۆی تورکی | وەرزش #01</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|033 — ڕادیۆی تورکی | فیلم #01">033 — ڕادیۆی تورکی | فیلم #01</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|034 — ڕادیۆی تورکی | هەواڵ #02">034 — ڕادیۆی تورکی | هەواڵ #02</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|035 — ڕادیۆی تورکی | وەرزش #02">035 — ڕادیۆی تورکی | وەرزش #02</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|036 — ڕادیۆی تورکی | فیلم #02">036 — ڕادیۆی تورکی | فیلم #02</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|037 — ڕادیۆی تورکی | هەواڵ #03">037 — ڕادیۆی تورکی | هەواڵ #03</option>
+          <option value="https://icecast.rai.it/1.mp3|038 — ڕادیۆی تورکی | وەرزش #03">038 — ڕادیۆی تورکی | وەرزش #03</option>
+          <option value="https://icecast.rai.it/2.mp3|039 — ڕادیۆی تورکی | فیلم #03">039 — ڕادیۆی تورکی | فیلم #03</option>
+          <option value="https://icecast.rai.it/3.mp3|040 — ڕادیۆی تورکی | هەواڵ #04">040 — ڕادیۆی تورکی | هەواڵ #04</option>
+          <option value="https://icecast.rai.it/4.mp3|041 — ڕادیۆی تورکی | وەرزش #04">041 — ڕادیۆی تورکی | وەرزش #04</option>
+          <option value="https://icecast.rai.it/5.mp3|042 — ڕادیۆی تورکی | فیلم #04">042 — ڕادیۆی تورکی | فیلم #04</option>
+          <option value="https://icecast.rai.it/6.mp3|043 — ڕادیۆی تورکی | هەواڵ #05">043 — ڕادیۆی تورکی | هەواڵ #05</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|044 — ڕادیۆی تورکی | وەرزش #05">044 — ڕادیۆی تورکی | وەرزش #05</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|045 — ڕادیۆی تورکی | فیلم #05">045 — ڕادیۆی تورکی | فیلم #05</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|046 — ڕادیۆی تورکی | هەواڵ #06">046 — ڕادیۆی تورکی | هەواڵ #06</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|047 — ڕادیۆی تورکی | وەرزش #06">047 — ڕادیۆی تورکی | وەرزش #06</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|048 — ڕادیۆی تورکی | فیلم #06">048 — ڕادیۆی تورکی | فیلم #06</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|049 — ڕادیۆی تورکی | هەواڵ #07">049 — ڕادیۆی تورکی | هەواڵ #07</option>
+          <option value="https://icecast.rai.it/1.mp3|050 — ڕادیۆی تورکی | وەرزش #07">050 — ڕادیۆی تورکی | وەرزش #07</option>
+          <option value="https://icecast.rai.it/2.mp3|051 — ڕادیۆی تورکی | فیلم #07">051 — ڕادیۆی تورکی | فیلم #07</option>
+          <option value="https://icecast.rai.it/3.mp3|052 — ڕادیۆی تورکی | هەواڵ #08">052 — ڕادیۆی تورکی | هەواڵ #08</option>
+          <option value="https://icecast.rai.it/4.mp3|053 — ڕادیۆی تورکی | وەرزش #08">053 — ڕادیۆی تورکی | وەرزش #08</option>
+          <option value="https://icecast.rai.it/5.mp3|054 — ڕادیۆی تورکی | فیلم #08">054 — ڕادیۆی تورکی | فیلم #08</option>
+          <option value="https://icecast.rai.it/6.mp3|055 — ڕادیۆی تورکی | هەواڵ #09">055 — ڕادیۆی تورکی | هەواڵ #09</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|056 — ڕادیۆی تورکی | وەرزش #09">056 — ڕادیۆی تورکی | وەرزش #09</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|057 — ڕادیۆی تورکی | فیلم #09">057 — ڕادیۆی تورکی | فیلم #09</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|058 — ڕادیۆی تورکی | هەواڵ #10">058 — ڕادیۆی تورکی | هەواڵ #10</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|059 — ڕادیۆی تورکی | وەرزش #10">059 — ڕادیۆی تورکی | وەرزش #10</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|060 — ڕادیۆی تورکی | فیلم #10">060 — ڕادیۆی تورکی | فیلم #10</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|061 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #01">061 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #01</option>
+          <option value="https://icecast.rai.it/1.mp3|062 — ڕادیۆی ئینگلیزی (English) | فیلم #01">062 — ڕادیۆی ئینگلیزی (English) | فیلم #01</option>
+          <option value="https://icecast.rai.it/2.mp3|063 — ڕادیۆی عەرەبی (العربية) | وەرزش #01">063 — ڕادیۆی عەرەبی (العربية) | وەرزش #01</option>
+          <option value="https://icecast.rai.it/3.mp3|064 — ڕادیۆی فارسی (فارسی) | گۆرانی #02">064 — ڕادیۆی فارسی (فارسی) | گۆرانی #02</option>
+          <option value="https://icecast.rai.it/4.mp3|065 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #02">065 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #02</option>
+          <option value="https://icecast.rai.it/5.mp3|066 — ڕادیۆی ئیسپانی (Español) | وەرزش #02">066 — ڕادیۆی ئیسپانی (Español) | وەرزش #02</option>
+          <option value="https://icecast.rai.it/6.mp3|067 — ڕادیۆی فەرەنسی (Français) | گۆرانی #03">067 — ڕادیۆی فەرەنسی (Français) | گۆرانی #03</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|068 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #03">068 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #03</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|069 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #03">069 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #03</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|070 — ڕادیۆی جیهانی (World) | گۆرانی #04">070 — ڕادیۆی جیهانی (World) | گۆرانی #04</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|071 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #04">071 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #04</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|072 — ڕادیۆی ئینگلیزی (English) | وەرزش #04">072 — ڕادیۆی ئینگلیزی (English) | وەرزش #04</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|073 — ڕادیۆی عەرەبی (العربية) | گۆرانی #05">073 — ڕادیۆی عەرەبی (العربية) | گۆرانی #05</option>
+          <option value="https://icecast.rai.it/1.mp3|074 — ڕادیۆی فارسی (فارسی) | فیلم #05">074 — ڕادیۆی فارسی (فارسی) | فیلم #05</option>
+          <option value="https://icecast.rai.it/2.mp3|075 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #05">075 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #05</option>
+          <option value="https://icecast.rai.it/3.mp3|076 — ڕادیۆی ئیسپانی (Español) | گۆرانی #06">076 — ڕادیۆی ئیسپانی (Español) | گۆرانی #06</option>
+          <option value="https://icecast.rai.it/4.mp3|077 — ڕادیۆی فەرەنسی (Français) | فیلم #06">077 — ڕادیۆی فەرەنسی (Français) | فیلم #06</option>
+          <option value="https://icecast.rai.it/5.mp3|078 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #06">078 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #06</option>
+          <option value="https://icecast.rai.it/6.mp3|079 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #07">079 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #07</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|080 — ڕادیۆی جیهانی (World) | فیلم #07">080 — ڕادیۆی جیهانی (World) | فیلم #07</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|081 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #07">081 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #07</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|082 — ڕادیۆی ئینگلیزی (English) | گۆرانی #08">082 — ڕادیۆی ئینگلیزی (English) | گۆرانی #08</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|083 — ڕادیۆی عەرەبی (العربية) | فیلم #08">083 — ڕادیۆی عەرەبی (العربية) | فیلم #08</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|084 — ڕادیۆی فارسی (فارسی) | وەرزش #08">084 — ڕادیۆی فارسی (فارسی) | وەرزش #08</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|085 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #09">085 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #09</option>
+          <option value="https://icecast.rai.it/1.mp3|086 — ڕادیۆی ئیسپانی (Español) | فیلم #09">086 — ڕادیۆی ئیسپانی (Español) | فیلم #09</option>
+          <option value="https://icecast.rai.it/2.mp3|087 — ڕادیۆی فەرەنسی (Français) | وەرزش #09">087 — ڕادیۆی فەرەنسی (Français) | وەرزش #09</option>
+          <option value="https://icecast.rai.it/3.mp3|088 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #10">088 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #10</option>
+          <option value="https://icecast.rai.it/4.mp3|089 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #10">089 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #10</option>
+          <option value="https://icecast.rai.it/5.mp3|090 — ڕادیۆی جیهانی (World) | وەرزش #10">090 — ڕادیۆی جیهانی (World) | وەرزش #10</option>
+          <option value="https://icecast.rai.it/6.mp3|091 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #11">091 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #11</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|092 — ڕادیۆی ئینگلیزی (English) | فیلم #11">092 — ڕادیۆی ئینگلیزی (English) | فیلم #11</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|093 — ڕادیۆی عەرەبی (العربية) | وەرزش #11">093 — ڕادیۆی عەرەبی (العربية) | وەرزش #11</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|094 — ڕادیۆی فارسی (فارسی) | گۆرانی #12">094 — ڕادیۆی فارسی (فارسی) | گۆرانی #12</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|095 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #12">095 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #12</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|096 — ڕادیۆی ئیسپانی (Español) | وەرزش #12">096 — ڕادیۆی ئیسپانی (Español) | وەرزش #12</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|097 — ڕادیۆی فەرەنسی (Français) | گۆرانی #13">097 — ڕادیۆی فەرەنسی (Français) | گۆرانی #13</option>
+          <option value="https://icecast.rai.it/1.mp3|098 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #13">098 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #13</option>
+          <option value="https://icecast.rai.it/2.mp3|099 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #13">099 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #13</option>
+          <option value="https://icecast.rai.it/3.mp3|100 — ڕادیۆی جیهانی (World) | گۆرانی #14">100 — ڕادیۆی جیهانی (World) | گۆرانی #14</option>
+          <option value="https://icecast.rai.it/4.mp3|101 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #14">101 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #14</option>
+          <option value="https://icecast.rai.it/5.mp3|102 — ڕادیۆی ئینگلیزی (English) | وەرزش #14">102 — ڕادیۆی ئینگلیزی (English) | وەرزش #14</option>
+          <option value="https://icecast.rai.it/6.mp3|103 — ڕادیۆی عەرەبی (العربية) | گۆرانی #15">103 — ڕادیۆی عەرەبی (العربية) | گۆرانی #15</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|104 — ڕادیۆی فارسی (فارسی) | فیلم #15">104 — ڕادیۆی فارسی (فارسی) | فیلم #15</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|105 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #15">105 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #15</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|106 — ڕادیۆی ئیسپانی (Español) | گۆرانی #16">106 — ڕادیۆی ئیسپانی (Español) | گۆرانی #16</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|107 — ڕادیۆی فەرەنسی (Français) | فیلم #16">107 — ڕادیۆی فەرەنسی (Français) | فیلم #16</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|108 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #16">108 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #16</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|109 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #17">109 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #17</option>
+          <option value="https://icecast.rai.it/1.mp3|110 — ڕادیۆی جیهانی (World) | فیلم #17">110 — ڕادیۆی جیهانی (World) | فیلم #17</option>
+          <option value="https://icecast.rai.it/2.mp3|111 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #17">111 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #17</option>
+          <option value="https://icecast.rai.it/3.mp3|112 — ڕادیۆی ئینگلیزی (English) | گۆرانی #18">112 — ڕادیۆی ئینگلیزی (English) | گۆرانی #18</option>
+          <option value="https://icecast.rai.it/4.mp3|113 — ڕادیۆی عەرەبی (العربية) | فیلم #18">113 — ڕادیۆی عەرەبی (العربية) | فیلم #18</option>
+          <option value="https://icecast.rai.it/5.mp3|114 — ڕادیۆی فارسی (فارسی) | وەرزش #18">114 — ڕادیۆی فارسی (فارسی) | وەرزش #18</option>
+          <option value="https://icecast.rai.it/6.mp3|115 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #19">115 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #19</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|116 — ڕادیۆی ئیسپانی (Español) | فیلم #19">116 — ڕادیۆی ئیسپانی (Español) | فیلم #19</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|117 — ڕادیۆی فەرەنسی (Français) | وەرزش #19">117 — ڕادیۆی فەرەنسی (Français) | وەرزش #19</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|118 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #20">118 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #20</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|119 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #20">119 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #20</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|120 — ڕادیۆی جیهانی (World) | وەرزش #20">120 — ڕادیۆی جیهانی (World) | وەرزش #20</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|121 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #21">121 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #21</option>
+          <option value="https://icecast.rai.it/1.mp3|122 — ڕادیۆی ئینگلیزی (English) | فیلم #21">122 — ڕادیۆی ئینگلیزی (English) | فیلم #21</option>
+          <option value="https://icecast.rai.it/2.mp3|123 — ڕادیۆی عەرەبی (العربية) | وەرزش #21">123 — ڕادیۆی عەرەبی (العربية) | وەرزش #21</option>
+          <option value="https://icecast.rai.it/3.mp3|124 — ڕادیۆی فارسی (فارسی) | گۆرانی #22">124 — ڕادیۆی فارسی (فارسی) | گۆرانی #22</option>
+          <option value="https://icecast.rai.it/4.mp3|125 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #22">125 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #22</option>
+          <option value="https://icecast.rai.it/5.mp3|126 — ڕادیۆی ئیسپانی (Español) | وەرزش #22">126 — ڕادیۆی ئیسپانی (Español) | وەرزش #22</option>
+          <option value="https://icecast.rai.it/6.mp3|127 — ڕادیۆی فەرەنسی (Français) | گۆرانی #23">127 — ڕادیۆی فەرەنسی (Français) | گۆرانی #23</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|128 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #23">128 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #23</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|129 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #23">129 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #23</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|130 — ڕادیۆی جیهانی (World) | گۆرانی #24">130 — ڕادیۆی جیهانی (World) | گۆرانی #24</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|131 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #24">131 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #24</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|132 — ڕادیۆی ئینگلیزی (English) | وەرزش #24">132 — ڕادیۆی ئینگلیزی (English) | وەرزش #24</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|133 — ڕادیۆی عەرەبی (العربية) | گۆرانی #25">133 — ڕادیۆی عەرەبی (العربية) | گۆرانی #25</option>
+          <option value="https://icecast.rai.it/1.mp3|134 — ڕادیۆی فارسی (فارسی) | فیلم #25">134 — ڕادیۆی فارسی (فارسی) | فیلم #25</option>
+          <option value="https://icecast.rai.it/2.mp3|135 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #25">135 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #25</option>
+          <option value="https://icecast.rai.it/3.mp3|136 — ڕادیۆی ئیسپانی (Español) | گۆرانی #26">136 — ڕادیۆی ئیسپانی (Español) | گۆرانی #26</option>
+          <option value="https://icecast.rai.it/4.mp3|137 — ڕادیۆی فەرەنسی (Français) | فیلم #26">137 — ڕادیۆی فەرەنسی (Français) | فیلم #26</option>
+          <option value="https://icecast.rai.it/5.mp3|138 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #26">138 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #26</option>
+          <option value="https://icecast.rai.it/6.mp3|139 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #27">139 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #27</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|140 — ڕادیۆی جیهانی (World) | فیلم #27">140 — ڕادیۆی جیهانی (World) | فیلم #27</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|141 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #27">141 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #27</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|142 — ڕادیۆی ئینگلیزی (English) | گۆرانی #28">142 — ڕادیۆی ئینگلیزی (English) | گۆرانی #28</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|143 — ڕادیۆی عەرەبی (العربية) | فیلم #28">143 — ڕادیۆی عەرەبی (العربية) | فیلم #28</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|144 — ڕادیۆی فارسی (فارسی) | وەرزش #28">144 — ڕادیۆی فارسی (فارسی) | وەرزش #28</option>
+          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|145 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #29">145 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #29</option>
+          <option value="https://icecast.rai.it/1.mp3|146 — ڕادیۆی ئیسپانی (Español) | فیلم #29">146 — ڕادیۆی ئیسپانی (Español) | فیلم #29</option>
+          <option value="https://icecast.rai.it/2.mp3|147 — ڕادیۆی فەرەنسی (Français) | وەرزش #29">147 — ڕادیۆی فەرەنسی (Français) | وەرزش #29</option>
+          <option value="https://icecast.rai.it/3.mp3|148 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #30">148 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #30</option>
+          <option value="https://icecast.rai.it/4.mp3|149 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #30">149 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #30</option>
+          <option value="https://icecast.rai.it/5.mp3|150 — ڕادیۆی جیهانی (World) | وەرزش #30">150 — ڕادیۆی جیهانی (World) | وەرزش #30</option>
+        </select>
+
+        <div class="stream-box">
+          <audio id="radioPlayer" controls preload="none"></audio>
+          <div id="radioLabel" class="stream-info">ڕادیۆیەک هەڵبژێرە</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "k_patente_page3_room_code_v1";
+    const DEFAULT_CODE = "1981";
+
+    function normalizeDigits(str) {
+      const map = {
+        "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4",
+        "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9",
+        "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4",
+        "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9"
+      };
+      return String(str || "")
+        .trim()
+        .replace(/[٠-٩۰-۹]/g, function (ch) { return map[ch] || ch; });
+    }
+
+    function getActiveRoomCode() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved && saved.trim() ? saved.trim() : DEFAULT_CODE;
+      } catch (e) {
+        return DEFAULT_CODE;
+      }
+    }
+
+    function setActiveRoomCode(newCode) {
+      try {
+        localStorage.setItem(STORAGE_KEY, newCode);
+      } catch (e) {}
+    }
+
+    const codeInput = document.getElementById("roomCodeInput");
+    const unlockBtn = document.getElementById("unlockCodeBtn");
+    const lockBtn = document.getElementById("lockRoomBtn");
+    const saveNewCodeBtn = document.getElementById("saveNewCodeBtn");
+    const resetDefaultCodeBtn = document.getElementById("resetDefaultCodeBtn");
+    const newRoomCodeInput = document.getElementById("newRoomCodeInput");
+    const codeStatus = document.getElementById("codeStatus");
+    const changeCodeMsg = document.getElementById("changeCodeMsg");
+    const unlockedCard = document.getElementById("roomUnlockedCard");
+
+    function checkRoomCode() {
+      const entered = normalizeDigits(codeInput.value);
+      const activeCode = normalizeDigits(getActiveRoomCode());
+
+      if (!entered) {
+        codeStatus.textContent = "تکایە ڕەمزی ژوور بنووسە.";
+        codeStatus.className = "code-status err";
+        return;
+      }
+
+      if (entered === activeCode) {
+        codeStatus.textContent = "ڕەمز دروستە — چوویتە ناو ژوورەکە.";
+        codeStatus.className = "code-status ok";
+        newRoomCodeInput.value = activeCode;
+        unlockedCard.classList.add("show");
+      } else {
+        codeStatus.textContent = "ڕەمزی ژوور هەڵەیە.";
+        codeStatus.className = "code-status err";
+        unlockedCard.classList.remove("show");
+      }
+    }
+
+    saveNewCodeBtn.addEventListener("click", function () {
+      const updated = normalizeDigits(newRoomCodeInput.value);
+      if (!updated || updated.length < 1) {
+        changeCodeMsg.textContent = "تکایە ڕەمزێکی نوێ بنووسە.";
+        changeCodeMsg.className = "code-status err";
+        return;
+      }
+      setActiveRoomCode(updated);
+      codeInput.value = updated;
+      changeCodeMsg.textContent = "ڕەمزی ژوور گۆڕدرا بۆ (" + updated + ") و پاشەکەوت کرا.";
+      changeCodeMsg.className = "code-status ok";
+    });
+
+    resetDefaultCodeBtn.addEventListener("click", function () {
+      setActiveRoomCode(DEFAULT_CODE);
+      newRoomCodeInput.value = DEFAULT_CODE;
+      codeInput.value = DEFAULT_CODE;
+      changeCodeMsg.textContent = "ڕەمز گەڕێندرایەوە سەر ١٩٨١.";
+      changeCodeMsg.className = "code-status ok";
+    });
+
+    unlockBtn.addEventListener("click", checkRoomCode);
+    codeInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") checkRoomCode();
+    });
+
+    lockBtn.addEventListener("click", function () {
+      codeInput.value = "";
+      changeCodeMsg.textContent = "";
+      unlockedCard.classList.remove("show");
+      codeStatus.textContent = "ژوورەکە داخرا.";
+      codeStatus.className = "code-status";
+    });
+
+    const adVideoFile = document.getElementById("adVideoFile");
+    const adPhotoFile = document.getElementById("adPhotoFile");
+    const adSeparatePhotosFile = document.getElementById("adSeparatePhotosFile");
+    const liveStreamUrlInput = document.getElementById("liveStreamUrlInput");
+    const publishLiveStreamBtn = document.getElementById("publishLiveStreamBtn");
+    const clearAdScreenBtn = document.getElementById("clearAdScreenBtn");
+    const adScreen = document.getElementById("adScreen");
+    const separatePhotosGrid = document.getElementById("separatePhotosGrid");
+
+    function showPhotoOnAdScreen(src, labelText) {
+      adScreen.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = labelText || "ڕەسمی ڕێکلام";
+      const cap = document.createElement("div");
+      cap.className = "ad-caption";
+      cap.textContent = labelText || "ڕەسم دانرا";
+      adScreen.appendChild(img);
+      adScreen.appendChild(cap);
+    }
+
+    adVideoFile.addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      adScreen.innerHTML = "";
+      const vid = document.createElement("video");
+      vid.src = url;
+      vid.controls = true;
+      vid.autoplay = true;
+      const cap = document.createElement("div");
+      cap.className = "ad-caption";
+      cap.textContent = "ڤیدیۆ: " + file.name;
+      adScreen.appendChild(vid);
+      adScreen.appendChild(cap);
+    });
+
+    adPhotoFile.addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      showPhotoOnAdScreen(url, "ڕەسم: " + file.name);
+    });
+
+    adSeparatePhotosFile.addEventListener("change", function (e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach(function (file, idx) {
+        const url = URL.createObjectURL(file);
+        const card = document.createElement("div");
+        card.className = "custom-thumb";
+        card.title = "کلیک بکە بۆ نیشاندان لە شاشە";
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = file.name;
+
+        const tag = document.createElement("div");
+        tag.className = "custom-thumb-tag";
+        tag.textContent = "ڕەسمی جودا #" + (idx + 1);
+
+        card.appendChild(img);
+        card.appendChild(tag);
+        card.addEventListener("click", function () {
+          showPhotoOnAdScreen(url, "ڕەسمی جودا: " + file.name);
+        });
+        separatePhotosGrid.appendChild(card);
+      });
+      const firstUrl = URL.createObjectURL(files[0]);
+      showPhotoOnAdScreen(firstUrl, "ڕەسمی جودا دانرا (" + files.length + " ڕەسم)");
+    });
+
+    publishLiveStreamBtn.addEventListener("click", function () {
+      const streamUrl = (liveStreamUrlInput.value || "").trim();
+      if (!streamUrl) {
+        adScreen.innerHTML = '<div class="ad-caption">تکایە سەرەتا لینکی پەخشی ڕاستەوخۆ بنووسە.</div>';
+        return;
+      }
+      adScreen.innerHTML = "";
+      const vid = document.createElement("video");
+      vid.src = streamUrl;
+      vid.controls = true;
+      vid.autoplay = true;
+      vid.playsInline = true;
+      const cap = document.createElement("div");
+      cap.className = "ad-caption";
+      cap.textContent = "پەخشی ڕاستەوخۆ بڵاو کرایەوە: " + streamUrl;
+      adScreen.appendChild(vid);
+      adScreen.appendChild(cap);
+      vid.play().catch(function () {});
+    });
+
+    clearAdScreenBtn.addEventListener("click", function () {
+      adVideoFile.value = "";
+      adPhotoFile.value = "";
+      adSeparatePhotosFile.value = "";
+      liveStreamUrlInput.value = "";
+      separatePhotosGrid.innerHTML = "";
+      adScreen.innerHTML = '<div class="ad-caption">شاشەی ڕێکلام پاک کرایەوە.</div>';
+    });
+
+    const tvSelect = document.getElementById("tvSelect");
+    const tvPlayer = document.getElementById("tvPlayer");
+    const tvLabel = document.getElementById("tvLabel");
+
+    function loadTvChannel() {
+      const parts = tvSelect.value.split("|");
+      tvPlayer.src = parts[0];
+      tvLabel.textContent = "تیڤی: " + (parts[1] || "");
+    }
+
+    tvSelect.addEventListener("change", function () {
+      loadTvChannel();
+      tvPlayer.play().catch(function () {});
+    });
+    loadTvChannel();
+
+    const radioSelect = document.getElementById("radioSelect");
+    const radioPlayer = document.getElementById("radioPlayer");
+    const radioLabel = document.getElementById("radioLabel");
+
+    function loadRadioChannel() {
+      const parts = radioSelect.value.split("|");
+      radioPlayer.src = parts[0];
+      radioLabel.textContent = "ڕادیۆ: " + (parts[1] || "");
+    }
+
+    radioSelect.addEventListener("change", function () {
+      loadRadioChannel();
+      radioPlayer.play().catch(function () {});
+    });
+    loadRadioChannel();
+  </script>
+</body>
+</html>
