@@ -1,1 +1,316 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-patente — پەڕەی یەکەم</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --card: #141418;
+      --card-2: #1b1b21;
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --gold-border: rgba(250, 204, 21, 0.52);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #2c2c35;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .top-pill {
+      background: var(--card);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .lang-select {
+      background: #141418;
+      color: var(--gold);
+      border: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .banner-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .banner-drop {
+      background: #232732;
+      border: 1.5px dashed rgba(250, 204, 21, 0.55);
+      border-radius: 14px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .banner-drop img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .banner-title {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .banner-sub {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .welcome {
+      text-align: center;
+      padding: 10px 4px 2px;
+    }
+
+    .welcome h1 {
+      margin: 0;
+      color: var(--gold);
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .welcome p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .room-card {
+      background: var(--card);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .room-card:hover {
+      background: var(--card-2);
+      transform: translateY(-1px);
+    }
+
+    .room-num {
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+
+    .room-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .room-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .flag-emoji {
+      font-size: 1.25rem;
+      margin: 0 4px;
+    }
+
+    .footer-credit {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 8px 4px 20px;
+    }
+
+    .footer-credit strong {
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="top-bar">
+      <div class="top-pill">
+        <span id="langLabel">🌐 زمان:</span>
+        <select id="langSelect" class="lang-select">
+          <option value="ckb">کوردی</option>
+          <option value="it">Italiano</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+          <option value="fa">فارسی</option>
+          <option value="tr">Türkçe</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="box">
+      <div class="banner-label">Banner</div>
+      <div class="banner-drop" id="bannerDrop" onclick="document.getElementById('imgInput').click()">
+        <div class="banner-title" id="bannerTitle">🖼️ شوێنی وێنەی ناوەوه</div>
+        <div class="banner-sub" id="bannerSub">کلیک بکە بۆ دانانی وێنەی خۆت</div>
+      </div>
+      <input type="file" id="imgInput" accept="image/*" style="display:none" />
+
+      <div class="welcome">
+        <h1>K-patente</h1>
+        <p id="welcomeSub">پەڕەی یەکەم — تکایە پەڕەیەک هەڵبژێرن</p>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <a class="room-card" href="page2.html">
+        <span class="room-num">02</span>
+        <span class="room-name" id="r2Name">ژووری دوو</span>
+      </a>
+      <a class="room-card" href="page3.html">
+        <span class="room-num">03</span>
+        <span class="room-name" id="r3Name">ژووری سێ</span>
+      </a>
+      <a class="room-card" href="page4.html">
+        <span class="room-num">04</span>
+        <span class="room-name" id="r4Name">ژووری چوار</span>
+      </a>
+      <a class="room-card" href="page5.html">
+        <span class="room-num">05</span>
+        <span class="room-name" id="r5Name">ژووری پێنج</span>
+      </a>
+    </section>
+
+    <section class="grid-2">
+      <div class="room-card" onclick="alert('بەشی کوردستان')">
+        <span class="room-name">کوردستان <span class="flag-emoji">☀️</span></span>
+      </div>
+      <div class="room-card" onclick="alert('Sezione Italia')">
+        <span class="room-name">ئیتاڵیا <span class="flag-emoji">🇮🇹</span></span>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="room-card" onclick="alert('گالێری هێماکان (٥٠ وێنە)')">
+        <span class="room-name">گالێری</span>
+        <span class="room-sub">هێماکان (٥٠ وێنە)</span>
+      </div>
+      <div class="room-card" onclick="alert('گالێری وێنەی جوان (٥٠ وێنە)')">
+        <span class="room-name">گالێری</span>
+        <span class="room-sub">وێنەی جوان (٥٠ وێنە)</span>
+      </div>
+    </section>
+
+    <footer class="footer-credit">
+      <strong>Ismael Hamadameen</strong> — خاوەنی بیرۆکە و داهێنان
+    </footer>
+  </div>
+
+  <script>
+    const bannerDrop = document.getElementById("bannerDrop");
+    const imgInput = document.getElementById("imgInput");
+    const langSelect = document.getElementById("langSelect");
+
+    const I18N = {
+      ckb: { dir: "rtl", lang: "ckb", lbl: "🌐 زمان:", bTitle: "🖼️ شوێنی وێنەی ناوەوه", bSub: "کلیک بکە بۆ دانانی وێنەی خۆت", wSub: "پەڕەی یەکەم — تکایە پەڕەیەک هەڵبژێرن", r2: "ژووری دوو", r3: "ژووری سێ", r4: "ژووری چوار", r5: "ژووری پێنج" },
+      it:  { dir: "ltr", lang: "it",  lbl: "🌐 Lingua:", bTitle: "🖼️ Area banner", bSub: "Tocca per inserire la tua immagine", wSub: "Prima pagina — seleziona una sezione", r2: "Stanza due", r3: "Stanza tre", r4: "Stanza quattro", r5: "Stanza cinque" },
+      en:  { dir: "ltr", lang: "en",  lbl: "🌐 Language:", bTitle: "🖼️ Banner area", bSub: "Tap to set your image", wSub: "Home page — please choose a page", r2: "Room two", r3: "Room three", r4: "Room four", r5: "Room five" },
+      ar:  { dir: "rtl", lang: "ar",  lbl: "🌐 اللغة:", bTitle: "🖼️ مكان الصورة", bSub: "انقر لوضع صورتك", wSub: "الصفحة الأولى — يرجى اختيار صفحة", r2: "الغرفة الثانية", r3: "الغرفة الثالثة", r4: "الغرفة الرابعة", r5: "الغرفة الخامسة" },
+      fa:  { dir: "rtl", lang: "fa",  lbl: "🌐 زبان:", bTitle: "🖼️ محل تصویر بنر", bSub: "برای قرار دادن تصویر کلیک کنید", wSub: "صفحه اول — لطفاً یک صفحه انتخاب کنید", r2: "اتاق دو", r3: "اتاق سه", r4: "اتاق چهار", r5: "اتاق پنج" },
+      tr:  { dir: "ltr", lang: "tr",  lbl: "🌐 Dil:", bTitle: "🖼️ Banner alanı", bSub: "Görselinizi eklemek için dokunun", wSub: "Ana sayfa — lütfen bir sayfa seçin", r2: "İkinci oda", r3: "Üçüncü oda", r4: "Dördüncü oda", r5: "Beşinci oda" }
+    };
+
+    function applyLang(code) {
+      const t = I18N[code] || I18N.ckb;
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      document.getElementById("langLabel").textContent = t.lbl;
+      document.getElementById("bannerTitle").textContent = t.bTitle;
+      document.getElementById("bannerSub").textContent = t.bSub;
+      document.getElementById("welcomeSub").textContent = t.wSub;
+      document.getElementById("r2Name").textContent = t.r2;
+      document.getElementById("r3Name").textContent = t.r3;
+      document.getElementById("r4Name").textContent = t.r4;
+      document.getElementById("r5Name").textContent = t.r5;
+    }
+
+    langSelect.addEventListener("change", (e) => applyLang(e.target.value));
+
+    imgInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        bannerDrop.innerHTML = `<img src="${reader.result}" alt="Banner" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
