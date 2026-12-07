@@ -1,0 +1,106 @@
+<html lang="ckb" dir="rtl"><style>* { -webkit-text-size-adjust: 109.00000000000001% !important; }</style><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patente - TV &amp; Radio</title>
+<style>
+*{box-sizing:border-box} body{font-family:system-ui;background:#0f172a;color:#fff;margin:0;padding:14px}
+h1{font-size:22px;margin:4px 0} .card{background:#1e293b;border-radius:14px;padding:12px;margin-bottom:12px}
+video,iframe{width:100%;height:340px;background:#000;border:0;border-radius:12px}
+audio{width:100%} button{padding:9px 12px;border:0;border-radius:9px;background:#facc15;font-weight:700;cursor:pointer;margin:2px}
+button.on{background:#22c55e;color:#fff} button.del{background:#ef4444;color:#fff} button.ghost{background:#334155;color:#fff}
+select,input{padding:10px;border-radius:9px;border:0;width:100%;margin:4px 0;background:#fff;color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.item{background:#1e293b;padding:10px;border-radius:12px}
+.tabs button{background:#334155;color:#fff} .tabs button.on{background:#facc15;color:#000}
+.small{font-size:12px;color:#cbd5e1}
+</style></head>
+<body>
+<h1>📺 Patente - TV &amp; Radio</h1>
+<p class="small">1 کلیک = پەخش لەناو ئەپەکەدا. S1 / S2 / S3 = گۆڕینی سێرڤەر. ئەوەی کار ناکات Delete بکە.</p>
+<div class="tabs"><button id="tabTV" class="on" onclick="showTab('tv')">TV - <span id="cTV">0</span></button><button id="tabRadio" onclick="showTab('radio')">Radio - <span id="cRadio">0</span></button></div>
+<div class="card">
+<div id="now">یەک کەناڵ هەڵبژێرە</div>
+<div id="playerBox"><div id="msg">tv_channels.json نەدۆزرایەوە - لە هەمان فۆڵدەر دایبنێ</div><video id="video" controls="" playsinline="" style="display:none"></video><div id="yt" style="display:none"></div><audio id="audio" controls="" style="display:none"></audio></div>
+<div><button id="s0" onclick="setS(0)">S1</button><button id="s1" onclick="setS(1)">S2</button><button id="s2" onclick="setS(2)">S3</button><button onclick="testAll()">Test All Servers</button><span id="testR"></span></div>
+</div>
+<div class="card"><select id="country" onchange="render()"><option value="All">All</option></select>
+<select id="stF" onchange="render()"><option value="All">All</option><option value="works">Works 🟢</option><option value="fails">Not Works 🔴</option><option value="untested">Untested ⚪</option></select>
+<input id="q" placeholder="گەڕان بە ناو..." oninput="render()"><button class="ghost" onclick="restore()">Restore deleted</button></div>
+<div id="list" class="grid"><p>هیچ کەناڵێک نییە - فلتەر بگۆڕە</p></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+let tv=[], radio=[], tab='tv', cur=null, curS=0, hls=null;
+let deleted=JSON.parse(localStorage.getItem('del500')||'[]');
+let smap=JSON.parse(localStorage.getItem('stat500')||'{}');
+async function load(){
+  try{ tv=await (await fetch('tv_channels.json')).json(); }catch(e){ document.getElementById('msg').textContent='tv_channels.json نەدۆزرایەوە - لە هەمان فۆڵدەر دایبنێ'; }
+  try{ radio=await (await fetch('radio_channels.json')).json(); }catch(e){}
+  let all=[...tv,...radio]; let cs=['All',...new Set(all.map(x=>x.country))];
+  document.getElementById('country').innerHTML=cs.map(c=>`<option value="${c}">${c}</option>`).join('');
+  render();
+}
+function data(){ return tab==='tv'?tv:radio; }
+function showTab(t){ tab=t; document.getElementById('tabTV').className=t==='tv'?'on':''; document.getElementById('tabRadio').className=t==='radio'?'on':''; render(); }
+function render(){
+  let c=document.getElementById('country').value, sf=document.getElementById('stF').value, q=(document.getElementById('q').value||'').toLowerCase();
+  document.getElementById('cTV').textContent=tv.filter(x=>!deleted.includes(x.id)).length;
+  document.getElementById('cRadio').textContent=radio.filter(x=>!deleted.includes(x.id)).length;
+  let list=data().filter(x=>!deleted.includes(x.id));
+  if(c!=='All') list=list.filter(x=>x.country===c);
+  if(q) list=list.filter(x=>x.name.toLowerCase().includes(q));
+  if(sf!=='All') list=list.filter(x=>(smap[x.id]||'untested')===sf);
+  document.getElementById('list').innerHTML=list.map(x=>{
+    let st=smap[x.id]||'untested', dot=st==='works'?'🟢':st==='fails'?'🔴':'⚪';
+    return `<div class="item"><b>${dot} ${x.name}</b><br><span class="small">${x.country}</span><br>
+    <button onclick="play('${x.id}')">▶ Play</button>
+    <button onclick="playS('${x.id}',0)">S1</button><button onclick="playS('${x.id}',1)">S2</button><button onclick="playS('${x.id}',2)">S3</button><br>
+    <button class="del" onclick="del('${x.id}')">Delete</button></div>`;
+  }).join('') || '<p>هیچ کەناڵێک نییە - فلتەر بگۆڕە</p>';
+}
+function play(id){ cur=data().find(x=>x.id===id); curS=0; doPlay(); }
+function playS(id,s){ cur=data().find(x=>x.id===id); curS=s; doPlay(); }
+function setS(s){ if(!cur) return; curS=s; doPlay(); }
+function doPlay(){
+  let url=cur.servers[curS];
+  document.getElementById('now').innerHTML=`<b>${cur.name}</b> - Playing S${curS+1} - ${cur.country}`;
+  [0,1,2].forEach(i=>document.getElementById('s'+i).className=i===curS?'on':'');
+  let v=document.getElementById('video'), yt=document.getElementById('yt'), a=document.getElementById('audio');
+  v.style.display='none'; yt.style.display='none'; a.style.display='none'; if(hls){hls.destroy();hls=null;}
+  if(url.includes('youtube.com')){
+    yt.style.display='block'; yt.innerHTML=`<iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    mark(cur.id,'works');
+  } else if(tab==='radio' || url.endsWith('.mp3')){
+    a.style.display='block'; a.src=url; a.play().catch(()=>{}); a.onplaying=()=>mark(cur.id,'works'); a.onerror=()=>mark(cur.id,'fails');
+  } else {
+    v.style.display='block';
+    if(window.Hls && Hls.isSupported()){ hls=new Hls(); hls.loadSource(url); hls.attachMedia(v); hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{})); hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal) mark(cur.id,'fails');}); }
+    else { v.src=url; v.play().catch(()=>{}); }
+    v.onplaying=()=>mark(cur.id,'works'); v.onerror=()=>mark(cur.id,'fails');
+  }
+}
+function mark(id,st){ smap[id]=st; localStorage.setItem('stat500',JSON.stringify(smap)); render(); }
+function del(id){ if(!confirm('بسڕیتەوە؟')) return; deleted.push(id); localStorage.setItem('del500',JSON.stringify(deleted)); render(); }
+function restore(){ deleted=[]; localStorage.removeItem('del500'); render(); }
+async function testAll(){ if(!cur) return alert('سەرەتا کەناڵێک هەڵبژێرە'); document.getElementById('testR').textContent='تاقیکردنەوە S1, S2, S3...'; for(let i=0;i<3;i++){ curS=i; doPlay(); await new Promise(r=>setTimeout(r,3500)); } document.getElementById('testR').textContent='تەواو بوو'; }
+load();
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+</body></html>
