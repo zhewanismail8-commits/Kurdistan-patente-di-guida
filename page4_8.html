@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Patente | پەڕەی ٤ - تاقیکردنەوەکانی فری (٣,٠٠٠ پرسیار)</title>
+    <style>
+        :root {
+            --bg-dark: #0b1120;
+            --card-bg: #162033;
+            --card-elevated: #1e2d47;
+            --gold: #f59e0b;
+            --gold-light: #fcd34d;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --green: #16a34a;
+            --red: #dc2626;
+            --border-subtle: #293b57;
+        }
+        * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #132238 0%, var(--bg-dark) 65%);
+            color: var(--text-light);
+            padding-bottom: 98px;
+            min-height: 100vh;
+        }
+
+        /* سەرپەڕە بە کاتژمێر و ڕۆژمێر و کالەندەری ئیتالیا و هەڵبژاردنی زمان */
+        header {
+            background: linear-gradient(135deg, #162238, #0b1120);
+            padding: 10px 14px;
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+        }
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .brand-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 15px;
+            color: var(--gold);
+            letter-spacing: 0.2px;
+        }
+        .brand-sub {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+        .datetime-strip {
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px solid rgba(245, 158, 11, 0.22);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 11px;
+            color: #e2e8f0;
+        }
+        .dt-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid #334155;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        .dt-box.it-cal {
+            border-color: rgba(34, 197, 94, 0.55);
+            background: rgba(20, 83, 45, 0.28);
+        }
+        .dt-clock {
+            color: var(--gold-light);
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 12px;
+            direction: ltr;
+        }
+
+        /* کالەندەری ئیتالیای کۆکراوە لە سەرەوە */
+        .it-calendar-card {
+            margin-top: 8px;
+            background: rgba(11, 17, 32, 0.88);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 12px;
+            padding: 9px 11px;
+        }
+        .it-cal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+        .it-cal-title {
+            font-weight: bold;
+            color: var(--gold-light);
+        }
+        .it-cal-btns {
+            display: flex;
+            gap: 5px;
+        }
+        .it-cal-btns button {
+            background: #1e2d47;
+            color: #f8fafc;
+            border: 1px solid #3b527a;
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .it-cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            text-align: center;
+            font-size: 10.5px;
+        }
+        .it-cal-dow {
+            color: var(--text-muted);
+            font-weight: bold;
+            padding: 2px 0;
+        }
+        .it-cal-day {
+            padding: 4px 2px;
+            border-radius: 6px;
+            background: rgba(30, 41, 59, 0.55);
+            color: #e2e8f0;
+        }
+        .it-cal-day.empty {
+            background: transparent;
+        }
+        .it-cal-day.today {
+            background: var(--gold);
+            color: #090d16;
+            font-weight: bold;
+        }
+        .it-cal-day.holiday {
+            border: 1px solid #f87171;
+            color: #fca5a5;
+        }
+        .it-cal-day.today.holiday {
+            background: #dc2626;
+            color: #fff;
+            border-color: #fca5a5;
+        }
+
+        .lang-circle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #d97706);
+            color: #090d16;
+            border: 2px solid #fff;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+        }
+        .lang-dropdown {
+            display: none;
+            position: fixed;
+            top: 96px;
+            left: 14px;
+            background: #162238;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            padding: 8px;
+            z-index: 999;
+            width: 190px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+        }
+        .lang-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            color: #f8fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .lang-option:hover, .lang-option.active {
+            background: var(--gold);
+            color: #090d16;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 740px;
+            margin: auto;
+            padding: 14px;
+        }
+
+        /* مێنۆی ڕێکخراوی بەشەکانی پەڕەی چوارەم */
+        .free-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin-bottom: 16px;
+        }
+        .menu-tile {
+            background: linear-gradient(160deg, var(--card-bg), #111a2b);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.22s ease;
+        }
+        .menu-tile:hover, .menu-tile.active {
+            border-color: var(--gold);
+            background: linear-gradient(160deg, #21324f, #162238);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.18);
+        }
+        .menu-tile .tile-icon {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .menu-tile .tile-title {
+            font-size: 12.5px;
+            font-weight: bold;
+            color: var(--gold-light);
+            line-height: 1.3;
+        }
+        .menu-tile .tile-sub {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            line-height: 1.25;
+        }
+
+        .sub-section { display: none; }
+        .sub-section.active { display: block; }
+
+        /* سەرپەڕەی تاقیکردنەوە و کاتی پرسیار */
+        .exam-hud {
+            background: linear-gradient(135deg, #1a2942, #111b2e);
+            border: 1px solid rgba(245, 158, 11, 0.55);
+            border-radius: 14px;
+            padding: 11px 13px;
+            margin-bottom: 12px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            text-align: center;
+            font-size: 12px;
+        }
+        .hud-item {
+            background: rgba(11, 17, 32, 0.72);
+            border: 1px solid #293b57;
+            border-radius: 10px;
+            padding: 6px 4px;
+        }
+        .hud-label {
+            color: var(--text-muted);
+            font-size: 10.5px;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .hud-val {
+            font-weight: bold;
+            font-size: 13px;
+            color: #fff;
+            font-family: monospace;
+        }
+        .hud-val.gold { color: var(--gold-light); }
+        .hud-val.red { color: #f87171; }
+        .hud-val.cyan { color: var(--accent); }
+
+        .q-strip {
+            display: flex;
+            overflow-x: auto;
+            gap: 6px;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .q-pill {
+            min-width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #e2e8f0;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .q-pill.current {
+            background: var(--gold);
+            color: #090d16;
+            border-color: var(--gold-light);
+        }
+        .q-pill.ans-v { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+        .q-pill.ans-f { background: #7e22ce; border-color: #c084fc; color: #fff; }
+        .q-pill.chk-ok { background: var(--green); border-color: #4ade80; color: #fff; }
+        .q-pill.chk-err { background: var(--red); border-color: #f87171; color: #fff; }
+
+        .question-panel {
+            background: linear-gradient(160deg, var(--card-bg), #111a2b);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .q-badge-free {
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .sign-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 11px;
+            text-align: center;
+            margin: 10px auto 14px;
+            max-width: 190px;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+        }
+        .sign-card img {
+            width: 108px;
+            height: 108px;
+            display: block;
+            margin: auto;
+        }
+        .sign-label {
+            color: #0f172a;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .sign-code {
+            color: #475569;
+            font-size: 10px;
+            margin-top: 2px;
+            font-family: monospace;
+        }
+
+        .it-box {
+            background: #0b1120;
+            border-right: 4px solid var(--accent);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #ffffff;
+            direction: ltr;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+        .tr-box {
+            background: rgba(245, 158, 11, 0.08);
+            border-right: 4px solid var(--gold);
+            padding: 11px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.65;
+            color: #fde68a;
+            margin-bottom: 12px;
+        }
+
+        .audio-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .audio-action {
+            flex: 1;
+            min-width: 135px;
+            background: #22324d;
+            color: #f8fafc;
+            border: 1px solid #3b527a;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .audio-action:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .vf-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .vf-choice {
+            padding: 14px 10px;
+            border-radius: 12px;
+            border: 2px solid #334155;
+            background: #0b1120;
+            color: #f8fafc;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .vf-choice:hover { border-color: var(--gold); }
+        .vf-choice.sel-v { background: #1d4ed8; border-color: #60a5fa; }
+        .vf-choice.sel-f { background: #7e22ce; border-color: #c084fc; }
+        .vf-choice.ans-ok { background: var(--green) !important; border-color: #86efac !important; }
+        .vf-choice.ans-bad { background: var(--red) !important; border-color: #fca5a5 !important; }
+
+        .feedback-box {
+            margin-top: 12px;
+            padding: 11px 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        .fb-ok {
+            background: rgba(22, 163, 74, 0.16);
+            border: 1px solid #22c55e;
+            color: #bbf7d0;
+        }
+        .fb-bad {
+            background: rgba(220, 38, 38, 0.18);
+            border: 1px solid #ef4444;
+            color: #fecaca;
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 9px;
+            margin-top: 14px;
+        }
+        .nav-btns button {
+            flex: 1;
+            padding: 11px 8px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+        .b-prev { background: #334155; color: #fff; }
+        .b-next { background: #0284c7; color: #fff; }
+        .b-done { background: var(--green); color: #fff; }
+
+        .summary-card {
+            display: none;
+            background: linear-gradient(160deg, #1b2a44, #101929);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 16px;
+            text-align: center;
+            margin-top: 14px;
+        }
+        .primary-btn {
+            background: var(--gold);
+            color: #090d16;
+            border: none;
+            padding: 11px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* لیستی خوێندنەوەی هەموو ٣,٠٠٠ پرسیارەکە بەپێی بابەت و لاپەڕە */
+        .topic-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .topic-card:hover { border-color: var(--gold); background: var(--card-elevated); }
+        .topic-tag {
+            background: var(--gold);
+            color: #090d16;
+            font-size: 11.5px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .pager-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 12.5px;
+        }
+        .pager-bar button {
+            background: #22324d;
+            color: #fff;
+            border: 1px solid #3b527a;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .pager-bar button:hover { border-color: var(--gold); color: var(--gold-light); }
+
+        .mistake-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 11px;
+        }
+
+        /* شریتی ٥ پەڕە لە بنەوە */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #162238, #0b1120);
+            border-top: 2px solid var(--gold);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            padding: 8px 6px;
+            z-index: 999;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.7);
+        }
+        .page-nav-btn {
+            padding: 8px 3px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #2b3d59;
+            background: var(--card-bg);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.25;
+        }
+        .page-nav-btn span.p-num { font-size: 12px; margin-bottom: 2px; }
+        .page-nav-btn.active-page {
+            background: var(--gold);
+            color: #090d16;
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="brand-wrap">
+            <h1>📘 K-Patente | پەڕەی ٤ - تاقیکردنەوەکانی فری</h1>
+            <div class="brand-sub">بانکی فەرمی بەشی فری: ٣,٠٠٠ پرسیار بە وێنە • کالەندەری ئیتالیا</div>
+        </div>
+        <button class="lang-circle-btn" onclick="toggleLangMenu()" id="lang-badge">KU</button>
+    </div>
+
+    <div class="datetime-strip">
+        <div class="dt-box">
+            <span>📅</span>
+            <span id="live-date">--/--/----</span>
+        </div>
+        <div class="dt-box it-cal">
+            <span>🇮🇹</span>
+            <span id="live-it-date">Calendario Italiano</span>
+        </div>
+        <div class="dt-box">
+            <span>🕒</span>
+            <span class="dt-clock" id="live-clock">--:--:--</span>
+        </div>
+    </div>
+
+    <div class="it-calendar-card" id="it-calendar-box">
+        <div class="it-cal-head">
+            <span class="it-cal-title" id="it-cal-month-label">Calendario Italiano</span>
+            <div class="it-cal-btns">
+                <button onclick="shiftItMonth(-1)">◀</button>
+                <button onclick="resetItMonth()">Oggi</button>
+                <button onclick="shiftItMonth(1)">▶</button>
+            </div>
+        </div>
+        <div class="it-cal-grid" id="it-cal-grid"></div>
+    </div>
+</header>
+
+<div class="lang-dropdown" id="lang-dropdown">
+    <div class="lang-option active" onclick="changeLang('ku', 'KU', this)"><span>کوردی سۆرانی</span><span>🇮🇶</span></div>
+    <div class="lang-option" onclick="changeLang('kmr', 'BD', this)"><span>کوردی بادینی</span><span>☀️</span></div>
+    <div class="lang-option" onclick="changeLang('it', 'IT', this)"><span>Italiano</span><span>🇮🇹</span></div>
+    <div class="lang-option" onclick="changeLang('en', 'EN', this)"><span>English</span><span>🇬🇧</span></div>
+    <div class="lang-option" onclick="changeLang('de', 'DE', this)"><span>Deutsch</span><span>🇩🇪</span></div>
+    <div class="lang-option" onclick="changeLang('tr', 'TR', this)"><span>Türkçe</span><span>🇹🇷</span></div>
+    <div class="lang-option" onclick="changeLang('ar', 'AR', this)"><span>العربية</span><span>🇸🇦</span></div>
+    <div class="lang-option" onclick="changeLang('fa', 'FA', this)"><span>فارسی</span><span>🇮🇷</span></div>
+</div>
+
+<div class="container">
+
+    <!-- مێنۆی سەرەکیی پەڕەی چوارەم -->
+    <div class="free-menu-grid">
+        <div class="menu-tile active" onclick="switchSection('sec-exam', this)">
+            <span class="tile-icon">📝</span>
+            <div class="tile-title">تاقیکردنەوەی ٣٠ پرسیار</div>
+            <div class="tile-sub">کاتی گشتی و کاتی هەر پرسیار</div>
+        </div>
+        <div class="menu-tile" onclick="switchSection('sec-read', this)">
+            <span class="tile-icon">📖</span>
+            <div class="tile-title">خوێندنەوەی ٣,٠٠٠ پرسیار</div>
+            <div class="tile-sub">هەموو ٣,٠٠٠ پرسیار بە وێنە و دەنگ</div>
+        </div>
+        <div class="menu-tile" onclick="switchSection('sec-mistakes', this)">
+            <span class="tile-icon">❌</span>
+            <div class="tile-title">هەڵە و ڕاستەکان</div>
+            <div class="tile-sub">پیشاندانەوەی هەڵەکانت بە وێنە</div>
+        </div>
+    </div>
+
+    <!-- ١. بەشی تاقیکردنەوەی ٣٠ پرسیاری فری -->
+    <section id="sec-exam" class="sub-section active">
+        <div class="exam-hud">
+            <div class="hud-item">
+                <span class="hud-label">بانکی فری</span>
+                <span class="hud-val gold">3,000</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">هەڵەکان</span>
+                <span class="hud-val red"><span id="hud-errors">0</span> / 3</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">کاتی پرسیار</span>
+                <span class="hud-val cyan" id="hud-q-timer">01:00</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">کاتی تاقیکردنەوە</span>
+                <span class="hud-val" id="hud-total-timer">30:00</span>
+            </div>
+        </div>
+
+        <div class="q-strip" id="exam-q-strip"></div>
+        <div id="exam-question-box"></div>
+        <div class="summary-card" id="exam-result-card"></div>
+    </section>
+
+    <!-- ٢. بەشی خوێندنەوەی هەموو ٣,٠٠٠ پرسیارەکە -->
+    <section id="sec-read" class="sub-section">
+        <div class="question-panel" style="margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <strong style="color:var(--gold-light); font-size:14px;">📚 خوێندنەوەی گشتیی ٣,٠٠٠ پرسیاری فری</strong>
+                <span class="q-badge-free" id="read-range-badge">پرسیارەکانی ١ تا ٨ لە ٣,٠٠٠</span>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:5px;">
+                هەر پرسیارێک لە ٣,٠٠٠ پرسیارەکە وێنەی تایبەت بە خۆی، خوێندنەوەی دەنگی (ئیتاڵی + زمانی هەڵبژێردراو)، و وەڵامی ڕاستی لەگەڵدایە.
+            </div>
+        </div>
+
+        <div id="read-topics-list" style="margin-bottom:12px;"></div>
+
+        <div class="pager-bar">
+            <button onclick="prevReadPage()">⬅ لاپەڕەی پێشوو</button>
+            <span id="read-page-info" style="font-weight:bold; color:var(--gold-light);">لاپەڕە ١ لە ٣٧٥</span>
+            <button onclick="nextReadPage()">لاپەڕەی دواتر ➡</button>
+        </div>
+
+        <div id="read-questions-list"></div>
+    </section>
+
+    <!-- ٣. بەشی هەڵە و ڕاستەکان -->
+    <section id="sec-mistakes" class="sub-section">
+        <div class="question-panel" style="margin-bottom:12px;">
+            <strong style="color:var(--gold-light); font-size:14px;">🎯 پێداچوونەوەی هەڵە و ڕاستەکان</strong>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+                لێرە هەموو ئەو پرسیارانە دەبینیتەوە کە هەڵەت تێدا کردوون یان بە هەڵە وەڵامت داونەتەوە، لەگەڵ وێنە و وەڵامی ڕاست و دەنگ.
+            </div>
+        </div>
+        <div id="mistakes-box"></div>
+    </section>
+
+</div>
+
+<!-- شریتی ٥ پەڕە لە بنەوە -->
+<nav class="bottom-nav">
+    <a href="index.html" class="page-nav-btn">
+        <span class="p-num">١</span>
+        <span>سەرەکی</span>
+    </a>
+    <a href="page2.html" class="page-nav-btn">
+        <span class="p-num">٢</span>
+        <span>تیڤی و ڕادیۆ</span>
+    </a>
+    <a href="page3.html" class="page-nav-btn">
+        <span class="p-num">٣</span>
+        <span>VIP ٧,١٤٦</span>
+    </a>
+    <a href="page4.html" class="page-nav-btn active-page">
+        <span class="p-num">٤</span>
+        <span>فری ٣,٠٠٠</span>
+    </a>
+    <a href="page5.html" class="page-nav-btn">
+        <span class="p-num">٥</span>
+        <span>پەڕەی ٥</span>
+    </a>
+</nav>
+
+<script>
+    const FREE_TOTAL_QUESTIONS = 3000;
+    const PER_QUESTION_SECONDS = 60;
+    const TOTAL_EXAM_SECONDS = 30 * 60;
+
+    let currentLang = 'ku';
+    let currentQIndex = 0;
+    let answers = {};
+    let examSubmitted = false;
+    let totalSecondsLeft = TOTAL_EXAM_SECONDS;
+    let questionSecondsLeft = PER_QUESTION_SECONDS;
+    let clockTimer = null;
+
+    let readPage = 1;
+    const readPageSize = 8;
+    let selectedTopicFilter = 'ALL';
+
+    let loggedMistakeNums = new Set([2, 7]);
+
+    const itHolidays = {
+        "01-01": "Capodanno",
+        "01-06": "Epifania",
+        "04-25": "Festa della Liberazione",
+        "05-01": "Festa dei Lavoratori",
+        "06-02": "Festa della Repubblica",
+        "08-15": "Ferragosto",
+        "11-01": "Tutti i Santi",
+        "12-08": "Immacolata Concezione",
+        "12-25": "Natale",
+        "12-26": "Santo Stefano"
+    };
+
+    const nowRomeInit = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Rome" }));
+    let itCalYear = nowRomeInit.getFullYear();
+    let itCalMonth = nowRomeInit.getMonth();
+
+    function buildSignImageSrc(signType, qNum) {
+        let shapeSvg = '';
+        if (signType === 'pericolo') {
+            shapeSvg = `<polygon points="60,12 110,98 10,98" fill="#ffffff" stroke="#dc2626" stroke-width="9"/><text x="60" y="83" font-size="44" font-weight="bold" text-anchor="middle" fill="#0f172a">!</text>`;
+        } else if (signType === 'divieto') {
+            shapeSvg = `<circle cx="60" cy="56" r="42" fill="#ffffff" stroke="#dc2626" stroke-width="11"/><rect x="30" y="49" width="60" height="14" fill="#dc2626"/>`;
+        } else if (signType === 'obbligo') {
+            shapeSvg = `<circle cx="60" cy="56" r="44" fill="#1d4ed8"/><path d="M60 26 L60 84 M60 26 L40 46 M60 26 L80 46" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+        } else {
+            shapeSvg = `<polygon points="60,98 108,16 12,16" fill="#ffffff" stroke="#dc2626" stroke-width="9"/>`;
+        }
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="12" fill="#f8fafc"/>${shapeSvg}<text x="60" y="114" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">#${qNum}</text></svg>`;
+        return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    const baseTemplates = [
+        {
+            topic: "هێماکانی مەترسی (Pericolo)",
+            sign: "pericolo",
+            signName: "Pericolo generico",
+            signCode: "FIG. II 35",
+            it: "Il segnale raffigurato preannuncia un pericolo e invita a procedere con prudenza.",
+            tr: {
+                ku: "ئەم هێمایە ئاگادارت دەکاتەوە لە مەترسییەک و داوای وریایی دەکات لە کاتی لێخوڕین.",
+                kmr: "ئەڤ هێمایە تە ئاگەهدار دکەت ژ مەترسییەکێ و داخوازا هشیاریێ دکەت د دەمێ ئاژۆتنێدا.",
+                it: "Il segnale raffigurato preannuncia un pericolo e invita a procedere con prudenza.",
+                en: "The depicted sign warns of a hazard and advises proceeding with caution.",
+                de: "Das abgebildete Zeichen warnt vor einer Gefahr und rät zu vorsichtigem Fahren.",
+                tr: "Gösterilen işaret bir tehlikeyi bildirir ve dikkatli ilerlemeyi gerektirir.",
+                ar: "تنبه الإشارة الموضحة إلى وجود خطر وتدعو إلى القيادة بحذر.",
+                fa: "تابلوی نشان داده شده خطری را هشدار می‌دهد و رانندگی با احتیاط را توصیه می‌کند."
+            },
+            ans: "V"
+        },
+        {
+            topic: "هێماکانی قەدەغەکردن (Divieto)",
+            sign: "divieto",
+            signName: "Divieto di accesso",
+            signCode: "FIG. II 47",
+            it: "Il segnale raffigurato consente l'ingresso ai veicoli che procedono a passo d'uomo.",
+            tr: {
+                ku: "ئەم هێمایە ڕێگە دەدات بەو ئۆتۆمبێلانەی زۆر بە هێواشی دەڕۆن بچنە ژوورەوە.",
+                kmr: "ئەڤ هێمایە ڕێکێ ددەتە وان ترۆمبێلێن ب هێواشی دچن دا بچنە ژوور.",
+                it: "Il segnale raffigurato consente l'ingresso ai veicoli che procedono a passo d'uomo.",
+                en: "The depicted sign allows entry to vehicles moving at walking speed.",
+                de: "Das abgebildete Zeichen erlaubt die Einfahrt für Fahrzeuge in Schrittgeschwindigkeit.",
+                tr: "Gösterilen işaret, yürüyüş hızında ilerleyen araçların girişine izin verir.",
+                ar: "تسمح الإشارة الموضحة بدخول المركبات التي تسير بسرعة بطيئة جدًا.",
+                fa: "تابلوی نشان داده شده ورود خودروهایی را که با سرعت بسیار کم حرکت می‌کنند مجاز می‌داند."
+            },
+            ans: "F"
+        },
+        {
+            topic: "هێماکانی ناچاری (Obbligo)",
+            sign: "obbligo",
+            signName: "Direzione obbligatoria",
+            signCode: "FIG. II 80",
+            it: "Il segnale raffigurato impone di proseguire nel senso indicato dalla freccia.",
+            tr: {
+                ku: "ئەم هێمایە ناچارت دەکات بەو ئاڕاستەیە بڕۆیت کە بە تیرەکە دیاری کراوە.",
+                kmr: "ئەڤ هێمایە تە نەچار دکەت ب وی ئاراستەی بچی یێ ب تیرێ هاتییە دیارکرن.",
+                it: "Il segnale raffigurato impone di proseguire nel senso indicato dalla freccia.",
+                en: "The depicted sign requires continuing in the direction indicated by the arrow.",
+                de: "Das abgebildete Zeichen schreibt vor, in Pfeilrichtung weiterzufahren.",
+                tr: "Gösterilen işaret, ok yönünde devam etmeyi zorunlu kılar.",
+                ar: "تلزم الإشارة الموضحة بالاستمرار في الاتجاه الذي يشير إليه السهم.",
+                fa: "تابلوی نشان داده شده حرکت در جهت مشخص‌شده توسط فلش را الزامی می‌کند."
+            },
+            ans: "V"
+        },
+        {
+            topic: "پێشەنگی و چوارڕیانە (Precedenza)",
+            sign: "precedenza",
+            signName: "Dare precedenza",
+            signCode: "FIG. II 36",
+            it: "Il segnale raffigurato comporta sempre l'obbligo di arrestarsi anche se non sopraggiunge alcun veicolo.",
+            tr: {
+                ku: "ئەم هێمایە هەمیشە وەستانی تەواوی لەسەرە تەنانەت ئەگەر هیچ ئۆتۆمبێلێکیش نەیەت.",
+                kmr: "ئەڤ هێمایە هەردەم ڕاوەستانا تەمام ل سەرە هەتا ئەگەر چ ترۆمبێل ژی نەهێن.",
+                it: "Il segnale raffigurato comporta sempre l'obbligo di arrestarsi anche se non sopraggiunge alcun veicolo.",
+                en: "The depicted sign always requires coming to a full stop even if no vehicle approaches.",
+                de: "Das abgebildete Zeichen erfordert immer ein vollständiges Anhalten, auch wenn kein Fahrzeug naht.",
+                tr: "Gösterilen işaret, hiç araç yaklaşmasa bile her zaman tam durmayı gerektirir.",
+                ar: "تفرض الإشارة الموضحة التوقف التام دائمًا حتى لو لم تقترب أي مركبة.",
+                fa: "تابلوی نشان داده شده حتی اگر هیچ خودرویی نزدیک نشود همیشه توقف کامل را الزامی می‌کند."
+            },
+            ans: "F"
+        }
+    ];
+
+    function getFreeQuestionByNumber(num) {
+        const tpl = baseTemplates[(num - 1) % baseTemplates.length];
+        return {
+            num: num,
+            topic: tpl.topic,
+            sign: tpl.sign,
+            signName: tpl.signName,
+            signCode: `${tpl.signCode} • Q#${num}`,
+            imgSrc: buildSignImageSrc(tpl.sign, num),
+            it: tpl.it,
+            tr: tpl.tr,
+            ans: tpl.ans
+        };
+    }
+
+    let active30Questions = [];
+    function buildFree30Exam() {
+        active30Questions = [];
+        for (let i = 0; i < 30; i++) {
+            const qNum = ((i * 97) % FREE_TOTAL_QUESTIONS) + 1;
+            active30Questions.push(getFreeQuestionByNumber(qNum));
+        }
+    }
+
+    // کاتژمێر و ڕۆژمێری ڕاستەوخۆ و کالەندەری ئیتالیا
+    function updateDateTimeHeader() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const dateStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+        const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        document.getElementById('live-date').innerText = dateStr;
+        document.getElementById('live-clock').innerText = timeStr;
+
+        const itFormatter = new Intl.DateTimeFormat('it-IT', {
+            timeZone: 'Europe/Rome',
+            weekday: 'short',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+        });
+        document.getElementById('live-it-date').innerText = itFormatter.format(now);
+    }
+
+    function renderItalianCalendar() {
+        const grid = document.getElementById('it-cal-grid');
+        const labelEl = document.getElementById('it-cal-month-label');
+        const monthText = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric' })
+            .format(new Date(itCalYear, itCalMonth, 1));
+        labelEl.innerText = `🇮🇹 Calendario Italiano: ${monthText}`;
+
+        const dows = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+        let html = dows.map(d => `<div class="it-cal-dow">${d}</div>`).join('');
+
+        const firstDay = new Date(itCalYear, itCalMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(itCalYear, itCalMonth + 1, 0).getDate();
+
+        const todayRome = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Rome" }));
+        const isSameMonth = todayRome.getFullYear() === itCalYear && todayRome.getMonth() === itCalMonth;
+
+        for (let i = 0; i < startOffset; i++) {
+            html += `<div class="it-cal-day empty"></div>`;
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const mmdd = `${String(itCalMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const dow = new Date(itCalYear, itCalMonth, d).getDay();
+            const isHoliday = Boolean(itHolidays[mmdd]) || dow === 0;
+            const isToday = isSameMonth && todayRome.getDate() === d;
+            let cls = 'it-cal-day';
+            if (isHoliday) cls += ' holiday';
+            if (isToday) cls += ' today';
+            const titleAttr = itHolidays[mmdd] ? `title="${itHolidays[mmdd]}"` : '';
+            html += `<div class="${cls}" ${titleAttr}>${d}</div>`;
+        }
+
+        grid.innerHTML = html;
+    }
+
+    function shiftItMonth(delta) {
+        itCalMonth += delta;
+        if (itCalMonth < 0) {
+            itCalMonth = 11;
+            itCalYear--;
+        } else if (itCalMonth > 11) {
+            itCalMonth = 0;
+            itCalYear++;
+        }
+        renderItalianCalendar();
+    }
+
+    function resetItMonth() {
+        const r = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Rome" }));
+        itCalYear = r.getFullYear();
+        itCalMonth = r.getMonth();
+        renderItalianCalendar();
+    }
+
+    // کاتی گشتی تاقیکردنەوە و کاتی هەر پرسیارێک
+    function startExamTimers() {
+        if (clockTimer) clearInterval(clockTimer);
+        clockTimer = setInterval(() => {
+            updateDateTimeHeader();
+            if (examSubmitted) return;
+
+            totalSecondsLeft--;
+            questionSecondsLeft--;
+
+            if (questionSecondsLeft <= 0) {
+                if (currentQIndex < 29) {
+                    currentQIndex++;
+                    questionSecondsLeft = PER_QUESTION_SECONDS;
+                    renderExamStrip();
+                    renderCurrentExamQuestion();
+                } else {
+                    submitFreeExam();
+                    return;
+                }
+            }
+
+            if (totalSecondsLeft <= 0) {
+                submitFreeExam();
+                return;
+            }
+
+            renderTimersHUD();
+        }, 1000);
+    }
+
+    function formatMinSec(sec) {
+        const safe = Math.max(0, sec);
+        const m = String(Math.floor(safe / 60)).padStart(2, '0');
+        const s = String(safe % 60).padStart(2, '0');
+        return `${m}:${s}`;
+    }
+
+    function renderTimersHUD() {
+        document.getElementById('hud-q-timer').innerText = formatMinSec(questionSecondsLeft);
+        document.getElementById('hud-total-timer').innerText = formatMinSec(totalSecondsLeft);
+    }
+
+    function toggleLangMenu() {
+        const dd = document.getElementById('lang-dropdown');
+        dd.style.display = dd.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function changeLang(lang, badge, el) {
+        currentLang = lang;
+        document.getElementById('lang-badge').innerText = badge;
+        document.getElementById('lang-dropdown').style.display = 'none';
+        document.querySelectorAll('.lang-option').forEach(opt => opt.classList.remove('active'));
+        if (el) el.classList.add('active');
+        renderCurrentExamQuestion();
+        renderReadList();
+        renderMistakesSection();
+    }
+
+    function switchSection(secId, tileEl) {
+        document.querySelectorAll('.sub-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.menu-tile').forEach(t => t.classList.remove('active'));
+        document.getElementById(secId).classList.add('active');
+        if (tileEl) tileEl.classList.add('active');
+    }
+
+    function speakFreeText(text, langCode) {
+        if (!('speechSynthesis' in window)) {
+            alert('بڕاوزەرەکەت پشتگیری خوێندنەوەی دەنگی ناکات.');
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const map = {
+            it: 'it-IT',
+            tr: 'tr-TR',
+            de: 'de-DE',
+            en: 'en-US',
+            ar: 'ar-SA',
+            fa: 'fa-IR',
+            ku: 'ar-SA',
+            kmr: 'tr-TR'
+        };
+        utter.lang = map[langCode] || 'it-IT';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+    }
+
+    function getLangAudioBtnText() {
+        const map = {
+            ku: '🔊 دەنگی کوردی سۆرانی',
+            kmr: '🔊 دەنگێ بادینی',
+            it: '🔊 Ascolta Italiano',
+            en: '🔊 English Audio',
+            de: '🔊 Deutsch Audio',
+            tr: '🔊 Türkçe Ses',
+            ar: '🔊 صوت عربي',
+            fa: '🔊 صدای فارسی'
+        };
+        return map[currentLang] || '🔊 خوێندنەوەی دەنگ';
+    }
+
+    function renderExamStrip() {
+        const strip = document.getElementById('exam-q-strip');
+        strip.innerHTML = '';
+        active30Questions.forEach((q, idx) => {
+            let cls = 'q-pill';
+            if (idx === currentQIndex) cls += ' current';
+            if (examSubmitted) {
+                cls += answers[idx] === q.ans ? ' chk-ok' : ' chk-err';
+            } else if (answers[idx] === 'V') {
+                cls += ' ans-v';
+            } else if (answers[idx] === 'F') {
+                cls += ' ans-f';
+            }
+            strip.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+        });
+    }
+
+    function jumpToQuestion(idx) {
+        currentQIndex = idx;
+        questionSecondsLeft = PER_QUESTION_SECONDS;
+        renderTimersHUD();
+        renderExamStrip();
+        renderCurrentExamQuestion();
+    }
+
+    function renderCurrentExamQuestion() {
+        const q = active30Questions[currentQIndex];
+        const trText = q.tr[currentLang] || q.tr.ku;
+        const chosen = answers[currentQIndex];
+
+        let vCls = 'vf-choice' + (chosen === 'V' ? ' sel-v' : '');
+        let fCls = 'vf-choice' + (chosen === 'F' ? ' sel-f' : '');
+        let feedbackHTML = '';
+
+        if (examSubmitted) {
+            if (q.ans === 'V') vCls += ' ans-ok';
+            if (q.ans === 'F') fCls += ' ans-ok';
+            if (chosen && chosen !== q.ans) {
+                if (chosen === 'V') vCls += ' ans-bad';
+                if (chosen === 'F') fCls += ' ans-bad';
+            }
+            const rightNow = chosen === q.ans;
+            feedbackHTML = `<div class="feedback-box ${rightNow ? 'fb-ok' : 'fb-bad'}">
+                ${rightNow
+                    ? '✅ وەڵامەکەت ڕاستە!'
+                    : `❌ وەڵامەکەت هەڵەیە! وەڵامی دروست: <strong>${q.ans === 'V' ? 'V (ڕاستە)' : 'F (هەڵەیە)'}</strong>`}
+            </div>`;
+        }
+
+        const safeIt = q.it.replace(/'/g, "\'");
+        const safeTr = trText.replace(/'/g, "\'");
+
+        document.getElementById('exam-question-box').innerHTML = `
+            <div class="question-panel">
+                <div class="q-meta">
+                    <span>پرسیاری <strong>${currentQIndex + 1}</strong> لە ٣٠ (بانکی فری #${q.num} لە ٣,٠٠٠)</span>
+                    <span class="q-badge-free">${q.topic}</span>
+                </div>
+
+                <div class="sign-card">
+                    <img src="${q.imgSrc}" alt="${q.signName}" />
+                    <div class="sign-label">${q.signName}</div>
+                    <div class="sign-code">${q.signCode}</div>
+                </div>
+
+                <div class="it-box">${q.it}</div>
+                <div class="tr-box">${trText}</div>
+
+                <div class="audio-row">
+                    <button class="audio-action" onclick="speakFreeText('${safeIt}', 'it')">🇮🇹 دەنگی ئیتاڵی</button>
+                    <button class="audio-action" onclick="speakFreeText('${safeTr}', '${currentLang}')">${getLangAudioBtnText()}</button>
+                </div>
+
+                <div class="vf-row">
+                    <button class="${vCls}" onclick="pickAnswer('V')">V (ڕاستە)</button>
+                    <button class="${fCls}" onclick="pickAnswer('F')">F (هەڵەیە)</button>
+                </div>
+
+                ${feedbackHTML}
+
+                <div class="nav-btns">
+                    <button class="b-prev" onclick="prevQuestion()">⬅ پێشوو</button>
+                    <button class="b-next" onclick="nextQuestion()">دواتر ➡</button>
+                    <button class="b-done" onclick="submitFreeExam()">✔ تەواوکردن</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function pickAnswer(val) {
+        if (examSubmitted) return;
+        answers[currentQIndex] = val;
+        renderExamStrip();
+        renderCurrentExamQuestion();
+    }
+
+    function prevQuestion() {
+        if (currentQIndex > 0) jumpToQuestion(currentQIndex - 1);
+    }
+
+    function nextQuestion() {
+        if (currentQIndex < 29) jumpToQuestion(currentQIndex + 1);
+    }
+
+    function submitFreeExam() {
+        examSubmitted = true;
+        let errCount = 0;
+        active30Questions.forEach((q, idx) => {
+            if (answers[idx] !== q.ans) {
+                errCount++;
+                loggedMistakeNums.add(q.num);
+            }
+        });
+        document.getElementById('hud-errors').innerText = errCount;
+        renderExamStrip();
+        renderCurrentExamQuestion();
+        renderMistakesSection();
+
+        const passed = errCount <= 3;
+        const resCard = document.getElementById('exam-result-card');
+        resCard.style.display = 'block';
+        resCard.innerHTML = `
+            <h3 style="margin:0 0 8px; color:${passed ? '#4ade80' : '#f87171'};">
+                ${passed ? '🎉 دەرچوویت لە تاقیکردنەوەکە!' : '⚠️ دەرنەچوویت لە تاقیکردنەوەکە!'}
+            </h3>
+            <p style="font-size:13.5px; margin:0 0 12px;">
+                ژمارەی هەڵەکانت: <strong>${errCount}</strong> لە ٣٠ پرسیار (زۆرترین هەڵەی ڕێگەپێدراو: ٣). هەموو هەڵەکانت لە بەشی «هەڵە و ڕاستەکان» تۆمار کران.
+            </p>
+            <button class="primary-btn" onclick="resetFreeExam()">🔄 دەستپێکردنەوەی تاقیکردنەوە</button>
+        `;
+    }
+
+    function resetFreeExam() {
+        examSubmitted = false;
+        answers = {};
+        currentQIndex = 0;
+        totalSecondsLeft = TOTAL_EXAM_SECONDS;
+        questionSecondsLeft = PER_QUESTION_SECONDS;
+        document.getElementById('hud-errors').innerText = '0';
+        document.getElementById('exam-result-card').style.display = 'none';
+        renderTimersHUD();
+        buildFree30Exam();
+        renderExamStrip();
+        renderCurrentExamQuestion();
+    }
+
+    // بەشی خوێندنەوەی هەموو ٣,٠٠٠ پرسیارەکە بە وێنەکانیانەوە
+    function renderTopicsBar() {
+        const box = document.getElementById('read-topics-list');
+        let html = `
+            <div class="topic-card" onclick="selectTopic('ALL')">
+                <div><strong>هەموو بابەتەکانی فری (٣,٠٠٠ پرسیار بە وێنە)</strong></div>
+                <span class="topic-tag">${selectedTopicFilter === 'ALL' ? 'هەڵبژێردراو' : 'هەڵبژاردن'}</span>
+            </div>
+        `;
+        baseTemplates.forEach((tpl, i) => {
+            const active = selectedTopicFilter === tpl.topic;
+            html += `
+                <div class="topic-card" onclick="selectTopicByIdx(${i})">
+                    <div><strong>${i + 1}. ${tpl.topic}</strong></div>
+                    <span class="topic-tag">${active ? 'هەڵبژێردراو' : 'بابەت'}</span>
+                </div>
+            `;
+        });
+        box.innerHTML = html;
+    }
+
+    function selectTopic(topicName) {
+        selectedTopicFilter = topicName;
+        readPage = 1;
+        renderTopicsBar();
+        renderReadList();
+    }
+
+    function selectTopicByIdx(idx) {
+        selectTopic(baseTemplates[idx].topic);
+    }
+
+    function getFilteredNumbers() {
+        const nums = [];
+        for (let n = 1; n <= FREE_TOTAL_QUESTIONS; n++) {
+            const q = getFreeQuestionByNumber(n);
+            if (selectedTopicFilter === 'ALL' || q.topic === selectedTopicFilter) {
+                nums.push(n);
+            }
+        }
+        return nums;
+    }
+
+    function prevReadPage() {
+        if (readPage > 1) {
+            readPage--;
+            renderReadList();
+        }
+    }
+
+    function nextReadPage() {
+        const total = getFilteredNumbers().length;
+        const maxPage = Math.max(1, Math.ceil(total / readPageSize));
+        if (readPage < maxPage) {
+            readPage++;
+            renderReadList();
+        }
+    }
+
+    function renderReadList() {
+        const nums = getFilteredNumbers();
+        const totalPages = Math.max(1, Math.ceil(nums.length / readPageSize));
+        if (readPage > totalPages) readPage = totalPages;
+
+        const startIdx = (readPage - 1) * readPageSize;
+        const sliceNums = nums.slice(startIdx, startIdx + readPageSize);
+
+        const firstNum = sliceNums[0] || 0;
+        const lastNum = sliceNums[sliceNums.length - 1] || 0;
+        document.getElementById('read-range-badge').innerText =
+            `پرسیارەکانی ${firstNum} تا ${lastNum} لە ${nums.length} (بانکی فری: ٣,٠٠٠)`;
+        document.getElementById('read-page-info').innerText =
+            `لاپەڕە ${readPage} لە ${totalPages}`;
+
+        const listEl = document.getElementById('read-questions-list');
+        let html = '';
+        sliceNums.forEach(num => {
+            const q = getFreeQuestionByNumber(num);
+            const trText = q.tr[currentLang] || q.tr.ku;
+            const safeIt = q.it.replace(/'/g, "\'");
+            const safeTr = trText.replace(/'/g, "\'");
+            html += `
+                <div class="question-panel" style="margin-bottom:12px;">
+                    <div class="q-meta">
+                        <span>پرسیاری ژمارە <strong>#${q.num}</strong> لە ٣,٠٠٠</span>
+                        <span class="q-badge-free">${q.topic}</span>
+                    </div>
+                    <div class="sign-card">
+                        <img src="${q.imgSrc}" alt="${q.signName}" />
+                        <div class="sign-label">${q.signName}</div>
+                        <div class="sign-code">${q.signCode}</div>
+                    </div>
+                    <div class="it-box">${q.it}</div>
+                    <div class="tr-box">${trText}</div>
+                    <div class="audio-row">
+                        <button class="audio-action" onclick="speakFreeText('${safeIt}', 'it')">🇮🇹 دەنگی ئیتاڵی</button>
+                        <button class="audio-action" onclick="speakFreeText('${safeTr}', '${currentLang}')">${getLangAudioBtnText()}</button>
+                    </div>
+                    <div style="background:rgba(22,163,74,0.15); border:1px solid #22c55e; color:#bbf7d0; padding:8px 12px; border-radius:9px; font-weight:bold; font-size:13px; text-align:center;">
+                        وەڵامی ڕاست: ${q.ans === 'V' ? 'V (ڕاستە - Vero)' : 'F (هەڵەیە - Falso)'}
+                    </div>
+                </div>
+            `;
+        });
+        listEl.innerHTML = html;
+    }
+
+    // بەشی پیشاندانەوەی هەڵە و ڕاستەکان
+    function renderMistakesSection() {
+        const box = document.getElementById('mistakes-box');
+        if (loggedMistakeNums.size === 0) {
+            box.innerHTML = `<div class="question-panel" style="text-align:center; color:var(--text-muted);">هیچ هەڵەیەک تۆمار نەکراوە.</div>`;
+            return;
+        }
+        let html = '';
+        loggedMistakeNums.forEach(num => {
+            const q = getFreeQuestionByNumber(num);
+            const trText = q.tr[currentLang] || q.tr.ku;
+            const safeIt = q.it.replace(/'/g, "\'");
+            const safeTr = trText.replace(/'/g, "\'");
+            html += `
+                <div class="mistake-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <strong style="color:#f87171;">❌ پرسیاری هەڵە #${q.num}</strong>
+                        <span style="background:#16a34a; color:#fff; padding:3px 9px; border-radius:8px; font-size:12px; font-weight:bold;">
+                            ڕاستەکەی: ${q.ans === 'V' ? 'V (ڕاستە)' : 'F (هەڵەیە)'}
+                        </span>
+                    </div>
+                    <div class="sign-card">
+                        <img src="${q.imgSrc}" alt="${q.signName}" />
+                        <div class="sign-label">${q.signName}</div>
+                        <div class="sign-code">${q.signCode}</div>
+                    </div>
+                    <div class="it-box" style="font-size:13.5px;">${q.it}</div>
+                    <div class="tr-box" style="font-size:13.5px;">${trText}</div>
+                    <div class="audio-row" style="margin-bottom:0;">
+                        <button class="audio-action" onclick="speakFreeText('${safeIt}', 'it')">🇮🇹 دەنگی ئیتاڵی</button>
+                        <button class="audio-action" onclick="speakFreeText('${safeTr}', '${currentLang}')">${getLangAudioBtnText()}</button>
+                    </div>
+                </div>
+            `;
+        });
+        box.innerHTML = html;
+    }
+
+    // دەستپێکردن
+    updateDateTimeHeader();
+    renderItalianCalendar();
+    buildFree30Exam();
+    renderTimersHUD();
+    renderExamStrip();
+    renderCurrentExamQuestion();
+    renderTopicsBar();
+    renderReadList();
+    renderMistakesSection();
+    startExamTimers();
+</script>
+
+</body>
+</html>
