@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Patente | پەڕەی ٥ - هێماکان، فەرهەنگ و ڕێبەری شۆفێری</title>
+    <style>
+        :root {
+            --bg-dark: #0b1120;
+            --card-bg: #162033;
+            --card-elevated: #1e2d47;
+            --gold: #f59e0b;
+            --gold-light: #fcd34d;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --green: #16a34a;
+            --red: #dc2626;
+            --border-subtle: #293b57;
+        }
+        * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #132238 0%, var(--bg-dark) 65%);
+            color: var(--text-light);
+            padding-bottom: 126px;
+            min-height: 100vh;
+        }
+
+        /* سەرپەڕە بە کاتژمێر و ڕۆژمێر و زمان */
+        header {
+            background: linear-gradient(135deg, #162238, #0b1120);
+            padding: 10px 14px;
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+        }
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .brand-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 15px;
+            color: var(--gold);
+        }
+        .brand-sub {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+        .datetime-strip {
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px solid rgba(245, 158, 11, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11.5px;
+            color: #e2e8f0;
+        }
+        .dt-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            padding: 4px 9px;
+            border-radius: 8px;
+        }
+        .dt-clock {
+            color: var(--gold-light);
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 12.5px;
+            direction: ltr;
+        }
+        .lang-circle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #d97706);
+            color: #090d16;
+            border: 2px solid #fff;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+        }
+        .lang-dropdown {
+            display: none;
+            position: fixed;
+            top: 96px;
+            left: 14px;
+            background: #162238;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            padding: 8px;
+            z-index: 999;
+            width: 190px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+        }
+        .lang-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            color: #f8fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .lang-option:hover, .lang-option.active {
+            background: var(--gold);
+            color: #090d16;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: auto;
+            padding: 14px;
+        }
+
+        /* مێنۆی ٤ بەشی پەڕەی پێنجەم */
+        .hub-menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+            margin-bottom: 16px;
+        }
+        .hub-tile {
+            background: linear-gradient(160deg, var(--card-bg), #111a2b);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.22s ease;
+        }
+        .hub-tile:hover, .hub-tile.active {
+            border-color: var(--gold);
+            background: linear-gradient(160deg, #21324f, #162238);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.2);
+        }
+        .hub-tile .h-icon { font-size: 24px; display: block; margin-bottom: 4px; }
+        .hub-tile .h-title { font-size: 13px; font-weight: bold; color: var(--gold-light); }
+        .hub-tile .h-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .panel-box {
+            background: linear-gradient(160deg, var(--card-bg), #111a2b);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 13px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+        }
+
+        /* فلتەر و گەڕان */
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .chip-btn {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .chip-btn.active, .chip-btn:hover {
+            background: var(--gold);
+            color: #090d16;
+            border-color: var(--gold-light);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 11px;
+            border: 1px solid #3b527a;
+            background: #0b1120;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        /* تۆڕی هێماکانی هاتوچۆ */
+        .signs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .sign-item-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .sign-item-card:hover { border-color: var(--gold); }
+        .sign-white-wrap {
+            background: #ffffff;
+            border-radius: 11px;
+            padding: 10px;
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sign-white-wrap svg { width: 88px; height: 88px; }
+        .sign-it-name {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 12.5px;
+            direction: ltr;
+            margin-bottom: 4px;
+        }
+        .sign-ku-name {
+            color: var(--gold-light);
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .sign-desc {
+            color: #cbd5e1;
+            font-size: 11.5px;
+            line-height: 1.45;
+            margin-bottom: 9px;
+        }
+        .mini-audio-btn {
+            background: #22324d;
+            color: #fff;
+            border: 1px solid #3b527a;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+        .mini-audio-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+
+        /* فەرهەنگی ئیتاڵی - کوردی */
+        .dict-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 11px 13px;
+            margin-bottom: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .dict-words { flex: 1; }
+        .dict-it {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 14.5px;
+            direction: ltr;
+            text-align: left;
+        }
+        .dict-ku {
+            color: var(--gold-light);
+            font-weight: bold;
+            font-size: 13.5px;
+            margin-top: 3px;
+        }
+        .dict-note {
+            color: #cbd5e1;
+            font-size: 12px;
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+        .dict-speak {
+            background: #22324d;
+            color: #fff;
+            border: 1px solid #3b527a;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .dict-speak:hover { border-color: var(--gold); }
+
+        /* ڕێبەری هەنگاو بە هەنگاو و پراکتیک */
+        .step-card {
+            background: var(--card-bg);
+            border-right: 4px solid var(--gold);
+            border-top: 1px solid var(--border-subtle);
+            border-left: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+        .step-title {
+            color: var(--gold-light);
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .step-body {
+            color: #e2e8f0;
+            font-size: 12.5px;
+            line-height: 1.6;
+        }
+
+        /* پەیوەندی و پشتگیری و خاڵەکانی مۆڵەت */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 10px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            color: #fff;
+        }
+        .wa-btn { background: #16a34a; }
+        .fb-btn { background: #1d4ed8; }
+
+        .rules-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 12.5px;
+        }
+        .rules-table th, .rules-table td {
+            border: 1px solid #293b57;
+            padding: 8px 9px;
+            text-align: right;
+        }
+        .rules-table th {
+            background: #1e2d47;
+            color: var(--gold-light);
+        }
+
+        /* شریتی خوارەوە بە کاتژمێر و ٥ پەڕە */
+        .bottom-dock {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #162238, #0b1120);
+            border-top: 2px solid var(--gold);
+            z-index: 999;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.75);
+        }
+        .bottom-time-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 12px;
+            background: rgba(9, 13, 22, 0.85);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+            font-size: 11.5px;
+            color: #e2e8f0;
+        }
+        .bottom-time-bar .bt-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .bottom-time-bar .bt-clock {
+            color: var(--gold-light);
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 12.5px;
+            direction: ltr;
+        }
+        .bottom-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            padding: 7px 6px;
+        }
+        .page-nav-btn {
+            padding: 7px 3px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #2b3d59;
+            background: var(--card-bg);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.25;
+        }
+        .page-nav-btn span.p-num { font-size: 12px; margin-bottom: 2px; }
+        .page-nav-btn.active-page {
+            background: var(--gold);
+            color: #090d16;
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="brand-wrap">
+            <h1>🚦 K-Patente | پەڕەی ٥ - ڕێبەر، هێماکان و فەرهەنگ</h1>
+            <div class="brand-sub">پێشانگای هێماکانی هاتوچۆ • فەرهەنگی ئیتاڵی • تاقیکردنەوەی پراکتیک</div>
+        </div>
+        <button class="lang-circle-btn" onclick="toggleLangMenu()" id="lang-badge">KU</button>
+    </div>
+
+    <div class="datetime-strip">
+        <div class="dt-box">
+            <span>📅</span>
+            <span id="live-date">--/--/----</span>
+        </div>
+        <div class="dt-box">
+            <span>🕒</span>
+            <span class="dt-clock" id="live-clock">--:--:--</span>
+        </div>
+    </div>
+</header>
+
+<div class="lang-dropdown" id="lang-dropdown">
+    <div class="lang-option active" onclick="changeLang('ku', 'KU', this)"><span>کوردی سۆرانی</span><span>🇮🇶</span></div>
+    <div class="lang-option" onclick="changeLang('kmr', 'BD', this)"><span>کوردی بادینی</span><span>☀️</span></div>
+    <div class="lang-option" onclick="changeLang('it', 'IT', this)"><span>Italiano</span><span>🇮🇹</span></div>
+    <div class="lang-option" onclick="changeLang('en', 'EN', this)"><span>English</span><span>🇬🇧</span></div>
+    <div class="lang-option" onclick="changeLang('de', 'DE', this)"><span>Deutsch</span><span>🇩🇪</span></div>
+    <div class="lang-option" onclick="changeLang('tr', 'TR', this)"><span>Türkçe</span><span>🇹🇷</span></div>
+    <div class="lang-option" onclick="changeLang('ar', 'AR', this)"><span>العربية</span><span>🇸🇦</span></div>
+    <div class="lang-option" onclick="changeLang('fa', 'FA', this)"><span>فارسی</span><span>🇮🇷</span></div>
+</div>
+
+<div class="container">
+
+    <!-- ٤ بەشی سەرەکی پەڕەی پێنجەم -->
+    <div class="hub-menu">
+        <div class="hub-tile active" onclick="openTab('tab-signs', this)">
+            <span class="h-icon">🚸</span>
+            <div class="h-title">هێماکانی هاتوچۆ</div>
+            <div class="h-sub">پێشانگای هێماکان بە دەنگ و ڕوونکردنەوە</div>
+        </div>
+        <div class="hub-tile" onclick="openTab('tab-dict', this)">
+            <span class="h-icon">📖</span>
+            <div class="h-title">فەرهەنگی ئیتاڵی-کوردی</div>
+            <div class="h-sub">وشە گرنگەکانی تاقیکردنەوەی تیۆری</div>
+        </div>
+        <div class="hub-tile" onclick="openTab('tab-pratica', this)">
+            <span class="h-icon">🚗</span>
+            <div class="h-title">ڕێبەری پراکتیک و مامەڵە</div>
+            <div class="h-sub">Foglio Rosa و تاقیکردنەوەی شۆفێری</div>
+        </div>
+        <div class="hub-tile" onclick="openTab('tab-support', this)">
+            <span class="h-icon">ℹ️</span>
+            <div class="h-title">یاساکان و پەیوەندی</div>
+            <div class="h-sub">خێرایی، خاڵەکان و پەیوەندی بە ئەدمین</div>
+        </div>
+    </div>
+
+    <!-- ١. پێشانگای هێماکانی هاتوچۆ -->
+    <section id="tab-signs" class="tab-panel active">
+        <div class="panel-box">
+            <strong style="color:var(--gold-light); font-size:14px;">🚸 پێشانگای هێما فەرمییەکانی هاتوچۆی ئیتاڵیا</strong>
+            <div style="font-size:12px; color:var(--text-muted); margin:4px 0 10px;">
+                جۆری هێما هەڵبژێرە و گوێ لە خوێندنەوە ئیتاڵییەکەی بگرە:
+            </div>
+            <div class="filter-row" id="sign-filters">
+                <button class="chip-btn active" onclick="filterSigns('ALL', this)">هەموو هێماکان</button>
+                <button class="chip-btn" onclick="filterSigns('pericolo', this)">مەترسی</button>
+                <button class="chip-btn" onclick="filterSigns('divieto', this)">قەدەغەکردن</button>
+                <button class="chip-btn" onclick="filterSigns('obbligo', this)">ناچاری</button>
+                <button class="chip-btn" onclick="filterSigns('precedenza', this)">پێشەنگی</button>
+            </div>
+            <div class="signs-grid" id="signs-gallery-grid"></div>
+        </div>
+    </section>
+
+    <!-- ٢. فەرهەنگی ئیتاڵی - کوردی و گەڕانی خێرا -->
+    <section id="tab-dict" class="tab-panel">
+        <div class="panel-box">
+            <strong style="color:var(--gold-light); font-size:14px;">📖 فەرهەنگ و گەڕان لە وشە گرنگەکانی Patente B</strong>
+            <div style="font-size:12px; color:var(--text-muted); margin:4px 0 10px;">
+                هەر وشەیەک بە ئیتاڵی یان کوردی بنووسە بۆ دۆزینەوەی خێرا و بیستنی دەنگی ئیتاڵی:
+            </div>
+            <input type="text" id="dict-search-input" class="search-input" placeholder="گەڕان... (نموونە: precedenza, sorpasso, فولکە, پێشەنگی)" oninput="renderDictionary()">
+            <div id="dict-results-list"></div>
+        </div>
+    </section>
+
+    <!-- ٣. ڕێبەری تاقیکردنەوەی کرداری (Pratica) و مامەڵەکانی مۆڵەت -->
+    <section id="tab-pratica" class="tab-panel">
+        <div class="panel-box">
+            <strong style="color:var(--gold-light); font-size:14px;">🚗 هەنگاوەکانی وەرگرتنی مۆڵەتی شۆفێری (Patente B) لە ئیتاڵیا</strong>
+            <div style="font-size:12px; color:var(--text-muted); margin:4px 0 12px;">
+                ڕێبەری تەواو لە پشکنینی پزیشکییەوە تا دەرچوون لە تاقیکردنەوەی شۆفێری (Esame di Pratica):
+            </div>
+            <div id="pratica-steps-list"></div>
+        </div>
+    </section>
+
+    <!-- ٤. یاسا سەرەکییەکان، خێرایی و پەیوەندی بە پرۆژەی K-Patente -->
+    <section id="tab-support" class="tab-panel">
+        <div class="panel-box">
+            <strong style="color:var(--gold-light); font-size:14px;">⚡ خشتەی خێرایی ڕێگەپێدراو لە ئیتاڵیا (Limiti di Velocità)</strong>
+            <table class="rules-table">
+                <thead>
+                    <tr>
+                        <th>جۆری ڕێگا</th>
+                        <th>ئاسایی</th>
+                        <th>باران / بەفر</th>
+                        <th>شۆفێری نوێ (٣ ساڵ)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ناو شار (Centro abitato)</td>
+                        <td>50 km/h</td>
+                        <td>50 km/h</td>
+                        <td>50 km/h</td>
+                    </tr>
+                    <tr>
+                        <td>دەرەوەی شار (Extraurbana secondaria)</td>
+                        <td>90 km/h</td>
+                        <td>90 km/h</td>
+                        <td>90 km/h</td>
+                    </tr>
+                    <tr>
+                        <td>ڕێگای سەرەکی (Extraurbana principale)</td>
+                        <td>110 km/h</td>
+                        <td>90 km/h</td>
+                        <td>90 km/h</td>
+                    </tr>
+                    <tr>
+                        <td>ئۆتۆستراد (Autostrada)</td>
+                        <td>130 km/h</td>
+                        <td>110 km/h</td>
+                        <td>100 km/h</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel-box">
+            <strong style="color:var(--gold-light); font-size:14px;">🤝 دەربارەی پرۆژەی K-Patente و پەیوەندی</strong>
+            <p style="font-size:13px; color:#cbd5e1; line-height:1.65; margin:8px 0;">
+                پرۆژەی <strong>K-Patente</strong> لەلایەن <strong>Ismael Hamadameen</strong> دروست کراوە بۆ یارمەتیدانی فێرخوازانی کورد و زمانەکانی تر لە ئیتاڵیا تا بە ئاسانی لە تاقیکردنەوەی مۆڵەتی شۆفێری دەربچن.
+            </p>
+            <div class="contact-grid">
+                <a class="contact-btn wa-btn" href="https://wa.me/393347160243" target="_blank">📲 واتسئاپی بەڕێوەبەر</a>
+                <a class="contact-btn fb-btn" href="https://www.facebook.com" target="_blank">📘 پەیجی فەیسبووک</a>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- شریتی ٥ پەڕە لە بنەوە لەگەڵ کاتژمێر و بەروار -->
+<div class="bottom-dock">
+    <div class="bottom-time-bar">
+        <div class="bt-item">
+            <span>📅</span>
+            <span id="bottom-live-date">--/--/----</span>
+        </div>
+        <div class="bt-item" style="color:var(--gold); font-weight:bold;">
+            <span>K-Patente</span>
+        </div>
+        <div class="bt-item">
+            <span>🕒</span>
+            <span class="bt-clock" id="bottom-live-clock">--:--:--</span>
+        </div>
+    </div>
+    <nav class="bottom-nav">
+        <a href="index.html" class="page-nav-btn">
+            <span class="p-num">١</span>
+            <span>سەرەکی</span>
+        </a>
+        <a href="page2.html" class="page-nav-btn">
+            <span class="p-num">٢</span>
+            <span>تیڤی و ڕادیۆ</span>
+        </a>
+        <a href="page3.html" class="page-nav-btn">
+            <span class="p-num">٣</span>
+            <span>VIP ٧,١٤٦</span>
+        </a>
+        <a href="page4.html" class="page-nav-btn">
+            <span class="p-num">٤</span>
+            <span>فری ٣,٠٠٠</span>
+        </a>
+        <a href="page5.html" class="page-nav-btn active-page">
+            <span class="p-num">٥</span>
+            <span>ڕێبەر و هێما</span>
+        </a>
+    </nav>
+</div>
+
+<script>
+    let currentLang = 'ku';
+    let currentSignCat = 'ALL';
+
+    const signsCatalog = [
+        {
+            cat: 'pericolo',
+            it: 'Pericolo generico',
+            ku: 'مەترسیی گشتی',
+            desc: 'ئاگادارت دەکاتەوە لە مەترسییەک لە پێشەوە کە هێمایەکی تایبەتی بۆ نییە؛ خێرایی کەم بکەرەوە.',
+            svg: `<svg viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88" fill="#fff" stroke="#dc2626" stroke-width="9"/><text x="50" y="74" font-size="44" font-weight="bold" text-anchor="middle" fill="#000">!</text></svg>`
+        },
+        {
+            cat: 'pericolo',
+            it: 'Curva pericolosa a destra',
+            ku: 'پێچی مەترسیدار بۆ لای ڕاست',
+            desc: 'پێچێکی توند بەرەو ڕاست لە پێشەوەیە؛ تێپەڕاندن (Sorpasso) قەدەغەیە و دەبێت لە لای ڕاستی خۆت بمێنیتەوە.',
+            svg: `<svg viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88" fill="#fff" stroke="#dc2626" stroke-width="9"/><path d="M40 76 L40 54 Q40 42 56 42 L64 42" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/></svg>`
+        },
+        {
+            cat: 'pericolo',
+            it: 'Attraversamento pedonale',
+            ku: 'پەڕینەوەی پیادە',
+            desc: 'لە دەرەوەی شار ١٥٠ مەتر پێش شوێنی پەڕینەوەی پیادە دادەنرێت؛ دەبێت ئامادە بیت بۆ وەستان.',
+            svg: `<svg viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88" fill="#fff" stroke="#dc2626" stroke-width="9"/><circle cx="50" cy="40" r="5" fill="#000"/><path d="M50 46 L50 64 M41 53 L59 53 M50 64 L42 78 M50 64 L58 78" stroke="#000" stroke-width="5" stroke-linecap="round"/></svg>`
+        },
+        {
+            cat: 'divieto',
+            it: 'Divieto di transito',
+            ku: 'هاتوچۆ قەدەغەیە (هەردوو لا)',
+            desc: 'چوونە ژوورەوە و هاتوچۆ بۆ هەموو جۆرە ئۆتۆمبێلێک لە هەردوو ئاڕاستەوە قەدەغە دەکات.',
+            svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff" stroke="#dc2626" stroke-width="11"/></svg>`
+        },
+        {
+            cat: 'divieto',
+            it: 'Divieto di accesso',
+            ku: 'چوونە ژوورەوە قەدەغەیە (یەک ئاڕاستە)',
+            desc: 'ڕێگاکە یەک ئاڕاستەیە (Senso unico) و چوونە ژوورەوە لەم لایەوە بۆ هەموو ئۆتۆمبێلێک قەدەغەیە.',
+            svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#dc2626"/><rect x="20" y="42" width="60" height="16" fill="#fff"/></svg>`
+        },
+        {
+            cat: 'divieto',
+            it: 'Limite massimo di velocità 50',
+            ku: 'زۆرترین خێرایی ٥٠ کم/کاتژمێر',
+            desc: 'نابێت خێرایی ئۆتۆمبێلەکەت لە ٥٠ کیلۆمەتر لە کاتژمێرێکدا زیاتر بێت.',
+            svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff" stroke="#dc2626" stroke-width="10"/><text x="50" y="61" font-size="34" font-weight="bold" text-anchor="middle" fill="#000">50</text></svg>`
+        },
+        {
+            cat: 'obbligo',
+            it: 'Direzione obbligatoria diritto',
+            ku: 'ڕۆیشتنی ناچاری بەرەو پێش',
+            desc: 'تەنها دەتوانیت ڕاستەوخۆ بەرەو پێش بڕۆیت؛ پێچکردنەوە بۆ ڕاست یان چەپ قەدەغەیە.',
+            svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#1d4ed8"/><path d="M50 22 L50 78 M50 22 L33 40 M50 22 L67 40" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`
+        },
+        {
+            cat: 'obbligo',
+            it: 'Rotatoria (Circolazione rotatoria)',
+            ku: 'فولکەی ناچاری (سووڕانەوە)',
+            desc: 'لە چوارڕیانەکەدا فولکە هەیە و دەبێت بە ئاڕاستەی تیرەکان (پێچەوانەی میلی کاتژمێر) بسووڕێیتەوە.',
+            svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#1d4ed8"/><circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="34 14"/></svg>`
+        },
+        {
+            cat: 'precedenza',
+            it: 'Dare precedenza',
+            ku: 'پێدانی پێشەنگی (ڕێگا بدە)',
+            desc: 'خێرایی کەم بکەرەوە و ئەگەر ئۆتۆمبێل لە ڕێگا سەرەکییەکەوە هات بوەستە تا تێدەپەڕێت.',
+            svg: `<svg viewBox="0 0 100 100"><polygon points="50,90 94,14 6,14" fill="#fff" stroke="#dc2626" stroke-width="9"/></svg>`
+        },
+        {
+            cat: 'precedenza',
+            it: 'Fermarsi e dare precedenza (STOP)',
+            ku: 'وەستانی تەواو و پێدانی پێشەنگی',
+            desc: 'هەمیشە دەبێت بە تەواوی بوەستیت لای هێڵی وەستان، تەنانەت ئەگەر شەقامەکە چۆڵیش بێت.',
+            svg: `<svg viewBox="0 0 100 100"><polygon points="30,8 70,8 92,30 92,70 70,92 30,92 8,70 8,30" fill="#dc2626" stroke="#fff" stroke-width="4"/><text x="50" y="58" font-size="24" font-weight="bold" text-anchor="middle" fill="#fff">STOP</text></svg>`
+        }
+    ];
+
+    const dictionaryTerms = [
+        { it: 'Carreggiata', ku: 'قیرتاوی سەرەکیی شەقام', note: 'ئەو بەشەی ڕێگایە کە بۆ هاتوچۆی ئۆتۆمبێل تەرخان کراوە (پیادەڕۆ ناگرێتەوە).' },
+        { it: 'Corsia', ku: 'هێڵی ڕۆیشتن (لەین)', note: 'بەشێکی درێژی Carreggiata یە کە جێگەی یەک ڕیز ئۆتۆمبێلی تێدا دەبێتەوە.' },
+        { it: 'Precedenza', ku: 'پێشەنگی (حەقی ڕێگا)', note: 'مافی تێپەڕبوون پێش ئۆتۆمبێلەکانی تر لە چوارڕیان و فولکەکاندا.' },
+        { it: 'Sorpasso', ku: 'تێپەڕاندن (دەربازبوون لە ئۆتۆمبێلی پێشەوە)', note: 'لە ئیتاڵیا بە شێوەی گشتی لە لای چەپەوە ئەنجام دەدرێت.' },
+        { it: 'Distanza di sicurezza', ku: 'مەودای سەلامەتی', note: 'ئەو دوورییەی دەبێت لە نێوان تۆ و ئۆتۆمبێلی پێشەوەدا هەبێت تا لە کاتی ئیستۆپدا پێیدا نەکێشیت.' },
+        { it: 'Sosta', ku: 'پارککردن (ڕاگرتنی درێژخایەن)', note: 'وەستانی ئۆتۆمبێل بۆ ماوەیەکی زۆر کە شۆفێر دەتوانێت ئۆتۆمبێلەکە بەجێ بهێڵێت.' },
+        { it: 'Fermata', ku: 'وەستانی کورت', note: 'وەستانی زۆر کورت بۆ سەرخستن یان دابەزاندنی سەرنشین، بە مەرجێک شۆفێر لەوێ بێت.' },
+        { it: 'Incrocio', ku: 'چوارڕیان / یەکتربڕی ڕێگاکان', note: 'شوێنی بەیەکگەیشتنی دوو شەقام یان زیاتر.' },
+        { it: 'Rotatoria', ku: 'فولکە', note: 'چوارڕیانێکی بازنەیی کە ئۆتۆمبێلەکان بە دەوریدا دەسووڕێنەوە.' },
+        { it: 'Passaggio a livello', ku: 'یەکتربڕی هێڵی شەمەندەفەر', note: 'شوێنی بڕینی هێڵی شەمەندەفەر لەسەر شەقام بە بەربەست یان بێ بەربەست.' },
+        { it: 'Centro abitato', ku: 'ناو شار / ناوچەی ئاوەدانی', note: 'ناوچەی ناو شار و گوندەکان کە خێرایی گشتی تێیدا ٥٠ کم/کاتژمێرە.' },
+        { it: 'Neopatentato', ku: 'شۆفێری نوێ', note: 'ئەو کەسەی کەمتر لە ٣ ساڵە مۆڵەتی شۆفێری (Patente B) وەرگرتووە.' }
+    ];
+
+    const praticaSteps = [
+        {
+            title: 'هەنگاوی ١: پشکنینی پزیشکی و بەڵگەنامەکان (Visita Medica)',
+            body: 'پێویستت بە ناسنامە (Carta d’identità)، کۆدێس فیشکاڵێ (Codice Fiscale)، وێنەی پاسپۆرتی، و پشکنینی چاو و تەندروستی لەلای پزیشکی باوەڕپێکراو (ASL یان ناو قوتابخانەی شۆفێری) دەبێت.'
+        },
+        {
+            title: 'هەنگاوی ٢: دەرچوون لە تاقیکردنەوەی تیۆری (Esame di Teoria)',
+            body: 'تاقیکردنەوەکە ٣٠ پرسیاری ڕاست و هەڵەیە (V/F) لە ماوەی ٢٠ تا ٣٠ خولەکدا؛ نابێت لە ٣ هەڵە زیاترت هەبێت (واتە ٢٧ وەڵامی ڕاست یان زیاتر پێویستە).'
+        },
+        {
+            title: 'هەنگاوی ٣: وەرگرتنی مۆڵەتی ڕاهێنان (Foglio Rosa)',
+            body: 'ڕۆژێک دوای دەرچوون لە تیۆری، Foglio Rosa وەردەگریت کە بۆ ماوەی ١ ساڵ کار دەکات و دەتوانیت تا ٣ جار تاقیکردنەوەی پراکتیکی شۆفێری پێ ئەنجام بدەیت.'
+        },
+        {
+            title: 'هەنگاوی ٤: وانە ناچارییەکانی شۆفێری (Guide Obbligatorie)',
+            body: 'پێویستە لانیکەم ٦ کاتژمێر لێخوڕینی فەرمی لەگەڵ مامۆستای مۆڵەتپێدراو (Autoscuola) ئەنجام بدەیت: ٢ کاتژمێر لە شەودا، ٢ کاتژمێر لە ڕێگای دەرەوەی شار، و ٢ کاتژمێر لە ئۆتۆستراد.'
+        },
+        {
+            title: 'هەنگاوی ٥: ڕۆژی تاقیکردنەوەی پراکتیک (Esame di Guida)',
+            body: 'لە تاقیکردنەوەکەدا پشکنەر (Esaminatore) سەرەتا پرسیارت لێ دەکات لەسەر بەشەکانی ئۆتۆمبێل (تایە، ڕووناکییەکان، ئاو و ڕۆن، دەشبۆرد)، پاشان پارککردن و لێخوڕین لە ناو شار و دەرەوەی شار تاقی دەکاتەوە.'
+        }
+    ];
+
+    function updateDateTimeHeader() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const dateStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+        const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        document.getElementById('live-date').innerText = dateStr;
+        document.getElementById('live-clock').innerText = timeStr;
+        document.getElementById('bottom-live-date').innerText = dateStr;
+        document.getElementById('bottom-live-clock').innerText = timeStr;
+    }
+
+    function toggleLangMenu() {
+        const dd = document.getElementById('lang-dropdown');
+        dd.style.display = dd.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function changeLang(lang, badge, el) {
+        currentLang = lang;
+        document.getElementById('lang-badge').innerText = badge;
+        document.getElementById('lang-dropdown').style.display = 'none';
+        document.querySelectorAll('.lang-option').forEach(opt => opt.classList.remove('active'));
+        if (el) el.classList.add('active');
+    }
+
+    function openTab(tabId, tileEl) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.hub-tile').forEach(t => t.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        if (tileEl) tileEl.classList.add('active');
+    }
+
+    function speakItalian(text) {
+        if (!('speechSynthesis' in window)) {
+            alert('بڕاوزەرەکەت پشتگیری خوێندنەوەی دەنگی ناکات.');
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'it-IT';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+    }
+
+    function filterSigns(cat, btnEl) {
+        currentSignCat = cat;
+        document.querySelectorAll('#sign-filters .chip-btn').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        renderSignsGallery();
+    }
+
+    function renderSignsGallery() {
+        const grid = document.getElementById('signs-gallery-grid');
+        const filtered = signsCatalog.filter(s => currentSignCat === 'ALL' || s.cat === currentSignCat);
+        grid.innerHTML = filtered.map(s => {
+            const safeIt = s.it.replace(/'/g, "\'");
+            return `
+                <div class="sign-item-card">
+                    <div>
+                        <div class="sign-white-wrap">${s.svg}</div>
+                        <div class="sign-it-name">${s.it}</div>
+                        <div class="sign-ku-name">${s.ku}</div>
+                        <div class="sign-desc">${s.desc}</div>
+                    </div>
+                    <button class="mini-audio-btn" onclick="speakItalian('${safeIt}')">🇮🇹 خوێندنەوەی ئیتاڵی</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderDictionary() {
+        const q = (document.getElementById('dict-search-input').value || '').trim().toLowerCase();
+        const list = document.getElementById('dict-results-list');
+        const items = dictionaryTerms.filter(item =>
+            !q ||
+            item.it.toLowerCase().includes(q) ||
+            item.ku.toLowerCase().includes(q) ||
+            item.note.toLowerCase().includes(q)
+        );
+
+        if (items.length === 0) {
+            list.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:16px;">هیچ وشەیەک نەدۆزرایەوە.</div>`;
+            return;
+        }
+
+        list.innerHTML = items.map(item => {
+            const safeIt = item.it.replace(/'/g, "\'");
+            return `
+                <div class="dict-item">
+                    <div class="dict-words">
+                        <div class="dict-it">${item.it}</div>
+                        <div class="dict-ku">${item.ku}</div>
+                        <div class="dict-note">${item.note}</div>
+                    </div>
+                    <button class="dict-speak" title="گوێگرتن بە ئیتاڵی" onclick="speakItalian('${safeIt}')">🔊</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderPraticaSteps() {
+        const box = document.getElementById('pratica-steps-list');
+        box.innerHTML = praticaSteps.map(st => `
+            <div class="step-card">
+                <div class="step-title">${st.title}</div>
+                <div class="step-body">${st.body}</div>
+            </div>
+        `).join('');
+    }
+
+    updateDateTimeHeader();
+    setInterval(updateDateTimeHeader, 1000);
+    renderSignsGallery();
+    renderDictionary();
+    renderPraticaSteps();
+</script>
+
+</body>
+</html>

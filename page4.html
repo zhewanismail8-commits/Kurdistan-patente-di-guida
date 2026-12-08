@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-patente — ژووری بەڕێوەبەر، ڕادیۆ، تیڤی</title>
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: #111827;
+            --bg-card-hover: #1b253b;
+            --gold: #f59e0b;
+            --gold-light: #fcd34d;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #243046;
+            --success: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 82px;
+        }
+
+        .top-header {
+            background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .brand-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--gold-light);
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .datetime-box {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 12px;
+            color: var(--gold-light);
+            text-align: left;
+            direction: ltr;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .nav-btn {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .nav-btn.active {
+            background: var(--gold);
+            color: #090d16;
+            border-color: var(--gold);
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 16px auto 0;
+            padding: 0 14px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .panel-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .tv-player-wrap {
+            background: #05080f;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .tv-screen {
+            width: 100%;
+            height: 230px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 18px;
+            background: radial-gradient(circle at center, #1b2c49 0%, #060a14 75%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .now-playing-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: #0f172a;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            margin-left: 6px;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .channel-card {
+            background: #0b1120;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .channel-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--gold);
+        }
+
+        .channel-card.active {
+            border-color: var(--gold);
+            background: rgba(245, 158, 11, 0.12);
+        }
+
+        .ch-name {
+            font-size: 13.5px;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .ch-meta {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .radio-player-box {
+            background: #0b1120;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .owner-card {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .owner-avatar {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .owner-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 8px 12px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .badge-admin {
+            display: inline-block;
+            background: rgba(22, 163, 74, 0.2);
+            color: #86efac;
+            border: 1px solid #16a34a;
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        .bottom-nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+            border-top: 2px solid var(--gold);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            padding: 6px 8px;
+            z-index: 200;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.55);
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 6px 4px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            transition: 0.2s;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .bottom-nav-item:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-main);
+        }
+
+        .bottom-nav-item.active {
+            background: rgba(245, 158, 11, 0.16);
+            color: var(--gold-light);
+            border-color: var(--gold);
+        }
+
+        .bottom-nav-icon {
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="top-header">
+    <div class="header-top-row">
+        <div>
+            <div class="brand-title">K-patente • ژووری بەڕێوەبەر، ڕادیۆ، تیڤی</div>
+            <div class="brand-sub">تەنها سێ بەش لەناو پەڕەکەدا — بە یەک کلیک و بێ لینک</div>
+        </div>
+        <div id="live-datetime" class="datetime-box">--/--/---- --:--:--</div>
+    </div>
+
+    <nav class="main-nav">
+        <button class="nav-btn active" onclick="switchTab('manager', this)">🛡️ ژووری بەڕێوەبەر</button>
+        <button class="nav-btn" onclick="switchTab('radio', this)">📻 ڕادیۆ</button>
+        <button class="nav-btn" onclick="switchTab('tv', this)">📺 تیڤی</button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- ١. ژووری بەڕێوەبەر -->
+    <section id="tab-manager" class="tab-panel active">
+        <div class="panel-box">
+            <strong style="color:var(--gold-light); font-size:14px;">🛡️ ژووری بەڕێوەبەر</strong>
+            <div class="owner-card">
+                <div class="owner-avatar" id="owner-avatar-box">
+                    <span id="owner-avatar-placeholder">👤</span>
+                </div>
+                <div style="flex:1; min-width:220px;">
+                    <div style="font-size:16px; font-weight:bold; color:var(--gold-light);">Ismael Hamadameen</div>
+                    <div style="font-size:13px; color:var(--text-main);">خاوەنی بیرۆکە وداهینان</div>
+                    <span class="badge-admin">✓ بەڕێوەبەر — دەستگەیشتنی ئازاد</span>
+                    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <label class="btn-outline" style="cursor:pointer;">
+                            📷 دانانی وێنەی بەڕێوەبەر
+                            <input type="file" id="admin-photo-input" accept="image/*" style="display:none;" onchange="handleAdminPhotoUpload(event)">
+                        </label>
+                        <button class="btn-outline" onclick="clearAdminPhoto()">لابردنی وێنە</button>
+                    </div>
+                    <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--text-muted);">
+                        <span>WhatsApp: بەڕێوەبەر</span>
+                        <span>•</span>
+                        <span>Facebook: بەڕێوەبەر</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ٢. ڕادیۆ -->
+    <section id="tab-radio" class="tab-panel">
+        <div class="panel-box">
+            <strong style="color:var(--gold-light); font-size:14px;">📻 ڕادیۆ</strong>
+            <div class="radio-player-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span style="font-size:12.5px; color:var(--text-muted);">ئێستا لێدەدرێت:</span>
+                    <strong id="current-radio-name" style="color:var(--gold-light); font-size:13.5px;">ڕادیۆ ڕووداو</strong>
+                </div>
+                <div style="margin-top:8px; padding:8px 10px; border-radius:9px; background:#162238; border:1px solid #2b3d59; display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+                    <span id="radio-live-label" style="color:#86efac; font-weight:bold;">● ڕادیۆ ئامادەیە</span>
+                    <button type="button" id="radio-toggle-btn" onclick="toggleRadioPlayback()" style="background:var(--gold); color:#090d16; border:none; border-radius:7px; padding:5px 11px; font-weight:bold; font-size:11.5px; cursor:pointer;">▶ پەخش</button>
+                </div>
+            </div>
+            <div id="radio-channels-grid" class="channels-grid"></div>
+        </div>
+    </section>
+
+    <!-- ٣. تیڤی -->
+    <section id="tab-tv" class="tab-panel">
+        <div class="panel-box">
+            <strong style="color:var(--gold-light); font-size:14px;">📺 تیڤی</strong>
+            <div class="tv-player-wrap">
+                <div class="tv-screen">
+                    <canvas id="tv-signal-canvas" style="position:absolute; inset:0; width:100%; height:100%; opacity:0.28;"></canvas>
+                    <div style="position:relative; z-index:2; max-width:92%;">
+                        <div style="font-size:12px; color:#86efac; background:rgba(22,163,74,0.18); border:1px solid #16a34a; display:inline-block; padding:3px 10px; border-radius:20px; margin-bottom:8px; font-weight:bold;">
+                            ● پەخشی ناوخۆیی ڕاستەوخۆ
+                        </div>
+                        <div id="tv-stage-title" style="font-size:18px; font-weight:bold; color:var(--gold-light); margin-bottom:4px;">Rudaw TV</div>
+                        <div id="tv-stage-sub" style="font-size:12px; color:#cbd5e1; margin-bottom:10px;">کوردستان • هەواڵ و گشتی</div>
+                        <button type="button" id="tv-toggle-btn" onclick="toggleTvPlayback()" style="background:var(--gold); color:#090d16; border:none; border-radius:9px; padding:7px 14px; font-weight:bold; font-size:12px; cursor:pointer;">⏸ وەستاندن</button>
+                    </div>
+                </div>
+                <div class="now-playing-bar">
+                    <div><span class="live-dot"></span><strong id="current-tv-name" style="color:var(--gold-light);">Rudaw TV</strong></div>
+                    <span id="tv-play-status" style="color:#86efac; font-weight:bold; font-size:11.5px;">پەخشی ڕاستەوخۆ چالاکە</span>
+                </div>
+            </div>
+            <div id="tv-channels-grid" class="channels-grid"></div>
+        </div>
+    </section>
+
+</main>
+
+<nav class="bottom-nav-bar" aria-label="شریتی پەڕەکان">
+    <a href="index.html" class="bottom-nav-item">
+        <span class="bottom-nav-icon">🏠</span>
+        <span>پەڕەی ١</span>
+    </a>
+    <a href="page2.html" class="bottom-nav-item">
+        <span class="bottom-nav-icon">📚</span>
+        <span>پەڕەی ٢</span>
+    </a>
+    <a href="page3.html" class="bottom-nav-item">
+        <span class="bottom-nav-icon">🚦</span>
+        <span>پەڕەی ٣</span>
+    </a>
+    <a href="page4.html" class="bottom-nav-item active">
+        <span class="bottom-nav-icon">📺</span>
+        <span>تیڤی و ڕادیۆ</span>
+    </a>
+    <a href="page5.html" class="bottom-nav-item">
+        <span class="bottom-nav-icon">⚙️</span>
+        <span>پەڕەی ٥</span>
+    </a>
+</nav>
+
+<script>
+    const tvChannels = [
+        { name: 'Rudaw TV', cat: 'کوردستان • هەواڵ و گشتی' },
+        { name: 'Kurdistan 24', cat: 'کوردستان • هەواڵ' },
+        { name: 'NRT HD', cat: 'کوردستان • گشتی' },
+        { name: 'Kurdsat HD', cat: 'کوردستان • کەلتوور' },
+        { name: 'AVA Entertainment', cat: 'کوردستان • خێزانی' },
+        { name: 'Zarok TV', cat: 'کوردستان • منداڵان' },
+        { name: 'Rai 1 HD', cat: 'ئیتاڵیا • گشتی' },
+        { name: 'RaiNews 24', cat: 'ئیتاڵیا • هەواڵ' }
+    ];
+
+    const radioStations = [
+        { name: 'ڕادیۆ ڕووداو', cat: 'کوردی • هەواڵ و مۆسیقا' },
+        { name: 'ڕادیۆ نەوا', cat: 'کوردی • گشتی' },
+        { name: 'کورد میکس', cat: 'کوردی • مۆسیقا' },
+        { name: 'RTL 102.5', cat: 'ئیتاڵیا • ڕادیۆ' }
+    ];
+
+    let isTvPlaying = true;
+    let tvWaveTimer = null;
+    let isRadioPlaying = false;
+    let currentRadioIdx = 0;
+
+    function switchTab(tabName, btnEl) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`tab-${tabName}`).classList.add('active');
+        if (btnEl) btnEl.classList.add('active');
+        if (tabName === 'tv') drawTvSignal();
+    }
+
+    function renderTvChannels() {
+        const grid = document.getElementById('tv-channels-grid');
+        grid.innerHTML = '';
+        tvChannels.forEach((ch, idx) => {
+            const card = document.createElement('div');
+            card.className = 'channel-card' + (idx === 0 ? ' active' : '');
+            card.innerHTML = `
+                <div class="ch-name">${ch.name}</div>
+                <div class="ch-meta">${ch.cat}</div>
+            `;
+            card.onclick = () => playTvChannel(ch, card);
+            grid.appendChild(card);
+        });
+    }
+
+    function playTvChannel(ch, cardEl) {
+        isTvPlaying = true;
+        document.querySelectorAll('#tv-channels-grid .channel-card').forEach(c => c.classList.remove('active'));
+        if (cardEl) cardEl.classList.add('active');
+        document.getElementById('tv-stage-title').innerText = ch.name;
+        document.getElementById('tv-stage-sub').innerText = ch.cat;
+        document.getElementById('current-tv-name').innerText = ch.name;
+        document.getElementById('tv-play-status').innerText = 'پەخشی ڕاستەوخۆ چالاکە';
+        document.getElementById('tv-toggle-btn').innerText = '⏸ وەستاندن';
+        drawTvSignal();
+    }
+
+    function drawTvSignal() {
+        const canvas = document.getElementById('tv-signal-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = canvas.offsetWidth || 400;
+        const h = canvas.height = canvas.offsetHeight || 200;
+        const t = Date.now() * 0.004;
+        ctx.clearRect(0, 0, w, h);
+        for (let row = 0; row < 5; row++) {
+            ctx.beginPath();
+            ctx.strokeStyle = row % 2 === 0 ? '#f59e0b' : '#38bdf8';
+            ctx.lineWidth = 2;
+            for (let x = 0; x <= w; x += 8) {
+                const amp = isTvPlaying ? (10 + row * 3) : 1.5;
+                const y = (h * (row + 1)) / 6 + Math.sin(x * 0.025 + t + row) * amp;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+        }
+    }
+
+    function startTvSignalLoop() {
+        if (tvWaveTimer) clearInterval(tvWaveTimer);
+        drawTvSignal();
+        tvWaveTimer = setInterval(drawTvSignal, 80);
+    }
+
+    function toggleTvPlayback() {
+        isTvPlaying = !isTvPlaying;
+        document.getElementById('tv-play-status').innerText = isTvPlaying ? 'پەخشی ڕاستەوخۆ چالاکە' : 'ڕاگیراوە';
+        document.getElementById('tv-toggle-btn').innerText = isTvPlaying ? '⏸ وەستاندن' : '▶ دەستپێکردن';
+        drawTvSignal();
+    }
+
+    function renderRadioChannels() {
+        const grid = document.getElementById('radio-channels-grid');
+        grid.innerHTML = '';
+        radioStations.forEach((st, idx) => {
+            const card = document.createElement('div');
+            card.className = 'channel-card' + (idx === 0 ? ' active' : '');
+            card.innerHTML = `
+                <div class="ch-name">${st.name}</div>
+                <div class="ch-meta">${st.cat}</div>
+            `;
+            card.onclick = () => playRadioStation(idx, card);
+            grid.appendChild(card);
+        });
+    }
+
+    function playRadioStation(index, cardEl) {
+        const st = radioStations[index];
+        if (!st) return;
+        currentRadioIdx = index;
+        isRadioPlaying = true;
+        document.querySelectorAll('#radio-channels-grid .channel-card').forEach(c => c.classList.remove('active'));
+        if (cardEl) cardEl.classList.add('active');
+        document.getElementById('current-radio-name').innerText = st.name;
+        document.getElementById('radio-live-label').innerText = '● پەخشی ڕادیۆ چالاکە';
+        document.getElementById('radio-toggle-btn').innerText = '⏸ وەستان';
+    }
+
+    function toggleRadioPlayback() {
+        const st = radioStations[currentRadioIdx] || radioStations[0];
+        isRadioPlaying = !isRadioPlaying;
+        document.getElementById('current-radio-name').innerText = st.name;
+        document.getElementById('radio-live-label').innerText = isRadioPlaying ? '● پەخشی ڕادیۆ چالاکە' : '● ڕادیۆ ڕاگیراوە';
+        document.getElementById('radio-toggle-btn').innerText = isRadioPlaying ? '⏸ وەستان' : '▶ پەخش';
+    }
+
+    function handleAdminPhotoUpload(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            localStorage.setItem('kpatente_admin_photo', e.target.result);
+            renderAdminPhoto(e.target.result);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function renderAdminPhoto(dataUrl) {
+        const box = document.getElementById('owner-avatar-box');
+        if (dataUrl) {
+            box.innerHTML = `<img src="${dataUrl}" alt="Ismael Hamadameen">`;
+        } else {
+            box.innerHTML = `<span id="owner-avatar-placeholder">👤</span>`;
+        }
+    }
+
+    function clearAdminPhoto() {
+        localStorage.removeItem('kpatente_admin_photo');
+        renderAdminPhoto(null);
+    }
+
+    function updateDateTimeHeader() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const formatted = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}  ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        document.getElementById('live-datetime').innerText = formatted;
+    }
+
+    const savedPhoto = localStorage.getItem('kpatente_admin_photo');
+    if (savedPhoto) renderAdminPhoto(savedPhoto);
+
+    renderTvChannels();
+    renderRadioChannels();
+    updateDateTimeHeader();
+    startTvSignalLoop();
+    setInterval(updateDateTimeHeader, 1000);
+</script>
+</body>
+</html>
