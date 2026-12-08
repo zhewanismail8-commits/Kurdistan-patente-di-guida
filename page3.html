@@ -1,1088 +1,1215 @@
 <!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K-patente — پەڕەی سێیەم (١٥٠ کەناڵ)</title>
-  <style>
-    :root {
-      --bg: #070709;
-      --gold: #facc15;
-      --gold-soft: rgba(250, 204, 21, 0.16);
-      --gold-border: rgba(250, 204, 21, 0.65);
-      --panel: rgba(14, 14, 18, 0.80);
-      --panel-dark: rgba(10, 10, 14, 0.92);
-      --text: #f8fafc;
-      --muted: #e2e8f0;
-      --ok: #86efac;
-      --err: #fca5a5;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Patente | پەڕەی ٣ - VIP (٧,١٤٦ پرسیار و ڤیدیۆ)</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --gold: #f59e0b;
+            --gold-light: #fbbf24;
+            --text-light: #f8fafc;
+            --accent: #3b82f6;
+            --green: #16a34a;
+            --red: #dc2626;
+        }
+        * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+        body {
+            margin: 0;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding-bottom: 95px;
+        }
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 12px 15px;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+        header h1 { margin: 0; font-size: 16px; color: var(--gold); }
 
-    * {
-      box-sizing: border-box;
-    }
+        .lang-circle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #d97706);
+            color: #000;
+            border: 2px solid #fff;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.5);
+        }
+        .lang-dropdown {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 15px;
+            background: #1e293b;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            padding: 8px;
+            z-index: 999;
+            width: 185px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+        }
+        .lang-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .lang-option:hover, .lang-option.active {
+            background: var(--gold);
+            color: #000;
+            font-weight: bold;
+        }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden;
-    }
+        .container { max-width: 720px; margin: auto; padding: 14px; }
 
-    .full-flag-bg {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      z-index: 0;
-      overflow: hidden;
-      background: #0b1628;
-    }
+        /* قوفڵی VIP */
+        .vip-lock-box {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+        }
+        .vip-crown { font-size: 46px; display: block; margin-bottom: 8px; }
+        .discount-badge {
+            display: inline-block;
+            background: #dc2626;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .vip-prices {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .price-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 12px 8px;
+            border-radius: 12px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.25s;
+            position: relative;
+        }
+        .price-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            background: #162236;
+        }
+        .price-card .old-p {
+            text-decoration: line-through;
+            color: #94a3b8;
+            font-size: 11px;
+            display: block;
+        }
+        .price-card strong { color: var(--gold); display: block; font-size: 17px; margin: 2px 0; }
+        .price-card .buy-hint {
+            display: inline-block;
+            margin-top: 6px;
+            background: #25D366;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: bold;
+        }
 
-    .full-flag-bg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 12px;
+            border-radius: 10px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            font-size: 14px;
+            text-align: center;
+        }
+        .action-btn {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            font-size: 15px;
+        }
 
-    .flag-tint {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(
-        to bottom,
-        rgba(7, 7, 9, 0.38) 0%,
-        rgba(7, 7, 9, 0.16) 45%,
-        rgba(7, 7, 9, 0.80) 100%
-      );
-      pointer-events: none;
-    }
+        /* مێنۆی سەرەکی VIP */
+        .vip-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .menu-card {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .menu-card.active, .menu-card:hover {
+            border-color: var(--gold);
+            background: #263349;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+        }
+        .menu-card .m-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+        .menu-card .m-title { font-size: 13px; font-weight: bold; color: var(--gold); }
+        .menu-card .m-sub { font-size: 11px; color: #94a3b8; margin-top: 3px; }
 
-    .screen-layer {
-      position: relative;
-      z-index: 2;
-      min-height: 100dvh;
-      width: 100%;
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
+        .sub-view { display: none; }
+        .sub-view.active { display: block; }
 
-    .top-code-panel {
-      background: var(--panel);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 16px;
-      padding: 12px;
-    }
+        /* سەرپەڕەی تاقیکردنەوەی ئیتاڵی */
+        .exam-topbar {
+            background: #1e293b;
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .timer-badge {
+            background: #dc2626;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 15px;
+        }
+        .q-numbers-bar {
+            display: flex;
+            overflow-x: auto;
+            gap: 6px;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .q-num-pill {
+            min-width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #334155;
+            color: white;
+            border: none;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .q-num-pill.current { background: var(--gold); color: #000; }
+        .q-num-pill.answered-v { background: #1d4ed8; }
+        .q-num-pill.answered-f { background: #7e22ce; }
+        .q-num-pill.res-ok { background: var(--green); }
+        .q-num-pill.res-err { background: var(--red); }
 
-    .top-nav-row {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .q-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        .sign-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            margin: 10px auto 14px;
+            max-width: 170px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        .sign-box svg { width: 105px; height: 105px; display: block; margin: auto; }
+        .sign-caption { color: #0f172a; font-size: 11px; font-weight: bold; margin-top: 5px; }
 
-    .nav-pill {
-      background: var(--panel-dark);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      text-decoration: none;
-      text-align: center;
-      transition: background 0.15s ease;
-    }
+        .it-text-box {
+            background: #0f172a;
+            border-right: 4px solid var(--accent);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #ffffff;
+            direction: ltr;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+        .tr-text-box {
+            background: #162236;
+            border-right: 4px solid var(--gold);
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #fde68a;
+            margin-bottom: 12px;
+        }
 
-    .nav-pill:hover {
-      background: rgba(250, 204, 21, 0.18);
-    }
+        .audio-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .audio-btn {
+            flex: 1;
+            min-width: 135px;
+            background: #273549;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .audio-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-    .room-welcome-center {
-      text-align: center;
-      color: var(--gold);
-      font-weight: 900;
-      font-size: 0.94rem;
-      padding: 0 4px;
-    }
+        .vf-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .vf-btn {
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px solid #475569;
+            background: #0f172a;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .vf-btn.selected-v { background: #1d4ed8; border-color: #60a5fa; }
+        .vf-btn.selected-f { background: #7e22ce; border-color: #c084fc; }
+        .vf-btn.correct-ans { background: var(--green) !important; border-color: #86efac !important; }
+        .vf-btn.wrong-ans { background: var(--red) !important; border-color: #fca5a5 !important; }
 
-    .code-controls {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
+        .explanation-box {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .exp-ok { background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; }
+        .exp-err { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
 
-    .code-input {
-      width: 100%;
-      background: var(--panel-dark);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      outline: none;
-    }
+        .nav-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .nav-controls button {
+            flex: 1;
+            padding: 11px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-prev { background: #334155; color: white; }
+        .btn-next { background: var(--accent); color: white; }
+        .btn-finish { background: var(--green); color: white; }
 
-    .code-btn {
-      background: var(--gold);
-      color: #0b0b0d;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 18px;
-      font-size: 0.95rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
+        .chapter-item {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .chapter-item:hover { border-color: var(--gold); }
+        .chap-badge {
+            background: var(--gold);
+            color: #000;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
 
-    .code-status {
-      margin-top: 8px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      min-height: 18px;
-      color: var(--muted);
-    }
+        /* بەشی ڤیدیۆ فێرکارییەکانی VIP (٣٠ تا ٤٠ ڤیدیۆ) */
+        .video-player-box {
+            background: #000;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            display: none;
+        }
+        .video-player-box video { width: 100%; display: block; max-height: 260px; }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .vid-card {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .vid-card:hover { border-color: var(--gold); }
+        .vid-thumb {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border: 1px solid #475569;
+            border-radius: 8px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        .vid-num-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--gold);
+            color: #000;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+        .vid-title { font-size: 12px; font-weight: bold; color: #f8fafc; line-height: 1.35; }
+        .vid-status { font-size: 11px; color: #94a3b8; margin-top: 4px; }
 
-    .code-status.ok {
-      color: var(--ok);
-    }
-
-    .code-status.err {
-      color: var(--err);
-    }
-
-    .room-unlocked-card {
-      display: none;
-      margin-top: 10px;
-      background: rgba(12, 12, 16, 0.95);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .room-unlocked-card.show {
-      display: block;
-    }
-
-    .room-unlocked-title {
-      color: var(--gold);
-      font-weight: 900;
-      font-size: 0.98rem;
-      margin-bottom: 8px;
-    }
-
-    .change-code-box {
-      background: rgba(250, 204, 21, 0.08);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 12px;
-    }
-
-    .change-code-label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .change-code-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    .mini-input {
-      width: 100%;
-      background: #09090c;
-      border: 1px solid var(--gold-border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 800;
-      outline: none;
-    }
-
-    .mini-btn {
-      background: rgba(250, 204, 21, 0.18);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ad-studio-box {
-      background: rgba(20, 20, 26, 0.92);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-
-    .ad-studio-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .ad-studio-title {
-      color: var(--gold);
-      font-weight: 900;
-      font-size: 0.94rem;
-    }
-
-    .ad-upload-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .ad-screen {
-      background: #060608;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      border-radius: 12px;
-      padding: 10px;
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .ad-screen video,
-    .ad-screen img {
-      max-width: 100%;
-      max-height: 210px;
-      border-radius: 8px;
-      display: block;
-    }
-
-    .ad-caption {
-      margin-top: 6px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .custom-gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .custom-thumb {
-      position: relative;
-      background: #0c0c10;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      border-radius: 8px;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-      cursor: pointer;
-    }
-
-    .custom-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .custom-thumb-tag {
-      position: absolute;
-      bottom: 0;
-      inset-inline: 0;
-      background: rgba(0, 0, 0, 0.78);
-      color: var(--gold);
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 2px 4px;
-      text-align: center;
-    }
-
-    .room-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .bottom-media-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .media-card {
-      background: var(--panel);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .media-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .media-title {
-      color: var(--gold);
-      font-weight: 900;
-      font-size: 1rem;
-    }
-
-    .live-pill {
-      background: rgba(250, 204, 21, 0.16);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 0.74rem;
-      font-weight: 800;
-    }
-
-    .channel-select {
-      width: 100%;
-      background: var(--panel-dark);
-      color: var(--text);
-      border: 1px solid var(--gold-border);
-      border-radius: 10px;
-      padding: 7px 9px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .stream-box {
-      background: rgba(9, 9, 12, 0.92);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 12px;
-      padding: 8px;
-      min-height: 118px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .stream-box video,
-    .stream-box audio {
-      width: 100%;
-      border-radius: 8px;
-    }
-
-    .stream-box video {
-      max-height: 125px;
-      background: #000;
-    }
-
-    .stream-info {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    @media (max-width: 580px) {
-      .bottom-media-grid {
-        grid-template-columns: 1fr;
-      }
-      .top-nav-row {
-        grid-template-columns: 1fr 1fr;
-      }
-      .room-welcome-center {
-        grid-column: 1 / -1;
-        order: -1;
-        margin-bottom: 4px;
-      }
-    }
-  </style>
+        /* شریتی ٥ پەڕە لە بنەوە */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #1e293b, #0f172a);
+            border-top: 2px solid var(--gold);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            padding: 8px 6px;
+            z-index: 999;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.65);
+        }
+        .page-nav-btn {
+            padding: 8px 3px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #334155;
+            background: var(--card-bg);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.25;
+        }
+        .page-nav-btn span.p-num { font-size: 12px; margin-bottom: 2px; }
+        .page-nav-btn.active-page {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+        }
+    </style>
 </head>
 <body>
-  <div class="full-flag-bg" aria-hidden="true">
-    <img src="" alt="عەڵەم" />
-  </div>
-  <div class="flag-tint" aria-hidden="true"></div>
 
-  <div class="screen-layer">
-    <section class="top-code-panel">
-      <div class="top-nav-row">
-        <a class="nav-pill" href="page 2.html">پەڕەی دووەم</a>
-        <span class="room-welcome-center">بە خۆشحاڵەوە لە پەڕەی سێیەمین</span>
-        <a class="nav-pill" href="page 4.html">پەڕەی چوارەم</a>
-      </div>
+<header>
+    <h1>👑 K-Patente VIP (7,146 پرسیار)</h1>
+    <button class="lang-circle-btn" onclick="toggleLangMenu()" id="current-lang-badge">KU</button>
+</header>
 
-      <div class="code-controls">
-        <input
-          type="password"
-          id="roomCodeInput"
-          class="code-input"
-          placeholder="ڕەمزی ژوور (١٩٨١)..."
-          autocomplete="off"
-        />
-        <button type="button" id="unlockCodeBtn" class="code-btn">چوونە ژوور</button>
-      </div>
+<div class="lang-dropdown" id="lang-menu">
+    <div class="lang-option active" onclick="setLanguage('ku', 'KU')"><span>کوردی سۆرانی</span><span>🇮🇶</span></div>
+    <div class="lang-option" onclick="setLanguage('kmr', 'BD')"><span>کوردی بادینی</span><span>☀️</span></div>
+    <div class="lang-option" onclick="setLanguage('it', 'IT')"><span>Italiano</span><span>🇮🇹</span></div>
+    <div class="lang-option" onclick="setLanguage('en', 'EN')"><span>English</span><span>🇬🇧</span></div>
+    <div class="lang-option" onclick="setLanguage('de', 'DE')"><span>Deutsch</span><span>🇩🇪</span></div>
+    <div class="lang-option" onclick="setLanguage('tr', 'TR')"><span>Türkçe</span><span>🇹🇷</span></div>
+    <div class="lang-option" onclick="setLanguage('ar', 'AR')"><span>العربية</span><span>🇸🇦</span></div>
+    <div class="lang-option" onclick="setLanguage('fa', 'FA')"><span>فارسی</span><span>🇮🇷</span></div>
+</div>
 
-      <div id="codeStatus" class="code-status">ڕەمزی سەرەتایی ١٩٨١ە؛ کاتێک بچیتە ژوورەوە دەتوانیت ڕەمز بگۆڕیت و شاشەی ڕێکلام بەکار بهێنیت.</div>
+<div class="container">
 
-      <div id="roomUnlockedCard" class="room-unlocked-card">
-        <div class="room-unlocked-title">ژووری پەڕەی سێیەم کرایەوە</div>
+    <!-- قوفڵی چوونەژوورەوەی VIP بە نرخە داشکێنراوەکان و داواکردن لە واتسئاپ -->
+    <div id="vip-gate" class="vip-lock-box">
+        <span class="vip-crown">👑</span>
+        <div class="discount-badge">🔥 داشکانی تایبەت لەسەر هەموو کارتەکانی VIP</div>
+        <h2 style="color:var(--gold); margin:0 0 8px;">بەشی VIP - ٧,١٤٦ پرسیار و ٤٠ ڤیدیۆ</h2>
+        <p style="font-size:13px; color:#cbd5e1; margin-bottom:10px;">
+            پەنجە بنێ بە هەر کارتێکدا بۆ ناردنی نامە بۆ بەڕێوەبەر و وەرگرتنی کۆدی VIP:
+        </p>
 
-        <div class="change-code-box">
-          <label for="newRoomCodeInput" class="change-code-label">
-            گۆڕینی ڕەمزی ژوور (٥ ڕەقەمی، ٦ ڕەقەمی، ٧ ڕەقەمی یان هەر ڕەمزێکی تر):
-          </label>
-          <div class="change-code-row">
-            <input
-              type="text"
-              id="newRoomCodeInput"
-              class="mini-input"
-              placeholder="بۆ نموونە: 12345 یان 123456 یان 1234567"
-              autocomplete="off"
-            />
-            <button type="button" id="saveNewCodeBtn" class="mini-btn">پاشەکەوتکردن</button>
-          </div>
-          <div id="changeCodeMsg" class="code-status"></div>
+        <div class="vip-prices">
+            <div class="price-card" onclick="orderVIPWhatsApp('١ مانگ', '١٥ یۆرۆ')">
+                <span class="old-p">پێشتر: ٢٥ یۆرۆ</span>
+                <strong>١٥ یۆرۆ</strong>
+                <div>١ مانگ VIP</div>
+                <span class="buy-hint">📲 داواکردن لە بەڕێوەبەر</span>
+            </div>
+            <div class="price-card" onclick="orderVIPWhatsApp('٢ مانگ', '٢٥ یۆرۆ')">
+                <span class="old-p">پێشتر: ٤٠ یۆرۆ</span>
+                <strong>٢٥ یۆرۆ</strong>
+                <div>٢ مانگ VIP</div>
+                <span class="buy-hint">📲 داواکردن لە بەڕێوەبەر</span>
+            </div>
+            <div class="price-card" onclick="orderVIPWhatsApp('٣ مانگ', '٤٠ یۆرۆ')">
+                <span class="old-p">پێشتر: ٦٠ یۆرۆ</span>
+                <strong>٤٠ یۆرۆ</strong>
+                <div>٣ مانگ VIP</div>
+                <span class="buy-hint">📲 داواکردن لە بەڕێوەبەر</span>
+            </div>
+            <div class="price-card" onclick="orderVIPWhatsApp('١ ساڵ', '٧٥ یۆرۆ')">
+                <span class="old-p">پێشتر: ٩٠ یۆرۆ</span>
+                <strong>٧٥ یۆرۆ</strong>
+                <div>١ ساڵ VIP</div>
+                <span class="buy-hint">📲 داواکردن لە بەڕێوەبەر</span>
+            </div>
         </div>
 
-        <div class="ad-studio-box">
-          <div class="ad-studio-head">
-            <span class="ad-studio-title">شاشەی ڕێکلام و بڵاوکردنەوە</span>
-          </div>
+        <input type="text" id="vip-code-input" placeholder="کۆدی VIP یان کۆدی بەڕێوەبەر بنووسە">
+        <button class="action-btn" onclick="checkVIPAccess()">کردنەوەی هەموو بەشەکانی VIP</button>
+        <div style="margin-top:10px; font-size:11px; color:#94a3b8;">
+            یەک کۆدی VIP هەموو بەشەکان (٧,١٤٦ پرسیار + ٣٠ تاقیکردنەوە + ٤٠ ڤیدیۆ) دەکاتەوە.
+        </div>
+    </div>
 
-          <div class="ad-upload-toolbar">
-            <button type="button" class="mini-btn" onclick="document.getElementById('adVideoFile').click()">دانانی ڤیدیۆ</button>
-            <button type="button" class="mini-btn" onclick="document.getElementById('adPhotoFile').click()">دانانی ڕەسم</button>
-            <button type="button" class="mini-btn" onclick="document.getElementById('adSeparatePhotosFile').click()">ڕەسمی جودا (چەند ڕەسم)</button>
-            <button type="button" class="mini-btn" id="clearAdScreenBtn">پاککردنەوەی شاشە</button>
-          </div>
+    <!-- ناوەڕۆکی تەواوی VIP دوای کردنەوە -->
+    <div id="vip-content" style="display:none;">
 
-          <input type="file" id="adVideoFile" accept="video/*" style="display:none" />
-          <input type="file" id="adPhotoFile" accept="image/*" style="display:none" />
-          <input type="file" id="adSeparatePhotosFile" accept="image/*" multiple style="display:none" />
-
-          <div class="change-code-row" style="margin-bottom:8px;">
-            <input
-              type="text"
-              id="liveStreamUrlInput"
-              class="mini-input"
-              placeholder="لینکی پەخشی ڕاستەوخۆ (m3u8 / mp4) بنووسە..."
-            />
-            <button type="button" id="publishLiveStreamBtn" class="mini-btn">بڵاوکردنەوەی پەخشی ڕاستەوخۆ</button>
-          </div>
-
-          <div id="adScreen" class="ad-screen">
-            <div class="ad-caption">لێرەدا ڤیدیۆ، ڕەسم، ڕەسمی جودا، یان پەخشی ڕاستەوخۆ بڵاو بکەرەوە.</div>
-          </div>
-
-          <div id="separatePhotosGrid" class="custom-gallery-grid"></div>
+        <div class="vip-menu-grid">
+            <div class="menu-card active" onclick="openSubView('exam-view', this)">
+                <span class="m-icon">📝</span>
+                <div class="m-title">تاقیکردنەوەی ٣٠ پرسیار</div>
+                <div class="m-sub">وەک ئەپی فەرمی ئیتاڵیا (٣٠ خولەک)</div>
+            </div>
+            <div class="menu-card" onclick="openSubView('videos-view', this)">
+                <span class="m-icon">🎬</span>
+                <div class="m-title">ڤیدیۆ فێرکارییەکان (٤٠ ڤیدیۆ)</div>
+                <div class="m-sub">تایبەت بە VIP (٣٠ تا ٤٠ ڤیدیۆ)</div>
+            </div>
+            <div class="menu-card" onclick="openSubView('study-view', this)">
+                <span class="m-icon">📚</span>
+                <div class="m-title">خوێندنەوە (٧,١٤٦ پرسیار)</div>
+                <div class="m-sub">بە وێنە و دەنگ و وەرگێڕان</div>
+            </div>
+            <div class="menu-card" onclick="openSubView('mistakes-view', this)">
+                <span class="m-icon">❌</span>
+                <div class="m-title">هەڵە و ڕاستەکان</div>
+                <div class="m-sub">پێداچوونەوەی هەڵەکانی خۆت</div>
+            </div>
+            <div class="menu-card" style="grid-column: span 2;" onclick="openSubView('add-exam-view', this)">
+                <span class="m-icon">➕</span>
+                <div class="m-title">زیادکردنی تاقیکردنەوە و ڤیدیۆی نوێ</div>
+                <div class="m-sub">زیادکردنی پرسیار و ڤیدیۆ بۆ ناو VIP</div>
+            </div>
         </div>
 
-        <div class="room-actions">
-          <a href="page 2.html" class="mini-btn">پەڕەی دووەم</a>
-          <a href="page 4.html" class="mini-btn">پەڕەی چوارەم</a>
-          <button type="button" id="resetDefaultCodeBtn" class="mini-btn">گەڕاندنەوە بۆ ١٩٨١</button>
-          <button type="button" id="lockRoomBtn" class="mini-btn">داخستنی ژوور</button>
-        </div>
-      </div>
-    </section>
+        <!-- ١. بەشی تاقیکردنەوەی ٣٠ پرسیار -->
+        <div id="exam-view" class="sub-view active">
+            <div class="exam-topbar">
+                <div>بانک: <span style="color:var(--gold);">7,146 پرسیار</span></div>
+                <div>هەڵە: <span id="err-counter" style="color:#f87171;">0</span> / 3</div>
+                <div class="timer-badge" id="exam-timer">30:00</div>
+            </div>
 
-    <section class="bottom-media-grid">
-      <div class="media-card">
-        <div class="media-head">
-          <span class="media-title">بەشی تیڤی (١٥٠ کەناڵ)</span>
-          <span class="live-pill">150 TV</span>
+            <div class="q-numbers-bar" id="exam-pills"></div>
+            <div class="question-card" id="exam-card-area"></div>
+            <div id="exam-summary-box" style="display:none; background:#1e293b; border:2px solid var(--gold); border-radius:14px; padding:16px; text-align:center; margin-top:12px;"></div>
         </div>
 
-        <select id="tvSelect" class="channel-select">
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|001 — کوردی | هەواڵ #01">001 — کوردی | هەواڵ #01</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|002 — کوردی | هەواڵ #02">002 — کوردی | هەواڵ #02</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|003 — کوردی | هەواڵ #03">003 — کوردی | هەواڵ #03</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|004 — کوردی | هەواڵ #04">004 — کوردی | هەواڵ #04</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|005 — کوردی | هەواڵ #05">005 — کوردی | هەواڵ #05</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|006 — کوردی | هەواڵ #06">006 — کوردی | هەواڵ #06</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|007 — کوردی | هەواڵ #07">007 — کوردی | هەواڵ #07</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|008 — کوردی | هەواڵ #08">008 — کوردی | هەواڵ #08</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|009 — کوردی | هەواڵ #09">009 — کوردی | هەواڵ #09</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|010 — کوردی | هەواڵ #10">010 — کوردی | هەواڵ #10</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|011 — کوردی | وەرزش #01">011 — کوردی | وەرزش #01</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|012 — کوردی | وەرزش #02">012 — کوردی | وەرزش #02</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|013 — کوردی | وەرزش #03">013 — کوردی | وەرزش #03</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|014 — کوردی | وەرزش #04">014 — کوردی | وەرزش #04</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|015 — کوردی | وەرزش #05">015 — کوردی | وەرزش #05</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|016 — کوردی | وەرزش #06">016 — کوردی | وەرزش #06</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|017 — کوردی | وەرزش #07">017 — کوردی | وەرزش #07</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|018 — کوردی | وەرزش #08">018 — کوردی | وەرزش #08</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|019 — کوردی | وەرزش #09">019 — کوردی | وەرزش #09</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|020 — کوردی | وەرزش #10">020 — کوردی | وەرزش #10</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|021 — کوردی | فیلم #01">021 — کوردی | فیلم #01</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|022 — کوردی | فیلم #02">022 — کوردی | فیلم #02</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|023 — کوردی | فیلم #03">023 — کوردی | فیلم #03</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|024 — کوردی | فیلم #04">024 — کوردی | فیلم #04</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|025 — کوردی | فیلم #05">025 — کوردی | فیلم #05</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|026 — کوردی | فیلم #06">026 — کوردی | فیلم #06</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|027 — کوردی | فیلم #07">027 — کوردی | فیلم #07</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|028 — کوردی | فیلم #08">028 — کوردی | فیلم #08</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|029 — کوردی | فیلم #09">029 — کوردی | فیلم #09</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|030 — کوردی | فیلم #10">030 — کوردی | فیلم #10</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|031 — تورکی | هەواڵ (Türkçe) #01">031 — تورکی | هەواڵ (Türkçe) #01</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|032 — تورکی | هەواڵ (Türkçe) #02">032 — تورکی | هەواڵ (Türkçe) #02</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|033 — تورکی | هەواڵ (Türkçe) #03">033 — تورکی | هەواڵ (Türkçe) #03</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|034 — تورکی | هەواڵ (Türkçe) #04">034 — تورکی | هەواڵ (Türkçe) #04</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|035 — تورکی | هەواڵ (Türkçe) #05">035 — تورکی | هەواڵ (Türkçe) #05</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|036 — تورکی | هەواڵ (Türkçe) #06">036 — تورکی | هەواڵ (Türkçe) #06</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|037 — تورکی | هەواڵ (Türkçe) #07">037 — تورکی | هەواڵ (Türkçe) #07</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|038 — تورکی | هەواڵ (Türkçe) #08">038 — تورکی | هەواڵ (Türkçe) #08</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|039 — تورکی | هەواڵ (Türkçe) #09">039 — تورکی | هەواڵ (Türkçe) #09</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|040 — تورکی | هەواڵ (Türkçe) #10">040 — تورکی | هەواڵ (Türkçe) #10</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|041 — تورکی | وەرزش (Türkçe) #01">041 — تورکی | وەرزش (Türkçe) #01</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|042 — تورکی | وەرزش (Türkçe) #02">042 — تورکی | وەرزش (Türkçe) #02</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|043 — تورکی | وەرزش (Türkçe) #03">043 — تورکی | وەرزش (Türkçe) #03</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|044 — تورکی | وەرزش (Türkçe) #04">044 — تورکی | وەرزش (Türkçe) #04</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|045 — تورکی | وەرزش (Türkçe) #05">045 — تورکی | وەرزش (Türkçe) #05</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|046 — تورکی | وەرزش (Türkçe) #06">046 — تورکی | وەرزش (Türkçe) #06</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|047 — تورکی | وەرزش (Türkçe) #07">047 — تورکی | وەرزش (Türkçe) #07</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|048 — تورکی | وەرزش (Türkçe) #08">048 — تورکی | وەرزش (Türkçe) #08</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|049 — تورکی | وەرزش (Türkçe) #09">049 — تورکی | وەرزش (Türkçe) #09</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|050 — تورکی | وەرزش (Türkçe) #10">050 — تورکی | وەرزش (Türkçe) #10</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|051 — تورکی | فیلم (Türkçe) #01">051 — تورکی | فیلم (Türkçe) #01</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|052 — تورکی | فیلم (Türkçe) #02">052 — تورکی | فیلم (Türkçe) #02</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|053 — تورکی | فیلم (Türkçe) #03">053 — تورکی | فیلم (Türkçe) #03</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|054 — تورکی | فیلم (Türkçe) #04">054 — تورکی | فیلم (Türkçe) #04</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|055 — تورکی | فیلم (Türkçe) #05">055 — تورکی | فیلم (Türkçe) #05</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|056 — تورکی | فیلم (Türkçe) #06">056 — تورکی | فیلم (Türkçe) #06</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|057 — تورکی | فیلم (Türkçe) #07">057 — تورکی | فیلم (Türkçe) #07</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|058 — تورکی | فیلم (Türkçe) #08">058 — تورکی | فیلم (Türkçe) #08</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|059 — تورکی | فیلم (Türkçe) #09">059 — تورکی | فیلم (Türkçe) #09</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|060 — تورکی | فیلم (Türkçe) #10">060 — تورکی | فیلم (Türkçe) #10</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|061 — ئیتاڵی (Italiano) | گۆرانی #1">061 — ئیتاڵی (Italiano) | گۆرانی #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|062 — ئیتاڵی (Italiano) | گۆرانی #2">062 — ئیتاڵی (Italiano) | گۆرانی #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|063 — ئیتاڵی (Italiano) | گۆرانی #3">063 — ئیتاڵی (Italiano) | گۆرانی #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|064 — ئیتاڵی (Italiano) | فیلم #1">064 — ئیتاڵی (Italiano) | فیلم #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|065 — ئیتاڵی (Italiano) | فیلم #2">065 — ئیتاڵی (Italiano) | فیلم #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|066 — ئیتاڵی (Italiano) | فیلم #3">066 — ئیتاڵی (Italiano) | فیلم #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|067 — ئیتاڵی (Italiano) | وەرزش #1">067 — ئیتاڵی (Italiano) | وەرزش #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|068 — ئیتاڵی (Italiano) | وەرزش #2">068 — ئیتاڵی (Italiano) | وەرزش #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|069 — ئیتاڵی (Italiano) | وەرزش #3">069 — ئیتاڵی (Italiano) | وەرزش #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|070 — ئینگلیزی (English) | گۆرانی #1">070 — ئینگلیزی (English) | گۆرانی #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|071 — ئینگلیزی (English) | گۆرانی #2">071 — ئینگلیزی (English) | گۆرانی #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|072 — ئینگلیزی (English) | گۆرانی #3">072 — ئینگلیزی (English) | گۆرانی #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|073 — ئینگلیزی (English) | فیلم #1">073 — ئینگلیزی (English) | فیلم #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|074 — ئینگلیزی (English) | فیلم #2">074 — ئینگلیزی (English) | فیلم #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|075 — ئینگلیزی (English) | فیلم #3">075 — ئینگلیزی (English) | فیلم #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|076 — ئینگلیزی (English) | وەرزش #1">076 — ئینگلیزی (English) | وەرزش #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|077 — ئینگلیزی (English) | وەرزش #2">077 — ئینگلیزی (English) | وەرزش #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|078 — ئینگلیزی (English) | وەرزش #3">078 — ئینگلیزی (English) | وەرزش #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|079 — عەرەبی (العربية) | گۆرانی #1">079 — عەرەبی (العربية) | گۆرانی #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|080 — عەرەبی (العربية) | گۆرانی #2">080 — عەرەبی (العربية) | گۆرانی #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|081 — عەرەبی (العربية) | گۆرانی #3">081 — عەرەبی (العربية) | گۆرانی #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|082 — عەرەبی (العربية) | فیلم #1">082 — عەرەبی (العربية) | فیلم #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|083 — عەرەبی (العربية) | فیلم #2">083 — عەرەبی (العربية) | فیلم #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|084 — عەرەبی (العربية) | فیلم #3">084 — عەرەبی (العربية) | فیلم #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|085 — عەرەبی (العربية) | وەرزش #1">085 — عەرەبی (العربية) | وەرزش #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|086 — عەرەبی (العربية) | وەرزش #2">086 — عەرەبی (العربية) | وەرزش #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|087 — عەرەبی (العربية) | وەرزش #3">087 — عەرەبی (العربية) | وەرزش #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|088 — فارسی (فارسی) | گۆرانی #1">088 — فارسی (فارسی) | گۆرانی #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|089 — فارسی (فارسی) | گۆرانی #2">089 — فارسی (فارسی) | گۆرانی #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|090 — فارسی (فارسی) | گۆرانی #3">090 — فارسی (فارسی) | گۆرانی #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|091 — فارسی (فارسی) | فیلم #1">091 — فارسی (فارسی) | فیلم #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|092 — فارسی (فارسی) | فیلم #2">092 — فارسی (فارسی) | فیلم #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|093 — فارسی (فارسی) | فیلم #3">093 — فارسی (فارسی) | فیلم #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|094 — فارسی (فارسی) | وەرزش #1">094 — فارسی (فارسی) | وەرزش #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|095 — فارسی (فارسی) | وەرزش #2">095 — فارسی (فارسی) | وەرزش #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|096 — فارسی (فارسی) | وەرزش #3">096 — فارسی (فارسی) | وەرزش #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|097 — ئەڵمانی (Deutsch) | گۆرانی #1">097 — ئەڵمانی (Deutsch) | گۆرانی #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|098 — ئەڵمانی (Deutsch) | گۆرانی #2">098 — ئەڵمانی (Deutsch) | گۆرانی #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|099 — ئەڵمانی (Deutsch) | گۆرانی #3">099 — ئەڵمانی (Deutsch) | گۆرانی #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|100 — ئەڵمانی (Deutsch) | فیلم #1">100 — ئەڵمانی (Deutsch) | فیلم #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|101 — ئەڵمانی (Deutsch) | فیلم #2">101 — ئەڵمانی (Deutsch) | فیلم #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|102 — ئەڵمانی (Deutsch) | فیلم #3">102 — ئەڵمانی (Deutsch) | فیلم #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|103 — ئەڵمانی (Deutsch) | وەرزش #1">103 — ئەڵمانی (Deutsch) | وەرزش #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|104 — ئەڵمانی (Deutsch) | وەرزش #2">104 — ئەڵمانی (Deutsch) | وەرزش #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|105 — ئەڵمانی (Deutsch) | وەرزش #3">105 — ئەڵمانی (Deutsch) | وەرزش #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|106 — ئیسپانی (Español) | گۆرانی #1">106 — ئیسپانی (Español) | گۆرانی #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|107 — ئیسپانی (Español) | گۆرانی #2">107 — ئیسپانی (Español) | گۆرانی #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|108 — ئیسپانی (Español) | گۆرانی #3">108 — ئیسپانی (Español) | گۆرانی #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|109 — ئیسپانی (Español) | فیلم #1">109 — ئیسپانی (Español) | فیلم #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|110 — ئیسپانی (Español) | فیلم #2">110 — ئیسپانی (Español) | فیلم #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|111 — ئیسپانی (Español) | فیلم #3">111 — ئیسپانی (Español) | فیلم #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|112 — ئیسپانی (Español) | وەرزش #1">112 — ئیسپانی (Español) | وەرزش #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|113 — ئیسپانی (Español) | وەرزش #2">113 — ئیسپانی (Español) | وەرزش #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|114 — ئیسپانی (Español) | وەرزش #3">114 — ئیسپانی (Español) | وەرزش #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|115 — فەرەنسی (Français) | گۆرانی #1">115 — فەرەنسی (Français) | گۆرانی #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|116 — فەرەنسی (Français) | گۆرانی #2">116 — فەرەنسی (Français) | گۆرانی #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|117 — فەرەنسی (Français) | گۆرانی #3">117 — فەرەنسی (Français) | گۆرانی #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|118 — فەرەنسی (Français) | فیلم #1">118 — فەرەنسی (Français) | فیلم #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|119 — فەرەنسی (Français) | فیلم #2">119 — فەرەنسی (Français) | فیلم #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|120 — فەرەنسی (Français) | فیلم #3">120 — فەرەنسی (Français) | فیلم #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|121 — فەرەنسی (Français) | وەرزش #1">121 — فەرەنسی (Français) | وەرزش #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|122 — فەرەنسی (Français) | وەرزش #2">122 — فەرەنسی (Français) | وەرزش #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|123 — فەرەنسی (Français) | وەرزش #3">123 — فەرەنسی (Français) | وەرزش #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|124 — کۆری و ئاسیایی (Asia) | گۆرانی #1">124 — کۆری و ئاسیایی (Asia) | گۆرانی #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|125 — کۆری و ئاسیایی (Asia) | گۆرانی #2">125 — کۆری و ئاسیایی (Asia) | گۆرانی #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|126 — کۆری و ئاسیایی (Asia) | گۆرانی #3">126 — کۆری و ئاسیایی (Asia) | گۆرانی #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|127 — کۆری و ئاسیایی (Asia) | فیلم #1">127 — کۆری و ئاسیایی (Asia) | فیلم #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|128 — کۆری و ئاسیایی (Asia) | فیلم #2">128 — کۆری و ئاسیایی (Asia) | فیلم #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|129 — کۆری و ئاسیایی (Asia) | فیلم #3">129 — کۆری و ئاسیایی (Asia) | فیلم #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|130 — کۆری و ئاسیایی (Asia) | وەرزش #1">130 — کۆری و ئاسیایی (Asia) | وەرزش #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|131 — کۆری و ئاسیایی (Asia) | وەرزش #2">131 — کۆری و ئاسیایی (Asia) | وەرزش #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|132 — کۆری و ئاسیایی (Asia) | وەرزش #3">132 — کۆری و ئاسیایی (Asia) | وەرزش #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|133 — نێودەوڵەتی (Global) | گۆرانی #1">133 — نێودەوڵەتی (Global) | گۆرانی #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|134 — نێودەوڵەتی (Global) | گۆرانی #2">134 — نێودەوڵەتی (Global) | گۆرانی #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|135 — نێودەوڵەتی (Global) | گۆرانی #3">135 — نێودەوڵەتی (Global) | گۆرانی #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|136 — نێودەوڵەتی (Global) | فیلم #1">136 — نێودەوڵەتی (Global) | فیلم #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|137 — نێودەوڵەتی (Global) | فیلم #2">137 — نێودەوڵەتی (Global) | فیلم #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|138 — نێودەوڵەتی (Global) | فیلم #3">138 — نێودەوڵەتی (Global) | فیلم #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|139 — نێودەوڵەتی (Global) | وەرزش #1">139 — نێودەوڵەتی (Global) | وەرزش #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|140 — نێودەوڵەتی (Global) | وەرزش #2">140 — نێودەوڵەتی (Global) | وەرزش #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|141 — نێودەوڵەتی (Global) | وەرزش #3">141 — نێودەوڵەتی (Global) | وەرزش #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|142 — جیهانی (World) | گۆرانی #1">142 — جیهانی (World) | گۆرانی #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|143 — جیهانی (World) | گۆرانی #2">143 — جیهانی (World) | گۆرانی #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4|144 — جیهانی (World) | گۆرانی #3">144 — جیهانی (World) | گۆرانی #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4|145 — جیهانی (World) | فیلم #1">145 — جیهانی (World) | فیلم #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4|146 — جیهانی (World) | فیلم #2">146 — جیهانی (World) | فیلم #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4|147 — جیهانی (World) | فیلم #3">147 — جیهانی (World) | فیلم #3</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4|148 — جیهانی (World) | وەرزش #1">148 — جیهانی (World) | وەرزش #1</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4|149 — جیهانی (World) | وەرزش #2">149 — جیهانی (World) | وەرزش #2</option>
-          <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4|150 — جیهانی (World) | وەرزش #3">150 — جیهانی (World) | وەرزش #3</option>
-        </select>
+        <!-- ٢. بەشی ڤیدیۆ فێرکارییەکانی VIP (٤٠ شوێنی ڤیدیۆ) -->
+        <div id="videos-view" class="sub-view">
+            <div style="background:var(--card-bg); padding:12px; border-radius:12px; margin-bottom:12px; border:1px solid var(--gold);">
+                <strong style="color:var(--gold);">🎬 ڤیدیۆ فێرکارییەکانی شۆفێری VIP (٤٠ ڤیدیۆ)</strong>
+                <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">پەنجە بنێ بە هەر ڤیدیۆیەکدا بۆ سەیرکردنی فێرکاری شۆفێری.</div>
+            </div>
 
-        <div class="stream-box">
-          <video id="tvPlayer" controls playsinline preload="none"></video>
-          <div id="tvLabel" class="stream-info">کەناڵێک هەڵبژێرە</div>
-        </div>
-      </div>
+            <div id="vip-video-player" class="video-player-box">
+                <div id="vip-vid-now" style="padding:8px 12px; background:#1e293b; color:var(--gold); font-size:13px; font-weight:bold;"></div>
+                <video id="vip-video-el" controls playsinline></video>
+            </div>
 
-      <div class="media-card">
-        <div class="media-head">
-          <span class="media-title">بەشی ڕادیۆ (١٥٠ کەناڵ)</span>
-          <span class="live-pill">150 RADIO</span>
+            <div class="video-grid" id="vip-videos-grid"></div>
         </div>
 
-        <select id="radioSelect" class="channel-select">
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|001 — ڕادیۆی کوردی | هەواڵ #01">001 — ڕادیۆی کوردی | هەواڵ #01</option>
-          <option value="https://icecast.rai.it/1.mp3|002 — ڕادیۆی کوردی | وەرزش #01">002 — ڕادیۆی کوردی | وەرزش #01</option>
-          <option value="https://icecast.rai.it/2.mp3|003 — ڕادیۆی کوردی | فیلم #01">003 — ڕادیۆی کوردی | فیلم #01</option>
-          <option value="https://icecast.rai.it/3.mp3|004 — ڕادیۆی کوردی | هەواڵ #02">004 — ڕادیۆی کوردی | هەواڵ #02</option>
-          <option value="https://icecast.rai.it/4.mp3|005 — ڕادیۆی کوردی | وەرزش #02">005 — ڕادیۆی کوردی | وەرزش #02</option>
-          <option value="https://icecast.rai.it/5.mp3|006 — ڕادیۆی کوردی | فیلم #02">006 — ڕادیۆی کوردی | فیلم #02</option>
-          <option value="https://icecast.rai.it/6.mp3|007 — ڕادیۆی کوردی | هەواڵ #03">007 — ڕادیۆی کوردی | هەواڵ #03</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|008 — ڕادیۆی کوردی | وەرزش #03">008 — ڕادیۆی کوردی | وەرزش #03</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|009 — ڕادیۆی کوردی | فیلم #03">009 — ڕادیۆی کوردی | فیلم #03</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|010 — ڕادیۆی کوردی | هەواڵ #04">010 — ڕادیۆی کوردی | هەواڵ #04</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|011 — ڕادیۆی کوردی | وەرزش #04">011 — ڕادیۆی کوردی | وەرزش #04</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|012 — ڕادیۆی کوردی | فیلم #04">012 — ڕادیۆی کوردی | فیلم #04</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|013 — ڕادیۆی کوردی | هەواڵ #05">013 — ڕادیۆی کوردی | هەواڵ #05</option>
-          <option value="https://icecast.rai.it/1.mp3|014 — ڕادیۆی کوردی | وەرزش #05">014 — ڕادیۆی کوردی | وەرزش #05</option>
-          <option value="https://icecast.rai.it/2.mp3|015 — ڕادیۆی کوردی | فیلم #05">015 — ڕادیۆی کوردی | فیلم #05</option>
-          <option value="https://icecast.rai.it/3.mp3|016 — ڕادیۆی کوردی | هەواڵ #06">016 — ڕادیۆی کوردی | هەواڵ #06</option>
-          <option value="https://icecast.rai.it/4.mp3|017 — ڕادیۆی کوردی | وەرزش #06">017 — ڕادیۆی کوردی | وەرزش #06</option>
-          <option value="https://icecast.rai.it/5.mp3|018 — ڕادیۆی کوردی | فیلم #06">018 — ڕادیۆی کوردی | فیلم #06</option>
-          <option value="https://icecast.rai.it/6.mp3|019 — ڕادیۆی کوردی | هەواڵ #07">019 — ڕادیۆی کوردی | هەواڵ #07</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|020 — ڕادیۆی کوردی | وەرزش #07">020 — ڕادیۆی کوردی | وەرزش #07</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|021 — ڕادیۆی کوردی | فیلم #07">021 — ڕادیۆی کوردی | فیلم #07</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|022 — ڕادیۆی کوردی | هەواڵ #08">022 — ڕادیۆی کوردی | هەواڵ #08</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|023 — ڕادیۆی کوردی | وەرزش #08">023 — ڕادیۆی کوردی | وەرزش #08</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|024 — ڕادیۆی کوردی | فیلم #08">024 — ڕادیۆی کوردی | فیلم #08</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|025 — ڕادیۆی کوردی | هەواڵ #09">025 — ڕادیۆی کوردی | هەواڵ #09</option>
-          <option value="https://icecast.rai.it/1.mp3|026 — ڕادیۆی کوردی | وەرزش #09">026 — ڕادیۆی کوردی | وەرزش #09</option>
-          <option value="https://icecast.rai.it/2.mp3|027 — ڕادیۆی کوردی | فیلم #09">027 — ڕادیۆی کوردی | فیلم #09</option>
-          <option value="https://icecast.rai.it/3.mp3|028 — ڕادیۆی کوردی | هەواڵ #10">028 — ڕادیۆی کوردی | هەواڵ #10</option>
-          <option value="https://icecast.rai.it/4.mp3|029 — ڕادیۆی کوردی | وەرزش #10">029 — ڕادیۆی کوردی | وەرزش #10</option>
-          <option value="https://icecast.rai.it/5.mp3|030 — ڕادیۆی کوردی | فیلم #10">030 — ڕادیۆی کوردی | فیلم #10</option>
-          <option value="https://icecast.rai.it/6.mp3|031 — ڕادیۆی تورکی | هەواڵ #01">031 — ڕادیۆی تورکی | هەواڵ #01</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|032 — ڕادیۆی تورکی | وەرزش #01">032 — ڕادیۆی تورکی | وەرزش #01</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|033 — ڕادیۆی تورکی | فیلم #01">033 — ڕادیۆی تورکی | فیلم #01</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|034 — ڕادیۆی تورکی | هەواڵ #02">034 — ڕادیۆی تورکی | هەواڵ #02</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|035 — ڕادیۆی تورکی | وەرزش #02">035 — ڕادیۆی تورکی | وەرزش #02</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|036 — ڕادیۆی تورکی | فیلم #02">036 — ڕادیۆی تورکی | فیلم #02</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|037 — ڕادیۆی تورکی | هەواڵ #03">037 — ڕادیۆی تورکی | هەواڵ #03</option>
-          <option value="https://icecast.rai.it/1.mp3|038 — ڕادیۆی تورکی | وەرزش #03">038 — ڕادیۆی تورکی | وەرزش #03</option>
-          <option value="https://icecast.rai.it/2.mp3|039 — ڕادیۆی تورکی | فیلم #03">039 — ڕادیۆی تورکی | فیلم #03</option>
-          <option value="https://icecast.rai.it/3.mp3|040 — ڕادیۆی تورکی | هەواڵ #04">040 — ڕادیۆی تورکی | هەواڵ #04</option>
-          <option value="https://icecast.rai.it/4.mp3|041 — ڕادیۆی تورکی | وەرزش #04">041 — ڕادیۆی تورکی | وەرزش #04</option>
-          <option value="https://icecast.rai.it/5.mp3|042 — ڕادیۆی تورکی | فیلم #04">042 — ڕادیۆی تورکی | فیلم #04</option>
-          <option value="https://icecast.rai.it/6.mp3|043 — ڕادیۆی تورکی | هەواڵ #05">043 — ڕادیۆی تورکی | هەواڵ #05</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|044 — ڕادیۆی تورکی | وەرزش #05">044 — ڕادیۆی تورکی | وەرزش #05</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|045 — ڕادیۆی تورکی | فیلم #05">045 — ڕادیۆی تورکی | فیلم #05</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|046 — ڕادیۆی تورکی | هەواڵ #06">046 — ڕادیۆی تورکی | هەواڵ #06</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|047 — ڕادیۆی تورکی | وەرزش #06">047 — ڕادیۆی تورکی | وەرزش #06</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|048 — ڕادیۆی تورکی | فیلم #06">048 — ڕادیۆی تورکی | فیلم #06</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|049 — ڕادیۆی تورکی | هەواڵ #07">049 — ڕادیۆی تورکی | هەواڵ #07</option>
-          <option value="https://icecast.rai.it/1.mp3|050 — ڕادیۆی تورکی | وەرزش #07">050 — ڕادیۆی تورکی | وەرزش #07</option>
-          <option value="https://icecast.rai.it/2.mp3|051 — ڕادیۆی تورکی | فیلم #07">051 — ڕادیۆی تورکی | فیلم #07</option>
-          <option value="https://icecast.rai.it/3.mp3|052 — ڕادیۆی تورکی | هەواڵ #08">052 — ڕادیۆی تورکی | هەواڵ #08</option>
-          <option value="https://icecast.rai.it/4.mp3|053 — ڕادیۆی تورکی | وەرزش #08">053 — ڕادیۆی تورکی | وەرزش #08</option>
-          <option value="https://icecast.rai.it/5.mp3|054 — ڕادیۆی تورکی | فیلم #08">054 — ڕادیۆی تورکی | فیلم #08</option>
-          <option value="https://icecast.rai.it/6.mp3|055 — ڕادیۆی تورکی | هەواڵ #09">055 — ڕادیۆی تورکی | هەواڵ #09</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|056 — ڕادیۆی تورکی | وەرزش #09">056 — ڕادیۆی تورکی | وەرزش #09</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|057 — ڕادیۆی تورکی | فیلم #09">057 — ڕادیۆی تورکی | فیلم #09</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|058 — ڕادیۆی تورکی | هەواڵ #10">058 — ڕادیۆی تورکی | هەواڵ #10</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|059 — ڕادیۆی تورکی | وەرزش #10">059 — ڕادیۆی تورکی | وەرزش #10</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|060 — ڕادیۆی تورکی | فیلم #10">060 — ڕادیۆی تورکی | فیلم #10</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|061 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #01">061 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #01</option>
-          <option value="https://icecast.rai.it/1.mp3|062 — ڕادیۆی ئینگلیزی (English) | فیلم #01">062 — ڕادیۆی ئینگلیزی (English) | فیلم #01</option>
-          <option value="https://icecast.rai.it/2.mp3|063 — ڕادیۆی عەرەبی (العربية) | وەرزش #01">063 — ڕادیۆی عەرەبی (العربية) | وەرزش #01</option>
-          <option value="https://icecast.rai.it/3.mp3|064 — ڕادیۆی فارسی (فارسی) | گۆرانی #02">064 — ڕادیۆی فارسی (فارسی) | گۆرانی #02</option>
-          <option value="https://icecast.rai.it/4.mp3|065 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #02">065 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #02</option>
-          <option value="https://icecast.rai.it/5.mp3|066 — ڕادیۆی ئیسپانی (Español) | وەرزش #02">066 — ڕادیۆی ئیسپانی (Español) | وەرزش #02</option>
-          <option value="https://icecast.rai.it/6.mp3|067 — ڕادیۆی فەرەنسی (Français) | گۆرانی #03">067 — ڕادیۆی فەرەنسی (Français) | گۆرانی #03</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|068 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #03">068 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #03</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|069 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #03">069 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #03</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|070 — ڕادیۆی جیهانی (World) | گۆرانی #04">070 — ڕادیۆی جیهانی (World) | گۆرانی #04</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|071 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #04">071 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #04</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|072 — ڕادیۆی ئینگلیزی (English) | وەرزش #04">072 — ڕادیۆی ئینگلیزی (English) | وەرزش #04</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|073 — ڕادیۆی عەرەبی (العربية) | گۆرانی #05">073 — ڕادیۆی عەرەبی (العربية) | گۆرانی #05</option>
-          <option value="https://icecast.rai.it/1.mp3|074 — ڕادیۆی فارسی (فارسی) | فیلم #05">074 — ڕادیۆی فارسی (فارسی) | فیلم #05</option>
-          <option value="https://icecast.rai.it/2.mp3|075 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #05">075 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #05</option>
-          <option value="https://icecast.rai.it/3.mp3|076 — ڕادیۆی ئیسپانی (Español) | گۆرانی #06">076 — ڕادیۆی ئیسپانی (Español) | گۆرانی #06</option>
-          <option value="https://icecast.rai.it/4.mp3|077 — ڕادیۆی فەرەنسی (Français) | فیلم #06">077 — ڕادیۆی فەرەنسی (Français) | فیلم #06</option>
-          <option value="https://icecast.rai.it/5.mp3|078 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #06">078 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #06</option>
-          <option value="https://icecast.rai.it/6.mp3|079 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #07">079 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #07</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|080 — ڕادیۆی جیهانی (World) | فیلم #07">080 — ڕادیۆی جیهانی (World) | فیلم #07</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|081 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #07">081 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #07</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|082 — ڕادیۆی ئینگلیزی (English) | گۆرانی #08">082 — ڕادیۆی ئینگلیزی (English) | گۆرانی #08</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|083 — ڕادیۆی عەرەبی (العربية) | فیلم #08">083 — ڕادیۆی عەرەبی (العربية) | فیلم #08</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|084 — ڕادیۆی فارسی (فارسی) | وەرزش #08">084 — ڕادیۆی فارسی (فارسی) | وەرزش #08</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|085 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #09">085 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #09</option>
-          <option value="https://icecast.rai.it/1.mp3|086 — ڕادیۆی ئیسپانی (Español) | فیلم #09">086 — ڕادیۆی ئیسپانی (Español) | فیلم #09</option>
-          <option value="https://icecast.rai.it/2.mp3|087 — ڕادیۆی فەرەنسی (Français) | وەرزش #09">087 — ڕادیۆی فەرەنسی (Français) | وەرزش #09</option>
-          <option value="https://icecast.rai.it/3.mp3|088 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #10">088 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #10</option>
-          <option value="https://icecast.rai.it/4.mp3|089 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #10">089 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #10</option>
-          <option value="https://icecast.rai.it/5.mp3|090 — ڕادیۆی جیهانی (World) | وەرزش #10">090 — ڕادیۆی جیهانی (World) | وەرزش #10</option>
-          <option value="https://icecast.rai.it/6.mp3|091 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #11">091 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #11</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|092 — ڕادیۆی ئینگلیزی (English) | فیلم #11">092 — ڕادیۆی ئینگلیزی (English) | فیلم #11</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|093 — ڕادیۆی عەرەبی (العربية) | وەرزش #11">093 — ڕادیۆی عەرەبی (العربية) | وەرزش #11</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|094 — ڕادیۆی فارسی (فارسی) | گۆرانی #12">094 — ڕادیۆی فارسی (فارسی) | گۆرانی #12</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|095 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #12">095 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #12</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|096 — ڕادیۆی ئیسپانی (Español) | وەرزش #12">096 — ڕادیۆی ئیسپانی (Español) | وەرزش #12</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|097 — ڕادیۆی فەرەنسی (Français) | گۆرانی #13">097 — ڕادیۆی فەرەنسی (Français) | گۆرانی #13</option>
-          <option value="https://icecast.rai.it/1.mp3|098 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #13">098 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #13</option>
-          <option value="https://icecast.rai.it/2.mp3|099 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #13">099 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #13</option>
-          <option value="https://icecast.rai.it/3.mp3|100 — ڕادیۆی جیهانی (World) | گۆرانی #14">100 — ڕادیۆی جیهانی (World) | گۆرانی #14</option>
-          <option value="https://icecast.rai.it/4.mp3|101 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #14">101 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #14</option>
-          <option value="https://icecast.rai.it/5.mp3|102 — ڕادیۆی ئینگلیزی (English) | وەرزش #14">102 — ڕادیۆی ئینگلیزی (English) | وەرزش #14</option>
-          <option value="https://icecast.rai.it/6.mp3|103 — ڕادیۆی عەرەبی (العربية) | گۆرانی #15">103 — ڕادیۆی عەرەبی (العربية) | گۆرانی #15</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|104 — ڕادیۆی فارسی (فارسی) | فیلم #15">104 — ڕادیۆی فارسی (فارسی) | فیلم #15</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|105 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #15">105 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #15</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|106 — ڕادیۆی ئیسپانی (Español) | گۆرانی #16">106 — ڕادیۆی ئیسپانی (Español) | گۆرانی #16</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|107 — ڕادیۆی فەرەنسی (Français) | فیلم #16">107 — ڕادیۆی فەرەنسی (Français) | فیلم #16</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|108 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #16">108 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #16</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|109 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #17">109 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #17</option>
-          <option value="https://icecast.rai.it/1.mp3|110 — ڕادیۆی جیهانی (World) | فیلم #17">110 — ڕادیۆی جیهانی (World) | فیلم #17</option>
-          <option value="https://icecast.rai.it/2.mp3|111 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #17">111 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #17</option>
-          <option value="https://icecast.rai.it/3.mp3|112 — ڕادیۆی ئینگلیزی (English) | گۆرانی #18">112 — ڕادیۆی ئینگلیزی (English) | گۆرانی #18</option>
-          <option value="https://icecast.rai.it/4.mp3|113 — ڕادیۆی عەرەبی (العربية) | فیلم #18">113 — ڕادیۆی عەرەبی (العربية) | فیلم #18</option>
-          <option value="https://icecast.rai.it/5.mp3|114 — ڕادیۆی فارسی (فارسی) | وەرزش #18">114 — ڕادیۆی فارسی (فارسی) | وەرزش #18</option>
-          <option value="https://icecast.rai.it/6.mp3|115 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #19">115 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #19</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|116 — ڕادیۆی ئیسپانی (Español) | فیلم #19">116 — ڕادیۆی ئیسپانی (Español) | فیلم #19</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|117 — ڕادیۆی فەرەنسی (Français) | وەرزش #19">117 — ڕادیۆی فەرەنسی (Français) | وەرزش #19</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|118 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #20">118 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #20</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|119 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #20">119 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #20</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|120 — ڕادیۆی جیهانی (World) | وەرزش #20">120 — ڕادیۆی جیهانی (World) | وەرزش #20</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|121 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #21">121 — ڕادیۆی ئیتاڵی (Italiano) | گۆرانی #21</option>
-          <option value="https://icecast.rai.it/1.mp3|122 — ڕادیۆی ئینگلیزی (English) | فیلم #21">122 — ڕادیۆی ئینگلیزی (English) | فیلم #21</option>
-          <option value="https://icecast.rai.it/2.mp3|123 — ڕادیۆی عەرەبی (العربية) | وەرزش #21">123 — ڕادیۆی عەرەبی (العربية) | وەرزش #21</option>
-          <option value="https://icecast.rai.it/3.mp3|124 — ڕادیۆی فارسی (فارسی) | گۆرانی #22">124 — ڕادیۆی فارسی (فارسی) | گۆرانی #22</option>
-          <option value="https://icecast.rai.it/4.mp3|125 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #22">125 — ڕادیۆی ئەڵمانی (Deutsch) | فیلم #22</option>
-          <option value="https://icecast.rai.it/5.mp3|126 — ڕادیۆی ئیسپانی (Español) | وەرزش #22">126 — ڕادیۆی ئیسپانی (Español) | وەرزش #22</option>
-          <option value="https://icecast.rai.it/6.mp3|127 — ڕادیۆی فەرەنسی (Français) | گۆرانی #23">127 — ڕادیۆی فەرەنسی (Français) | گۆرانی #23</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|128 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #23">128 — ڕادیۆی کۆری و ئاسیایی (Asia) | فیلم #23</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|129 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #23">129 — ڕادیۆی نێودەوڵەتی (Global) | وەرزش #23</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|130 — ڕادیۆی جیهانی (World) | گۆرانی #24">130 — ڕادیۆی جیهانی (World) | گۆرانی #24</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|131 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #24">131 — ڕادیۆی ئیتاڵی (Italiano) | فیلم #24</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|132 — ڕادیۆی ئینگلیزی (English) | وەرزش #24">132 — ڕادیۆی ئینگلیزی (English) | وەرزش #24</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|133 — ڕادیۆی عەرەبی (العربية) | گۆرانی #25">133 — ڕادیۆی عەرەبی (العربية) | گۆرانی #25</option>
-          <option value="https://icecast.rai.it/1.mp3|134 — ڕادیۆی فارسی (فارسی) | فیلم #25">134 — ڕادیۆی فارسی (فارسی) | فیلم #25</option>
-          <option value="https://icecast.rai.it/2.mp3|135 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #25">135 — ڕادیۆی ئەڵمانی (Deutsch) | وەرزش #25</option>
-          <option value="https://icecast.rai.it/3.mp3|136 — ڕادیۆی ئیسپانی (Español) | گۆرانی #26">136 — ڕادیۆی ئیسپانی (Español) | گۆرانی #26</option>
-          <option value="https://icecast.rai.it/4.mp3|137 — ڕادیۆی فەرەنسی (Français) | فیلم #26">137 — ڕادیۆی فەرەنسی (Français) | فیلم #26</option>
-          <option value="https://icecast.rai.it/5.mp3|138 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #26">138 — ڕادیۆی کۆری و ئاسیایی (Asia) | وەرزش #26</option>
-          <option value="https://icecast.rai.it/6.mp3|139 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #27">139 — ڕادیۆی نێودەوڵەتی (Global) | گۆرانی #27</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one|140 — ڕادیۆی جیهانی (World) | فیلم #27">140 — ڕادیۆی جیهانی (World) | فیلم #27</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two|141 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #27">141 — ڕادیۆی ئیتاڵی (Italiano) | وەرزش #27</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm|142 — ڕادیۆی ئینگلیزی (English) | گۆرانی #28">142 — ڕادیۆی ئینگلیزی (English) | گۆرانی #28</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio|143 — ڕادیۆی عەرەبی (العربية) | فیلم #28">143 — ڕادیۆی عەرەبی (العربية) | فیلم #28</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_persian_radio|144 — ڕادیۆی فارسی (فارسی) | وەرزش #28">144 — ڕادیۆی فارسی (فارسی) | وەرزش #28</option>
-          <option value="https://stream.live.vc.bbcmedia.co.uk/bbc_world_service|145 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #29">145 — ڕادیۆی ئەڵمانی (Deutsch) | گۆرانی #29</option>
-          <option value="https://icecast.rai.it/1.mp3|146 — ڕادیۆی ئیسپانی (Español) | فیلم #29">146 — ڕادیۆی ئیسپانی (Español) | فیلم #29</option>
-          <option value="https://icecast.rai.it/2.mp3|147 — ڕادیۆی فەرەنسی (Français) | وەرزش #29">147 — ڕادیۆی فەرەنسی (Français) | وەرزش #29</option>
-          <option value="https://icecast.rai.it/3.mp3|148 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #30">148 — ڕادیۆی کۆری و ئاسیایی (Asia) | گۆرانی #30</option>
-          <option value="https://icecast.rai.it/4.mp3|149 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #30">149 — ڕادیۆی نێودەوڵەتی (Global) | فیلم #30</option>
-          <option value="https://icecast.rai.it/5.mp3|150 — ڕادیۆی جیهانی (World) | وەرزش #30">150 — ڕادیۆی جیهانی (World) | وەرزش #30</option>
-        </select>
-
-        <div class="stream-box">
-          <audio id="radioPlayer" controls preload="none"></audio>
-          <div id="radioLabel" class="stream-info">ڕادیۆیەک هەڵبژێرە</div>
+        <!-- ٣. بەشی خوێندنەوە بەپێی بابەت و وێنە -->
+        <div id="study-view" class="sub-view">
+            <div style="background:var(--card-bg); padding:12px; border-radius:12px; margin-bottom:12px; border:1px solid #334155;">
+                <strong style="color:var(--gold);">📖 خوێندنەوەی فەرمی (کۆی گشتی: 7,146 پرسیار) بەپێی بابەتەکان:</strong>
+                <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">هەر پرسیارێک وێنەی هێما، دەنگی ئیتاڵی و دەنگی زمانی خۆتی لەگەڵدایە.</div>
+            </div>
+            <div id="chapters-list"></div>
+            <div id="study-questions-area" style="margin-top:14px;"></div>
         </div>
-      </div>
-    </section>
-  </div>
 
-  <script>
-    const STORAGE_KEY = "k_patente_page3_room_code_v1";
-    const DEFAULT_CODE = "1981";
+        <!-- ٤. بەشی هەڵە و ڕاستەکان -->
+        <div id="mistakes-view" class="sub-view">
+            <div style="background:var(--card-bg); padding:14px; border-radius:14px; border:1px solid #334155; margin-bottom:12px;">
+                <h3 style="margin:0 0 6px; color:var(--gold);">🎯 تۆماری هەڵە و ڕاستەکانت</h3>
+                <p style="font-size:12px; color:#cbd5e1; margin:0;">هەر پرسیارێک لە تاقیکردنەوەدا هەڵەی تێدا بکەیت لێرە کۆدەبێتەوە بۆ دووبارە ڕاهێنان.</p>
+            </div>
+            <div id="mistakes-list"></div>
+        </div>
 
-    function normalizeDigits(str) {
-      const map = {
-        "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4",
-        "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9",
-        "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4",
-        "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9"
-      };
-      return String(str || "")
-        .trim()
-        .replace(/[٠-٩۰-۹]/g, function (ch) { return map[ch] || ch; });
-    }
+        <!-- ٥. بەشی زیادکردنی تاقیکردنەوە و ڤیدیۆی نوێ -->
+        <div id="add-exam-view" class="sub-view">
+            <div class="question-card">
+                <h3 style="margin-top:0; color:var(--gold);">🎬 دانانی لینک بۆ ڤیدیۆکانی VIP (١ تا ٤٠)</h3>
+                <select id="vid-slot-select"></select>
+                <input type="text" id="vid-custom-title" placeholder="ناونیشانی ڤیدیۆ (نموونە: فێرکاری چوارڕیان)">
+                <input type="text" id="vid-custom-url" placeholder="لینکی فایلی ڤیدیۆ (.mp4)">
+                <button class="action-btn" onclick="saveVIPVideo()">تۆمارکردنی ڤیدیۆ لە VIP</button>
+            </div>
 
-    function getActiveRoomCode() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        return saved && saved.trim() ? saved.trim() : DEFAULT_CODE;
-      } catch (e) {
-        return DEFAULT_CODE;
-      }
-    }
+            <div class="question-card">
+                <h3 style="margin-top:0; color:var(--gold);">➕ زیادکردنی پرسیار بۆ تاقیکردنەوەکان</h3>
+                <select id="new-q-sign">
+                    <option value="pericolo">هێمای مەترسی (سێگۆشەی سوور)</option>
+                    <option value="divieto">هێمای قەدەغەکردن (بازنەی سوور)</option>
+                    <option value="obbligo">هێمای ناچاری (بازنەی شین)</option>
+                    <option value="precedenza">هێمای پێشەنگی (پێدانەوەی ڕێگا)</option>
+                </select>
+                <input type="text" id="new-q-it" placeholder="دەقی پرسیار بە زمانی ئیتاڵی (پێویستە)">
+                <input type="text" id="new-q-ku" placeholder="وەرگێڕانی کوردی سۆرانی">
+                <input type="text" id="new-q-tr" placeholder="وەرگێڕانی تورکی (Türkçe)">
+                <input type="text" id="new-q-de" placeholder="وەرگێڕانی ئەڵمانی (Deutsch)">
+                <input type="text" id="new-q-en" placeholder="وەرگێڕانی ئینگلیزی (English)">
+                <select id="new-q-ans">
+                    <option value="V">وەڵامی ڕاست: V (Vero - ڕاستە)</option>
+                    <option value="F">وەڵامی ڕاست: F (Falso - هەڵەیە)</option>
+                </select>
+                <button class="action-btn" onclick="addCustomQuestion()">زیادکردن بۆ تاقیکردنەوەکان</button>
+            </div>
+        </div>
 
-    function setActiveRoomCode(newCode) {
-      try {
-        localStorage.setItem(STORAGE_KEY, newCode);
-      } catch (e) {}
-    }
+    </div>
+</div>
 
-    const codeInput = document.getElementById("roomCodeInput");
-    const unlockBtn = document.getElementById("unlockCodeBtn");
-    const lockBtn = document.getElementById("lockRoomBtn");
-    const saveNewCodeBtn = document.getElementById("saveNewCodeBtn");
-    const resetDefaultCodeBtn = document.getElementById("resetDefaultCodeBtn");
-    const newRoomCodeInput = document.getElementById("newRoomCodeInput");
-    const codeStatus = document.getElementById("codeStatus");
-    const changeCodeMsg = document.getElementById("changeCodeMsg");
-    const unlockedCard = document.getElementById("roomUnlockedCard");
+<!-- شریتی ٥ پەڕە لە بنەوە -->
+<nav class="bottom-nav">
+    <a href="index.html" class="page-nav-btn">
+        <span class="p-num">١</span>
+        <span>سەرەکی</span>
+    </a>
+    <a href="page2.html" class="page-nav-btn">
+        <span class="p-num">٢</span>
+        <span>تیڤی و ڕادیۆ</span>
+    </a>
+    <a href="page3.html" class="page-nav-btn active-page">
+        <span class="p-num">٣</span>
+        <span>VIP ٧,١٤٦</span>
+    </a>
+    <a href="page4.html" class="page-nav-btn">
+        <span class="p-num">٤</span>
+        <span>پەڕەی ٤</span>
+    </a>
+    <a href="page5.html" class="page-nav-btn">
+        <span class="p-num">٥</span>
+        <span>پەڕەی ٥</span>
+    </a>
+</nav>
 
-    function checkRoomCode() {
-      const entered = normalizeDigits(codeInput.value);
-      const activeCode = normalizeDigits(getActiveRoomCode());
+<script>
+    const ADMIN_WHATSAPP = "393347160243";
+    let currentLang = 'ku';
+    let currentExamIndex = 0;
+    let userAnswers = {};
+    let examFinished = false;
+    let mistakeIds = new Set([2, 5]);
+    let timerSeconds = 30 * 60;
+    let timerInterval = null;
 
-      if (!entered) {
-        codeStatus.textContent = "تکایە ڕەمزی ژوور بنووسە.";
-        codeStatus.className = "code-status err";
-        return;
-      }
-
-      if (entered === activeCode) {
-        codeStatus.textContent = "ڕەمز دروستە — چوویتە ناو ژوورەکە.";
-        codeStatus.className = "code-status ok";
-        newRoomCodeInput.value = activeCode;
-        unlockedCard.classList.add("show");
-      } else {
-        codeStatus.textContent = "ڕەمزی ژوور هەڵەیە.";
-        codeStatus.className = "code-status err";
-        unlockedCard.classList.remove("show");
-      }
-    }
-
-    saveNewCodeBtn.addEventListener("click", function () {
-      const updated = normalizeDigits(newRoomCodeInput.value);
-      if (!updated || updated.length < 1) {
-        changeCodeMsg.textContent = "تکایە ڕەمزێکی نوێ بنووسە.";
-        changeCodeMsg.className = "code-status err";
-        return;
-      }
-      setActiveRoomCode(updated);
-      codeInput.value = updated;
-      changeCodeMsg.textContent = "ڕەمزی ژوور گۆڕدرا بۆ (" + updated + ") و پاشەکەوت کرا.";
-      changeCodeMsg.className = "code-status ok";
-    });
-
-    resetDefaultCodeBtn.addEventListener("click", function () {
-      setActiveRoomCode(DEFAULT_CODE);
-      newRoomCodeInput.value = DEFAULT_CODE;
-      codeInput.value = DEFAULT_CODE;
-      changeCodeMsg.textContent = "ڕەمز گەڕێندرایەوە سەر ١٩٨١.";
-      changeCodeMsg.className = "code-status ok";
-    });
-
-    unlockBtn.addEventListener("click", checkRoomCode);
-    codeInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") checkRoomCode();
-    });
-
-    lockBtn.addEventListener("click", function () {
-      codeInput.value = "";
-      changeCodeMsg.textContent = "";
-      unlockedCard.classList.remove("show");
-      codeStatus.textContent = "ژوورەکە داخرا.";
-      codeStatus.className = "code-status";
-    });
-
-    const adVideoFile = document.getElementById("adVideoFile");
-    const adPhotoFile = document.getElementById("adPhotoFile");
-    const adSeparatePhotosFile = document.getElementById("adSeparatePhotosFile");
-    const liveStreamUrlInput = document.getElementById("liveStreamUrlInput");
-    const publishLiveStreamBtn = document.getElementById("publishLiveStreamBtn");
-    const clearAdScreenBtn = document.getElementById("clearAdScreenBtn");
-    const adScreen = document.getElementById("adScreen");
-    const separatePhotosGrid = document.getElementById("separatePhotosGrid");
-
-    function showPhotoOnAdScreen(src, labelText) {
-      adScreen.innerHTML = "";
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = labelText || "ڕەسمی ڕێکلام";
-      const cap = document.createElement("div");
-      cap.className = "ad-caption";
-      cap.textContent = labelText || "ڕەسم دانرا";
-      adScreen.appendChild(img);
-      adScreen.appendChild(cap);
-    }
-
-    adVideoFile.addEventListener("change", function (e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      adScreen.innerHTML = "";
-      const vid = document.createElement("video");
-      vid.src = url;
-      vid.controls = true;
-      vid.autoplay = true;
-      const cap = document.createElement("div");
-      cap.className = "ad-caption";
-      cap.textContent = "ڤیدیۆ: " + file.name;
-      adScreen.appendChild(vid);
-      adScreen.appendChild(cap);
-    });
-
-    adPhotoFile.addEventListener("change", function (e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      showPhotoOnAdScreen(url, "ڕەسم: " + file.name);
-    });
-
-    adSeparatePhotosFile.addEventListener("change", function (e) {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      files.forEach(function (file, idx) {
-        const url = URL.createObjectURL(file);
-        const card = document.createElement("div");
-        card.className = "custom-thumb";
-        card.title = "کلیک بکە بۆ نیشاندان لە شاشە";
-
-        const img = document.createElement("img");
-        img.src = url;
-        img.alt = file.name;
-
-        const tag = document.createElement("div");
-        tag.className = "custom-thumb-tag";
-        tag.textContent = "ڕەسمی جودا #" + (idx + 1);
-
-        card.appendChild(img);
-        card.appendChild(tag);
-        card.addEventListener("click", function () {
-          showPhotoOnAdScreen(url, "ڕەسمی جودا: " + file.name);
+    // دروستکردنی ٤٠ شوێنی ڤیدیۆ بۆ VIP
+    const vipVideos = [];
+    const defaultVideoTitles = [
+        "پێشەکی و ناساندنی ئۆتۆمبێل",
+        "هێماکانی مەترسی لە ڕێگادا",
+        "هێماکانی قەدەغەکردن",
+        "هێماکانی ناچاری",
+        "یاساکانی پێشەنگی (Precedenza)",
+        "چۆنیەتی تێپەڕین لە چوارڕیانەکان",
+        "فولکە (Rotatoria) بە شێوەی کرداری",
+        "خێرایی ڕێگەپێدراو لە شار و ئۆتۆستراد",
+        "مەودای سەلامەتی نێوان ئۆتۆمبێلەکان",
+        "وەستان و پارککردن (Sosta e Fermata)"
+    ];
+    for (let i = 1; i <= 40; i++) {
+        vipVideos.push({
+            num: i,
+            title: defaultVideoTitles[i - 1] || `وانەی فێرکاری شۆفێری ژمارە ${i}`,
+            url: ""
         });
-        separatePhotosGrid.appendChild(card);
-      });
-      const firstUrl = URL.createObjectURL(files[0]);
-      showPhotoOnAdScreen(firstUrl, "ڕەسمی جودا دانرا (" + files.length + " ڕەسم)");
-    });
-
-    publishLiveStreamBtn.addEventListener("click", function () {
-      const streamUrl = (liveStreamUrlInput.value || "").trim();
-      if (!streamUrl) {
-        adScreen.innerHTML = '<div class="ad-caption">تکایە سەرەتا لینکی پەخشی ڕاستەوخۆ بنووسە.</div>';
-        return;
-      }
-      adScreen.innerHTML = "";
-      const vid = document.createElement("video");
-      vid.src = streamUrl;
-      vid.controls = true;
-      vid.autoplay = true;
-      vid.playsInline = true;
-      const cap = document.createElement("div");
-      cap.className = "ad-caption";
-      cap.textContent = "پەخشی ڕاستەوخۆ بڵاو کرایەوە: " + streamUrl;
-      adScreen.appendChild(vid);
-      adScreen.appendChild(cap);
-      vid.play().catch(function () {});
-    });
-
-    clearAdScreenBtn.addEventListener("click", function () {
-      adVideoFile.value = "";
-      adPhotoFile.value = "";
-      adSeparatePhotosFile.value = "";
-      liveStreamUrlInput.value = "";
-      separatePhotosGrid.innerHTML = "";
-      adScreen.innerHTML = '<div class="ad-caption">شاشەی ڕێکلام پاک کرایەوە.</div>';
-    });
-
-    const tvSelect = document.getElementById("tvSelect");
-    const tvPlayer = document.getElementById("tvPlayer");
-    const tvLabel = document.getElementById("tvLabel");
-
-    function loadTvChannel() {
-      const parts = tvSelect.value.split("|");
-      tvPlayer.src = parts[0];
-      tvLabel.textContent = "تیڤی: " + (parts[1] || "");
     }
 
-    tvSelect.addEventListener("change", function () {
-      loadTvChannel();
-      tvPlayer.play().catch(function () {});
-    });
-    loadTvChannel();
+    const signSVGs = {
+        pericolo: `<svg viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88" fill="#fff" stroke="#dc2626" stroke-width="9"/><text x="50" y="73" font-size="42" font-weight="bold" text-anchor="middle" fill="#000">!</text></svg>`,
+        divieto: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff" stroke="#dc2626" stroke-width="11"/><rect x="24" y="43" width="52" height="14" fill="#dc2626"/></svg>`,
+        obbligo: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#1d4ed8"/><path d="M50 22 L50 76 M50 22 L32 40 M50 22 L68 40" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`,
+        precedenza: `<svg viewBox="0 0 100 100"><polygon points="50,90 94,14 6,14" fill="#fff" stroke="#dc2626" stroke-width="9"/></svg>`
+    };
 
-    const radioSelect = document.getElementById("radioSelect");
-    const radioPlayer = document.getElementById("radioPlayer");
-    const radioLabel = document.getElementById("radioLabel");
+    const questionBank = [
+        {
+            id: 1,
+            chapter: "هێماکانی مەترسی (Segnali di pericolo)",
+            sign: "pericolo",
+            signName: "Pericolo generico",
+            it: "Il segnale raffigurato preannuncia un pericolo per il quale non è previsto uno specifico simbolo.",
+            tr: {
+                ku: "ئەم هێمایە ئاگادارت دەکاتەوە لە مەترسییەکی گشتی کە هێمایەکی تایبەتی بۆ دانەنراوە.",
+                kmr: "ئەڤ هێمایە تە ئاگەهدار دکەت ژ مەترسییەکا گشتی کو هێمایەکێ تایبەت بۆ نەهاتییە دانان.",
+                it: "Il segnale raffigurato preannuncia un pericolo per il quale non è previsto uno specifico simbolo.",
+                en: "The depicted sign warns of a danger for which no specific symbol is provided.",
+                de: "Das abgebildete Zeichen warnt vor einer Gefahr, für die kein bestimmtes Symbol vorgesehen ist.",
+                tr: "Gösterilen işaret, özel bir sembolü bulunmayan genel bir tehlikeyi önceden bildirir.",
+                ar: "تشير الإشارة الموضحة إلى خطر عام لم يخصص له رمز محدد.",
+                fa: "تابلوی نشان داده شده خطری را اعلام می‌کند که نماد خاصی برای آن پیش‌بینی نشده است."
+            },
+            ans: "V"
+        },
+        {
+            id: 2,
+            chapter: "هێماکانی قەدەغەکردن (Segnali di divieto)",
+            sign: "divieto",
+            signName: "Divieto di accesso",
+            it: "Il segnale raffigurato vieta il transito a tutti i veicoli, compresi i motocicli.",
+            tr: {
+                ku: "ئەم هێمایە هاتوچۆکردن لە هەموو ئۆتۆمبێلێک قەدەغە دەکات، بە ماتۆڕسکیلەکانیشەوە.",
+                kmr: "ئەڤ هێمایە هاتنوچوونێ ل هەمی ترۆمبێلان قەدەغە دکەت، ب ماتۆرسکلان ژی ڤە.",
+                it: "Il segnale raffigurato vieta il transito a tutti i veicoli, compresi i motocicli.",
+                en: "The depicted sign prohibits transit to all vehicles, including motorcycles.",
+                de: "Das abgebildete Zeichen verbietet die Durchfahrt für alle Fahrzeuge, einschließlich Motorräder.",
+                tr: "Gösterilen işaret, motosikletler dahil tüm araçların geçişini yasaklar.",
+                ar: "تمنع الإشارة الموضحة مرور جميع المركبات، بما في ذلك الدراجات النارية.",
+                fa: "تابلوی نشان داده شده عبور تمامی وسایل نقلیه از جمله موتورسیکلت‌ها را ممنوع می‌کند."
+            },
+            ans: "V"
+        },
+        {
+            id: 3,
+            chapter: "هێماکانی ناچاری (Segnali di obbligo)",
+            sign: "obbligo",
+            signName: "Direzione obbligatoria diritto",
+            it: "In presenza del segnale raffigurato è consentito svoltare a destra al primo incrocio.",
+            tr: {
+                ku: "لە بوونی ئەم هێمایەدا ڕێگەپێدراوە لە یەکەم چوارڕیاندا پێچ بکەیتەوە بۆ لای ڕاست.",
+                kmr: "د هەبوونا ڤی هێماییدا ڕێک پێدایە د ئێکەم چوارڕیاندا لادەیە لایێ ڕاستێ.",
+                it: "In presenza del segnale raffigurato è consentito svoltare a destra al primo incrocio.",
+                en: "In the presence of the depicted sign, it is permitted to turn right at the first intersection.",
+                de: "Bei Vorhandensein des abgebildeten Zeichens ist es erlaubt, an der ersten Kreuzung rechts abzubiegen.",
+                tr: "Gösterilen işaretin bulunduğu yerde ilk kavşaktan sağa dönmeye izin verilir.",
+                ar: "عند وجود الإشارة الموضحة، يُسمح بالانعطاف يمينًا عند أول تقاطع.",
+                fa: "در صورت وجود تابلوی نشان داده شده، گردش به راست در اولین تقاطع مجاز است."
+            },
+            ans: "F"
+        },
+        {
+            id: 4,
+            chapter: "پێشەنگی (Segnali di precedenza)",
+            sign: "precedenza",
+            signName: "Dare precedenza",
+            it: "Il segnale raffigurato impone di rallentare e, se necessario, fermarsi per dare precedenza ai veicoli provenienti sia da destra che da sinistra.",
+            tr: {
+                ku: "ئەم هێمایە ناچارت دەکات خێرایی کەم بکەیتەوە و ئەگەر پێویست بوو بوەستیت بۆ پێدانی پێشەنگی بەو ئۆتۆمبێلانەی لە ڕاست و چەپەوە دێن.",
+                kmr: "ئەڤ هێمایە تە نەچار دکەت لەزاتیێ کێم بکەی و ئەگەر پێدڤی بوو ڕاوەستی دا پێشینەیێ بدەیە ترۆمبێلێن ژ ڕاست و چەپێ دهێن.",
+                it: "Il segnale raffigurato impone di rallentare e, se necessario, fermarsi per dare precedenza ai veicoli provenienti sia da destra che da sinistra.",
+                en: "The depicted sign requires slowing down and, if necessary, stopping to give way to vehicles coming from both right and left.",
+                de: "Das abgebildete Zeichen erfordert das Verlangsamen und gegebenenfalls das Anhalten, um Fahrzeugen von rechts und links Vorfahrt zu gewähren.",
+                tr: "Gösterilen işaret, hem sağdan hem soldan gelen araçlara yol vermek için yavaşlamayı ve gerekirse durmayı zorunlu kılar.",
+                ar: "تفرض الإشارة الموضحة التمهل، وعند الضرورة التوقف لإعطاء الأولوية للمركبات القادمة من اليمين واليسار.",
+                fa: "تابلوی نشان داده شده الزام می‌کند سرعت را کم کرده و در صورت لزوم برای دادن حق تقدم به وسایل نقلیه‌ای که از راست و چپ می‌آیند توقف کنید."
+            },
+            ans: "V"
+        },
+        {
+            id: 5,
+            chapter: "خێرایی و سەلامەتی (Limiti di velocità)",
+            sign: "divieto",
+            signName: "Limiti generali",
+            it: "Sulle autostrade il limite massimo di velocità per le autovetture è di 150 km/h in caso di pioggia.",
+            tr: {
+                ku: "لەسەر ڕێگا خێراکان (ئۆتۆستراد) زۆرترین خێرایی بۆ ئۆتۆمبێلی تایبەت ١٥٠ کم/کاتژمێرە لە کاتی بارانباریندا.",
+                kmr: "ل سەر ڕێکێن بلەز زێدەترین لەزاتی بۆ ترۆمبێلێن تایبەت ١٥٠ کم/دەمژمێرە د دەمێ بارانبارینێدا.",
+                it: "Sulle autostrade il limite massimo di velocità per le autovetture è di 150 km/h in caso di pioggia.",
+                en: "On motorways, the maximum speed limit for passenger cars is 150 km/h in case of rain.",
+                de: "Auf Autobahnen beträgt die zulässige Höchstgeschwindigkeit für Personenkraftwagen bei Regen 150 km/h.",
+                tr: "Otoyollarda yağmur yağması durumunda binek otomobiller için azami hız sınırı 150 km/saattir.",
+                ar: "على الطرق السريعة، الحد الأقصى للسرعة لسيارات الركاب هو 150 كم/ساعة في حالة هطول الأمطار.",
+                fa: "در آزادراه‌ها حداکثر سرعت مجاز برای خودروهای سواری در هنگام بارندگی ۱۵۰ کیلومتر در ساعت است."
+            },
+            ans: "F"
+        }
+    ];
 
-    function loadRadioChannel() {
-      const parts = radioSelect.value.split("|");
-      radioPlayer.src = parts[0];
-      radioLabel.textContent = "ڕادیۆ: " + (parts[1] || "");
+    let examQuestions = [];
+    function build30Exam() {
+        examQuestions = [];
+        for (let i = 0; i < 30; i++) {
+            const base = questionBank[i % questionBank.length];
+            examQuestions.push({ ...base, qNum: i + 1 });
+        }
     }
 
-    radioSelect.addEventListener("change", function () {
-      loadRadioChannel();
-      radioPlayer.play().catch(function () {});
-    });
-    loadRadioChannel();
-  </script>
+    function orderVIPWhatsApp(duration, price) {
+        const msg = encodeURIComponent(`سڵاو کاک اسماعیل، دەمەوێت کارتی VIP ی K-Patente بکڕم:
+ماوە: ${duration}
+نرخ: ${price}
+تکایە کۆدی VIP م بۆ دروست بکە.`);
+        window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
+    }
+
+    function toggleLangMenu() {
+        const menu = document.getElementById('lang-menu');
+        menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function setLanguage(lang, badge) {
+        currentLang = lang;
+        document.getElementById('current-lang-badge').innerText = badge;
+        document.getElementById('lang-menu').style.display = 'none';
+        document.querySelectorAll('.lang-option').forEach(el => el.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        renderExamQuestion();
+        renderMistakes();
+    }
+
+    // هەر کۆدێکی VIP دروستکرابێت یان کۆدی چوونەژوورەوەی بەڕێوەبەر (1234) هەموو بەشەکانی VIP دەکاتەوە
+    function checkVIPAccess() {
+        const code = document.getElementById('vip-code-input').value.trim().toUpperCase();
+        if (code === '1234' || code.startsWith('VIP-') || code === 'VIP2026') {
+            document.getElementById('vip-gate').style.display = 'none';
+            document.getElementById('vip-content').style.display = 'block';
+            build30Exam();
+            renderExamPills();
+            renderExamQuestion();
+            renderVIPVideos();
+            renderChapters();
+            renderMistakes();
+            startTimer();
+        } else {
+            alert('کۆدی VIP هەڵەیە! تکایە پەنجە بنێ بە یەکێک لە کارتەکاندا تا لە واتسئاپ کۆدت بۆ بنێردرێت.');
+        }
+    }
+
+    function openSubView(viewId, card) {
+        document.querySelectorAll('.sub-view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.menu-card').forEach(c => c.classList.remove('active'));
+        document.getElementById(viewId).classList.add('active');
+        card.classList.add('active');
+    }
+
+    function renderVIPVideos() {
+        const grid = document.getElementById('vip-videos-grid');
+        const sel = document.getElementById('vid-slot-select');
+        grid.innerHTML = '';
+        sel.innerHTML = '';
+
+        vipVideos.forEach((v, idx) => {
+            const hasUrl = v.url && v.url.trim() !== '';
+            grid.innerHTML += `
+                <div class="vid-card" onclick="playVIPVideo(${idx})">
+                    <div class="vid-thumb">
+                        <span class="vid-num-badge">${v.num}</span>
+                        <span>${hasUrl ? '▶️' : '🎬'}</span>
+                    </div>
+                    <div class="vid-title">${v.title}</div>
+                    <div class="vid-status" style="color:${hasUrl ? '#4ade80' : '#94a3b8'};">
+                        ${hasUrl ? '✔ ئامادەیە بۆ سەیرکردن' : 'شوێنی ڤیدیۆی VIP'}
+                    </div>
+                </div>
+            `;
+            sel.innerHTML += `<option value="${idx}">ڤیدیۆی ژمارە ${v.num} - ${v.title}</option>`;
+        });
+    }
+
+    function playVIPVideo(idx) {
+        const v = vipVideos[idx];
+        if (!v.url) {
+            alert(`ڤیدیۆی ژمارە ${v.num} (${v.title}):
+تکایە سەرەتا لە بەشی "زیادکردنی تاقیکردنەوە و ڤیدیۆی نوێ" لینکی ئەم ڤیدیۆیە دابنێ.`);
+            return;
+        }
+        const box = document.getElementById('vip-video-player');
+        const vidEl = document.getElementById('vip-video-el');
+        box.style.display = 'block';
+        document.getElementById('vip-vid-now').innerText = `🎬 ڤیدیۆی ${v.num}: ${v.title}`;
+        vidEl.src = v.url;
+        vidEl.play();
+        box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function saveVIPVideo() {
+        const idx = parseInt(document.getElementById('vid-slot-select').value, 10);
+        const title = document.getElementById('vid-custom-title').value.trim();
+        const url = document.getElementById('vid-custom-url').value.trim();
+
+        if (!url) {
+            alert('تکایە لینکی فایلی ڤیدیۆکە بنووسە!');
+            return;
+        }
+        if (title) vipVideos[idx].title = title;
+        vipVideos[idx].url = url;
+
+        document.getElementById('vid-custom-title').value = '';
+        document.getElementById('vid-custom-url').value = '';
+        renderVIPVideos();
+        alert(`ڤیدیۆی ژمارە ${idx + 1} بە سەرکەوتوویی لە بەشی VIP تۆمارکرا!`);
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (examFinished) return;
+            timerSeconds--;
+            if (timerSeconds <= 0) {
+                finishExam();
+                return;
+            }
+            const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const s = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('exam-timer').innerText = `${m}:${s}`;
+        }, 1000);
+    }
+
+    function speakText(text, langCode) {
+        if (!('speechSynthesis' in window)) {
+            alert('بڕاوزەرەکەت پشتگیری خوێندنەوەی دەنگی ناکات.');
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const langMap = {
+            it: 'it-IT',
+            tr: 'tr-TR',
+            de: 'de-DE',
+            en: 'en-US',
+            ar: 'ar-SA',
+            fa: 'fa-IR',
+            ku: 'ar-SA',
+            kmr: 'tr-TR'
+        };
+        utter.lang = langMap[langCode] || 'it-IT';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+    }
+
+    function getNativeAudioLabel() {
+        const labels = {
+            tr: '🔊 Türkçe Oku (تورکی)',
+            de: '🔊 Deutsch Vorlesen (ئەڵمانی)',
+            en: '🔊 Read in English (ئینگلیزی)',
+            ar: '🔊 قراءة بالعربية',
+            fa: '🔊 خواندن به فارسی',
+            ku: '🔊 خوێندنەوەی وەرگێڕان',
+            kmr: '🔊 خوێندنا وەرگێڕانێ',
+            it: '🔊 Ascolta Italiano'
+        };
+        return labels[currentLang] || '🔊 خوێندنەوەی دەنگ';
+    }
+
+    function renderExamPills() {
+        const bar = document.getElementById('exam-pills');
+        bar.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            let cls = 'q-num-pill';
+            if (idx === currentExamIndex) cls += ' current';
+            if (examFinished) {
+                cls += (userAnswers[idx] === q.ans) ? ' res-ok' : ' res-err';
+            } else if (userAnswers[idx] === 'V') {
+                cls += ' answered-v';
+            } else if (userAnswers[idx] === 'F') {
+                cls += ' answered-f';
+            }
+            bar.innerHTML += `<button class="${cls}" onclick="goToExamQ(${idx})">${idx + 1}</button>`;
+        });
+    }
+
+    function goToExamQ(idx) {
+        currentExamIndex = idx;
+        renderExamPills();
+        renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+        const q = examQuestions[currentExamIndex];
+        const trText = q.tr[currentLang] || q.tr['ku'];
+        const userAns = userAnswers[currentExamIndex];
+
+        let vClass = 'vf-btn' + (userAns === 'V' ? ' selected-v' : '');
+        let fClass = 'vf-btn' + (userAns === 'F' ? ' selected-f' : '');
+        let expHTML = '';
+
+        if (examFinished) {
+            if (q.ans === 'V') vClass += ' correct-ans';
+            if (q.ans === 'F') fClass += ' correct-ans';
+            if (userAns && userAns !== q.ans) {
+                if (userAns === 'V') vClass += ' wrong-ans';
+                if (userAns === 'F') fClass += ' wrong-ans';
+            }
+            const isOk = (userAns === q.ans);
+            expHTML = `<div class="explanation-box ${isOk ? 'exp-ok' : 'exp-err'}" style="display:block;">
+                ${isOk ? '✅ وەڵامەکەت ڕاستە!' : '❌ وەڵامەکەت هەڵەیە! وەڵامی دروست: ' + (q.ans === 'V' ? 'V (ڕاستە)' : 'F (هەڵەیە)')}
+            </div>`;
+        }
+
+        const escapedIt = q.it.replace(/'/g, "\'");
+        const escapedTr = trText.replace(/'/g, "\'");
+
+        document.getElementById('exam-card-area').innerHTML = `
+            <div class="q-header-row">
+                <span>پرسیاری <strong>${currentExamIndex + 1}</strong> لە ٣٠</span>
+                <span>${q.chapter}</span>
+            </div>
+
+            <div class="sign-box">
+                ${signSVGs[q.sign]}
+                <div class="sign-caption">${q.signName}</div>
+            </div>
+
+            <div class="it-text-box">${q.it}</div>
+            <div class="tr-text-box">${trText}</div>
+
+            <div class="audio-bar">
+                <button class="audio-btn" onclick="speakText('${escapedIt}', 'it')">🇮🇹 دەنگی ئیتاڵی</button>
+                <button class="audio-btn" onclick="speakText('${escapedTr}', '${currentLang}')">${getNativeAudioLabel()}</button>
+            </div>
+
+            <div class="vf-grid">
+                <button class="${vClass}" onclick="selectAnswer('V')">V (ڕاستە)</button>
+                <button class="${fClass}" onclick="selectAnswer('F')">F (هەڵەیە)</button>
+            </div>
+
+            ${expHTML}
+
+            <div class="nav-controls">
+                <button class="btn-prev" onclick="prevExamQ()">⬅ پێشوو</button>
+                <button class="btn-next" onclick="nextExamQ()">دواتر ➡</button>
+                <button class="btn-finish" onclick="finishExam()">✔ تەواوکردن</button>
+            </div>
+        `;
+    }
+
+    function selectAnswer(val) {
+        if (examFinished) return;
+        userAnswers[currentExamIndex] = val;
+        renderExamPills();
+        renderExamQuestion();
+    }
+
+    function prevExamQ() {
+        if (currentExamIndex > 0) goToExamQ(currentExamIndex - 1);
+    }
+
+    function nextExamQ() {
+        if (currentExamIndex < 29) goToExamQ(currentExamIndex + 1);
+    }
+
+    function finishExam() {
+        examFinished = true;
+        let errors = 0;
+        examQuestions.forEach((q, idx) => {
+            if (userAnswers[idx] !== q.ans) {
+                errors++;
+                mistakeIds.add(q.id);
+            }
+        });
+        document.getElementById('err-counter').innerText = errors;
+        renderExamPills();
+        renderExamQuestion();
+        renderMistakes();
+
+        const passed = errors <= 3;
+        const sumBox = document.getElementById('exam-summary-box');
+        sumBox.style.display = 'block';
+        sumBox.innerHTML = `
+            <h3 style="margin:0 0 8px; color:${passed ? '#4ade80' : '#f87171'};">
+                ${passed ? '🎉 پیرۆزە! لە تاقیکردنەوەکە دەرچوویت (IDONEO)' : '⚠️ دەرنەچوویت (NON IDONEO)'}
+            </h3>
+            <p style="font-size:14px; margin:0 0 12px;">ژمارەی هەڵەکانت: <strong>${errors}</strong> لە ٣٠ پرسیار (زۆرترین هەڵەی ڕێگەپێدراو: ٣)</p>
+            <button class="action-btn" onclick="restartExam()">🔄 تاقیکردنەوەیەکی نوێ</button>
+        `;
+    }
+
+    function restartExam() {
+        examFinished = false;
+        userAnswers = {};
+        currentExamIndex = 0;
+        timerSeconds = 30 * 60;
+        document.getElementById('err-counter').innerText = '0';
+        document.getElementById('exam-summary-box').style.display = 'none';
+        build30Exam();
+        renderExamPills();
+        renderExamQuestion();
+    }
+
+    function renderChapters() {
+        const list = document.getElementById('chapters-list');
+        list.innerHTML = '';
+        questionBank.forEach((q, idx) => {
+            list.innerHTML += `
+                <div class="chapter-item" onclick="showStudyCard(${idx})">
+                    <div>
+                        <div style="font-weight:bold; font-size:14px;">${idx + 1}. ${q.chapter}</div>
+                        <div style="font-size:12px; color:#94a3b8;">${q.signName}</div>
+                    </div>
+                    <span class="chap-badge">خوێندنەوە</span>
+                </div>
+            `;
+        });
+    }
+
+    function showStudyCard(idx) {
+        const q = questionBank[idx];
+        const trText = q.tr[currentLang] || q.tr['ku'];
+        const escapedIt = q.it.replace(/'/g, "\'");
+        const escapedTr = trText.replace(/'/g, "\'");
+        document.getElementById('study-questions-area').innerHTML = `
+            <div class="question-card">
+                <div style="color:var(--gold); font-weight:bold; margin-bottom:8px;">📖 ${q.chapter}</div>
+                <div class="sign-box">
+                    ${signSVGs[q.sign]}
+                    <div class="sign-caption">${q.signName}</div>
+                </div>
+                <div class="it-text-box">${q.it}</div>
+                <div class="tr-text-box">${trText}</div>
+                <div class="audio-bar">
+                    <button class="audio-btn" onclick="speakText('${escapedIt}', 'it')">🇮🇹 دەنگی ئیتاڵی</button>
+                    <button class="audio-btn" onclick="speakText('${escapedTr}', '${currentLang}')">${getNativeAudioLabel()}</button>
+                </div>
+                <div style="background:#064e3b; color:#a7f3d0; padding:10px; border-radius:8px; text-align:center; font-weight:bold;">
+                    وەڵامی فەرمی: ${q.ans === 'V' ? 'V (ڕاستە - Vero)' : 'F (هەڵەیە - Falso)'}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderMistakes() {
+        const container = document.getElementById('mistakes-list');
+        container.innerHTML = '';
+        if (mistakeIds.size === 0) {
+            container.innerHTML = '<div style="text-align:center; padding:20px; color:#94a3b8;">هیچ هەڵەیەکت تۆمار نەکراوە!</div>';
+            return;
+        }
+        mistakeIds.forEach(id => {
+            const q = questionBank.find(item => item.id === id);
+            if (!q) return;
+            const trText = q.tr[currentLang] || q.tr['ku'];
+            container.innerHTML += `
+                <div class="question-card">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                        <span style="color:#f87171; font-weight:bold;">❌ پرسیاری هەڵەکراو #${q.id}</span>
+                        <span style="color:#4ade80; font-weight:bold;">دروست: ${q.ans}</span>
+                    </div>
+                    <div class="it-text-box" style="font-size:13px;">${q.it}</div>
+                    <div class="tr-text-box" style="font-size:13px;">${trText}</div>
+                </div>
+            `;
+        });
+    }
+
+    function addCustomQuestion() {
+        const sign = document.getElementById('new-q-sign').value;
+        const it = document.getElementById('new-q-it').value.trim();
+        const ku = document.getElementById('new-q-ku').value.trim() || it;
+        const tr = document.getElementById('new-q-tr').value.trim() || it;
+        const de = document.getElementById('new-q-de').value.trim() || it;
+        const en = document.getElementById('new-q-en').value.trim() || it;
+        const ans = document.getElementById('new-q-ans').value;
+
+        if (!it) {
+            alert('تکایە دەقی پرسیارەکە بە ئیتاڵی بنووسە!');
+            return;
+        }
+
+        const newId = questionBank.length + 1;
+        questionBank.push({
+            id: newId,
+            chapter: "تاقیکردنەوە زیادکراوەکان",
+            sign: sign,
+            signName: "پرسیاری نوێ #" + newId,
+            it: it,
+            tr: { ku, kmr: ku, it, en, de, tr, ar: ku, fa: ku },
+            ans: ans
+        });
+
+        document.getElementById('new-q-it').value = '';
+        document.getElementById('new-q-ku').value = '';
+        document.getElementById('new-q-tr').value = '';
+        document.getElementById('new-q-de').value = '';
+        document.getElementById('new-q-en').value = '';
+
+        alert('پرسیارەکە بە سەرکەوتوویی زیادکرا بۆ ناو تاقیکردنەوەکان و بەشی خوێندنەوە!');
+        build30Exam();
+        renderChapters();
+    }
+</script>
+
 </body>
 </html>

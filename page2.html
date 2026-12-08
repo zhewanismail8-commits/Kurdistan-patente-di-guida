@@ -1,926 +1,614 @@
 <!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K-Patente - پەڕەی دوو (٣،٠٠٠ پرسیار)</title>
-  <style>
-    :root {
-      --bg: #0b0b0d;
-      --card: #121216;
-      --card-2: #19191f;
-      --gold: #facc15;
-      --gold-soft: rgba(250, 204, 21, 0.14);
-      --gold-border: rgba(250, 204, 21, 0.45);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --green: #22c55e;
-      --red: #ef4444;
-      --border: #2b2b34;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Patente | پەڕەی دووەم - تیڤی، ڕادیۆ و بەڕێوەبەر</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --gold: #f59e0b;
+            --vintage-wood: #5c3a21;
+            --vintage-cream: #f4ebd0;
+            --text-light: #f8fafc;
+            --accent: #3b82f6;
+        }
+        * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+        body {
+            margin: 0;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding-bottom: 90px;
+        }
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+        }
+        header h1 { margin: 0; font-size: 20px; color: var(--gold); }
 
-    * {
-      box-sizing: border-box;
-    }
+        .main-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 12px;
+            background: #162032;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .tab-btn {
+            background: var(--card-bg);
+            color: white;
+            border: 1px solid #334155;
+            padding: 12px 5px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .tab-btn.active {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+        }
 
-    body {
-      margin: 0;
-      padding: 12px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.55;
-    }
+        .section { display: none; padding: 15px; max-width: 700px; margin: auto; }
+        .section.active { display: block; }
 
-    .app-wrap {
-      max-width: 780px;
-      margin: 0 auto;
-    }
+        .vintage-box {
+            background: linear-gradient(145deg, #6f472b, #4a2e19);
+            border: 4px solid #382212;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5), inset 0 0 15px rgba(0,0,0,0.6);
+        }
+        .vintage-screen {
+            background: #111;
+            border: 3px solid #d4af37;
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            position: relative;
+        }
+        .vintage-icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .vintage-title {
+            color: var(--vintage-cream);
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
 
-    .panel {
-      background: var(--card);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
+        .country-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+        .country-btn {
+            background: #334155;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .country-btn.active {
+            background: var(--accent);
+            font-weight: bold;
+        }
 
-    .top-nav {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
+        .channel-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card-bg);
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            cursor: pointer;
+        }
+        .channel-item:hover { border-color: var(--gold); }
+        .ch-num {
+            background: var(--gold);
+            color: #000;
+            font-weight: bold;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .ch-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .ch-name { font-size: 14px; font-weight: bold; }
+        .ch-tag {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+        .play-badge {
+            background: #16a34a;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
 
-    .nav-btn {
-      background: var(--card-2);
-      border: 1.5px solid var(--gold-border);
-      color: var(--gold);
-      font-weight: 800;
-      padding: 9px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.92rem;
-      text-decoration: none;
-      text-align: center;
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+        .player-container {
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 2px solid var(--gold);
+            display: none;
+        }
+        video, audio { width: 100%; display: block; }
 
-    .nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+        .admin-card {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .admin-card h3 {
+            margin-top: 0;
+            color: var(--gold);
+            font-size: 16px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 8px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            font-size: 14px;
+        }
+        .action-btn {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .vip-result {
+            background: #064e3b;
+            color: #a7f3d0;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
 
-    .page-title {
-      text-align: center;
-      font-weight: 800;
-      color: var(--text);
-      font-size: 1rem;
-      padding: 0 4px;
-      white-space: nowrap;
-    }
+        .founder-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 14px;
+            margin-bottom: 15px;
+        }
+        .founder-img {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            background: #334155;
+        }
+        .social-links a {
+            display: inline-block;
+            margin-top: 6px;
+            margin-left: 8px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .wa-btn { background: #25D366; }
+        .fb-btn { background: #1877F2; }
 
-    .pill-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .pill-box {
-      background: var(--card-2);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pill-box.gold-pill {
-      color: var(--gold);
-    }
-
-    .lang-inline-select {
-      background: transparent;
-      color: var(--gold);
-      border: none;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      outline: none;
-      padding: 0 2px;
-    }
-
-    .lang-inline-select option {
-      background: #141418;
-      color: #f8fafc;
-    }
-
-    .mode-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .mode-btn {
-      background: var(--card-2);
-      border: 1.5px solid var(--gold-border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .mode-btn.active {
-      background: var(--gold-soft);
-      color: var(--gold);
-      border-color: var(--gold);
-    }
-
-    .banner-box {
-      background: var(--card-2);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .banner-box h2 {
-      margin: 0 0 4px;
-      color: var(--gold);
-      font-size: 1.02rem;
-      font-weight: 800;
-    }
-
-    .banner-box p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .jump-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .jump-input {
-      width: 100%;
-      background: var(--card-2);
-      border: 1px solid var(--gold-border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .action-btn {
-      background: var(--card-2);
-      border: 1.5px solid var(--gold-border);
-      color: var(--gold);
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .badge-gold {
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
-    }
-
-    .q-card {
-      background: var(--card);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .q-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .audio-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .audio-btn {
-      background: var(--card-2);
-      border: 1.5px solid var(--gold-border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .audio-btn.stop {
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.5);
-    }
-
-    .audio-note {
-      font-size: 0.78rem;
-      color: #fde68a;
-      margin-bottom: 8px;
-      text-align: center;
-      display: none;
-    }
-
-    .q-text-box {
-      background: var(--card-2);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .q-main-text {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .q-it-text {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #fde68a;
-      direction: ltr;
-      text-align: left;
-      background: rgba(11, 11, 13, 0.65);
-      border-right: 3px solid var(--gold);
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-    }
-
-    .q-tr-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .lang-chip {
-      background: #111115;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 3px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .lang-chip.active {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: var(--gold-soft);
-    }
-
-    .ans-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .ans-choice {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-
-    .ans-choice.selected-true {
-      border-color: var(--green);
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-    }
-
-    .ans-choice.selected-false {
-      border-color: var(--red);
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-    }
-
-    .result-line {
-      margin-top: 8px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .pager-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      margin-bottom: 24px;
-    }
-  </style>
+        /* شریتی پێنج پەڕە لە بنەوە */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #1e293b, #0f172a);
+            border-top: 2px solid var(--gold);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            padding: 8px 6px;
+            z-index: 999;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.65);
+        }
+        .page-nav-btn {
+            padding: 8px 3px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #334155;
+            background: var(--card-bg);
+            color: var(--text-light);
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.25;
+        }
+        .page-nav-btn span.p-num {
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+        .page-nav-btn.active-page {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+        }
+    </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <section class="panel">
-      <div class="top-nav">
-        <a class="nav-btn" id="prevPageLink" href="index.html">◀ پەڕەی یەک</a>
-        <div class="page-title" id="pageTitle">پەڕەی دوو</div>
-        <a class="nav-btn" id="nextPageLink" href="page3.html">پەڕەی سی ▶</a>
-      </div>
 
-      <div class="pill-row">
-        <div class="pill-box">
-          <span>📅</span>
-          <span id="liveDate">یەکشەممە، ٠٦/١٢/٢٠٢٦</span>
+<header>
+    <h1>K-Patente | پەڕەی دووەم</h1>
+</header>
+
+<div class="main-tabs">
+    <button class="tab-btn active" onclick="switchTab('tv-sec', this)">📺 تیڤی کلاسیک</button>
+    <button class="tab-btn" onclick="switchTab('radio-sec', this)">📻 ڕادیۆ کلاسیک</button>
+    <button class="tab-btn" onclick="switchTab('admin-sec', this)">🔐 بەڕێوەبەر</button>
+</div>
+
+<!-- ================= ١. بەشی تیڤی ================= -->
+<div id="tv-sec" class="section active">
+    <div class="vintage-box">
+        <div class="vintage-screen">
+            <span class="vintage-icon">📺</span>
+            <div class="vintage-title">تەلەڤزیۆنی کلاسیکی K-Patente</div>
         </div>
-        <div class="pill-box gold-pill">
-          <span>🕒</span>
-          <span id="liveClock">١١:٢٤:١١ د.ن</span>
-        </div>
-      </div>
-
-      <div class="pill-row">
-        <div class="pill-box gold-pill">
-          <span id="uiLangLabel">🌐 زمان:</span>
-          <select id="uiLangSelect" class="lang-inline-select">
-            <option value="ckb">سۆرانی</option>
-            <option value="it">Italiano</option>
-            <option value="en">English</option>
-            <option value="ar">العربية</option>
-            <option value="fa">فارسی</option>
-            <option value="tr">Türkçe</option>
-          </select>
-        </div>
-        <div class="pill-box gold-pill">
-          <span>FREE • 3,000</span>
-        </div>
-      </div>
-
-      <div class="mode-row">
-        <button class="mode-btn" id="modeExamBtn">📝 تاقیکردنەوەی گشتی (٣٠ پرسیار)</button>
-        <button class="mode-btn active" id="modeReadBtn">📖 خوێندنی ٣،٠٠٠ پرسیار</button>
-      </div>
-
-      <div class="banner-box">
-        <h2 id="bannerHeading">بەشی فری — ٣،٠٠٠ پرسیار و دەقی ئیتالی</h2>
-        <p id="modeDesc">تاقیکردنەوەی گشتی لە ٣٠ پرسیار بە کاتی دیاریکراو و پیشاندانی هەڵەکان لە کۆتاییدا.</p>
-      </div>
-
-      <div class="jump-row">
-        <input type="number" min="1" max="3000" id="jumpInput" class="jump-input" placeholder="1 - 3000" />
-        <button class="action-btn" id="jumpBtn">بڕۆ</button>
-        <button class="action-btn" id="randBtn">هەڕەمەکی</button>
-      </div>
-    </section>
-
-    <div class="audio-note" id="audioNote"></div>
-    <main id="questionsList"></main>
-
-    <div class="pager-bottom">
-      <button class="nav-btn" id="bottomPrev">◀ پێشوو</button>
-      <span id="bottomInfo" class="badge-gold">پرسیاری ١ تا ١٠ لە ٣،٠٠٠</span>
-      <button class="nav-btn" id="bottomNext">دواتر ▶</button>
     </div>
-  </div>
 
-  <script>
-    const TOTAL_QUESTIONS = 3000;
-    const PER_PAGE = 10;
+    <div id="tv-player-box" class="player-container">
+        <div id="now-playing-tv" style="padding:8px; background:#1e293b; font-size:13px; color:#f59e0b;"></div>
+        <video id="tv-video" controls playsinline></video>
+    </div>
 
-    const UI_I18N = {
-      ckb: {
-        dir: "rtl",
-        prevPage: "◀ پەڕەی یەک",
-        title: "پەڕەی دوو",
-        nextPage: "پەڕەی سی ▶",
-        langLbl: "🌐 زمان:",
-        readBtn: "📖 خوێندنی ٣،٠٠٠ پرسیار",
-        examBtn: "📝 تاقیکردنەوەی گشتی (٣٠ پرسیار)",
-        bannerH: "بەشی فری — ٣،٠٠٠ پرسیار و دەقی ئیتالی",
-        descRead: "خوێندنی هەموو ٣،٠٠٠ پرسیاری پەڕەی دووەم بە دەقی کوردی، دەقی ئیتالی، وەرگێڕانی زمانەکان، و خوێندنەوەی دەنگ.",
-        descExam: "تاقیکردنەوەی گشتی لە ٣٠ پرسیار بە کاتی دیاریکراو و پیشاندانی هەڵەکان لە کۆتاییدا.",
-        jumpBtn: "بڕۆ",
-        randBtn: "هەڕەمەکی",
-        prevQ: "◀ پێشوو",
-        nextQ: "دواتر ▶",
-        listenBtn: "🔊 خوێندنەوەی دەنگی ئیتالی",
-        stopBtn: "⏹ ڕاگرتن",
-        trueTxt: "ڕاست (Vero)",
-        falseTxt: "هەڵە (Falso)",
-        correctMsg: "وەڵامەکەت ڕاستە ✓",
-        wrongMsg: "وەڵامەکەت هەڵەیە ✗ — وەڵامی دروست:",
-        qHeader: (id) => `پرسیاری ${id} لە ٣،٠٠٠`,
-        bottomTxt: (s, e) => `پرسیاری ${s} تا ${e} لە ٣،٠٠٠`,
-        noSpeech: "خوێندنەوەی دەنگ لەم وێبگەڕەدا بەردەست نییە."
-      },
-      it: {
-        dir: "ltr",
-        prevPage: "◀ Pagina uno",
-        title: "Pagina due",
-        nextPage: "Pagina tre ▶",
-        langLbl: "🌐 Lingua:",
-        readBtn: "📖 Studio 3.000 domande",
-        examBtn: "📝 Esame generale (30 domande)",
-        bannerH: "Sezione Free — 3.000 domande e testo italiano",
-        descRead: "Studio di tutte le 3.000 domande della seconda pagina con testo italiano, traduzioni e lettura vocale.",
-        descExam: "Esame generale da 30 domande con tempo stabilito e riepilogo errori finale.",
-        jumpBtn: "Vai",
-        randBtn: "Casuale",
-        prevQ: "◀ Precedente",
-        nextQ: "Successivo ▶",
-        listenBtn: "🔊 Ascolta testo italiano",
-        stopBtn: "⏹ Ferma",
-        trueTxt: "Vero",
-        falseTxt: "Falso",
-        correctMsg: "Risposta corretta ✓",
-        wrongMsg: "Risposta errata ✗ — Risposta giusta:",
-        qHeader: (id) => `Domanda ${id} di 3.000`,
-        bottomTxt: (s, e) => `Domande da ${s} a ${e} di 3.000`,
-        noSpeech: "La sintesi vocale non è disponibile su questo browser."
-      },
-      en: {
-        dir: "ltr",
-        prevPage: "◀ Page One",
-        title: "Page Two",
-        nextPage: "Page Three ▶",
-        langLbl: "🌐 Language:",
-        readBtn: "📖 Study 3,000 Questions",
-        examBtn: "📝 General Exam (30 Questions)",
-        bannerH: "Free Section — 3,000 Questions & Italian Text",
-        descRead: "Study all 3,000 questions on page two with Italian text, translations, and audio reading.",
-        descExam: "General exam of 30 questions with set time and error review at the end.",
-        jumpBtn: "Go",
-        randBtn: "Random",
-        prevQ: "◀ Prev",
-        nextQ: "Next ▶",
-        listenBtn: "🔊 Listen (Italian)",
-        stopBtn: "⏹ Stop",
-        trueTxt: "True (Vero)",
-        falseTxt: "False (Falso)",
-        correctMsg: "Correct answer ✓",
-        wrongMsg: "Wrong answer ✗ — Correct:",
-        qHeader: (id) => `Question ${id} of 3,000`,
-        bottomTxt: (s, e) => `Questions ${s} to ${e} of 3,000`,
-        noSpeech: "Speech synthesis is not supported in this browser."
-      },
-      ar: {
-        dir: "rtl",
-        prevPage: "◀ الصفحة الأولى",
-        title: "الصفحة الثانية",
-        nextPage: "الصفحة الثالثة ▶",
-        langLbl: "🌐 اللغة:",
-        readBtn: "📖 دراسة ٣،٠٠٠ سؤال",
-        examBtn: "📝 امتحان عام (٣٠ سؤالاً)",
-        bannerH: "القسم المجاني — ٣،٠٠٠ سؤال والنص الإيطالي",
-        descRead: "دراسة جميع أسئلة الصفحة الثانية (٣،٠٠٠ سؤال) مع النص الإيطالي والترجمة والقراءة الصوتية.",
-        descExam: "امتحان عام من ٣٠ سؤالاً بوقت محدد وعرض الأخطاء في النهاية.",
-        jumpBtn: "اذهب",
-        randBtn: "عشوائي",
-        prevQ: "◀ السابق",
-        nextQ: "التالي ▶",
-        listenBtn: "🔊 قراءة النص الإيطالي",
-        stopBtn: "⏹ إيقاف",
-        trueTxt: "صح (Vero)",
-        falseTxt: "خطأ (Falso)",
-        correctMsg: "إجابتك صحيحة ✓",
-        wrongMsg: "إجابتك خاطئة ✗ — الإجابة الصحيحة:",
-        qHeader: (id) => `السؤال ${id} من ٣،٠٠٠`,
-        bottomTxt: (s, e) => `الأسئلة من ${s} إلى ${e} من ٣،٠٠٠`,
-        noSpeech: "القراءة الصوتية غير مدعومة في هذا المتصفح."
-      },
-      fa: {
-        dir: "rtl",
-        prevPage: "◀ صفحه یک",
-        title: "صفحه دوم",
-        nextPage: "صفحه سوم ▶",
-        langLbl: "🌐 زبان:",
-        readBtn: "📖 مطالعه ۳،۰۰۰ سوال",
-        examBtn: "📝 آزمون جامع (۳۰ سوال)",
-        bannerH: "بخش رایگان — ۳،۰۰۰ سوال و متن ایتالیایی",
-        descRead: "مطالعه تمام ۳،۰۰۰ سوال صفحه دوم همراه با متن ایتالیایی، ترجمه زبان‌ها و پخش صوتی.",
-        descExam: "آزمون جامع ۳۰ سوالی با زمان مشخص و نمایش خطاها در پایان.",
-        jumpBtn: "برو",
-        randBtn: "تصادفی",
-        prevQ: "◀ قبلی",
-        nextQ: "بعدی ▶",
-        listenBtn: "🔊 پخش صوتی ایتالیایی",
-        stopBtn: "⏹ توقف",
-        trueTxt: "درست (Vero)",
-        falseTxt: "نادرست (Falso)",
-        correctMsg: "پاسخ شما درست است ✓",
-        wrongMsg: "پاسخ شما نادرست است ✗ — پاسخ درست:",
-        qHeader: (id) => `سوال ${id} از ۳،۰۰۰`,
-        bottomTxt: (s, e) => `سوالات ${s} تا ${e} از ۳،۰۰۰`,
-        noSpeech: "پخش صوتی در این مرورگر پشتیبانی نمی‌شود."
-      },
-      tr: {
-        dir: "ltr",
-        prevPage: "◀ Birinci Sayfa",
-        title: "İkinci Sayfa",
-        nextPage: "Üçüncü Sayfa ▶",
-        langLbl: "🌐 Dil:",
-        readBtn: "📖 3.000 Soruyu Çalış",
-        examBtn: "📝 Genel Sınav (30 Soru)",
-        bannerH: "Ücretsiz Bölüm — 3.000 Soru ve İtalyanca Metin",
-        descRead: "İkinci sayfadaki tüm 3.000 soruyu İtalyanca metin, çeviriler ve sesli okuma ile çalışın.",
-        descExam: "Belirli sürede 30 soruluk genel sınav ve sonunda hataların gösterimi.",
-        jumpBtn: "Git",
-        randBtn: "Rastgele",
-        prevQ: "◀ Önceki",
-        nextQ: "Sonraki ▶",
-        listenBtn: "🔊 İtalyanca Dinle",
-        stopBtn: "⏹ Durdur",
-        trueTxt: "Doğru (Vero)",
-        falseTxt: "Yanlış (Falso)",
-        correctMsg: "Doğru cevap ✓",
-        wrongMsg: "Yanlış cevap ✗ — Doğrusu:",
-        qHeader: (id) => `Soru ${id} / 3.000`,
-        bottomTxt: (s, e) => `3.000 sorudan ${s} - ${e} arası`,
-        noSpeech: "Bu tarayıcıda sesli okuma desteklenmiyor."
-      }
+    <div class="country-bar" id="tv-countries">
+        <button class="country-btn active" onclick="renderTV('kurdish', this)">کوردی</button>
+        <button class="country-btn" onclick="renderTV('italy', this)">ئیتاڵیا</button>
+        <button class="country-btn" onclick="renderTV('arabic', this)">عەرەبی</button>
+    </div>
+
+    <div id="tv-list"></div>
+</div>
+
+<!-- ================= ٢. بەشی ڕادیۆ ================= -->
+<div id="radio-sec" class="section">
+    <div class="vintage-box">
+        <div class="vintage-screen">
+            <span class="vintage-icon">📻</span>
+            <div class="vintage-title">ڕادیۆی کلاسیکی K-Patente</div>
+        </div>
+    </div>
+
+    <div id="radio-player-box" class="player-container" style="padding:10px;">
+        <div id="now-playing-radio" style="margin-bottom:8px; font-size:13px; color:#f59e0b;"></div>
+        <audio id="radio-audio" controls></audio>
+    </div>
+
+    <div class="country-bar" id="radio-countries">
+        <button class="country-btn active" onclick="renderRadio('kurdish', this)">کوردی</button>
+        <button class="country-btn" onclick="renderRadio('italy', this)">ئیتاڵیا</button>
+        <button class="country-btn" onclick="renderRadio('arabic', this)">عەرەبی</button>
+    </div>
+
+    <div id="radio-list"></div>
+</div>
+
+<!-- ================= ٣. ژووری بەڕێوەبەر ================= -->
+<div id="admin-sec" class="section">
+    <div id="admin-login-box" class="admin-card">
+        <h3>🔐 چوونەژوورەوەی بەڕێوەبەر</h3>
+        <label>وشەی نهێنی بەڕێوەبەر بنووسە:</label>
+        <input type="password" id="admin-pass" placeholder="پاسۆرد (سەرەتایی: 1234)">
+        <button class="action-btn" onclick="unlockAdmin()">چوونەژوورەوە</button>
+    </div>
+
+    <div id="admin-panel" style="display:none;">
+        <div class="founder-box">
+            <img src="admin-photo.jpg" alt="Ismael" class="founder-img" onerror="this.src='https://via.placeholder.com/70?text=Ismael'">
+            <div>
+                <div style="font-weight:bold; font-size:16px; color:#f59e0b;">Ismael Hamadameen</div>
+                <div style="font-size:13px; color:#cbd5e1;">خاوەنی بیرۆکە و داهێنان</div>
+                <div class="social-links">
+                    <a href="https://wa.me/" target="_blank" class="wa-btn">واتسئاپ</a>
+                    <a href="https://facebook.com/" target="_blank" class="fb-btn">فەیسبووک</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <h3>💳 دروستکردنی کارتی VIP</h3>
+            <label>ماوەی بەشداریکردن هەڵبژێرە:</label>
+            <select id="vip-plan">
+                <option value="1M-25EUR">١ مانگ - ٢٥ یۆرۆ</option>
+                <option value="2M-40EUR">٢ مانگ - ٤٠ یۆرۆ</option>
+                <option value="3M-60EUR">٣ مانگ - ٦٠ یۆرۆ</option>
+                <option value="1Y-90EUR">١ ساڵ - ٩٠ یۆرۆ</option>
+            </select>
+            <button class="action-btn" onclick="generateVIP()">دروستکردنی کۆدی VIP</button>
+            <div id="vip-output" class="vip-result"></div>
+        </div>
+
+        <div class="admin-card">
+            <h3>🎬 بەڕێوەبردنی فایلە ڤیدیۆییەکان</h3>
+            <input type="text" id="vid-title" placeholder="ناونیشانی ڤیدیۆی فێرکاری">
+            <input type="text" id="vid-url" placeholder="لینکی فایلی ڤیدیۆ (MP4 / YouTube)">
+            <button class="action-btn" onclick="alert('فایلی ڤیدیۆیی بە سەرکەوتوویی تۆمارکرا!')">زیادکردنی ڤیدیۆ</button>
+        </div>
+
+        <div class="admin-card">
+            <h3>📢 بەڕێوەبردنی ڕیکلامەکان</h3>
+            <input type="text" id="ad-text" placeholder="دەقی ڕیکلام یان ناونیشان">
+            <input type="text" id="ad-link" placeholder="لینکی وێنەی ڕیکلام یان سایت">
+            <button class="action-btn" onclick="alert('ڕیکلامەکە نوێکرایەوە!')">بڵاوکردنەوەی ڕیکلام</button>
+        </div>
+
+        <div class="admin-card">
+            <h3>📡 زیادکردنی کەناڵی نوێ (تیڤی / ڕادیۆ)</h3>
+            <select id="new-type">
+                <option value="tv">تیڤی (TV)</option>
+                <option value="radio">ڕادیۆ (Radio)</option>
+            </select>
+            <select id="new-country" onchange="toggleCategorySelect()">
+                <option value="kurdish">کوردی (بەتەنیا یەک لیست)</option>
+                <option value="italy">ئیتاڵیا</option>
+                <option value="arabic">عەرەبی</option>
+            </select>
+            <div id="cat-wrapper" style="display:none;">
+                <select id="new-cat">
+                    <option value="فیلم و دراما">فیلم و دراما</option>
+                    <option value="وەرزش">وەرزش</option>
+                    <option value="گۆرانی و مۆسیقا">گۆرانی و مۆسیقا</option>
+                </select>
+            </div>
+            <input type="text" id="new-ch-name" placeholder="ناوی کەناڵ">
+            <input type="text" id="new-ch-url" placeholder="لینکی پەخشی راستەوخۆ (.m3u8 / .mp3)">
+            <button class="action-btn" onclick="addChannel()">زیادکردن بۆ لیست</button>
+        </div>
+    </div>
+</div>
+
+<!-- شریتی پێنج پەڕە لە بنەوە -->
+<nav class="bottom-nav">
+    <a href="index.html" class="page-nav-btn">
+        <span class="p-num">١</span>
+        <span>سەرەکی</span>
+    </a>
+    <a href="page2.html" class="page-nav-btn active-page">
+        <span class="p-num">٢</span>
+        <span>تیڤی و ڕادیۆ</span>
+    </a>
+    <a href="page3.html" class="page-nav-btn">
+        <span class="p-num">٣</span>
+        <span>پەڕەی ٣</span>
+    </a>
+    <a href="page4.html" class="page-nav-btn">
+        <span class="p-num">٤</span>
+        <span>پەڕەی ٤</span>
+    </a>
+    <a href="page5.html" class="page-nav-btn">
+        <span class="p-num">٥</span>
+        <span>پەڕەی ٥</span>
+    </a>
+</nav>
+
+<script>
+    let currentTVCountry = 'kurdish';
+    let currentRadioCountry = 'kurdish';
+
+    const tvData = {
+        kurdish: [
+            { name: "کوردستان تیڤی", url: "" },
+            { name: "ڕووداو", url: "" },
+            { name: "کوردسات", url: "" },
+            { name: "ئێن ئاڕ تی", url: "" },
+            { name: "کوردستان ٢٤", url: "" }
+        ],
+        italy: [
+            { name: "Rai Movie", cat: "فیلم و دراما", url: "" },
+            { name: "Iris", cat: "فیلم و دراما", url: "" },
+            { name: "Rai Sport", cat: "وەرزش", url: "" },
+            { name: "Sportitalia", cat: "وەرزش", url: "" },
+            { name: "RTL 102.5 TV", cat: "گۆرانی و مۆسیقا", url: "" },
+            { name: "Radio Italia TV", cat: "گۆرانی و مۆسیقا", url: "" }
+        ],
+        arabic: [
+            { name: "MBC 2", cat: "فیلم و دراما", url: "" },
+            { name: "Rotana Cinema", cat: "فیلم و دراما", url: "" },
+            { name: "beIN Sports News", cat: "وەرزش", url: "" },
+            { name: "Rotana Music", cat: "گۆرانی و مۆسیقا", url: "" }
+        ]
     };
 
-    const QUESTION_BANK = [
-      {
-        ckb: (n) => `پرسیاری فری ژمارە ${n}: پێش گۆڕینی ئاراستە یان تێپەڕاندن، بەکارهێنانی ئاماژە (Freccia) و سەیرکردنی ئاوێنەکان ئەرکێکی سەرەکی سەلامەتییە.`,
-        it: (n) => `Domanda libera n. ${n}: Prima di cambiare direzione o sorpassare, azionare la freccia e controllare gli specchietti è un obbligo di sicurezza.`,
-        en: "Using indicators (freccia) and checking mirrors before turning or overtaking is mandatory for road safety.",
-        ar: "استخدام الإشارة الجانبية (Freccia) ومراقبة المرايا قبل تغيير الاتجاه أو التجاوز واجب للسلامة.",
-        fa: "استفاده از راهنما (Freccia) و بررسی آینه‌ها پیش از تغییر مسیر یا سبقت گرفتن برای ایمنی الزامی است.",
-        tr: "Yön değiştirmeden veya sollamadan önce sinyal (freccia) vermek ve aynaları kontrol etmek güvenlik için zorunludur.",
-        ans: true
-      },
-      {
-        ckb: (n) => `پرسیاری فری ژمارە ${n}: کاتێک ئاراستەی ڕێگا ڕوون بێت، شۆفێر دەتوانێت بەبێ ئاگادارکردنەوەی پێشوەختە بە خێرایی بپەڕێتەوە.`,
-        it: (n) => `Domanda libera n. ${n}: Quando la direzione è visibile, il conducente può svoltare bruscamente senza preavviso.`,
-        en: "A driver may make a sudden turn without prior warning whenever the road direction seems clear.",
-        ar: "يمكن للسائق الانعطاف المفاجئ دون تنبيه مسبق كلما بدا اتجاه الطريق واضحاً.",
-        fa: "راننده می‌تواند بدون هشدار قبلی در هر زمان که مسیر روشن به نظر برسد ناگهانی بپیچد.",
-        tr: "Yol yönü açık göründüğünde sürücü önceden uyarmadan ani dönüş yapabilir.",
-        ans: false
-      },
-      {
-        ckb: (n) => `پرسیاری فری ژمارە ${n}: لە کاتی کەمبوونەوەی بینین بەهۆی تەم یان بارانەوە، کەمکردنەوەی خێرایی و ڕاگرتنی مەودای پارێزراو پێویستە.`,
-        it: (n) => `Domanda libera n. ${n}: In caso di scarsa visibilità per nebbia o pioggia, occorre ridurre la velocità e mantenere la distanza di sicurezza.`,
-        en: "When visibility is reduced by fog or rain, slowing down and keeping a safe following distance is required.",
-        ar: "عند انخفاض الرؤية بسبب الضباب أو المطر، يجب تخفيف السرعة والحفاظ على مسافة أمان.",
-        fa: "هنگام کاهش دید به دلیل مه یا باران، کاهش سرعت و حفظ فاصله ایمن ضروری است.",
-        tr: "Sis veya yağmur nedeniyle görüş azaldığında hızı düşürmek ve güvenli takip mesafesi bırakmak gerekir.",
-        ans: true
-      },
-      {
-        ckb: (n) => `پرسیاری فری ژمارە ${n}: لە یەکتربڕێکدا کە مافی پێشینییەت لەلای ڕاستەوەیە، شۆفێری لای چەپ پێشینییەتی هەیە بەسەر ئەوانی تردا.`,
-        it: (n) => `Domanda libera n. ${n}: In un incrocio con precedenza a destra, chi proviene da sinistra ha sempre la precedenza.`,
-        en: "At an intersection with right-hand priority, vehicles coming from the left always have priority.",
-        ar: "في التقاطع ذي الأولوية لليمين، تكون الأولوية دائماً للقادمين من اليسار.",
-        fa: "در تقاطع با حق تقدم دست راست، خودروهای سمت چپ همیشه حق تقدم دارند.",
-        tr: "Sağdan geçiş önceliği olan kavşakta soldan gelen araçların her zaman geçiş önceliği vardır.",
-        ans: false
-      },
-      {
-        ckb: (n) => `پرسیاری فری ژمارە ${n}: پابەندبوون بە یاساکانی هاتوچۆ و ڕێنماییەکانی شەقام یارمەتی کەمکردنەوەی ڕووداوەکانی هاتوچۆ دەدات.`,
-        it: (n) => `Domanda libera n. ${n}: Il rispetto delle norme stradali contribuisce a ridurre gli incidenti stradali.`,
-        en: "Following road rules and traffic regulations helps reduce traffic accidents.",
-        ar: "الالتزام بقواعد المرور وتعليمات الطريق يساعد في تقليل حوادث السير.",
-        fa: "رعایت قوانین راهنمایی و رانندگی به کاهش تصادفات کمک می‌کند.",
-        tr: "Trafik kurallarına uymak trafik kazalarını azaltmaya yardımcı olur.",
-        ans: true
-      }
-    ];
-
-    const EXTRA_LANG_LABELS = {
-      en: "English",
-      ar: "العربية",
-      fa: "فارسی",
-      tr: "Türkçe"
+    const radioData = {
+        kurdish: [
+            { name: "ڕادیۆی دەنگی کوردستان", url: "" },
+            { name: "ڕادیۆی نەوا", url: "" },
+            { name: "ڕادیۆی ڕووداو", url: "" },
+            { name: "ڕادیۆی کوردسات", url: "" }
+        ],
+        italy: [
+            { name: "Rai Radio 1 Sport", cat: "وەرزش", url: "" },
+            { name: "RTL 102.5", cat: "گۆرانی و مۆسیقا", url: "" },
+            { name: "RDS 100% Grandi Successi", cat: "گۆرانی و مۆسیقا", url: "" }
+        ],
+        arabic: [
+            { name: "Rotana FM", cat: "گۆرانی و مۆسیقا", url: "" }
+        ]
     };
 
-    const QUESTIONS = Array.from({ length: TOTAL_QUESTIONS }, (_, i) => {
-      const id = i + 1;
-      const base = QUESTION_BANK[i % QUESTION_BANK.length];
-      return {
-        id,
-        ckbText: base.ckb(id),
-        itText: base.it(id),
-        translations: {
-          en: base.en,
-          ar: base.ar,
-          fa: base.fa,
-          tr: base.tr
-        },
-        answer: base.ans
-      };
-    });
-
-    let uiLang = "ckb";
-    let currentPage = 1;
-    let isExamMode = false;
-    let activeLangById = {};
-    let userAnswers = {};
-    try {
-      userAnswers = JSON.parse(localStorage.getItem("k_patente_page2_answers_v2") || "{}");
-    } catch (e) {
-      userAnswers = {};
+    function switchTab(secId, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(secId).classList.add('active');
+        btn.classList.add('active');
     }
 
-    function speakItalian(text) {
-      const noteEl = document.getElementById("audioNote");
-      const t = UI_I18N[uiLang] || UI_I18N.ckb;
-      if (!("speechSynthesis" in window)) {
-        noteEl.textContent = t.noSpeech;
-        noteEl.style.display = "block";
-        return;
-      }
-      noteEl.style.display = "none";
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "it-IT";
-      utter.rate = 0.95;
-      window.speechSynthesis.speak(utter);
+    function toggleCategorySelect() {
+        const country = document.getElementById('new-country').value;
+        document.getElementById('cat-wrapper').style.display = (country === 'kurdish') ? 'none' : 'block';
     }
 
-    function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+    function renderTV(country, btn) {
+        currentTVCountry = country;
+        if (btn) {
+            document.querySelectorAll('#tv-countries .country-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+        const container = document.getElementById('tv-list');
+        container.innerHTML = '';
+
+        tvData[country].forEach((ch, idx) => {
+            const tag = (country === 'kurdish') ? '' : (ch.cat || '');
+            container.innerHTML += createChannelHTML(idx + 1, ch.name, tag, ch.url, 'tv');
+        });
     }
 
-    function updateClock() {
-      const now = new Date();
-      const hours24 = now.getHours();
-      const period = hours24 >= 12 ? "د.ن" : "ب.ن";
-      const h12 = String(hours24 % 12 || 12).padStart(2, "0");
-      const m = String(now.getMinutes()).padStart(2, "0");
-      const s = String(now.getSeconds()).padStart(2, "0");
-      document.getElementById("liveClock").textContent = `${h12}:${m}:${s} ${period}`;
+    function renderRadio(country, btn) {
+        currentRadioCountry = country;
+        if (btn) {
+            document.querySelectorAll('#radio-countries .country-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+        const container = document.getElementById('radio-list');
+        container.innerHTML = '';
 
-      const weekdays = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"];
-      const wd = weekdays[now.getDay()];
-      const dd = String(now.getDate()).padStart(2, "0");
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const yyyy = now.getFullYear();
-      document.getElementById("liveDate").textContent = `${wd}، ${dd}/${mm}/${yyyy}`;
+        radioData[country].forEach((ch, idx) => {
+            const tag = (country === 'kurdish') ? '' : (ch.cat || '');
+            container.innerHTML += createChannelHTML(idx + 1, ch.name, tag, ch.url, 'radio');
+        });
     }
 
-    function chooseAnswer(id, val) {
-      userAnswers[id] = val;
-      try {
-        localStorage.setItem("k_patente_page2_answers_v2", JSON.stringify(userAnswers));
-      } catch (e) {}
-      render();
+    function createChannelHTML(num, name, tag, url, type) {
+        const tagHTML = tag ? `<span class="ch-tag">• ${tag}</span>` : '';
+        return `
+            <div class="channel-item" onclick="playStream('${type}', '${name}', '${url}')">
+                <span class="ch-num">${num}</span>
+                <div class="ch-info">
+                    <span class="ch-name">${name}</span>
+                    ${tagHTML}
+                </div>
+                <span class="play-badge">▶ پەخش</span>
+            </div>
+        `;
     }
 
-    function getCurrentList() {
-      if (isExamMode) {
-        const startIdx = ((currentPage - 1) * 30) % TOTAL_QUESTIONS;
-        return Array.from({ length: 30 }, (_, idx) => QUESTIONS[(startIdx + idx) % TOTAL_QUESTIONS]);
-      }
-      const start = (currentPage - 1) * PER_PAGE;
-      return QUESTIONS.slice(start, start + PER_PAGE);
+    function playStream(type, name, url) {
+        if (!url) {
+            alert('تکایە سەرەتا لە ژووری بەڕێوەبەر لینکی پەخش بۆ "' + name + '" دابنێ.');
+            return;
+        }
+        if (type === 'tv') {
+            document.getElementById('tv-player-box').style.display = 'block';
+            document.getElementById('now-playing-tv').innerText = '📺 پەخشی راستەوخۆ: ' + name;
+            const vid = document.getElementById('tv-video');
+            vid.src = url;
+            vid.play();
+        } else {
+            document.getElementById('radio-player-box').style.display = 'block';
+            document.getElementById('now-playing-radio').innerText = '📻 گوێگرتن لە: ' + name;
+            const aud = document.getElementById('radio-audio');
+            aud.src = url;
+            aud.play();
+        }
     }
 
-    function applyUiLanguage() {
-      const t = UI_I18N[uiLang] || UI_I18N.ckb;
-      document.documentElement.lang = uiLang;
-      document.documentElement.dir = t.dir;
-      document.getElementById("prevPageLink").textContent = t.prevPage;
-      document.getElementById("pageTitle").textContent = t.title;
-      document.getElementById("nextPageLink").textContent = t.nextPage;
-      document.getElementById("uiLangLabel").textContent = t.langLbl;
-      document.getElementById("modeReadBtn").textContent = t.readBtn;
-      document.getElementById("modeExamBtn").textContent = t.examBtn;
-      document.getElementById("bannerHeading").textContent = t.bannerH;
-      document.getElementById("jumpBtn").textContent = t.jumpBtn;
-      document.getElementById("randBtn").textContent = t.randBtn;
-      document.getElementById("bottomPrev").textContent = t.prevQ;
-      document.getElementById("bottomNext").textContent = t.nextQ;
+    function unlockAdmin() {
+        const pass = document.getElementById('admin-pass').value;
+        if (pass === '1234') {
+            document.getElementById('admin-login-box').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'block';
+        } else {
+            alert('وشەی نهێنی هەڵەیە!');
+        }
     }
 
-    function render() {
-      const t = UI_I18N[uiLang] || UI_I18N.ckb;
-      const totalPages = isExamMode ? Math.ceil(TOTAL_QUESTIONS / 30) : Math.ceil(TOTAL_QUESTIONS / PER_PAGE);
-      if (currentPage > totalPages) currentPage = totalPages;
-      if (currentPage < 1) currentPage = 1;
+    function generateVIP() {
+        const plan = document.getElementById('vip-plan').value;
+        const randomCode = 'VIP-' + Math.floor(100000 + Math.random() * 900000);
+        const out = document.getElementById('vip-output');
+        out.style.display = 'block';
+        out.innerHTML = `کۆدی نوێ دروستکرا:<br><span style="font-size:18px; color:#fff;">${randomCode}</span><br><small>(${plan})</small>`;
+    }
 
-      const list = getCurrentList();
-      const startNum = list[0] ? list[0].id : 1;
-      const endNum = list[list.length - 1] ? list[list.length - 1].id : 1;
+    function addChannel() {
+        const type = document.getElementById('new-type').value;
+        const country = document.getElementById('new-country').value;
+        const cat = document.getElementById('new-cat').value;
+        const name = document.getElementById('new-ch-name').value;
+        const url = document.getElementById('new-ch-url').value;
 
-      document.getElementById("bottomInfo").textContent = t.bottomTxt(startNum, endNum);
-      document.getElementById("bottomPrev").disabled = currentPage <= 1;
-      document.getElementById("bottomNext").disabled = currentPage >= totalPages;
+        if (!name) { alert('تکایە ناوی کەناڵ بنووسە'); return; }
 
-      document.getElementById("modeReadBtn").classList.toggle("active", !isExamMode);
-      document.getElementById("modeExamBtn").classList.toggle("active", isExamMode);
-      document.getElementById("modeDesc").textContent = isExamMode ? t.descExam : t.descRead;
-
-      const container = document.getElementById("questionsList");
-      container.innerHTML = "";
-      const frag = document.createDocumentFragment();
-
-      for (const q of list) {
-        const card = document.createElement("article");
-        card.className = "q-card";
-
-        const header = document.createElement("div");
-        header.className = "q-header";
-        header.innerHTML = `<span>K-Patente</span><span>${t.qHeader(q.id)}</span>`;
-
-        const audioRow = document.createElement("div");
-        audioRow.className = "audio-row";
-
-        const playBtn = document.createElement("button");
-        playBtn.className = "audio-btn";
-        playBtn.textContent = t.listenBtn;
-        playBtn.onclick = () => speakItalian(q.itText);
-
-        const stopBtn = document.createElement("button");
-        stopBtn.className = "audio-btn stop";
-        stopBtn.textContent = t.stopBtn;
-        stopBtn.onclick = stopSpeech;
-
-        audioRow.appendChild(playBtn);
-        audioRow.appendChild(stopBtn);
-
-        const textBox = document.createElement("div");
-        textBox.className = "q-text-box";
-
-        const ckbEl = document.createElement("div");
-        ckbEl.className = "q-main-text";
-        ckbEl.textContent = q.ckbText;
-
-        const itEl = document.createElement("div");
-        itEl.className = "q-it-text";
-        itEl.textContent = `🇮🇹 IT: ${q.itText}`;
-
-        const trRow = document.createElement("div");
-        trRow.className = "q-tr-row";
-        const activeLang = activeLangById[q.id] || "en";
-
-        const trSpan = document.createElement("span");
-        trSpan.style.width = "100%";
-        trSpan.style.marginBottom = "4px";
-        trSpan.textContent = `🌐 ${EXTRA_LANG_LABELS[activeLang]}: ${q.translations[activeLang]}`;
-
-        trRow.appendChild(trSpan);
-        for (const code of Object.keys(EXTRA_LANG_LABELS)) {
-          const chip = document.createElement("button");
-          chip.className = "lang-chip" + (code === activeLang ? " active" : "");
-          chip.textContent = EXTRA_LANG_LABELS[code];
-          chip.onclick = () => {
-            activeLangById[q.id] = code;
-            render();
-          };
-          trRow.appendChild(chip);
+        const target = (type === 'tv') ? tvData : radioData;
+        if (country === 'kurdish') {
+            target.kurdish.push({ name, url });
+        } else {
+            target[country].push({ name, cat, url });
         }
 
-        textBox.appendChild(ckbEl);
-        textBox.appendChild(itEl);
-        textBox.appendChild(trRow);
-
-        const ansGrid = document.createElement("div");
-        ansGrid.className = "ans-grid";
-
-        const chosen = userAnswers[q.id];
-        const btnTrue = document.createElement("button");
-        btnTrue.className = "ans-choice" + (chosen === true ? " selected-true" : "");
-        btnTrue.textContent = t.trueTxt;
-        btnTrue.onclick = () => chooseAnswer(q.id, true);
-
-        const btnFalse = document.createElement("button");
-        btnFalse.className = "ans-choice" + (chosen === false ? " selected-false" : "");
-        btnFalse.textContent = t.falseTxt;
-        btnFalse.onclick = () => chooseAnswer(q.id, false);
-
-        ansGrid.appendChild(btnTrue);
-        ansGrid.appendChild(btnFalse);
-
-        card.appendChild(header);
-        card.appendChild(audioRow);
-        card.appendChild(textBox);
-        card.appendChild(ansGrid);
-
-        if (chosen !== undefined) {
-          const res = document.createElement("div");
-          res.className = "result-line";
-          if (chosen === q.answer) {
-            res.style.color = "#86efac";
-            res.textContent = t.correctMsg;
-          } else {
-            res.style.color = "#fca5a5";
-            res.textContent = `${t.wrongMsg} ${q.answer ? t.trueTxt : t.falseTxt}`;
-          }
-          card.appendChild(res);
-        }
-
-        frag.appendChild(card);
-      }
-
-      container.appendChild(frag);
+        document.getElementById('new-ch-name').value = '';
+        document.getElementById('new-ch-url').value = '';
+        alert('کەناڵەکە بە ژمارەی نوێ زیادکرا!');
+        renderTV(currentTVCountry);
+        renderRadio(currentRadioCountry);
     }
 
-    document.getElementById("uiLangSelect").addEventListener("change", (e) => {
-      uiLang = e.target.value;
-      applyUiLanguage();
-      render();
-    });
+    renderTV('kurdish');
+    renderRadio('kurdish');
+</script>
 
-    document.getElementById("modeReadBtn").addEventListener("click", () => {
-      isExamMode = false;
-      currentPage = 1;
-      render();
-    });
-
-    document.getElementById("modeExamBtn").addEventListener("click", () => {
-      isExamMode = true;
-      currentPage = 1;
-      render();
-    });
-
-    document.getElementById("jumpBtn").addEventListener("click", () => {
-      const val = parseInt(document.getElementById("jumpInput").value, 10);
-      if (!isNaN(val) && val >= 1 && val <= TOTAL_QUESTIONS) {
-        isExamMode = false;
-        currentPage = Math.ceil(val / PER_PAGE);
-        render();
-      }
-    });
-
-    document.getElementById("randBtn").addEventListener("click", () => {
-      const randId = Math.floor(Math.random() * TOTAL_QUESTIONS) + 1;
-      document.getElementById("jumpInput").value = randId;
-      isExamMode = false;
-      currentPage = Math.ceil(randId / PER_PAGE);
-      render();
-    });
-
-    document.getElementById("bottomPrev").addEventListener("click", () => {
-      if (currentPage > 1) {
-        currentPage--;
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-
-    document.getElementById("bottomNext").addEventListener("click", () => {
-      const totalPages = isExamMode ? Math.ceil(TOTAL_QUESTIONS / 30) : Math.ceil(TOTAL_QUESTIONS / PER_PAGE);
-      if (currentPage < totalPages) {
-        currentPage++;
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-
-    updateClock();
-    setInterval(updateClock, 1000);
-    applyUiLanguage();
-    render();
-  </script>
 </body>
 </html>

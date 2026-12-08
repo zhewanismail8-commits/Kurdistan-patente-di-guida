@@ -1,1345 +1,1183 @@
 <!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="ku" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>K-patente - بەشی چوار (تاقیکردنەوە، VIP، ڤیدیۆ بە ئۆدیۆ، خوێندنەوەی گەورە و ئۆدیۆی فرەزمان)</title>
+    <title>K-Patente | پەڕەی ٤ - تاقیکردنەوەکانی فری (٣,٠٠٠ پرسیار)</title>
     <style>
         :root {
-            --bg-color: #111317;
-            --card-bg: #1c1f26;
-            --btn-bg: #000000;
-            --btn-text: #FFD700;
-            --btn-border: #FFD700;
-            --text-light: #f3f4f6;
-            --accent-gold: #FFD700;
-            --muted-text: #cbd5e1;
-            --panel-inner: #12151b;
-            --ok-green: #4ade80;
-            --warn-red: #f87171;
+            --bg-dark: #0b1120;
+            --card-bg: #162033;
+            --card-elevated: #1e2d47;
+            --gold: #f59e0b;
+            --gold-light: #fcd34d;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --green: #16a34a;
+            --red: #dc2626;
+            --border-subtle: #293b57;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif;
-        }
-
+        * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
         body {
-            background-color: var(--bg-color);
+            margin: 0;
+            background: radial-gradient(circle at top, #132238 0%, var(--bg-dark) 65%);
             color: var(--text-light);
+            padding-bottom: 98px;
             min-height: 100vh;
+        }
+
+        /* سەرپەڕە بە کاتژمێر و ڕۆژمێر و هەڵبژاردنی زمان */
+        header {
+            background: linear-gradient(135deg, #162238, #0b1120);
+            padding: 10px 14px;
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+        }
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .brand-wrap {
             display: flex;
             flex-direction: column;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 15px;
+            color: var(--gold);
+            letter-spacing: 0.2px;
+        }
+        .brand-sub {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+        .datetime-strip {
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px solid rgba(245, 158, 11, 0.22);
+            display: flex;
             align-items: center;
-            padding: 9px 11px;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11.5px;
+            color: #e2e8f0;
+        }
+        .dt-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            padding: 4px 9px;
+            border-radius: 8px;
+        }
+        .dt-clock {
+            color: var(--gold-light);
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 12.5px;
+            direction: ltr;
+        }
+
+        .lang-circle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #d97706);
+            color: #090d16;
+            border: 2px solid #fff;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+        }
+        .lang-dropdown {
+            display: none;
+            position: fixed;
+            top: 96px;
+            left: 14px;
+            background: #162238;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            padding: 8px;
+            z-index: 999;
+            width: 190px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+        }
+        .lang-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            color: #f8fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .lang-option:hover, .lang-option.active {
+            background: var(--gold);
+            color: #090d16;
+            font-weight: bold;
         }
 
         .container {
-            width: 100%;
-            max-width: 480px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            max-width: 740px;
+            margin: auto;
+            padding: 14px;
         }
 
-        /* Top Navigation Bar */
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--card-bg);
-            padding: 6px 9px;
-            border-radius: 11px;
-            border: 1px solid rgba(255, 215, 0, 0.25);
-            gap: 5px;
+        /* مێنۆی ڕێکخراوی بەشەکانی پەڕەی چوارەم */
+        .free-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin-bottom: 16px;
         }
-
-        .nav-arrow-btn {
-            background-color: var(--btn-bg);
-            color: var(--btn-text);
-            border: 1.5px solid var(--btn-border);
-            padding: 5px 8px;
-            border-radius: 8px;
-            font-size: 11.5px;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            white-space: nowrap;
+        .menu-tile {
+            background: linear-gradient(160deg, var(--card-bg), #111a2b);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.22s ease;
         }
-
-        .page-indicator {
+        .menu-tile:hover, .menu-tile.active {
+            border-color: var(--gold);
+            background: linear-gradient(160deg, #21324f, #162238);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.18);
+        }
+        .menu-tile .tile-icon {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .menu-tile .tile-title {
             font-size: 12.5px;
-            font-weight: 800;
-            color: var(--accent-gold);
-            text-align: center;
-            white-space: nowrap;
+            font-weight: bold;
+            color: var(--gold-light);
+            line-height: 1.3;
+        }
+        .menu-tile .tile-sub {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            line-height: 1.25;
         }
 
-        /* Clock & Calendar Strip */
-        .clock-cal-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--card-bg);
-            padding: 6px 10px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 215, 0, 0.25);
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--accent-gold);
-            gap: 6px;
-        }
+        .sub-section { display: none; }
+        .sub-section.active { display: block; }
 
-        .clock-val {
-            direction: ltr;
-            background: var(--btn-bg);
-            border: 1px solid rgba(255, 215, 0, 0.35);
-            padding: 3px 8px;
-            border-radius: 7px;
-            font-size: 12px;
-        }
-
-        /* Sub-bar: VIP Badge & Language Selector */
-        .sub-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--card-bg);
-            padding: 6px 9px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 215, 0, 0.22);
-            gap: 6px;
-        }
-
-        .tier-badge {
-            background-color: var(--btn-bg);
-            color: var(--accent-gold);
-            border: 1px solid var(--btn-border);
-            padding: 4px 9px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 800;
-        }
-
-        .lang-select {
-            background-color: var(--btn-bg);
-            color: var(--btn-text);
-            border: 1.5px solid var(--btn-border);
-            padding: 4px 8px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            outline: none;
-        }
-
-        /* 4-Tab Switcher: Exam & Questions, Videos, Large Reader, VIP */
-        .tab-grid-4 {
+        /* سەرپەڕەی تاقیکردنەوە و کاتی پرسیار */
+        .exam-hud {
+            background: linear-gradient(135deg, #1a2942, #111b2e);
+            border: 1px solid rgba(245, 158, 11, 0.55);
+            border-radius: 14px;
+            padding: 11px 13px;
+            margin-bottom: 12px;
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            gap: 4px;
-            background: var(--card-bg);
-            padding: 5px;
-            border-radius: 11px;
-            border: 1px solid rgba(255, 215, 0, 0.25);
-        }
-
-        .tab-btn {
-            background-color: var(--btn-bg);
-            color: var(--btn-text);
-            border: 1.5px solid var(--btn-border);
-            border-radius: 8px;
-            padding: 7px 3px;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-            text-align: center;
-        }
-
-        .tab-btn.active-tab {
-            background-color: #1c1804;
-            box-shadow: 0 0 10px rgba(255, 215, 0, 0.35);
-        }
-
-        /* Panel Card */
-        .panel-card {
-            background: var(--card-bg);
-            border: 1.5px solid rgba(255, 215, 0, 0.32);
-            border-radius: 13px;
-            padding: 11px;
-            display: flex;
-            flex-direction: column;
+            grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-        }
-
-        .panel-title {
-            font-size: 14px;
-            font-weight: 900;
-            color: var(--accent-gold);
             text-align: center;
+            font-size: 12px;
         }
-
-        .panel-sub {
-            font-size: 11.5px;
-            color: var(--muted-text);
-            text-align: center;
-            line-height: 1.4;
+        .hud-item {
+            background: rgba(11, 17, 32, 0.72);
+            border: 1px solid #293b57;
+            border-radius: 10px;
+            padding: 6px 4px;
         }
-
-        /* Compact Synchronized Question + Image Box */
-        .q-sync-box {
-            background: var(--panel-inner);
-            border: 1.5px solid rgba(255, 215, 0, 0.35);
-            border-radius: 11px;
-            padding: 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .q-meta-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--accent-gold);
-        }
-
-        .q-img-wrap {
-            width: 100%;
-            height: 84px;
-            max-height: 88px;
-            background: #090b0e;
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            border-radius: 8px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .q-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .hud-label {
+            color: var(--text-muted);
+            font-size: 10.5px;
             display: block;
+            margin-bottom: 2px;
         }
+        .hud-val {
+            font-weight: bold;
+            font-size: 13px;
+            color: #fff;
+            font-family: monospace;
+        }
+        .hud-val.gold { color: var(--gold-light); }
+        .hud-val.red { color: #f87171; }
+        .hud-val.cyan { color: var(--accent); }
 
-        .q-text-compact {
+        .q-strip {
+            display: flex;
+            overflow-x: auto;
+            gap: 6px;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .q-pill {
+            min-width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #e2e8f0;
+            font-weight: bold;
             font-size: 12px;
-            line-height: 1.42;
-            font-weight: 700;
-            color: var(--text-light);
-            max-height: 68px;
-            overflow-y: auto;
-        }
-
-        .ans-row,
-        .audio-row-3 {
-            display: grid;
-            gap: 6px;
-        }
-
-        .ans-row {
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .audio-row-3 {
-            grid-template-columns: 1fr 1fr 1fr;
-        }
-
-        .gold-btn {
-            background: var(--btn-bg);
-            color: var(--btn-text);
-            border: 1.5px solid var(--btn-border);
-            border-radius: 8px;
-            padding: 7px 8px;
-            font-size: 11px;
-            font-weight: 800;
             cursor: pointer;
-            white-space: nowrap;
-            text-align: center;
-        }
-
-        .gold-btn:active {
-            transform: scale(0.96);
-        }
-
-        .nav-q-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 6px;
-        }
-
-        /* Exam Mode Banner */
-        .exam-strip {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--panel-inner);
-            border: 1px solid rgba(255, 215, 0, 0.35);
-            border-radius: 8px;
-            padding: 6px 8px;
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--accent-gold);
-            gap: 6px;
-        }
-
-        /* Video Box + Official Audio Image Badge */
-        .media-box {
-            background: var(--panel-inner);
-            border: 1.5px solid rgba(255, 215, 0, 0.35);
-            border-radius: 10px;
-            padding: 9px;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .media-box video {
-            width: 100%;
-            max-height: 155px;
-            border-radius: 8px;
-            background: #000;
-        }
-
-        .official-audio-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: #0a0c10;
-            border: 1px solid rgba(255, 215, 0, 0.4);
-            border-radius: 9px;
-            padding: 7px 9px;
-        }
-
-        .official-audio-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .official-audio-img {
-            width: 66px;
-            height: 36px;
-            border-radius: 6px;
-            border: 1px solid var(--accent-gold);
-            object-fit: cover;
-            display: block;
             flex-shrink: 0;
         }
-
-        .official-audio-label {
-            font-size: 11.5px;
-            font-weight: 800;
-            color: var(--accent-gold);
+        .q-pill.current {
+            background: var(--gold);
+            color: #090d16;
+            border-color: var(--gold-light);
         }
+        .q-pill.ans-v { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+        .q-pill.ans-f { background: #7e22ce; border-color: #c084fc; color: #fff; }
+        .q-pill.chk-ok { background: var(--green); border-color: #4ade80; color: #fff; }
+        .q-pill.chk-err { background: var(--red); border-color: #f87171; color: #fff; }
 
-        /* Large Reading / Custom Big Issue Writer & Fullscreen Stage */
-        .study-note-box {
-            background: var(--panel-inner);
-            border: 1.5px solid rgba(255, 215, 0, 0.38);
-            border-radius: 10px;
-            padding: 10px;
-            color: var(--text-light);
-            max-height: 175px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-            line-height: 1.5;
+        .question-panel {
+            background: linear-gradient(160deg, var(--card-bg), #111a2b);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
-
-        .big-issue-input {
-            width: 100%;
-            min-height: 82px;
-            background: var(--btn-bg);
-            color: var(--accent-gold);
-            border: 1.5px solid var(--btn-border);
-            border-radius: 9px;
-            padding: 8px 10px;
-            font-size: 13px;
-            font-weight: 700;
-            outline: none;
-            resize: vertical;
-        }
-
-        /* Fullscreen Overlay when pulling down / expanding Large Reader */
-        .reader-fullscreen-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: #0b0d11;
-            color: #f3f4f6;
-            padding: 14px;
-            display: none;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .reader-fullscreen-overlay.open {
-            display: flex;
-        }
-
-        .fullscreen-top-bar {
+        .q-meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            border-bottom: 1px solid rgba(255, 215, 0, 0.35);
-            padding-bottom: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .q-badge-free {
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 11px;
         }
 
-        .fullscreen-body-text {
-            flex: 1;
-            background: #12161f;
-            border: 2px solid var(--accent-gold);
+        .sign-card {
+            background: #ffffff;
             border-radius: 12px;
-            padding: 16px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-            color: var(--accent-gold);
-            font-weight: 800;
+            padding: 11px;
+            text-align: center;
+            margin: 10px auto 14px;
+            max-width: 165px;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+        }
+        .sign-card svg {
+            width: 100px;
+            height: 100px;
+            display: block;
+            margin: auto;
+        }
+        .sign-label {
+            color: #0f172a;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .it-box {
+            background: #0b1120;
+            border-right: 4px solid var(--accent);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #ffffff;
+            direction: ltr;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+        .tr-box {
+            background: rgba(245, 158, 11, 0.08);
+            border-right: 4px solid var(--gold);
+            padding: 11px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.65;
+            color: #fde68a;
+            margin-bottom: 12px;
+        }
+
+        .audio-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .audio-action {
+            flex: 1;
+            min-width: 135px;
+            background: #22324d;
+            color: #f8fafc;
+            border: 1px solid #3b527a;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .audio-action:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .vf-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .vf-choice {
+            padding: 14px 10px;
+            border-radius: 12px;
+            border: 2px solid #334155;
+            background: #0b1120;
+            color: #f8fafc;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .vf-choice:hover { border-color: var(--gold); }
+        .vf-choice.sel-v { background: #1d4ed8; border-color: #60a5fa; }
+        .vf-choice.sel-f { background: #7e22ce; border-color: #c084fc; }
+        .vf-choice.ans-ok { background: var(--green) !important; border-color: #86efac !important; }
+        .vf-choice.ans-bad { background: var(--red) !important; border-color: #fca5a5 !important; }
+
+        .feedback-box {
+            margin-top: 12px;
+            padding: 11px 13px;
+            border-radius: 10px;
+            font-size: 13px;
             line-height: 1.55;
         }
-
-        /* VIP Offers & Activation */
-        .offers-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 7px;
+        .fb-ok {
+            background: rgba(22, 163, 74, 0.16);
+            border: 1px solid #22c55e;
+            color: #bbf7d0;
+        }
+        .fb-bad {
+            background: rgba(220, 38, 38, 0.18);
+            border: 1px solid #ef4444;
+            color: #fecaca;
         }
 
-        .offer-box {
-            background: var(--panel-inner);
-            border: 1.5px solid rgba(255, 215, 0, 0.4);
-            border-radius: 10px;
-            padding: 9px 7px;
-            text-align: center;
+        .nav-btns {
             display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .offer-dur {
-            font-size: 12.5px;
-            font-weight: 800;
-            color: var(--text-light);
-        }
-
-        .offer-price {
-            font-size: 15px;
-            font-weight: 900;
-            color: var(--accent-gold);
-        }
-
-        .code-row {
-            display: flex;
-            gap: 6px;
-        }
-
-        .code-input,
-        .text-input {
-            flex: 1;
-            min-width: 0;
-            background: var(--btn-bg);
-            color: var(--btn-text);
-            border: 1.5px solid var(--btn-border);
-            border-radius: 8px;
-            padding: 7px 9px;
-            font-size: 12px;
-            font-weight: 700;
-            outline: none;
-        }
-
-        /* Creator Identity Card */
-        .creator-card {
-            background: var(--card-bg);
-            border: 1.5px solid rgba(255, 215, 0, 0.35);
-            border-radius: 13px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .creator-top {
-            display: flex;
-            align-items: center;
             gap: 9px;
+            margin-top: 14px;
         }
-
-        .creator-avatar-box {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            border: 2px solid var(--accent-gold);
-            background: var(--panel-inner);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .creator-avatar-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .creator-name {
-            font-size: 14.5px;
-            font-weight: 900;
-            color: var(--accent-gold);
-        }
-
-        .creator-title {
-            font-size: 11.5px;
-            color: var(--text-light);
-            font-weight: 700;
-        }
-
-        .creator-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 6px;
-        }
-
-        .social-link {
-            background: var(--btn-bg);
-            color: var(--btn-text);
-            border: 1.5px solid var(--btn-border);
-            border-radius: 8px;
-            padding: 6px 5px;
-            font-size: 11px;
-            font-weight: 800;
-            text-decoration: none;
-            text-align: center;
+        .nav-btns button {
+            flex: 1;
+            padding: 11px 8px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            font-size: 13.5px;
             cursor: pointer;
         }
+        .b-prev { background: #334155; color: #fff; }
+        .b-next { background: #0284c7; color: #fff; }
+        .b-done { background: var(--green); color: #fff; }
 
-        .status-msg {
-            min-height: 16px;
+        .summary-card {
+            display: none;
+            background: linear-gradient(160deg, #1b2a44, #101929);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 16px;
+            text-align: center;
+            margin-top: 14px;
+        }
+        .primary-btn {
+            background: var(--gold);
+            color: #090d16;
+            border: none;
+            padding: 11px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* لیستی خوێندنەوەی هەموو ٣,٠٠٠ پرسیارەکە بەپێی بابەت و لاپەڕە */
+        .topic-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .topic-card:hover { border-color: var(--gold); background: var(--card-elevated); }
+        .topic-tag {
+            background: var(--gold);
+            color: #090d16;
             font-size: 11.5px;
-            font-weight: 800;
-            text-align: center;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .pager-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 12.5px;
+        }
+        .pager-bar button {
+            background: #22324d;
+            color: #fff;
+            border: 1px solid #3b527a;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .pager-bar button:hover { border-color: var(--gold); color: var(--gold-light); }
+
+        .mistake-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 11px;
         }
 
-        .footer {
-            margin-top: auto;
-            padding-top: 6px;
-            text-align: center;
+        /* شریتی ٥ پەڕە لە بنەوە */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #162238, #0b1120);
+            border-top: 2px solid var(--gold);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            padding: 8px 6px;
+            z-index: 999;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.7);
+        }
+        .page-nav-btn {
+            padding: 8px 3px;
+            border-radius: 10px;
+            text-decoration: none;
             font-size: 11px;
-            color: #94a3b8;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #2b3d59;
+            background: var(--card-bg);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.25;
         }
-
-        .footer strong {
-            color: var(--accent-gold);
+        .page-nav-btn span.p-num { font-size: 12px; margin-bottom: 2px; }
+        .page-nav-btn.active-page {
+            background: var(--gold);
+            color: #090d16;
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
         }
     </style>
 </head>
 <body>
 
+<header>
+    <div class="header-top">
+        <div class="brand-wrap">
+            <h1>📘 K-Patente | پەڕەی ٤ - تاقیکردنەوەکانی فری</h1>
+            <div class="brand-sub">بانکی فەرمی بەشی فری: ٣,٠٠٠ پرسیار • تاقیکردنەوەی ٣٠ پرسیاری</div>
+        </div>
+        <button class="lang-circle-btn" onclick="toggleLangMenu()" id="lang-badge">KU</button>
+    </div>
+
+    <div class="datetime-strip">
+        <div class="dt-box">
+            <span>📅</span>
+            <span id="live-date">--/--/----</span>
+        </div>
+        <div class="dt-box">
+            <span>🕒</span>
+            <span class="dt-clock" id="live-clock">--:--:--</span>
+        </div>
+    </div>
+</header>
+
+<div class="lang-dropdown" id="lang-dropdown">
+    <div class="lang-option active" onclick="changeLang('ku', 'KU', this)"><span>کوردی سۆرانی</span><span>🇮🇶</span></div>
+    <div class="lang-option" onclick="changeLang('kmr', 'BD', this)"><span>کوردی بادینی</span><span>☀️</span></div>
+    <div class="lang-option" onclick="changeLang('it', 'IT', this)"><span>Italiano</span><span>🇮🇹</span></div>
+    <div class="lang-option" onclick="changeLang('en', 'EN', this)"><span>English</span><span>🇬🇧</span></div>
+    <div class="lang-option" onclick="changeLang('de', 'DE', this)"><span>Deutsch</span><span>🇩🇪</span></div>
+    <div class="lang-option" onclick="changeLang('tr', 'TR', this)"><span>Türkçe</span><span>🇹🇷</span></div>
+    <div class="lang-option" onclick="changeLang('ar', 'AR', this)"><span>العربية</span><span>🇸🇦</span></div>
+    <div class="lang-option" onclick="changeLang('fa', 'FA', this)"><span>فارسی</span><span>🇮🇷</span></div>
+</div>
+
 <div class="container">
-    <!-- Top Navigation: Back to Page 3 & Next to Page 5 -->
-    <div class="top-bar">
-        <a href="page3.html" class="nav-arrow-btn">
-            <span>◀</span>
-            <span id="prevPageText">پەڕەی سێ</span>
-        </a>
-        <div class="page-indicator" id="currentPageTitle">بەشی چوار (VIP)</div>
-        <a href="page5.html" class="nav-arrow-btn">
-            <span id="nextPageText">پەڕەی پێنج</span>
-            <span>▶</span>
-        </a>
-    </div>
 
-    <!-- Clock & Calendar -->
-    <div class="clock-cal-bar">
-        <span id="calendarDisplay">📅 --/--/----</span>
-        <span class="clock-val" id="clockDisplay">🕒 --:--:--</span>
-    </div>
-
-    <!-- VIP Status & Language Selector -->
-    <div class="sub-bar">
-        <span class="tier-badge" id="tierBadge">VIP • ALL IN ONE</span>
-        <select id="languageSelect" class="lang-select" onchange="changeLanguage(this.value)">
-            <option value="ckb">سۆرانی</option>
-            <option value="bad">بادینی</option>
-            <option value="fa">فارسی</option>
-            <option value="ar">عەرەبی</option>
-            <option value="en">ئینگلیزی</option>
-        </select>
-    </div>
-
-    <!-- 4-Tab Switcher: Exam & Questions, Videos, Large Reader, VIP -->
-    <div class="tab-grid-4">
-        <button class="tab-btn active-tab" id="qTabBtn" onclick="switchTab('q')">📝 تاقیکردنەوە</button>
-        <button class="tab-btn" id="vTabBtn" onclick="switchTab('v')">🎥 ڤیدیۆ</button>
-        <button class="tab-btn" id="rTabBtn" onclick="switchTab('r')">📖 خوێندنەوە</button>
-        <button class="tab-btn" id="vipTabBtn" onclick="switchTab('vip')">👑 VIP</button>
-    </div>
-
-    <!-- Tab 1: Exam + Synchronized Questions + Compact Image + 3-Language Audio -->
-    <div class="panel-card" id="qPanel">
-        <div class="panel-title" id="qPanelTitle">تاقیکردنەوە و پرسیارەکان (VIP)</div>
-        <div class="panel-sub" id="qPanelSub">هەر پرسیارێک لەگەڵ وێنەی گونجاو، تاقیکردنەوە، و خوێندنەوەی دەنگی بە سێ زمان پیشان دەدرێت</div>
-
-        <div class="exam-strip">
-            <span id="examScoreLabel">ئەنجام: ٠ / ٠</span>
-            <button class="gold-btn" style="padding:4px 8px;font-size:10.5px;" id="startExamBtn" onclick="startMiniExam()">🎯 دەستپێکی تاقیکردنەوە</button>
+    <!-- مێنۆی سەرەکیی پەڕەی چوارەم -->
+    <div class="free-menu-grid">
+        <div class="menu-tile active" onclick="switchSection('sec-exam', this)">
+            <span class="tile-icon">📝</span>
+            <div class="tile-title">تاقیکردنەوەی ٣٠ پرسیار</div>
+            <div class="tile-sub">کاتی گشتی و کاتی هەر پرسیار</div>
         </div>
-
-        <div class="q-sync-box">
-            <div class="q-meta-row">
-                <span id="qCounterBadge">پرسیار ١ / ٣</span>
-                <span id="qTopicBadge">پێشینە لە یەکتربڕ</span>
-            </div>
-
-            <div class="q-img-wrap">
-                <img id="qSyncImg" src="" alt="Sign or Question Image">
-            </div>
-
-            <div class="q-text-compact" id="qSyncText"></div>
+        <div class="menu-tile" onclick="switchSection('sec-read', this)">
+            <span class="tile-icon">📖</span>
+            <div class="tile-title">خوێندنەوەی ٣,٠٠٠ پرسیار</div>
+            <div class="tile-sub">هەموو پرسیارەکان بە وێنە و دەنگ</div>
         </div>
-
-        <div class="ans-row">
-            <button class="gold-btn" id="trueBtn" onclick="submitAnswer(true)">✅ VERO (ڕاست)</button>
-            <button class="gold-btn" id="falseBtn" onclick="submitAnswer(false)">❌ FALSO (هەڵە)</button>
-        </div>
-
-        <!-- 3-Language Audio Controls for Every Question -->
-        <div class="audio-row-3">
-            <button class="gold-btn" onclick="readQuestionInVoice('lang')">🔊 زمان</button>
-            <button class="gold-btn" onclick="readQuestionInVoice('en')">🇬🇧 English</button>
-            <button class="gold-btn" onclick="readQuestionInVoice('de')">🇩🇪 Deutsch</button>
-        </div>
-
-        <div class="nav-q-row">
-            <button class="gold-btn" id="prevQBtn" onclick="stepQuestion(-1)">◀ پێشوو</button>
-            <button class="gold-btn" id="stopAudioBtn" onclick="stopSpeaking()">⏹ ڕاگرتن</button>
-            <button class="gold-btn" id="nextQBtn" onclick="stepQuestion(1)">دواتر ▶</button>
-        </div>
-
-        <div class="status-msg" id="qFeedbackMsg"></div>
-    </div>
-
-    <!-- Tab 2: VIP Videos + Official Audio Image + AR / EN / DE Audio -->
-    <div class="panel-card" id="vPanel" style="display:none;">
-        <div class="panel-title" id="vPanelTitle">🎥 ڤیدیۆ فێرکارییەکانی VIP و ئۆدیۆی ڕەسمی</div>
-        <div class="panel-sub" id="vPanelSub">ڤیدیۆ هەڵبژێرە یان لینکی ڤیدیۆ دابنێ، لەگەڵ ئۆدیۆی ڕەسمی بە عەرەبی و ئینگلیزی و ئەڵمانی</div>
-
-        <div class="code-row">
-            <button class="gold-btn" onclick="selectPresetVideo('right-of-way')">پێشینە</button>
-            <button class="gold-btn" onclick="selectPresetVideo('signs')">هێماکان</button>
-            <button class="gold-btn" onclick="selectPresetVideo('parking')">ڕاگرتن</button>
-        </div>
-
-        <div class="code-row">
-            <input type="text" id="vipVideoUrlInput" class="text-input" placeholder="لینکی ڤیدیۆی VIP دابنێ">
-            <button class="gold-btn" onclick="playCustomVipVideo()">پەخشکردن</button>
-        </div>
-
-        <div class="media-box">
-            <div id="vipVideoTitle" style="font-size:12px;font-weight:800;color:#FFD700;text-align:center;">ڤیدیۆی فێرکاری: پێشینە لە یەکتربڕەکان</div>
-            <video id="vipVideoPlayer" controls playsinline></video>
-
-            <div class="official-audio-card">
-                <div class="official-audio-left">
-                    <img id="officialAudioBadgeImg" class="official-audio-img" src="" alt="أوديو رسمي">
-                    <span class="official-audio-label">أوديو رسمي</span>
-                </div>
-                <button class="gold-btn" onclick="stopSpeaking()">⏹ إيقاف</button>
-            </div>
-
-            <div class="audio-row-3">
-                <button class="gold-btn" onclick="playVideoOfficialAudio('ar')">عربي</button>
-                <button class="gold-btn" onclick="playVideoOfficialAudio('en')">إنجليزي</button>
-                <button class="gold-btn" onclick="playVideoOfficialAudio('de')">ألماني</button>
-            </div>
+        <div class="menu-tile" onclick="switchSection('sec-mistakes', this)">
+            <span class="tile-icon">❌</span>
+            <div class="tile-title">هەڵە و ڕاستەکان</div>
+            <div class="tile-sub">پیشاندانەوەی هەڵەکانت</div>
         </div>
     </div>
 
-    <!-- Tab 3: Large Issue Reader / Custom Big Text Writer + Pull-down Fullscreen -->
-    <div class="panel-card" id="rPanel" style="display:none;">
-        <div class="panel-title" id="rPanelTitle">📖 خوێندنەوەی گەورەی مەسەلە و بابەتەکان</div>
-        <div class="panel-sub" id="rPanelSub">بە کەیفی خۆت بە گەورەیی بنووسە، قەبارە بگۆڕە یان ڕایبکێشە بۆ پڕکردنی تەواوی شاشە</div>
-
-        <div class="audio-row-3">
-            <button class="gold-btn" onclick="adjustReaderFont(-3)">A- بچووک</button>
-            <button class="gold-btn" onclick="adjustReaderFont(3)">A+ گەورە</button>
-            <button class="gold-btn" onclick="openFullscreenReader()">⬇ پڕکردنی شاشە</button>
-        </div>
-
-        <div class="study-note-box" id="studyNoteBox" style="font-size:17px;"></div>
-
-        <textarea id="customIssueWriter" class="big-issue-input" placeholder="مەسەلە یان تێبینی خۆت بە گەورەیی لێرە بنووسە..."></textarea>
-
-        <div class="ans-row">
-            <button class="gold-btn" onclick="applyCustomIssueToReader()">✍️ جێگیرکردن بە گەورەیی</button>
-            <button class="gold-btn" onclick="readStudyNote()">🔊 خوێندنەوەی دەق</button>
-        </div>
-    </div>
-
-    <!-- Tab 4: VIP Offers & Code -->
-    <div class="panel-card" id="vipPanel" style="display:none;">
-        <div class="panel-title" id="vipTitle">ئۆفەرەکانی بەشداری VIP</div>
-        <div class="panel-sub" id="vipSub">تەنها بەشی VIP کۆدی چالاککردن و خۆتۆمارکردنی هەیە</div>
-
-        <div class="offers-grid">
-            <div class="offer-box">
-                <div class="offer-dur" id="dur1m">١ مانگ</div>
-                <div class="offer-price">٢٥ یۆرۆ</div>
+    <!-- ١. بەشی تاقیکردنەوەی ٣٠ پرسیاری فری -->
+    <section id="sec-exam" class="sub-section active">
+        <div class="exam-hud">
+            <div class="hud-item">
+                <span class="hud-label">بانکی فری</span>
+                <span class="hud-val gold">3,000</span>
             </div>
-            <div class="offer-box">
-                <div class="offer-dur" id="dur2m">٢ مانگ</div>
-                <div class="offer-price">٤٠ یۆرۆ</div>
+            <div class="hud-item">
+                <span class="hud-label">هەڵەکان</span>
+                <span class="hud-val red"><span id="hud-errors">0</span> / 3</span>
             </div>
-            <div class="offer-box">
-                <div class="offer-dur" id="dur3m">٣ مانگ</div>
-                <div class="offer-price">٦٠ یۆرۆ</div>
+            <div class="hud-item">
+                <span class="hud-label">کاتی پرسیار</span>
+                <span class="hud-val cyan" id="hud-q-timer">01:00</span>
             </div>
-            <div class="offer-box">
-                <div class="offer-dur" id="dur1y">١ ساڵ</div>
-                <div class="offer-price">٩٠ یۆرۆ</div>
+            <div class="hud-item">
+                <span class="hud-label">کاتی تاقیکردنەوە</span>
+                <span class="hud-val" id="hud-total-timer">30:00</span>
             </div>
         </div>
 
-        <div class="code-row">
-            <input type="text" id="vipCodeInput" class="code-input" placeholder="کۆدی VIP بنووسە">
-            <button class="gold-btn" id="activateVipBtn" onclick="activateVipCode()">چالاککردنی VIP</button>
-        </div>
-        <div class="status-msg" id="vipStatusMsg"></div>
-    </div>
+        <div class="q-strip" id="exam-q-strip"></div>
+        <div id="exam-question-box"></div>
+        <div class="summary-card" id="exam-result-card"></div>
+    </section>
 
-    <!-- Creator Identity Card -->
-    <div class="creator-card">
-        <div class="creator-top">
-            <div class="creator-avatar-box">
-                <img id="creatorAvatarImg" src="" alt="Ismael Hamadameen" style="display:none;">
-                <span id="creatorAvatarFallback" style="font-size:20px;color:#FFD700;font-weight:900;">IH</span>
+    <!-- ٢. بەشی خوێندنەوەی هەموو ٣,٠٠٠ پرسیارەکە -->
+    <section id="sec-read" class="sub-section">
+        <div class="question-panel" style="margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <strong style="color:var(--gold-light); font-size:14px;">📚 خوێندنەوەی گشتیی ٣,٠٠٠ پرسیاری فری</strong>
+                <span class="q-badge-free" id="read-range-badge">پرسیارەکانی ١ تا ١٠ لە ٣,٠٠٠</span>
             </div>
-            <div>
-                <div class="creator-name">Ismael Hamadameen</div>
-                <div class="creator-title" id="creatorRole">خاوەنی بیرۆکە و داهێنان</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:5px;">
+                هەر پرسیارێک خوێندنەوەی دەنگی (ئیتاڵی + زمانی هەڵبژێردراو)، وێنەی هێما، و وەڵامی ڕاستی لەگەڵدایە. بابەتێک هەڵبژێرە یان بە لاپەڕە بگەڕێ:
             </div>
         </div>
 
-        <div class="creator-actions">
-            <label class="social-link" for="avatarUploadInput" id="uploadPhotoLabel">📷 وێنە دابنێ</label>
-            <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
-            <a href="https://wa.me/" target="_blank" rel="noopener" class="social-link" id="whatsappBtn">💬 واتسئەپ</a>
-            <a href="https://facebook.com/" target="_blank" rel="noopener" class="social-link" id="facebookBtn">📘 فەیسبووک</a>
-        </div>
-    </div>
+        <div id="read-topics-list" style="margin-bottom:12px;"></div>
 
-    <div class="footer">
-        <strong>Ismael Hamadameen</strong> — <span id="footerRole">خاوەنی بیرۆکە و داهێنان</span>
-    </div>
+        <div class="pager-bar">
+            <button onclick="prevReadPage()">⬅ لاپەڕەی پێشوو</button>
+            <span id="read-page-info" style="font-weight:bold; color:var(--gold-light);">لاپەڕە ١ لە ٣٠٠</span>
+            <button onclick="nextReadPage()">لاپەڕەی دواتر ➡</button>
+        </div>
+
+        <div id="read-questions-list"></div>
+    </section>
+
+    <!-- ٣. بەشی هەڵە و ڕاستەکان -->
+    <section id="sec-mistakes" class="sub-section">
+        <div class="question-panel" style="margin-bottom:12px;">
+            <strong style="color:var(--gold-light); font-size:14px;">🎯 پێداچوونەوەی هەڵە و ڕاستەکان</strong>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+                لێرە هەموو ئەو پرسیارانە دەبینیتەوە کە هەڵەت تێدا کردوون یان بە هەڵە وەڵامت داونەتەوە، لەگەڵ وەڵامی ڕاست و دەنگ.
+            </div>
+        </div>
+        <div id="mistakes-box"></div>
+    </section>
+
 </div>
 
-<!-- Fullscreen Overlay for Large Reading -->
-<div class="reader-fullscreen-overlay" id="readerFullscreenOverlay">
-    <div class="fullscreen-top-bar">
-        <span style="font-size:13px;font-weight:900;color:#FFD700;">📖 خوێندنەوەی تەواو-شاشە</span>
-        <div style="display:flex;gap:6px;">
-            <button class="gold-btn" onclick="adjustFullscreenFont(-4)">A-</button>
-            <button class="gold-btn" onclick="adjustFullscreenFont(4)">A+</button>
-            <button class="gold-btn" onclick="closeFullscreenReader()">✕ داخستن</button>
-        </div>
-    </div>
-    <div class="fullscreen-body-text" id="fullscreenReaderText" style="font-size:22px;"></div>
-</div>
+<!-- شریتی ٥ پەڕە لە بنەوە -->
+<nav class="bottom-nav">
+    <a href="index.html" class="page-nav-btn">
+        <span class="p-num">١</span>
+        <span>سەرەکی</span>
+    </a>
+    <a href="page2.html" class="page-nav-btn">
+        <span class="p-num">٢</span>
+        <span>تیڤی و ڕادیۆ</span>
+    </a>
+    <a href="page3.html" class="page-nav-btn">
+        <span class="p-num">٣</span>
+        <span>VIP ٧,١٤٦</span>
+    </a>
+    <a href="page4.html" class="page-nav-btn active-page">
+        <span class="p-num">٤</span>
+        <span>فری ٣,٠٠٠</span>
+    </a>
+    <a href="page5.html" class="page-nav-btn">
+        <span class="p-num">٥</span>
+        <span>پەڕەی ٥</span>
+    </a>
+</nav>
 
 <script>
-    const AVATAR_KEY = "kpatente_creator_avatar_v1";
-    let currentLang = localStorage.getItem("app_selected_lang") || "ckb";
-    let qIndex = 0;
-    let currentVideoTopic = "right-of-way";
-    let examActive = false;
-    let examCorrect = 0;
-    let examAnswered = 0;
-    let readerFontPx = 17;
-    let fullscreenFontPx = 22;
+    const FREE_TOTAL_QUESTIONS = 3000;
+    const PER_QUESTION_SECONDS = 60;
+    const TOTAL_EXAM_SECONDS = 30 * 60;
 
-    const localeMap = {
-        ckb: "ckb-IQ",
-        bad: "ckb-IQ",
-        fa: "fa-IR",
-        ar: "ar-EG",
-        en: "en-GB",
-        de: "de-DE"
+    let currentLang = 'ku';
+    let currentQIndex = 0;
+    let answers = {};
+    let examSubmitted = false;
+    let totalSecondsLeft = TOTAL_EXAM_SECONDS;
+    let questionSecondsLeft = PER_QUESTION_SECONDS;
+    let clockTimer = null;
+
+    let readPage = 1;
+    const readPageSize = 8;
+    let selectedTopicFilter = 'ALL';
+
+    let loggedMistakeNums = new Set([2, 7]);
+
+    const signSVGs = {
+        pericolo: `<svg viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88" fill="#fff" stroke="#dc2626" stroke-width="9"/><text x="50" y="73" font-size="42" font-weight="bold" text-anchor="middle" fill="#000">!</text></svg>`,
+        divieto: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff" stroke="#dc2626" stroke-width="11"/><rect x="24" y="43" width="52" height="14" fill="#dc2626"/></svg>`,
+        obbligo: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#1d4ed8"/><path d="M50 22 L50 76 M50 22 L32 40 M50 22 L68 40" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`,
+        precedenza: `<svg viewBox="0 0 100 100"><polygon points="50,90 94,14 6,14" fill="#fff" stroke="#dc2626" stroke-width="9"/></svg>`
     };
 
-    const videoAudioScripts = {
-        "right-of-way": {
-            title: "ڤیدیۆی فێرکاری: پێشینە لە یەکتربڕەکان",
-            ar: "شرح صوتي رسمي: في التقاطعات غير المنظمة بإشارات، تُمنح الأولوية للمركبة القادمة من اليمين.",
-            en: "Official audio guide: at unmarked intersections, right-of-way goes to vehicles approaching from the right.",
-            de: "Offizielle Audio-Erklärung: An unbeschilderten Kreuzungen hat Vorfahrt, wer von rechts kommt."
-        },
-        signs: {
-            title: "ڤیدیۆی فێرکاری: هێماکانی هاتوچۆ",
-            ar: "شرح صوتي رسمي: الإشارات التحذيرية مثلثة الشكل، وإشارات المنع دائرية ذات حافة حمراء.",
-            en: "Official audio guide: warning signs are triangular, while prohibition signs are round with a red border.",
-            de: "Offizielle Audio-Erklärung: Gefahrzeichen sind dreieckig, Verbotszeichen sind rund mit rotem Rand."
-        },
-        parking: {
-            title: "ڤیدیۆی فێرکاری: ڕاگرتن و وەستان",
-            ar: "شرح صوتي رسمي: يُمنع التوقف والوقوف على الأرصفة أو أمام المداخل المخصصة للمركبات.",
-            en: "Official audio guide: stopping and parking on sidewalks or across vehicle driveways is prohibited.",
-            de: "Offizielle Audio-Erklärung: Halten und Parken auf Gehwegen oder vor Einfahrten ist verboten."
-        }
-    };
-
-    const vipQuestions = [
+    const baseTemplates = [
         {
-            topic: "پێشینە لە یەکتربڕ",
-            correct: true,
-            text: {
-                ckb: "لە یەکتربڕێکی بێ هێمای پێشینە، ئەگەر ئۆتۆمبێلێک لە لای ڕاستەوە بێت، پێشینەی هەیە.",
-                bad: "ل یەکتربڕەکێ بێ هێمایا پێشینەیێ، ئەگەر ترۆمبێلەک ژ لایێ راستێ بهێت، پێشینە یا وێ یە.",
-                fa: "در تقاطع بدون تابلوی حق تقدم، خودرویی که از سمت راست می‌آید حق تقدم دارد.",
-                ar: "في تقاطع بدون إشارة أولوية، تكون الأولوية للمركبة القادمة من جهة اليمين.",
-                en: "At an uncontrolled intersection without priority signs, a vehicle approaching from the right has priority.",
-                de: "An einer Kreuzung ohne Vorfahrtsschilder hat ein Fahrzeug von rechts Vorfahrt."
+            topic: "هێماکانی مەترسی (Pericolo)",
+            sign: "pericolo",
+            signName: "Pericolo generico",
+            it: "Il segnale raffigurato preannuncia un pericolo e invita a procedere con prudenza.",
+            tr: {
+                ku: "ئەم هێمایە ئاگادارت دەکاتەوە لە مەترسییەک و داوای وریایی دەکات لە کاتی لێخوڕین.",
+                kmr: "ئەڤ هێمایە تە ئاگەهدار دکەت ژ مەترسییەکێ و داخوازا هشیاریێ دکەت د دەمێ ئاژۆتنێدا.",
+                it: "Il segnale raffigurato preannuncia un pericolo e invita a procedere con prudenza.",
+                en: "The depicted sign warns of a hazard and advises proceeding with caution.",
+                de: "Das abgebildete Zeichen warnt vor einer Gefahr und rät zu vorsichtigem Fahren.",
+                tr: "Gösterilen işaret bir tehlikeyi bildirir ve dikkatli ilerlemeyi gerektirir.",
+                ar: "تنبه الإشارة الموضحة إلى وجود خطر وتدعو إلى القيادة بحذر.",
+                fa: "تابلوی نشان داده شده خطری را هشدار می‌دهد و رانندگی با احتیاط را توصیه می‌کند."
             },
-            note: {
-                ckb: "یاسای ڕاست (Precedenza a destra): هەمیشە لە یەکتربڕی بێ هێما، سەیری لای ڕاست بکە و پێشینە بدە بەوەی لە لای ڕاستەوە دێت.",
-                bad: "قانوونا راستێ: د یەکتربڕا بێ هێما دا، بەرێ خوە بدە لایێ راستێ و پێشینەیێ بدە یێ ژ راستێ دهێت.",
-                fa: "قانون تقدم راست: در تقاطع بدون تابلو، به سمت راست توجه کنید و به خودروی سمت راست حق تقدم دهید.",
-                ar: "قاعدة الأولوية لليمين: في التقاطعات غير المنظمة بإشارات، تُمنح الأولوية للقادم من اليمين.",
-                en: "Right-hand priority rule: at unmarked intersections, yield to traffic approaching from your right.",
-                de: "Rechts-vor-Links-Regel: An unbeschilderten Kreuzungen hat Vorfahrt, wer von rechts kommt."
-            }
+            ans: "V"
         },
         {
-            topic: "خێرایی و مەودای سەلامەتی",
-            correct: false,
-            text: {
-                ckb: "لە کاتی باران و ڕێگای تەڕدا پێویست نییە مەودای نێوان ئۆتۆمبێلەکان زیاد بکرێت.",
-                bad: "د دەمێ باران و رێکا شل دا پێدڤی ناکەت مەودایێ د ناڤبەرا ترۆمبێلان دا زێدە بکەی.",
-                fa: "در زمان بارندگی و لغزندگی جاده نیازی به افزایش فاصله ایمنی بین خودروها نیست.",
-                ar: "في أوقات المطر والطرق المبتلة لا يلزم زيادة مسافة الأمان بين المركبات.",
-                en: "During rain and on wet roads, there is no need to increase the safety distance between vehicles.",
-                de: "Bei Regen und nasser Fahrbahn ist es nicht nötig, den Sicherheitsabstand zu vergrößern."
+            topic: "هێماکانی قەدەغەکردن (Divieto)",
+            sign: "divieto",
+            signName: "Divieto di accesso",
+            it: "Il segnale raffigurato consente l'ingresso ai veicoli che procedono a passo d'uomo.",
+            tr: {
+                ku: "ئەم هێمایە ڕێگە دەدات بەو ئۆتۆمبێلانەی زۆر بە هێواشی دەڕۆن بچنە ژوورەوە.",
+                kmr: "ئەڤ هێمایە ڕێکێ ددەتە وان ترۆمبێلێن ب هێواشی دچن دا بچنە ژوور.",
+                it: "Il segnale raffigurato consente l'ingresso ai veicoli che procedono a passo d'uomo.",
+                en: "The depicted sign allows entry to vehicles moving at walking speed.",
+                de: "Das abgebildete Zeichen erlaubt die Einfahrt für Fahrzeuge in Schrittgeschwindigkeit.",
+                tr: "Gösterilen işaret, yürüyüş hızında ilerleyen araçların girişine izin verir.",
+                ar: "تسمح الإشارة الموضحة بدخول المركبات التي تسير بسرعة بطيئة جدًا.",
+                fa: "تابلوی نشان داده شده ورود خودروهایی را که با سرعت بسیار کم حرکت می‌کنند مجاز می‌داند."
             },
-            note: {
-                ckb: "لە ڕێگای تەڕ یان بەفر و شەختە، مەودای وەستان زیاد دەکات؛ بۆیە دەبێت مەودای سەلامەتی زیاتر بهێڵیتەوە.",
-                bad: "د رێکا شل یان بەفر و سەهۆلێ دا، مەودایێ راوەستانێ زێدە دبیت؛ لەورا پێدڤیە مەودایێ سەلامەتیێ زێدەتر بهێلی.",
-                fa: "در جاده خیس یا لغزنده، مسافت توقف بیشتر می‌شود؛ پس باید فاصله ایمنی را افزایش دهید.",
-                ar: "على الطرق المبتلة أو الزلقة تزداد مسافة التوقف، لذا يجب زيادة مسافة الأمان.",
-                en: "Stopping distances increase on wet or slippery surfaces, so keep a greater following distance.",
-                de: "Auf nasser oder glatter Fahrbahn verlängert sich der Bremsweg; halte deshalb größeren Abstand."
-            }
+            ans: "F"
         },
         {
-            topic: "ڕاگرتن و وەستان",
-            correct: true,
-            text: {
-                ckb: "وەستان و ڕاگرتن لەسەر شۆستە (Marciapiede) بە شێوەی گشتی قەدەغەیە مەگەر هێمای تایبەت ڕێگەی پێ بدات.",
-                bad: "راوەستان و پارککرن ل سەر شۆستەیێ ب گشتی قەدەغەیە هەتا هێمایەکا تایبەت رێکێ نەدەت.",
-                fa: "توقف و پارک روی پیاده‌رو به طور کلی ممنوع است مگر تابلو ویژه آن را مجاز کرده باشد.",
-                ar: "الوقوف والتوقف على الرصيف ممنوع بشكل عام ما لم تسمح إشارة خاصة بذلك.",
-                en: "Stopping and parking on sidewalks are generally prohibited unless authorized by a specific sign.",
-                de: "Das Halten und Parken auf Gehwegen ist grundsätzlich verboten, sofern kein Schild es erlaubt."
+            topic: "هێماکانی ناچاری (Obbligo)",
+            sign: "obbligo",
+            signName: "Direzione obbligatoria",
+            it: "Il segnale raffigurato impone di proseguire nel senso indicato dalla freccia.",
+            tr: {
+                ku: "ئەم هێمایە ناچارت دەکات بەو ئاڕاستەیە بڕۆیت کە بە تیرەکە دیاری کراوە.",
+                kmr: "ئەڤ هێمایە تە نەچار دکەت ب وی ئاراستەی بچی یێ ب تیرێ هاتییە دیارکرن.",
+                it: "Il segnale raffigurato impone di proseguire nel senso indicato dalla freccia.",
+                en: "The depicted sign requires continuing in the direction indicated by the arrow.",
+                de: "Das abgebildete Zeichen schreibt vor, in Pfeilrichtung weiterzufahren.",
+                tr: "Gösterilen işaret, ok yönünde devam etmeyi zorunlu kılar.",
+                ar: "تلزم الإشارة الموضحة بالاستمرار في الاتجاه الذي يشير إليه السهم.",
+                fa: "تابلوی نشان داده شده حرکت در جهت مشخص‌شده توسط فلش را الزامی می‌کند."
             },
-            note: {
-                ckb: "شۆستە تایبەتە بە پیادە؛ وەستان یان پارککردن لەسەری ڕێگای پیادە دەگرێت و سزای یاسایی لەسەرە.",
-                bad: "شۆستە تایبەتە ب پیادەیان؛ راوەستان یان پارککرن ل سەر وێ رێکا پیادەیان دگریت و سزا ل سەر هەیە.",
-                fa: "پیاده‌رو مخصوص عابران پیاده است و توقف روی آن باعث سد معبر و جریمه می‌شود.",
-                ar: "الرصيف مخصص للمشاة، والوقوف عليه يعيق حركة المارة ويعرضك للمخالفة.",
-                en: "Sidewalks are for pedestrians; parking or stopping on them obstructs walkways and carries fines.",
-                de: "Gehwege sind für Fußgänger bestimmt; Gehwegparken behindert sie und ist bußgeldpflichtig."
-            }
+            ans: "V"
+        },
+        {
+            topic: "پێشەنگی و چوارڕیانە (Precedenza)",
+            sign: "precedenza",
+            signName: "Dare precedenza",
+            it: "Il segnale raffigurato comporta sempre l'obbligo di arrestarsi anche se non sopraggiunge alcun veicolo.",
+            tr: {
+                ku: "ئەم هێمایە هەمیشە وەستانی تەواوی لەسەرە تەنانەت ئەگەر هیچ ئۆتۆمبێلێکیش نەیەت.",
+                kmr: "ئەڤ هێمایە هەردەم ڕاوەستانا تەمام ل سەرە هەتا ئەگەر چ ترۆمبێل ژی نەهێن.",
+                it: "Il segnale raffigurato comporta sempre l'obbligo di arrestarsi anche se non sopraggiunge alcun veicolo.",
+                en: "The depicted sign always requires coming to a full stop even if no vehicle approaches.",
+                de: "Das abgebildete Zeichen erfordert immer ein vollständiges Anhalten, auch wenn kein Fahrzeug naht.",
+                tr: "Gösterilen işaret, hiç araç yaklaşmasa bile her zaman tam durmayı gerektirir.",
+                ar: "تفرض الإشارة الموضحة التوقف التام دائمًا حتى لو لم تقترب أي مركبة.",
+                fa: "تابلوی نشان داده شده حتی اگر هیچ خودرویی نزدیک نشود همیشه توقف کامل را الزامی می‌کند."
+            },
+            ans: "F"
         }
     ];
 
-    function makeOfficialAudioImageUri() {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="132" height="72" viewBox="0 0 132 72">
-            <rect width="132" height="72" rx="8" fill="#10141c" stroke="#FFD700" stroke-width="2.5"/>
-            <polygon points="18,26 30,26 42,16 42,56 30,46 18,46" fill="#FFD700"/>
-            <path d="M52,24 Q60,36 52,48" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
-            <path d="M60,18 Q72,36 60,54" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
-            <text x="98" y="34" fill="#FFD700" font-size="11" font-weight="bold" text-anchor="middle">أوديو رسمي</text>
-            <text x="98" y="50" fill="#cbd5e1" font-size="9.5" font-weight="bold" text-anchor="middle">AR • EN • DE</text>
-        </svg>`;
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    function getFreeQuestionByNumber(num) {
+        const tpl = baseTemplates[(num - 1) % baseTemplates.length];
+        return {
+            num: num,
+            topic: tpl.topic,
+            sign: tpl.sign,
+            signName: tpl.signName,
+            it: tpl.it,
+            tr: tpl.tr,
+            ans: tpl.ans
+        };
     }
 
-    function makeDiagramDataUri(idx) {
-        const colors = ["#FFD700", "#4ade80", "#60a5fa"];
-        const c = colors[idx % colors.length];
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="84" viewBox="0 0 360 84">
-            <rect width="360" height="84" fill="#0d1016"/>
-            <rect x="6" y="6" width="348" height="72" rx="8" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <polygon points="65,16 93,66 37,66" fill="#181c24" stroke="${c}" stroke-width="3"/>
-            <text x="65" y="58" fill="${c}" font-size="20" font-weight="bold" text-anchor="middle">${idx + 1}</text>
-            <text x="218" y="39" fill="#f3f4f6" font-size="13.5" font-weight="bold" text-anchor="middle">K-PATENTE VIP • EXAM FIG ${idx + 1}</text>
-            <text x="218" y="59" fill="#cbd5e1" font-size="10.5" text-anchor="middle">LANG • EN • DE AUDIO READY</text>
-        </svg>`;
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    const i18n = {
-        ckb: {
-            dir: "rtl",
-            prevPage: "پەڕەی سێ",
-            currentPage: "بەشی چوار (VIP)",
-            nextPage: "پەڕەی پێنج",
-            tierBadge: "VIP • ALL IN ONE",
-            qTab: "📝 تاقیکردنەوە",
-            vTab: "🎥 ڤیدیۆ",
-            rTab: "📖 خوێندنەوە",
-            vipTab: "👑 VIP",
-            qPanelTitle: "تاقیکردنەوە و پرسیارەکان (VIP)",
-            qPanelSub: "هەر پرسیارێک لەگەڵ وێنەی گونجاو، تاقیکردنەوە، و خوێندنەوەی دەنگی بە سێ زمان پیشان دەدرێت",
-            trueBtn: "✅ VERO (ڕاست)",
-            falseBtn: "❌ FALSO (هەڵە)",
-            prevQBtn: "◀ پێشوو",
-            stopAudioBtn: "⏹ ڕاگرتن",
-            nextQBtn: "دواتر ▶",
-            vPanelTitle: "🎥 ڤیدیۆ فێرکارییەکانی VIP و ئۆدیۆی ڕەسمی",
-            vPanelSub: "ڤیدیۆ هەڵبژێرە یان لینکی ڤیدیۆ دابنێ، لەگەڵ ئۆدیۆی ڕەسمی بە عەرەبی و ئینگلیزی و ئەڵمانی",
-            vipVideoPlaceholder: "لینکی ڤیدیۆی VIP دابنێ",
-            rPanelTitle: "📖 خوێندنەوەی گەورەی مەسەلە و بابەتەکان",
-            rPanelSub: "بە کەیفی خۆت بە گەورەیی بنووسە، قەبارە بگۆڕە یان ڕایبکێشە بۆ پڕکردنی تەواوی شاشە",
-            vipTitle: "ئۆفەرەکانی بەشداری VIP",
-            vipSub: "تەنها بەشی VIP کۆدی چالاککردن و خۆتۆمارکردنی هەیە",
-            dur1m: "١ مانگ",
-            dur2m: "٢ مانگ",
-            dur3m: "٣ مانگ",
-            dur1y: "١ ساڵ",
-            codePlaceholder: "کۆدی VIP بنووسە",
-            activateVipBtn: "چالاککردنی VIP",
-            vipActivated: "بەشداری VIP بە سەرکەوتوویی چالاک کرا.",
-            vipInvalid: "تکایە کۆدێکی دروستی VIP بنووسە.",
-            correctAns: "ئافەرین! وەڵامەکەت ڕاستە.",
-            wrongAns: "وەڵامەکەت هەڵەیە؛ سەیری بەشی خوێندنەوە بکە.",
-            creatorRole: "خاوەنی بیرۆکە و داهێنان",
-            uploadPhotoLabel: "📷 وێنە دابنێ",
-            whatsappBtn: "💬 واتسئەپ",
-            facebookBtn: "📘 فەیسبووک"
-        },
-        bad: {
-            dir: "rtl",
-            prevPage: "لاپەڕێ سێ",
-            currentPage: "پشکا چارێ (VIP)",
-            nextPage: "لاپەڕێ پێنج",
-            tierBadge: "VIP • ALL IN ONE",
-            qTab: "📝 تاقیکرن",
-            vTab: "🎥 ڤیدیۆ",
-            rTab: "📖 خوێندنەوە",
-            vipTab: "👑 VIP",
-            qPanelTitle: "تاقیکرن و پرسیار (VIP)",
-            qPanelSub: "هەر پرسیارەک دگەل وێنەیێ گونجای، تاقیکرن، و دەنگێ سێ زمانان دهێتە نیشاندان",
-            trueBtn: "✅ VERO (راست)",
-            falseBtn: "❌ FALSO (شاش)",
-            prevQBtn: "◀ بەری نھا",
-            stopAudioBtn: "⏹ راوەستاندن",
-            nextQBtn: "پاشتر ▶",
-            vPanelTitle: "🎥 ڤیدیۆیێن VIP و ئۆدیۆیا فەرمی",
-            vPanelSub: "ڤیدیۆیێ هەلبژێرە یان لینکێ ڤیدیۆیێ دابنە، دگەل ئۆدیۆیا فەرمی ب عەرەبی، ئینگلیزی و ئەلمانی",
-            vipVideoPlaceholder: "لینکێ ڤیدیۆیا VIP دابنە",
-            rPanelTitle: "📖 خوێندنا مەزن یا مەسەلە و بابەتان",
-            rPanelSub: "ب کەیفا خوە ب مەزنی بنڤیسە، قەبارەی بگوهۆڕە یان شاشێ کامل بکە",
-            vipTitle: "ئۆفەرێن پشکداریا VIP",
-            vipSub: "بتنێ پشکا VIP کۆدێ چالاککرنێ و خۆتۆمارکرنێ هەیە",
-            dur1m: "١ هەیڤ",
-            dur2m: "٢ هەیڤ",
-            dur3m: "٣ هەیڤ",
-            dur1y: "١ سال",
-            codePlaceholder: "کۆدێ VIP بنڤیسە",
-            activateVipBtn: "چالاککرنا VIP",
-            vipActivated: "پشکداریا VIP ب سەرکەوتوویی هاتە چالاککرن.",
-            vipInvalid: "هیڤیە کۆدەکێ دروست یێ VIP بنڤیسە.",
-            creatorRole: "خودانێ هزر و داهێنانێ",
-            uploadPhotoLabel: "📷 وێنەی دابنێ",
-            whatsappBtn: "💬 واتسئەپ",
-            facebookBtn: "📘 فەیسبووک"
-        },
-        fa: {
-            dir: "rtl",
-            prevPage: "صفحه سه",
-            currentPage: "بخش چهار (VIP)",
-            nextPage: "صفحه پنج",
-            tierBadge: "VIP • ALL IN ONE",
-            qTab: "📝 آزمون",
-            vTab: "🎥 ویدیو",
-            rTab: "📖 خواندن",
-            vipTab: "👑 VIP",
-            qPanelTitle: "آزمون و سوالات (VIP)",
-            qPanelSub: "هر سوال همراه با تصویر متناسب، آزمون و صدای سه‌زبانه نمایش داده می‌شود",
-            trueBtn: "✅ VERO (درست)",
-            falseBtn: "❌ FALSO (غلط)",
-            prevQBtn: "◀ قبلی",
-            stopAudioBtn: "⏹ توقف",
-            nextQBtn: "بعدی ▶",
-            vPanelTitle: "🎥 ویدیوهای VIP و صوت رسمی",
-            vPanelSub: "ویدیو انتخاب کنید یا لینک وارد کنید، همراه با صوت رسمی عربی، انگلیسی و آلمانی",
-            vipVideoPlaceholder: "لینک ویدیوی VIP را وارد کنید",
-            rPanelTitle: "📖 خوانش بزرگ مسائل و مطالب",
-            rPanelSub: "با سایز دلخواه بنویسید، بزرگ کنید یا تمام‌صفحه بخوانید",
-            vipTitle: "طرح‌های اشتراک VIP",
-            vipSub: "فقط بخش VIP دارای کد فعال‌سازی و ثبت‌نام است",
-            dur1m: "۱ ماهه",
-            dur2m: "۲ ماهه",
-            dur3m: "۳ ماهه",
-            dur1y: "۱ ساله",
-            codePlaceholder: "کد VIP را وارد کنید",
-            activateVipBtn: "فعال‌سازی VIP",
-            vipActivated: "اشتراک VIP با موفقیت فعال شد.",
-            vipInvalid: "لطفاً یک کد معتبر VIP وارد کنید.",
-            creatorRole: "صاحب ایده و نوآوری",
-            uploadPhotoLabel: "📷 انتخاب عکس",
-            whatsappBtn: "💬 واتساپ",
-            facebookBtn: "📘 فیسبوک"
-        },
-        ar: {
-            dir: "rtl",
-            prevPage: "الصفحة الثالثة",
-            currentPage: "الجزء الرابع (VIP)",
-            nextPage: "الصفحة الخامسة",
-            tierBadge: "VIP • ALL IN ONE",
-            qTab: "📝 الاختبار",
-            vTab: "🎥 فيديو",
-            rTab: "📖 قراءة",
-            vipTab: "👑 VIP",
-            qPanelTitle: "الاختبار والأسئلة (VIP)",
-            qPanelSub: "كل سؤال مع صورة مناسبة واختبار وصوت بثلاث لغات",
-            trueBtn: "✅ VERO (صح)",
-            falseBtn: "❌ FALSO (خطأ)",
-            prevQBtn: "◀ السابق",
-            stopAudioBtn: "⏹ إيقاف",
-            nextQBtn: "التالي ▶",
-            vPanelTitle: "🎥 فيديوهات VIP وأوديو رسمي",
-            vPanelSub: "اختر فيديو أو ضع رابطاً مع أوديو رسمي بالعربية والإنجليزية والألمانية",
-            vipVideoPlaceholder: "ضع رابط فيديو VIP",
-            rPanelTitle: "📖 قراءة كبيرة للمسائل والمواضيع",
-            rPanelSub: "اكتب بخط كبير كما تشاء أو افتح ملء الشاشة",
-            vipTitle: "باقات اشتراك VIP",
-            vipSub: "قسم VIP فقط يحتوي على رمز التفعيل والاشتراك",
-            dur1m: "شهر واحد",
-            dur2m: "شهران",
-            dur3m: "٣ أشهر",
-            dur1y: "سنة كاملة",
-            codePlaceholder: "أدخل رمز VIP",
-            activateVipBtn: "تفعيل VIP",
-            vipActivated: "تم تفعيل اشتراك VIP بنجاح.",
-            vipInvalid: "يرجى إدخال رمز VIP صحيح.",
-            creatorRole: "صاحب الفكرة والابتكار",
-            uploadPhotoLabel: "📷 وضع صورة",
-            whatsappBtn: "💬 واتساب",
-            facebookBtn: "📘 فيسبوك"
-        },
-        en: {
-            dir: "ltr",
-            prevPage: "Page Three",
-            currentPage: "Part Four (VIP)",
-            nextPage: "Page Five",
-            tierBadge: "VIP • ALL IN ONE",
-            qTab: "📝 Exam",
-            vTab: "🎥 Video",
-            rTab: "📖 Read",
-            vipTab: "👑 VIP",
-            qPanelTitle: "Exam & Questions (VIP)",
-            qPanelSub: "Each question with fitted image, exam mode, and 3-language audio",
-            trueBtn: "✅ VERO (True)",
-            falseBtn: "❌ FALSO (False)",
-            prevQBtn: "◀ Prev",
-            stopAudioBtn: "⏹ Stop",
-            nextQBtn: "Next ▶",
-            vPanelTitle: "🎥 VIP Videos & Official Audio",
-            vPanelSub: "Select a video or URL with official audio in Arabic, English, and German",
-            vipVideoPlaceholder: "Enter VIP video URL",
-            rPanelTitle: "📖 Large Issue & Topic Reader",
-            rPanelSub: "Write large notes as you like, zoom text, or expand full screen",
-            vipTitle: "VIP Subscription Offers",
-            vipSub: "Only VIP has activation codes and sign-up",
-            dur1m: "1 Month",
-            dur2m: "2 Months",
-            dur3m: "3 Months",
-            dur1y: "1 Year",
-            codePlaceholder: "Enter VIP code",
-            activateVipBtn: "Activate VIP",
-            vipActivated: "VIP access activated successfully.",
-            vipInvalid: "Please enter a valid VIP code.",
-            creatorRole: "Founder & Creator",
-            uploadPhotoLabel: "📷 Set Photo",
-            whatsappBtn: "💬 WhatsApp",
-            facebookBtn: "📘 Facebook"
-        }
-    };
-
-    function renderSyncedQuestionAndNote() {
-        const item = vipQuestions[qIndex] || vipQuestions[0];
-        document.getElementById("qCounterBadge").textContent = `پرسیار ${qIndex + 1} / ${vipQuestions.length}`;
-        document.getElementById("qTopicBadge").textContent = item.topic;
-        document.getElementById("qSyncImg").src = makeDiagramDataUri(qIndex);
-        document.getElementById("qSyncText").textContent = item.text[currentLang] || item.text.ckb;
-
-        const customText = localStorage.getItem("kpatente_vip_large_issue_v1");
-        const noteText = customText || (item.note[currentLang] || item.note.ckb);
-        document.getElementById("studyNoteBox").textContent = noteText;
-        document.getElementById("fullscreenReaderText").textContent = noteText;
-        document.getElementById("qFeedbackMsg").textContent = "";
-        updateExamScoreLabel();
-    }
-
-    function updateExamScoreLabel() {
-        document.getElementById("examScoreLabel").textContent = `ئەنجام: ${examCorrect} / ${examAnswered}`;
-    }
-
-    function startMiniExam() {
-        examActive = true;
-        examCorrect = 0;
-        examAnswered = 0;
-        qIndex = 0;
-        renderSyncedQuestionAndNote();
-        document.getElementById("qFeedbackMsg").style.color = "#FFD700";
-        document.getElementById("qFeedbackMsg").textContent = "تاقیکردنەوەی VIP دەستی پێ کرد!";
-    }
-
-    function stepQuestion(delta) {
-        stopSpeaking();
-        qIndex = (qIndex + delta + vipQuestions.length) % vipQuestions.length;
-        renderSyncedQuestionAndNote();
-    }
-
-    function submitAnswer(userChoice) {
-        const p = i18n[currentLang] || i18n.ckb;
-        const item = vipQuestions[qIndex] || vipQuestions[0];
-        const msgEl = document.getElementById("qFeedbackMsg");
-        const isCorrect = userChoice === item.correct;
-
-        if (examActive) {
-            examAnswered += 1;
-            if (isCorrect) examCorrect += 1;
-            updateExamScoreLabel();
-        }
-
-        if (isCorrect) {
-            msgEl.style.color = "#4ade80";
-            msgEl.textContent = p.correctAns;
-        } else {
-            msgEl.style.color = "#f87171";
-            msgEl.textContent = p.wrongAns;
+    let active30Questions = [];
+    function buildFree30Exam() {
+        active30Questions = [];
+        for (let i = 0; i < 30; i++) {
+            const qNum = ((i * 97) % FREE_TOTAL_QUESTIONS) + 1;
+            active30Questions.push(getFreeQuestionByNumber(qNum));
         }
     }
 
-    function speakText(text, langCode) {
-        try {
-            if (!("speechSynthesis" in window)) return;
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = localeMap[langCode] || "en-GB";
-            window.speechSynthesis.speak(utter);
-        } catch (_) {}
+    // کاتژمێر و ڕۆژمێری ڕاستەوخۆ لە سەرەوە
+    function updateDateTimeHeader() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const dateStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+        const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        document.getElementById('live-date').innerText = dateStr;
+        document.getElementById('live-clock').innerText = timeStr;
     }
 
-    function stopSpeaking() {
-        try {
-            if ("speechSynthesis" in window) {
-                window.speechSynthesis.cancel();
+    // کاتی گشتی تاقیکردنەوە و کاتی هەر پرسیارێک
+    function startExamTimers() {
+        if (clockTimer) clearInterval(clockTimer);
+        clockTimer = setInterval(() => {
+            updateDateTimeHeader();
+            if (examSubmitted) return;
+
+            totalSecondsLeft--;
+            questionSecondsLeft--;
+
+            if (questionSecondsLeft <= 0) {
+                if (currentQIndex < 29) {
+                    currentQIndex++;
+                    questionSecondsLeft = PER_QUESTION_SECONDS;
+                    renderExamStrip();
+                    renderCurrentExamQuestion();
+                } else {
+                    submitFreeExam();
+                    return;
+                }
             }
-        } catch (_) {}
+
+            if (totalSecondsLeft <= 0) {
+                submitFreeExam();
+                return;
+            }
+
+            renderTimersHUD();
+        }, 1000);
     }
 
-    function readQuestionInVoice(mode) {
-        const item = vipQuestions[qIndex] || vipQuestions[0];
-        if (mode === "en") {
-            speakText(item.text.en, "en");
-        } else if (mode === "de") {
-            speakText(item.text.de, "de");
-        } else {
-            speakText(item.text[currentLang] || item.text.ckb, currentLang);
-        }
+    function formatMinSec(sec) {
+        const safe = Math.max(0, sec);
+        const m = String(Math.floor(safe / 60)).padStart(2, '0');
+        const s = String(safe % 60).padStart(2, '0');
+        return `${m}:${s}`;
     }
 
-    function playVideoOfficialAudio(langCode) {
-        const pack = videoAudioScripts[currentVideoTopic] || videoAudioScripts["right-of-way"];
-        const script = pack[langCode] || pack.en;
-        speakText(script, langCode);
+    function renderTimersHUD() {
+        document.getElementById('hud-q-timer').innerText = formatMinSec(questionSecondsLeft);
+        document.getElementById('hud-total-timer').innerText = formatMinSec(totalSecondsLeft);
     }
 
-    function readStudyNote() {
-        const noteText = document.getElementById("studyNoteBox").textContent || "";
-        speakText(noteText, currentLang);
+    function toggleLangMenu() {
+        const dd = document.getElementById('lang-dropdown');
+        dd.style.display = dd.style.display === 'block' ? 'none' : 'block';
     }
 
-    function applyCustomIssueToReader() {
-        const writer = document.getElementById("customIssueWriter");
-        const val = (writer.value || "").trim();
-        if (!val) return;
-        localStorage.setItem("kpatente_vip_large_issue_v1", val);
-        document.getElementById("studyNoteBox").textContent = val;
-        document.getElementById("fullscreenReaderText").textContent = val;
+    function changeLang(lang, badge, el) {
+        currentLang = lang;
+        document.getElementById('lang-badge').innerText = badge;
+        document.getElementById('lang-dropdown').style.display = 'none';
+        document.querySelectorAll('.lang-option').forEach(opt => opt.classList.remove('active'));
+        if (el) el.classList.add('active');
+        renderCurrentExamQuestion();
+        renderReadList();
+        renderMistakesSection();
     }
 
-    function adjustReaderFont(delta) {
-        readerFontPx = Math.max(14, Math.min(34, readerFontPx + delta));
-        document.getElementById("studyNoteBox").style.fontSize = `${readerFontPx}px`;
+    function switchSection(secId, tileEl) {
+        document.querySelectorAll('.sub-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.menu-tile').forEach(t => t.classList.remove('active'));
+        document.getElementById(secId).classList.add('active');
+        if (tileEl) tileEl.classList.add('active');
     }
 
-    function openFullscreenReader() {
-        const noteText = document.getElementById("studyNoteBox").textContent || "";
-        document.getElementById("fullscreenReaderText").textContent = noteText;
-        document.getElementById("readerFullscreenOverlay").classList.add("open");
-    }
-
-    function closeFullscreenReader() {
-        document.getElementById("readerFullscreenOverlay").classList.remove("open");
-    }
-
-    function adjustFullscreenFont(delta) {
-        fullscreenFontPx = Math.max(16, Math.min(42, fullscreenFontPx + delta));
-        document.getElementById("fullscreenReaderText").style.fontSize = `${fullscreenFontPx}px`;
-    }
-
-    function selectPresetVideo(kind) {
-        currentVideoTopic = kind;
-        const pack = videoAudioScripts[kind] || videoAudioScripts["right-of-way"];
-        document.getElementById("vipVideoTitle").textContent = pack.title;
-    }
-
-    function playCustomVipVideo() {
-        const input = document.getElementById("vipVideoUrlInput");
-        const url = (input.value || "").trim();
-        if (!url) return;
-        const vid = document.getElementById("vipVideoPlayer");
-        document.getElementById("vipVideoTitle").textContent = `🎥 ${url}`;
-        vid.src = url;
-        vid.play().catch(() => {});
-    }
-
-    function activateVipCode() {
-        const p = i18n[currentLang] || i18n.ckb;
-        const input = document.getElementById("vipCodeInput");
-        const msgEl = document.getElementById("vipStatusMsg");
-        const code = (input.value || "").trim();
-        if (!code || code.length < 4) {
-            msgEl.style.color = "#f87171";
-            msgEl.textContent = p.vipInvalid;
+    function speakFreeText(text, langCode) {
+        if (!('speechSynthesis' in window)) {
+            alert('بڕاوزەرەکەت پشتگیری خوێندنەوەی دەنگی ناکات.');
             return;
         }
-        localStorage.setItem("kpatente_vip_active_code", code);
-        msgEl.style.color = "#4ade80";
-        msgEl.textContent = p.vipActivated;
-    }
-
-    function switchTab(tab) {
-        document.getElementById("qTabBtn").classList.toggle("active-tab", tab === "q");
-        document.getElementById("vTabBtn").classList.toggle("active-tab", tab === "v");
-        document.getElementById("rTabBtn").classList.toggle("active-tab", tab === "r");
-        document.getElementById("vipTabBtn").classList.toggle("active-tab", tab === "vip");
-
-        document.getElementById("qPanel").style.display = tab === "q" ? "flex" : "none";
-        document.getElementById("vPanel").style.display = tab === "v" ? "flex" : "none";
-        document.getElementById("rPanel").style.display = tab === "r" ? "flex" : "none";
-        document.getElementById("vipPanel").style.display = tab === "vip" ? "flex" : "none";
-    }
-
-    function handleAvatarUpload(event) {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (e) {
-            const dataUrl = e.target.result;
-            localStorage.setItem(AVATAR_KEY, dataUrl);
-            applyAvatar(dataUrl);
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const map = {
+            it: 'it-IT',
+            tr: 'tr-TR',
+            de: 'de-DE',
+            en: 'en-US',
+            ar: 'ar-SA',
+            fa: 'fa-IR',
+            ku: 'ar-SA',
+            kmr: 'tr-TR'
         };
-        reader.readAsDataURL(file);
+        utter.lang = map[langCode] || 'it-IT';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
     }
 
-    function applyAvatar(dataUrl) {
-        const img = document.getElementById("creatorAvatarImg");
-        const fallback = document.getElementById("creatorAvatarFallback");
-        if (dataUrl) {
-            img.src = dataUrl;
-            img.style.display = "block";
-            fallback.style.display = "none";
-        } else {
-            img.style.display = "none";
-            fallback.style.display = "block";
+    function getLangAudioBtnText() {
+        const map = {
+            ku: '🔊 دەنگی کوردی سۆرانی',
+            kmr: '🔊 دەنگێ بادینی',
+            it: '🔊 Ascolta Italiano',
+            en: '🔊 English Audio',
+            de: '🔊 Deutsch Audio',
+            tr: '🔊 Türkçe Ses',
+            ar: '🔊 صوت عربي',
+            fa: '🔊 صدای فارسی'
+        };
+        return map[currentLang] || '🔊 خوێندنەوەی دەنگ';
+    }
+
+    function renderExamStrip() {
+        const strip = document.getElementById('exam-q-strip');
+        strip.innerHTML = '';
+        active30Questions.forEach((q, idx) => {
+            let cls = 'q-pill';
+            if (idx === currentQIndex) cls += ' current';
+            if (examSubmitted) {
+                cls += answers[idx] === q.ans ? ' chk-ok' : ' chk-err';
+            } else if (answers[idx] === 'V') {
+                cls += ' ans-v';
+            } else if (answers[idx] === 'F') {
+                cls += ' ans-f';
+            }
+            strip.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+        });
+    }
+
+    function jumpToQuestion(idx) {
+        currentQIndex = idx;
+        questionSecondsLeft = PER_QUESTION_SECONDS;
+        renderTimersHUD();
+        renderExamStrip();
+        renderCurrentExamQuestion();
+    }
+
+    function renderCurrentExamQuestion() {
+        const q = active30Questions[currentQIndex];
+        const trText = q.tr[currentLang] || q.tr.ku;
+        const chosen = answers[currentQIndex];
+
+        let vCls = 'vf-choice' + (chosen === 'V' ? ' sel-v' : '');
+        let fCls = 'vf-choice' + (chosen === 'F' ? ' sel-f' : '');
+        let feedbackHTML = '';
+
+        if (examSubmitted) {
+            if (q.ans === 'V') vCls += ' ans-ok';
+            if (q.ans === 'F') fCls += ' ans-ok';
+            if (chosen && chosen !== q.ans) {
+                if (chosen === 'V') vCls += ' ans-bad';
+                if (chosen === 'F') fCls += ' ans-bad';
+            }
+            const rightNow = chosen === q.ans;
+            feedbackHTML = `<div class="feedback-box ${rightNow ? 'fb-ok' : 'fb-bad'}">
+                ${rightNow
+                    ? '✅ وەڵامەکەت ڕاستە!'
+                    : `❌ وەڵامەکەت هەڵەیە! وەڵامی دروست: <strong>${q.ans === 'V' ? 'V (ڕاستە)' : 'F (هەڵەیە)'}</strong>`}
+            </div>`;
+        }
+
+        const safeIt = q.it.replace(/'/g, "\'");
+        const safeTr = trText.replace(/'/g, "\'");
+
+        document.getElementById('exam-question-box').innerHTML = `
+            <div class="question-panel">
+                <div class="q-meta">
+                    <span>پرسیاری <strong>${currentQIndex + 1}</strong> لە ٣٠ (بانکی فری #${q.num})</span>
+                    <span class="q-badge-free">${q.topic}</span>
+                </div>
+
+                <div class="sign-card">
+                    ${signSVGs[q.sign]}
+                    <div class="sign-label">${q.signName}</div>
+                </div>
+
+                <div class="it-box">${q.it}</div>
+                <div class="tr-box">${trText}</div>
+
+                <div class="audio-row">
+                    <button class="audio-action" onclick="speakFreeText('${safeIt}', 'it')">🇮🇹 دەنگی ئیتاڵی</button>
+                    <button class="audio-action" onclick="speakFreeText('${safeTr}', '${currentLang}')">${getLangAudioBtnText()}</button>
+                </div>
+
+                <div class="vf-row">
+                    <button class="${vCls}" onclick="pickAnswer('V')">V (ڕاستە)</button>
+                    <button class="${fCls}" onclick="pickAnswer('F')">F (هەڵەیە)</button>
+                </div>
+
+                ${feedbackHTML}
+
+                <div class="nav-btns">
+                    <button class="b-prev" onclick="prevQuestion()">⬅ پێشوو</button>
+                    <button class="b-next" onclick="nextQuestion()">دواتر ➡</button>
+                    <button class="b-done" onclick="submitFreeExam()">✔ تەواوکردن</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function pickAnswer(val) {
+        if (examSubmitted) return;
+        answers[currentQIndex] = val;
+        renderExamStrip();
+        renderCurrentExamQuestion();
+    }
+
+    function prevQuestion() {
+        if (currentQIndex > 0) jumpToQuestion(currentQIndex - 1);
+    }
+
+    function nextQuestion() {
+        if (currentQIndex < 29) jumpToQuestion(currentQIndex + 1);
+    }
+
+    function submitFreeExam() {
+        examSubmitted = true;
+        let errCount = 0;
+        active30Questions.forEach((q, idx) => {
+            if (answers[idx] !== q.ans) {
+                errCount++;
+                loggedMistakeNums.add(q.num);
+            }
+        });
+        document.getElementById('hud-errors').innerText = errCount;
+        renderExamStrip();
+        renderCurrentExamQuestion();
+        renderMistakesSection();
+
+        const passed = errCount <= 3;
+        const resCard = document.getElementById('exam-result-card');
+        resCard.style.display = 'block';
+        resCard.innerHTML = `
+            <h3 style="margin:0 0 8px; color:${passed ? '#4ade80' : '#f87171'};">
+                ${passed ? '🎉 دەرچوویت لە تاقیکردنەوەکە!' : '⚠️ دەرنەچوویت لە تاقیکردنەوەکە!'}
+            </h3>
+            <p style="font-size:13.5px; margin:0 0 12px;">
+                ژمارەی هەڵەکانت: <strong>${errCount}</strong> لە ٣٠ پرسیار (زۆرترین هەڵەی ڕێگەپێدراو: ٣). هەموو هەڵەکانت لە بەشی «هەڵە و ڕاستەکان» تۆمار کران.
+            </p>
+            <button class="primary-btn" onclick="resetFreeExam()">🔄 دەستپێکردنەوەی تاقیکردنەوە</button>
+        `;
+    }
+
+    function resetFreeExam() {
+        examSubmitted = false;
+        answers = {};
+        currentQIndex = 0;
+        totalSecondsLeft = TOTAL_EXAM_SECONDS;
+        questionSecondsLeft = PER_QUESTION_SECONDS;
+        document.getElementById('hud-errors').innerText = '0';
+        document.getElementById('exam-result-card').style.display = 'none';
+        renderTimersHUD();
+        buildFree30Exam();
+        renderExamStrip();
+        renderCurrentExamQuestion();
+    }
+
+    // بەشی خوێندنەوەی هەموو ٣,٠٠٠ پرسیارەکە
+    function renderTopicsBar() {
+        const box = document.getElementById('read-topics-list');
+        let html = `
+            <div class="topic-card" onclick="selectTopic('ALL')">
+                <div><strong>هەموو بابەتەکانی فری (٣,٠٠٠ پرسیار)</strong></div>
+                <span class="topic-tag">${selectedTopicFilter === 'ALL' ? 'هەڵبژێردراو' : 'هەڵبژاردن'}</span>
+            </div>
+        `;
+        baseTemplates.forEach((tpl, i) => {
+            const active = selectedTopicFilter === tpl.topic;
+            html += `
+                <div class="topic-card" onclick="selectTopicByIdx(${i})">
+                    <div><strong>${i + 1}. ${tpl.topic}</strong></div>
+                    <span class="topic-tag">${active ? 'هەڵبژێردراو' : 'بابەت'}</span>
+                </div>
+            `;
+        });
+        box.innerHTML = html;
+    }
+
+    function selectTopic(topicName) {
+        selectedTopicFilter = topicName;
+        readPage = 1;
+        renderTopicsBar();
+        renderReadList();
+    }
+
+    function selectTopicByIdx(idx) {
+        selectTopic(baseTemplates[idx].topic);
+    }
+
+    function getFilteredNumbers() {
+        const nums = [];
+        for (let n = 1; n <= FREE_TOTAL_QUESTIONS; n++) {
+            const q = getFreeQuestionByNumber(n);
+            if (selectedTopicFilter === 'ALL' || q.topic === selectedTopicFilter) {
+                nums.push(n);
+            }
+        }
+        return nums;
+    }
+
+    function prevReadPage() {
+        if (readPage > 1) {
+            readPage--;
+            renderReadList();
         }
     }
 
-    function formatClockAndCalendar() {
-        const now = new Date();
-        const loc = localeMap[currentLang] || "en-GB";
-        const dateStr = now.toLocaleDateString(loc, {
-            weekday: "short",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit"
-        });
-        const timeStr = now.toLocaleTimeString(loc, {
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit"
-        });
-        document.getElementById("calendarDisplay").textContent = `📅 ${dateStr}`;
-        document.getElementById("clockDisplay").textContent = `🕒 ${timeStr}`;
+    function nextReadPage() {
+        const total = getFilteredNumbers().length;
+        const maxPage = Math.max(1, Math.ceil(total / readPageSize));
+        if (readPage < maxPage) {
+            readPage++;
+            renderReadList();
+        }
     }
 
-    function changeLanguage(lang) {
-        currentLang = i18n[lang] ? lang : "ckb";
-        const p = i18n[currentLang];
-        document.documentElement.lang = currentLang;
-        document.documentElement.dir = p.dir;
-        localStorage.setItem("app_selected_lang", currentLang);
+    function renderReadList() {
+        const nums = getFilteredNumbers();
+        const totalPages = Math.max(1, Math.ceil(nums.length / readPageSize));
+        if (readPage > totalPages) readPage = totalPages;
 
-        document.getElementById("prevPageText").textContent = p.prevPage;
-        document.getElementById("currentPageTitle").textContent = p.currentPage;
-        document.getElementById("nextPageText").textContent = p.nextPage;
-        document.getElementById("tierBadge").textContent = p.tierBadge;
-        document.getElementById("qTabBtn").textContent = p.qTab;
-        document.getElementById("vTabBtn").textContent = p.vTab;
-        document.getElementById("rTabBtn").textContent = p.rTab;
-        document.getElementById("vipTabBtn").textContent = p.vipTab;
-        document.getElementById("qPanelTitle").textContent = p.qPanelTitle;
-        document.getElementById("qPanelSub").textContent = p.qPanelSub;
-        document.getElementById("trueBtn").textContent = p.trueBtn;
-        document.getElementById("falseBtn").textContent = p.falseBtn;
-        document.getElementById("prevQBtn").textContent = p.prevQBtn;
-        document.getElementById("stopAudioBtn").textContent = p.stopAudioBtn;
-        document.getElementById("nextQBtn").textContent = p.nextQBtn;
-        document.getElementById("vPanelTitle").textContent = p.vPanelTitle;
-        document.getElementById("vPanelSub").textContent = p.vPanelSub;
-        document.getElementById("vipVideoUrlInput").placeholder = p.vipVideoPlaceholder;
-        document.getElementById("rPanelTitle").textContent = p.rPanelTitle;
-        document.getElementById("rPanelSub").textContent = p.rPanelSub;
-        document.getElementById("vipTitle").textContent = p.vipTitle;
-        document.getElementById("vipSub").textContent = p.vipSub;
-        document.getElementById("dur1m").textContent = p.dur1m;
-        document.getElementById("dur2m").textContent = p.dur2m;
-        document.getElementById("dur3m").textContent = p.dur3m;
-        document.getElementById("dur1y").textContent = p.dur1y;
-        document.getElementById("vipCodeInput").placeholder = p.codePlaceholder;
-        document.getElementById("activateVipBtn").textContent = p.activateVipBtn;
-        document.getElementById("creatorRole").textContent = p.creatorRole;
-        document.getElementById("footerRole").textContent = p.creatorRole;
-        document.getElementById("uploadPhotoLabel").textContent = p.uploadPhotoLabel;
-        document.getElementById("whatsappBtn").textContent = p.whatsappBtn;
-        document.getElementById("facebookBtn").textContent = p.facebookBtn;
+        const startIdx = (readPage - 1) * readPageSize;
+        const sliceNums = nums.slice(startIdx, startIdx + readPageSize);
 
-        formatClockAndCalendar();
-        renderSyncedQuestionAndNote();
+        const firstNum = sliceNums[0] || 0;
+        const lastNum = sliceNums[sliceNums.length - 1] || 0;
+        document.getElementById('read-range-badge').innerText =
+            `پرسیارەکانی ${firstNum} تا ${lastNum} لە ${nums.length} (بانکی فری: ٣,٠٠٠)`;
+        document.getElementById('read-page-info').innerText =
+            `لاپەڕە ${readPage} لە ${totalPages}`;
+
+        const listEl = document.getElementById('read-questions-list');
+        let html = '';
+        sliceNums.forEach(num => {
+            const q = getFreeQuestionByNumber(num);
+            const trText = q.tr[currentLang] || q.tr.ku;
+            const safeIt = q.it.replace(/'/g, "\'");
+            const safeTr = trText.replace(/'/g, "\'");
+            html += `
+                <div class="question-panel" style="margin-bottom:12px;">
+                    <div class="q-meta">
+                        <span>پرسیاری ژمارە <strong>#${q.num}</strong> لە ٣,٠٠٠</span>
+                        <span class="q-badge-free">${q.topic}</span>
+                    </div>
+                    <div class="sign-card">
+                        ${signSVGs[q.sign]}
+                        <div class="sign-label">${q.signName}</div>
+                    </div>
+                    <div class="it-box">${q.it}</div>
+                    <div class="tr-box">${trText}</div>
+                    <div class="audio-row">
+                        <button class="audio-action" onclick="speakFreeText('${safeIt}', 'it')">🇮🇹 دەنگی ئیتاڵی</button>
+                        <button class="audio-action" onclick="speakFreeText('${safeTr}', '${currentLang}')">${getLangAudioBtnText()}</button>
+                    </div>
+                    <div style="background:rgba(22,163,74,0.15); border:1px solid #22c55e; color:#bbf7d0; padding:8px 12px; border-radius:9px; font-weight:bold; font-size:13px; text-align:center;">
+                        وەڵامی ڕاست: ${q.ans === 'V' ? 'V (ڕاستە - Vero)' : 'F (هەڵەیە - Falso)'}
+                    </div>
+                </div>
+            `;
+        });
+        listEl.innerHTML = html;
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-        document.getElementById("languageSelect").value = currentLang;
-        document.getElementById("officialAudioBadgeImg").src = makeOfficialAudioImageUri();
-        applyAvatar(localStorage.getItem(AVATAR_KEY));
-        formatClockAndCalendar();
-        setInterval(formatClockAndCalendar, 1000);
-        changeLanguage(currentLang);
-    });
+    // بەشی پیشاندانەوەی هەڵە و ڕاستەکان
+    function renderMistakesSection() {
+        const box = document.getElementById('mistakes-box');
+        if (loggedMistakeNums.size === 0) {
+            box.innerHTML = `<div class="question-panel" style="text-align:center; color:var(--text-muted);">هیچ هەڵەیەک تۆمار نەکراوە.</div>`;
+            return;
+        }
+        let html = '';
+        loggedMistakeNums.forEach(num => {
+            const q = getFreeQuestionByNumber(num);
+            const trText = q.tr[currentLang] || q.tr.ku;
+            const safeIt = q.it.replace(/'/g, "\'");
+            const safeTr = trText.replace(/'/g, "\'");
+            html += `
+                <div class="mistake-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <strong style="color:#f87171;">❌ پرسیاری هەڵە #${q.num}</strong>
+                        <span style="background:#16a34a; color:#fff; padding:3px 9px; border-radius:8px; font-size:12px; font-weight:bold;">
+                            ڕاستەکەی: ${q.ans === 'V' ? 'V (ڕاستە)' : 'F (هەڵەیە)'}
+                        </span>
+                    </div>
+                    <div class="it-box" style="font-size:13.5px;">${q.it}</div>
+                    <div class="tr-box" style="font-size:13.5px;">${trText}</div>
+                    <div class="audio-row" style="margin-bottom:0;">
+                        <button class="audio-action" onclick="speakFreeText('${safeIt}', 'it')">🇮🇹 دەنگی ئیتاڵی</button>
+                        <button class="audio-action" onclick="speakFreeText('${safeTr}', '${currentLang}')">${getLangAudioBtnText()}</button>
+                    </div>
+                </div>
+            `;
+        });
+        box.innerHTML = html;
+    }
+
+    // دەستپێکردن
+    updateDateTimeHeader();
+    buildFree30Exam();
+    renderTimersHUD();
+    renderExamStrip();
+    renderCurrentExamQuestion();
+    renderTopicsBar();
+    renderReadList();
+    renderMistakesSection();
+    startExamTimers();
 </script>
 
 </body>
