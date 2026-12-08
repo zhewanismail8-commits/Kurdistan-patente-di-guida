@@ -1,1547 +1,822 @@
 <!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="ku" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>K-Patente • کوردستان — پرۆڤەی شۆفێری پاتەنتا B</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Patente — پرۆڤەی تاقیکردنەوەی شۆفێری</title>
   <style>
     :root {
-      --bg: #090a0f;
-      --bg-elev: #11131c;
-      --card: #161925;
-      --card-2: #1d2130;
-      --text: #f5f7fb;
-      --muted: #9aa3b8;
-      --gold: #facc15;
-      --gold-2: #eab308;
-      --accent: #38bdf8;
-      --emerald: #22c55e;
-      --rose: #ef4444;
-      --purple: #a855f7;
-      --border: rgba(255, 255, 255, 0.1);
-      --radius: 18px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at top, #171c2e 0%, var(--bg) 55%);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
       min-height: 100vh;
-      overflow-x: hidden;
+      line-height: 1.6;
+      padding-bottom: 48px;
     }
 
-    .app-shell {
-      max-width: 980px;
+    .container {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 14px 14px 96px;
+      padding: 20px 16px;
     }
 
-    /* Decorative Kurdistan & Language Header */
-    .hero-banner {
-      position: relative;
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(56, 189, 248, 0.08) 50%, rgba(34, 197, 94, 0.12));
-      border: 1px solid rgba(250, 204, 21, 0.28);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .hero-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(250, 204, 21, 0.12) 1px, transparent 1px);
-      background-size: 18px 18px;
-      pointer-events: none;
-    }
-
-    .kurdistan-ornament {
-      position: relative;
+    header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
     }
 
-    .kurdistan-badge-wrap {
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .kurdistan-sun-emblem {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #dc2626 0% 33%, #f8fafc 33% 66%, #16a34a 66% 100%);
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
       display: grid;
       place-items: center;
-      border: 2px solid rgba(250, 204, 21, 0.75);
-      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.22);
-      flex-shrink: 0;
+      font-weight: 800;
+      color: #081020;
+      font-size: 1.1rem;
     }
 
-    .kurdistan-sun-emblem span {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #facc15;
-      box-shadow: 0 0 12px #facc15;
-      display: inline-block;
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
     }
 
-    .kurdistan-title-group h1 {
-      margin: 0;
-      font-size: clamp(22px, 5vw, 30px);
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #fde047, #ffffff, #facc15);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .kurdistan-title-group p {
-      margin: 3px 0 0;
-      font-size: 13px;
+    .brand p {
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    .admin-trigger-btn {
-      background: rgba(250, 204, 21, 0.14);
-      color: var(--gold);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .admin-trigger-btn:hover {
-      background: rgba(250, 204, 21, 0.24);
-    }
-
-    .lang-panel {
-      position: relative;
-      background: rgba(11, 13, 20, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
-    }
-
-    .lang-panel-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .lang-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-      gap: 8px;
-    }
-
-    .lang-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.18s ease;
-      text-align: center;
-    }
-
-    .lang-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #111;
-      border-color: var(--gold);
-      font-weight: 900;
-    }
-
-    /* Owner Yellow Circle Card */
-    .owner-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .owner-identity {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .yellow-circle-photo {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      border: 4px solid var(--gold);
-      box-shadow: 0 0 0 3px #111, 0 0 22px rgba(250, 204, 21, 0.35);
-      background: linear-gradient(135deg, #facc15, #ca8a04);
-      color: #111;
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      font-weight: 900;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .yellow-circle-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .owner-name {
-      font-size: 20px;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .owner-role {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-top: 2px;
-    }
-
-    .owner-socials {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .social-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .vip-pill {
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
       border: 1px solid var(--border);
       background: var(--card-2);
-      color: var(--text);
     }
 
-    .social-chip.wa {
+    .vip-pill.active {
+      background: rgba(34, 197, 94, 0.16);
       border-color: rgba(34, 197, 94, 0.45);
-      color: #4ade80;
-    }
-
-    .social-chip.fb {
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
-    }
-
-    /* 3 Colored Sliding Ad Pages */
-    .ads-section-box {
-      margin-bottom: 14px;
-    }
-
-    .ads-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      padding: 0 4px;
-    }
-
-    .ads-header-row h2 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .ads-three-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 720px) {
-      .ads-three-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .ad-page-card {
-      border-radius: 18px;
-      padding: 15px;
-      min-height: 118px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: var(--shadow);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .ad-page-card.highlight-slide {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
-      outline: 2px solid rgba(255, 255, 255, 0.45);
-    }
-
-    .ad-theme-0 {
-      background: linear-gradient(135deg, #7c2d12, #ea580c);
-      color: #fff;
-    }
-
-    .ad-theme-1 {
-      background: linear-gradient(135deg, #1e3a8a, #0284c7);
-      color: #fff;
-    }
-
-    .ad-theme-2 {
-      background: linear-gradient(135deg, #14532d, #16a34a);
-      color: #fff;
-    }
-
-    .ad-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 900;
-      background: rgba(0, 0, 0, 0.28);
-      padding: 3px 9px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-
-    .ad-title {
-      font-size: 16px;
-      font-weight: 900;
-      margin: 8px 0 4px;
-    }
-
-    .ad-desc {
-      font-size: 12.5px;
-      line-height: 1.45;
-      opacity: 0.95;
-    }
-
-    /* Below Ads: Video & Live Boxes */
-    .media-under-ads {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-
-    .panel-title {
-      margin: 0 0 12px;
-      font-size: 17px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    /* Two-Window Gallery Launcher */
-    .gallery-two-windows {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 12px;
-    }
-
-    .gallery-window-card {
-      background: var(--card-2);
-      border: 1px solid rgba(250, 204, 21, 0.28);
-      border-radius: 18px;
-      padding: 16px;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .gallery-window-card:hover {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    /* Large Question Text for Free Quiz */
-    .quiz-question-box {
-      background: var(--card-2);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 18px;
-      margin: 12px 0;
-    }
-
-    .quiz-question-text {
-      font-size: clamp(20px, 3.6vw, 26px);
-      line-height: 1.6;
-      font-weight: 800;
-      color: #ffffff;
-      margin: 8px 0 14px;
-    }
-
-    .quiz-sub-it {
-      font-size: 15px;
-      color: #cbd5e1;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 12px;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .vf-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      padding: 11px 15px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .btn:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #111;
-      border-color: var(--gold);
-    }
-
-    .btn-vero {
-      background: rgba(34, 197, 94, 0.18);
-      border-color: #22c55e;
       color: #86efac;
-      font-size: 17px;
-      padding: 14px;
     }
 
-    .btn-falso {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: #ef4444;
-      color: #fca5a5;
-      font-size: 17px;
-      padding: 14px;
-    }
-
-    /* Classic TV & Radio Separate Sections */
-    .classic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    nav {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      max-height: 320px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .channel-pill {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: start;
-      color: var(--text);
-    }
-
-    .channel-pill.active {
-      border-color: var(--gold);
-      background: rgba(250, 204, 21, 0.16);
-      color: var(--gold);
-    }
-
-    /* VIP Pricing Cards */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
-      margin: 12px 0;
-    }
-
-    .price-card {
-      background: var(--card-2);
-      border: 1px solid rgba(250, 204, 21, 0.3);
-      border-radius: 18px;
-      padding: 15px;
-      text-align: center;
-    }
-
-    .price-amount {
-      font-size: 26px;
-      font-weight: 900;
-      color: var(--gold);
-      margin: 6px 0;
-    }
-
-    .vip-status-card{background:linear-gradient(135deg,rgba(234,179,8,.18),rgba(17,24,39,.92));border:1px solid rgba(250,204,21,.48);border-radius:16px;padding:13px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .vip-status-title{font-weight:900;color:var(--gold)}
-    .vip-status-detail{font-size:13px;color:var(--muted);margin-top:4px}
-    .vip-admin-list{display:grid;gap:7px;margin-top:10px}
-    .vip-code-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:9px;font-size:13px}
-    .vip-code-row code{color:var(--gold);font-weight:900;letter-spacing:1px}
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(12, 14, 22, 0.94);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-      z-index: 40;
+      margin-bottom: 20px;
     }
 
     .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 6px 2px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--card-2);
     }
 
     .nav-btn.active {
-      color: var(--gold);
+      background: var(--primary);
+      color: #061322;
+      border-color: var(--primary);
     }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+    .page {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 60;
     }
 
-    .modal-backdrop.open {
-      display: flex;
+    .page.active {
+      display: block;
     }
 
-    .modal-box {
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      max-width: 740px;
-      width: 100%;
-      max-height: 86vh;
-      overflow-y: auto;
-      padding: 18px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
     }
 
-    input, textarea, select {
-      width: 100%;
-      background: var(--bg-elev);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14px;
-      margin-top: 5px;
+    .card h2 {
+      font-size: 1.15rem;
       margin-bottom: 10px;
     }
 
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #18181b;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 13px;
-      z-index: 80;
-      display: none;
-      box-shadow: var(--shadow);
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #061322;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .question-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      background: #0b1120;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 12px 0;
+      padding: 8px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .option-btn {
+      text-align: right;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .option-btn.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--success);
+      color: #bbf7d0;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .gallery-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 130px;
+      object-fit: contain;
+      background: #0b1120;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    input, select {
+      background: #0b1120;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      min-width: 200px;
+      flex: 1;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .code-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .code-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast"></div>
+  <script>
+    // ئەگەر Supabase بەکاردێنیت، URL و Anon Key لێرە دابنێ
+    window.KP_SUPABASE_CONFIG = {
+      url: "",
+      anonKey: ""
+    };
+  </script>
 
-  <div class="app-shell">
-    <!-- Page 1 Header: Kurdistan + 8 Languages -->
-    <header class="hero-banner">
-      <div class="kurdistan-ornament">
-        <div class="kurdistan-badge-wrap">
-          <div class="kurdistan-sun-emblem" aria-hidden="true"><span></span></div>
-          <div class="kurdistan-title-group">
-            <h1>کوردستان • K-Patente</h1>
-            <p id="heroSubtitle">پرۆڤەی فەرمی شۆفێری پاتەنتا B — ئیتاڵیا و کوردستان</p>
-          </div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">KP</div>
+        <div>
+          <h1>K-Patente — پرۆڤەی شۆفێری</h1>
+          <p>ڕاهێنان و تاقیکردنەوەی هاتوچۆ بە زمانی کوردی</p>
         </div>
-        <button class="admin-trigger-btn" onclick="openAdminRoom()">⚙️ بەڕێوەبەر (Admin)</button>
       </div>
-
-      <div class="lang-panel">
-        <div class="lang-panel-label">
-          <span>🌐 هەڵبژاردنی زمان / Lingua / Language</span>
-          <span id="activeLangBadge">کوردی سۆرانی (RTL)</span>
-        </div>
-        <div class="lang-grid" id="langGrid"></div>
-      </div>
+      <div id="vipStatusBadge" class="vip-pill">دۆخی ئاسایی (Free)</div>
     </header>
 
-    <!-- Owner Yellow Circle Card -->
-    <section class="owner-card" aria-label="پڕۆفایلی خاوەن بیرۆکە">
-      <div class="owner-identity">
-        <div class="yellow-circle-photo" id="ownerCircle">IH</div>
-        <div>
-          <div class="owner-name">Ismael Hamadameen</div>
-          <div class="owner-role">خاوەنی بیرۆکە و داهێنان</div>
-          <div class="owner-socials" id="ownerSocials"></div>
+    <nav>
+      <button class="nav-btn active" data-page="quizPage" onclick="switchPage('quizPage', this)">تاقیکردنەوە</button>
+      <button class="nav-btn" data-page="galleryPage" onclick="switchPage('galleryPage', this)">گالەری هێماکان</button>
+      <button class="nav-btn" data-page="vipPage" onclick="switchPage('vipPage', this)">چالاککردنی VIP</button>
+      <button class="nav-btn" data-page="adminPage" onclick="switchPage('adminPage', this)">بەڕێوەبەر (Admin)</button>
+    </nav>
+
+    <!-- پەڕەی تاقیکردنەوە -->
+    <section id="quizPage" class="page active">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 id="quizProgress">پرسیاری ١ لە ٦</h2>
+          <span id="scoreBadge" class="muted">خاڵ: ٠</span>
         </div>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn" onclick="openGalleryModal('signs')">🖼️ گالەری نیشانەکان</button>
-        <button class="btn" onclick="openGalleryModal('custom')">📸 گالەری تایبەت</button>
+
+        <p id="questionText" style="margin-top:10px; font-size:1.02rem; font-weight:600;"></p>
+        <img id="questionImg" class="question-img" alt="وێنەی پرسیار" />
+
+        <div id="optionsBox" class="options"></div>
+        <div id="feedbackBox" class="feedback" style="display:none;"></div>
+
+        <div class="form-row" style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="nextQuestion()">پرسیاری دواتر</button>
+          <button class="btn btn-ghost" onclick="restartQuiz()">دەستپێکردنەوە</button>
+        </div>
       </div>
     </section>
 
-    <section class="vip-status-card" aria-live="polite">
-      <div><div class="vip-status-title" id="homeVipStatus">👤 پلانی Free چالاکە</div><div class="vip-status-detail" id="homeVipDetail">بۆ دەستگەیشتن بە هەموو پرسیارەکان، VIP چالاک بکە.</div></div>
-      <button class="btn btn-gold" onclick="switchPage('vip')">👑 بەشی VIP</button>
+    <!-- پەڕەی گالەری -->
+    <section id="galleryPage" class="page">
+      <div class="card">
+        <h2>گالەری هێما و نموونەکانی پرسیار</h2>
+        <p class="muted">سەیری هێماکانی هاتوچۆ و ڕوونکردنەوەکانیان بکە پێش تاقیکردنەوە.</p>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
     </section>
 
-    <!-- PAGE 1: HOME (3 Colored Sliding Ads + Video & Live Below + Two-Window Gallery) -->
-    <main id="page-home" class="page-view">
-      <section class="ads-section-box">
-        <div class="ads-header-row">
-          <h2>📢 ڕیکلامەکان (٣ پەڕی ڕەنگاوڕەنگ لەسەر شاشە)</h2>
-          <span style="font-size:12px; color:var(--muted);" id="adSlideIndicator">پەڕی ١ چالاکە</span>
+    <!-- پەڕەی VIP -->
+    <section id="vipPage" class="page">
+      <div class="card">
+        <h2>چالاککردنی هەژماری VIP</h2>
+        <p class="muted">کۆدی VIP بنووسە بۆ کردنەوەی تایبەتمەندییەکانی VIP.</p>
+        <div class="form-row">
+          <input id="vipCodeInput" type="text" placeholder="نموونە: VIP2026" />
+          <button class="btn btn-success" onclick="activateVipCode()">چالاککردن</button>
+          <button class="btn btn-ghost" onclick="deactivateVip()">ناچالاککردن</button>
         </div>
-        <div class="ads-three-grid" id="threeColoredAds"></div>
-      </section>
+        <div id="vipMessage" class="status-msg"></div>
+      </div>
+    </section>
 
-      <!-- Video & Live Sections Right Below Ads -->
-      <section class="media-under-ads">
-        <div class="panel" style="margin-bottom:0;">
-          <h3 class="panel-title">🎬 بەشی ڤیدیۆی وانەکان</h3>
-          <div id="homeVideoSlot" style="background:var(--card-2); border-radius:14px; padding:12px; border:1px solid var(--border);">
-            <p style="margin:0 0 8px; font-size:13px; color:var(--muted);" id="homeVideoCaption">ڤیدیۆی ڕاهێنانی شۆفێری (POV و نیشانەکان)</p>
-            <video id="homeVideoPlayer" controls playsinline style="width:100%; border-radius:12px; max-height:210px; background:#000;"></video>
-          </div>
+    <!-- پەڕەی بەڕێوەبەر -->
+    <section id="adminPage" class="page">
+      <div id="adminLoginCard" class="card">
+        <h2>چوونە ژوورەوەی بەڕێوەبەر</h2>
+        <p class="muted">وشەی نهێنی بەڕێوەبەر بنووسە (بنەڕەتی: <code>admin123</code>).</p>
+        <div class="form-row">
+          <input id="adminPassInput" type="password" placeholder="وشەی نهێنی..." />
+          <button class="btn btn-primary" onclick="openAdminRoom()">چوونە ژوورەوە</button>
         </div>
+        <div id="adminLoginMsg" class="status-msg"></div>
+      </div>
 
-        <div class="panel" style="margin-bottom:0;">
-          <h3 class="panel-title">📡 بەشی ڕاستەوخۆ (Live)</h3>
-          <div id="homeLiveSlot" style="background:var(--card-2); border-radius:14px; padding:12px; border:1px solid var(--border);">
-            <p style="margin:0 0 8px; font-size:13px; color:var(--muted);" id="homeLiveCaption">پەخشی ڕاستەوخۆی هەواڵ و زانیاری</p>
-            <video id="homeLivePlayer" controls autoplay muted playsinline style="width:100%; border-radius:12px; max-height:210px; background:#000;"></video>
-            <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;" id="quickLiveButtons"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Two-Window Gallery Launcher -->
-      <section class="panel" style="margin-top:14px;">
-        <h3 class="panel-title">🖼️ گالەری (دوو پەنجەرەی سەربەخۆ)</h3>
-        <div class="gallery-two-windows">
-          <div class="gallery-window-card" onclick="openGalleryModal('signs')">
-            <div style="font-size:24px;">🚦</div>
-            <div style="font-size:16px; font-weight:900; color:var(--gold); margin-top:6px;">پەنجەرەی ١: گالەری نیشانەکانی هاتوچۆ</div>
-            <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">نیشانەکانی ئاگادارکردنەوە، قەدەغەکردن، ناچاری و ڕێنمایی پاتەنتا B.</p>
-          </div>
-          <div class="gallery-window-card" onclick="openGalleryModal('custom')">
-            <div style="font-size:24px;">🗂️</div>
-            <div style="font-size:16px; font-weight:900; color:#7dd3fc; margin-top:6px;">پەنجەرەی ٢: گالەری تایبەت و وانەکان</div>
-            <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">وێنە و دیمەنە زیادکراوەکانی بەڕێوەبەر و سەرچاوەکانی خوێندن.</p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- PAGE 2: FREE PRACTICE QUIZ (Fixed Bugs + Large Question Text + Clean Audio) -->
-    <main id="page-free" class="page-view" style="display:none;">
-      <section class="panel">
-        <div class="panel-title">
-          <span>📝 بەشی بەخۆڕایی — تاقیکردنەوەی ڕاهێنان</span>
-          <span id="quizScoreBadge" style="font-size:13px; color:var(--gold);">خاڵ: ٠ / ٠</span>
+      <div id="adminPanelCard" class="card" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h2>ژووری بەڕێوەبەر</h2>
+          <button class="btn btn-ghost" onclick="lockAdminRoom()">داخستن</button>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn" onclick="prevQuestion()">⬅️ پێشوو</button>
-            <button class="btn" onclick="nextQuestion()">داهاتوو ➡️</button>
-            <button class="btn" onclick="randomQuestion()">🎲 هەڕەمەکی</button>
-            <button class="btn" onclick="resetQuizStats()">🔄 سفرکردنەوە</button>
-          </div>
-          <div style="font-size:12.5px; color:var(--muted);" id="quizCounterText">پرسیاری ١ لە ١٠</div>
+        <h3 style="margin-top:16px; font-size:1rem;">گۆڕینی وشەی نهێنی بەڕێوەبەر</h3>
+        <div class="form-row">
+          <input id="newAdminPassInput" type="password" placeholder="وشەی نهێنی نوێ..." />
+          <button class="btn btn-primary" onclick="saveAdminSettings()">پاشەکەوتکردن</button>
         </div>
 
-        <div class="quiz-question-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span id="qCategoryTag" style="font-size:12px; font-weight:800; color:var(--accent);">بابەت: پێشینە و ڕێگاوبان</span>
-            <button class="btn" style="padding:7px 12px; font-size:12.5px;" onclick="speakCurrentQuestion()">🔊 خوێندنەوەی دەنگی</button>
-          </div>
-
-          <div class="quiz-question-text" id="qMainText"></div>
-          <img id="qImage" class="question-image" alt="وێنەی پرسیار" style="display:none;max-width:100%;max-height:300px;object-fit:contain;margin:12px auto;border-radius:12px;background:#fff;" />
-          <div class="quiz-sub-it" id="qItalianText"></div>
-
-          <div class="vf-row">
-            <button class="btn btn-vero" onclick="answerQuestion(true)">✅ VERO (ڕاستە)</button>
-            <button class="btn btn-falso" onclick="answerQuestion(false)">❌ FALSO (هەڵەیە)</button>
-          </div>
-
-          <div id="qFeedbackBox" style="display:none; margin-top:14px; padding:12px; border-radius:14px; font-size:14px; line-height:1.55;"></div>
-        </div>
-      </section>
-    </main>
-
-    <!-- PAGE 3: CLASSIC TV (500 Channels) & CLASSIC RADIO (40 Stations) — NO YOUTUBE -->
-    <main id="page-tv" class="page-view" style="display:none;">
-      <!-- Classic TV Section -->
-      <section class="panel">
-        <div class="panel-title">
-          <span>📺 تیڤیی کلاسیک (٥٠٠ کەناڵ — بێ یوتوب)</span>
-          <span style="font-size:12px; color:var(--gold);" id="activeTvLabel">کەناڵی ١ هەڵبژێردرا</span>
-        </div>
-        <div style="background:#000; border-radius:16px; overflow:hidden; border:1px solid var(--border); margin-bottom:12px;">
-          <video id="classicTvVideo" controls playsinline style="width:100%; max-height:280px; display:block;"></video>
-        </div>
-        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <input type="text" id="tvSearchInput" placeholder="گەڕان بەدوای کەناڵی تیڤی (١ تا ٥٠٠)..." oninput="renderTvChannels()" style="margin:0; flex:1; min-width:200px;" />
-        </div>
-        <div class="classic-grid" id="tvChannelsGrid"></div>
-      </section>
-
-      <!-- Separate Classic Radio Section -->
-      <section class="panel">
-        <div class="panel-title">
-          <span>📻 ڕادیۆی کلاسیک (٤٠ وێستگە — بێ یوتوب)</span>
-          <span style="font-size:12px; color:#4ade80;" id="activeRadioLabel">ڕادیۆی ١ ئامادەیە</span>
-        </div>
-        <div style="background:var(--card-2); border-radius:16px; padding:12px; border:1px solid var(--border); margin-bottom:12px;">
-          <audio id="classicRadioAudio" controls style="width:100%;"></audio>
-        </div>
-        <div class="classic-grid" id="radioStationsGrid"></div>
-      </section>
-    </main>
-
-    <!-- PAGE 4: VIP SUBSCRIPTION (Reasonable Prices: 1M, 2M, 3M, 1Y) -->
-    <main id="page-vip" class="page-view" style="display:none;">
-      <section class="panel">
-        <h2 class="panel-title">👑 بەشی VIP — پلانی گونجاو بۆ هەمووان</h2>
-        <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">
-          نرخەکان بە شێوەیەکی زۆر گونجاو دانراون تا هەموو فێرخوازێک بتوانێت سوودمەند بێت لە پرسیارە تەواوەکان، تاقیکردنەوەی تاقیگە، و ڤیدیۆی وانەکان.
-        </p>
-
-        <div class="pricing-grid">
-          <div class="price-card">
-            <div style="font-weight:900;">١ مانگی</div>
-            <div class="price-amount">€15</div>
-            <div style="font-size:12px; color:var(--muted);">دەستگەیشتنی تەواو بۆ ٣٠ ڕۆژ</div>
-            <button class="btn btn-gold" style="width:100%; margin-top:10px;" onclick="selectPlan('١ مانگی (€15)',30)">داواکردنی VIP لە واتسئەپ</button>
-          </div>
-          <div class="price-card">
-            <div style="font-weight:900;">٢ مانگی</div>
-            <div class="price-amount">€25</div>
-            <div style="font-size:12px; color:var(--muted);">دەستگەیشتنی تەواو بۆ ٦٠ ڕۆژ</div>
-            <button class="btn btn-gold" style="width:100%; margin-top:10px;" onclick="selectPlan('٢ مانگی (€25)',60)">داواکردنی VIP لە واتسئەپ</button>
-          </div>
-          <div class="price-card">
-            <div style="font-weight:900;">٣ مانگی</div>
-            <div class="price-amount">€35</div>
-            <div style="font-size:12px; color:var(--muted);">دەستگەیشتنی تەواو بۆ ٩٠ ڕۆژ</div>
-            <button class="btn btn-gold" style="width:100%; margin-top:10px;" onclick="selectPlan('٣ مانگی (€35)',90)">داواکردنی VIP لە واتسئەپ</button>
-          </div>
-          <div class="price-card">
-            <div style="font-weight:900;">١ ساڵ (١٢ مانگ)</div>
-            <div class="price-amount">€65</div>
-            <div style="font-size:12px; color:var(--muted);">باشترین نرخ بۆ ساڵێکی تەواو</div>
-            <button class="btn btn-gold" style="width:100%; margin-top:10px;" onclick="selectPlan('١ ساڵ (€65)',365)">داواکردنی VIP لە واتسئەپ</button>
-          </div>
+        <h3 style="margin-top:20px; font-size:1rem;">دروستکردنی کۆدی نوێی VIP</h3>
+        <div class="form-row">
+          <input id="createVipInput" type="text" placeholder="کۆدی VIP (بۆ نموونە: KPATENTE-VIP)" />
+          <button class="btn btn-success" onclick="addVipCode()">زیادکردنی کۆد</button>
         </div>
 
-        <div style="background:var(--card-2); padding:14px; border-radius:16px; border:1px solid var(--border); margin-top:12px;">
-          <div style="font-weight:800; margin-bottom:6px;">🔑 چالاککردنی کۆدی VIP</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="vipCodeInput" placeholder="کۆدی VIP لێرە بنووسە..." style="margin:0; flex:1; min-width:180px;" autocomplete="one-time-code" />
-            <button class="btn btn-gold" onclick="activateVipCode()">چالاککردن</button>
-          </div>
-          <div id="vipStatusMsg" style="margin-top:8px; font-size:13px; color:var(--gold);"></div>
-          <div id="vipCurrentStatus" style="margin-top:10px;font-size:13px;color:var(--muted);"></div>
-        </div>
-      </section>
-    </main>
-
-    <!-- PAGE 5: GUIDE & ROAD RULES (Organized & Clean) -->
-    <main id="page-guide" class="page-view" style="display:none;">
-      <section class="panel">
-        <h2 class="panel-title">📚 ڕێبەری پاتەنتا B و یاساکانی شۆفێری</h2>
-        <div style="display:grid; gap:10px;">
-          <div style="background:var(--card-2); padding:14px; border-radius:14px; border:1px solid var(--border);">
-            <div style="font-weight:900; color:var(--gold);">١. سیستەمی تاقیکردنەوەی تیۆری (Patente B)</div>
-            <p style="margin:6px 0 0; font-size:13.5px; color:var(--muted); line-height:1.6;">
-              لە تاقیکردنەوەی فەرمی ئیتاڵیادا ٣٠ پرسیار دەدرێت و ماوەکەی ٣٠ خولەکە؛ زۆرترین هەڵەی ڕێگەپێدراو ٣ هەڵەیە (بە ٤ هەڵە دەرنەچوو هەژمار دەکرێت).
-            </p>
-          </div>
-          <div style="background:var(--card-2); padding:14px; border-radius:14px; border:1px solid var(--border);">
-            <div style="font-weight:900; color:#7dd3fc;">٢. پێشینە لە یەکتربڕەکان (Precedenza)</div>
-            <p style="margin:6px 0 0; font-size:13.5px; color:var(--muted); line-height:1.6;">
-              کاتێک هیچ هێمایەکی پێشینە یان ترافیک لایت بوونی نییە، پێشینە بۆ ئۆتۆمبێلی لای ڕاستە (Precedenza a destra).
-            </p>
-          </div>
-          <div style="background:var(--card-2); padding:14px; border-radius:14px; border:1px solid var(--border);">
-            <div style="font-weight:900; color:#4ade80;">٣. خێرایی ڕێگەپێدراو و دووری پاراستن</div>
-            <p style="margin:6px 0 0; font-size:13.5px; color:var(--muted); line-height:1.6;">
-              لە ناو شار بە شێوەی گشتی ٥٠ كم/كاتژمێرە، و هەمیشە دووری سەلامەتی لەگەڵ ئۆتۆمبێلی پێش خۆت بپارێزە بەتایبەت لە کاتی باران و خلیسکبوونی ڕێگا.
-            </p>
-          </div>
-        </div>
-      </section>
-    </main>
+        <div id="adminMessage" class="status-msg"></div>
+        <div id="vipCodesList" class="code-list"></div>
+      </div>
+    </section>
   </div>
 
-  <!-- Bottom 5-Section Navigation Bar -->
-  <nav class="bottom-nav" aria-label="بەشەکانی بەرنامە">
-    <button class="nav-btn active" data-nav="home" onclick="switchPage('home')">🏠<span>سەرەتا</span></button>
-    <button class="nav-btn" data-nav="free" onclick="switchPage('free')">📝<span>بەخۆڕایی</span></button>
-    <button class="nav-btn" data-nav="tv" onclick="switchPage('tv')">📺<span>تیڤی و ڕادیۆ</span></button>
-    <button class="nav-btn" data-nav="vip" onclick="switchPage('vip')">👑<span>VIP</span></button>
-    <button class="nav-btn" data-nav="guide" onclick="switchPage('guide')">📚<span>ڕێبەر</span></button>
-  </nav>
-
-  <!-- Gallery Modal (2 Windows) -->
-  <div id="galleryModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('galleryModal')">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 id="galleryModalTitle" style="margin:0; font-size:18px; font-weight:900; color:var(--gold);">گالەری</h3>
-        <button class="btn" onclick="closeModal('galleryModal')">✖ داخستن</button>
-      </div>
-      <div style="display:flex; gap:8px; margin-bottom:14px;">
-        <button class="btn" id="tabSignsBtn" onclick="renderGalleryTab('signs')">🚦 نیشانەکانی هاتوچۆ</button>
-        <button class="btn" id="tabCustomBtn" onclick="renderGalleryTab('custom')">📸 گالەری تایبەت</button>
-      </div>
-      <div id="galleryItemsContainer" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:10px;"></div>
-    </div>
-  </div>
-
-  <!-- Admin Modal (Ads, Owner Yellow Circle Photo, WhatsApp/Facebook, Video/Live, Custom Gallery) -->
-  <div id="adminModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('adminModal')">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0; font-size:18px; font-weight:900; color:var(--gold);">⚙️ ژووری بەڕێوەبەر (Admin)</h3>
-        <button class="btn" onclick="closeModal('adminModal')">✖ داخستن</button>
-      </div>
-
-      <label>گۆڕینی وێنەی بازنەی زەرد (Ismael Hamadameen)</label>
-      <input type="file" accept="image/*" onchange="handleOwnerPhotoUpload(event)" />
-
-      <label>لینک یان ژمارەی واتسئەپ (WhatsApp)</label>
-      <input type="text" id="adminWhatsappInput" placeholder="https://wa.me/39..." />
-
-      <label>لینکی فەیسبووک (Facebook)</label>
-      <input type="text" id="adminFacebookInput" placeholder="https://facebook.com/..." />
-
-      <hr style="border-color:var(--border); margin:14px 0;" />
-      <h4 style="margin:0 0 8px; color:var(--gold);">📢 ڕێکخستنی ٣ پەڕی ڕیکلامی ڕەنگاوڕەنگ</h4>
-
-      <label>ڕیکلامی پەڕی ١ (نارنجی / سوور)</label>
-      <input type="text" id="ad1Title" placeholder="سەردێڕی ڕیکلامی ١" />
-      <input type="text" id="ad1Desc" placeholder="دەقی ڕیکلامی ١" />
-
-      <label>ڕیکلامی پەڕی ٢ (شین / ئاسمانی)</label>
-      <input type="text" id="ad2Title" placeholder="سەردێڕی ڕیکلامی ٢" />
-      <input type="text" id="ad2Desc" placeholder="دەقی ڕیکلامی ٢" />
-
-      <label>ڕیکلامی پەڕی ٣ (سەوز)</label>
-      <input type="text" id="ad3Title" placeholder="سەردێڕی ڕیکلامی ٣" />
-      <input type="text" id="ad3Desc" placeholder="دەقی ڕیکلامی ٣" />
-
-      <hr style="border-color:var(--border); margin:14px 0;" />
-      <h4 style="margin:0 0 8px; color:#7dd3fc;">🎬 ڤیدیۆ، ڕاستەوخۆ و زیادکردنی وێنە بۆ گالەری تایبەت</h4>
-
-      <label>لینکی ڤیدیۆی سەرەتا (MP4 / Stream)</label>
-      <input type="text" id="adminVideoUrl" placeholder="https://.../video.mp4" />
-
-      <label>لینکی پەخشی ڕاستەوخۆ (M3U8 / MP4)</label>
-      <input type="text" id="adminLiveUrl" placeholder="https://.../live.m3u8" />
-
-      <label>زیادکردنی وێنە بۆ گالەری تایبەت</label>
-      <input type="file" accept="image/*" onchange="handleCustomGalleryUpload(event)" />
-
-      <hr style="border-color:var(--border);margin:16px 0;" />
-      <h4 style="margin:0 0 8px;color:var(--gold);">👑 بەڕێوەبردنی VIP</h4>
-      <label>ماوەی کۆدی نوێ (بە ڕۆژ)</label>
-      <select id="vipCodeDays"><option value="30">٣٠ ڕۆژ</option><option value="45">٤٥ ڕۆژ</option><option value="60">٦٠ ڕۆژ</option><option value="90">٩٠ ڕۆژ</option><option value="180">١٨٠ ڕۆژ</option><option value="365">٣٦٥ ڕۆژ</option></select>
-      <button class="btn btn-gold" style="width:100%;" onclick="generateVipCode()">➕ دروستکردنی کۆدی VIP</button>
-      <div id="vipAdminCodes" class="vip-admin-list"></div>
-      <label style="display:flex;align-items:center;gap:8px;margin-top:12px;"><input type="checkbox" id="vipGlobalOpen" style="width:auto;margin:0;" onchange="toggleGlobalVip(this.checked)"> کردنەوەی هەموو VIP ـەکان بێ کۆد (لە هەموو ئامێرەکاندا)</label>
-      <hr style="border-color:var(--border);margin:16px 0;" />
-      <h4 style="margin:0 0 8px;color:var(--gold);">🔐 گۆڕینی وشەی نهێنی ژووری بەڕێوەبەر</h4>
-      <label>وشەی نهێنی نوێی هەژماری بەڕێوەبەر</label><input type="password" id="adminNewPassword" autocomplete="new-password" placeholder="لانیکەم ٨ پیت" />
-      <button class="btn" onclick="changeAdminPassword()">گۆڕینی وشەی نهێنی</button>
-      <p style="font-size:12px;color:var(--muted);line-height:1.6;">تێبینی: ئەم ڕێکخستنە ناوخۆییە و بە تەنها پاراستنی سێرڤەری نییە. بۆ بەکارهێنەری جیاواز و چالاککردنی کۆد لەسەر هەموو مۆبایلەکان، پێویستە بە Supabase/Backend ببەسترێت.</p>
-
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
-        <button class="btn btn-gold" onclick="saveAdminSettings()">💾 پاشەکەوتکردنی گۆڕانکارییەکان</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    window.KP_SUPABASE_CONFIG = { url: "https://rydmtpqddicovtwtiteu.supabase.co", publishableKey: "sb_publishable_6-9eVVztrNVxmg-Iyh7RHw_kq6L4neR" };
-  </script>
-  <script src="./questions-1.js"></script>
-<script src="./questions-2.js"></script>
-<script src="./questions-3.js"></script>
-<script src="./questions-4.js"></script>
-<script>
-    const STORAGE_KEY = "k_patente_v2_state";
+    // وێنەی SVG ی پاک و جیاواز بۆ هەر پرسیارێک (بێ کێشەی Base64 بڕاو)
+    function makeSignSvg(title, code, bgColor = "#1d4ed8", borderColor = "#f8fafc") {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">
+          <rect width="420" height="200" rx="16" fill="#0f172a"/>
+          <rect x="120" y="20" width="180" height="160" rx="22" fill="${bgColor}" stroke="${borderColor}" stroke-width="6"/>
+          <text x="210" y="92" font-size="36" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">${code}</text>
+          <text x="210" y="135" font-size="18" fill="#e2e8f0" text-anchor="middle" font-family="sans-serif">${title}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+    }
 
-    const LANGUAGES = [
-      { id: "ckb", name: "کوردی سۆرانی", dir: "rtl", speech: "ckb-IQ" },
-      { id: "kmr", name: "کوردی بادینی", dir: "rtl", speech: "ku" },
-      { id: "it", name: "Italiano", dir: "ltr", speech: "it-IT" },
-      { id: "fa", name: "فارسی", dir: "rtl", speech: "fa-IR" },
-      { id: "ar", name: "العربية", dir: "rtl", speech: "ar-SA" },
-      { id: "tr", name: "Türkçe", dir: "ltr", speech: "tr-TR" },
-      { id: "en", name: "English", dir: "ltr", speech: null }, // Disabled per user instruction for English audio quality
-      { id: "de", name: "Deutsch", dir: "ltr", speech: null }  // Disabled per user instruction for German audio quality
+    const ALL_QUESTIONS = [
+      {
+        id: 1,
+        question: "کاتێک لە شەقامێکی سەرەکی دەڕۆیت و ئەم هێمایە دەبینیت، مانای چییە؟",
+        img: makeSignSvg("پێشینە بە تۆیە", "PRIORITY", "#eab308", "#0f172a"),
+        options: [
+          "پێشینەی هاتوچۆ بە تۆیە لە یەکتربڕەکاندا",
+          "دەبێت بە تەواوی بوەستیت",
+          "چوونە ناو شەقام قەدەغەیە",
+          "تەنها بۆ پاسەکانە"
+        ],
+        correctIndex: 0,
+        explanation: "ئەم هێمایە دەری دەخات کە لە یەکتربڕەکاندا مافی پێشینە لەگەڵ تۆیە."
+      },
+      {
+        id: 2,
+        question: "ئەم هێمایە ئاگادارت دەکاتەوە لە چ شتێک؟",
+        img: makeSignSvg("هێڵی خلیسک", "SLIPPERY", "#f59e0b", "#ef4444"),
+        options: [
+          "ڕێگاکە لەوانەیە خلیسک بێت بەهۆی باران یان سەهۆڵ",
+          "خێرایی زۆرترین ڕێگەپێدراو ١٢٠ کم/کاژێرە",
+          "شوێنی وەستانی تەکسییە",
+          "کۆتایی ڕێگای خێرا"
+        ],
+        correctIndex: 0,
+        explanation: "هێمای خلیسکبوون ئاگادارت دەکاتەوە خێرایی کەم بکەیتەوە و بە وریایی شۆفێری بکەیت."
+      },
+      {
+        id: 3,
+        question: "لە کاتی بینینی هێمای وەستانی تەواو (STOP) چیت لەسەرە بکەیت؟",
+        img: makeSignSvg("وەستانی تەواو", "STOP", "#dc2626", "#ffffff"),
+        options: [
+          "تەنها خێرایی کەم بکەمەوە",
+          "بە تەواوی بوەستم و پاش دڵنیابوون لە سەلامەتی بڕۆم",
+          "بۆڕی لێبدەم و بەردەوام بم",
+          "تەنها لە شەودا بوەستم"
+        ],
+        correctIndex: 1,
+        explanation: "لە هێمای STOP پێویستە تایەی ئۆتۆمبێل بە تەواوی بوەستێت پێش هێڵی وەستان."
+      },
+      {
+        id: 4,
+        question: "ئەم هێمایە ئاماژە بە چی دەکات؟",
+        img: makeSignSvg("ڕێگای یەک ئاڕاستە", "ONE WAY", "#2563eb", "#ffffff"),
+        options: [
+          "هاتوچۆ تەنها لە یەک ئاڕاستەی دیاریکراودایە",
+          "پێچکردنەوە بۆ چەپ ناچارییە",
+          "پێشبرکێکردن ڕێگەپێدراوە",
+          "شوێنی پشوو و چاککردنەوەیە"
+        ],
+        correctIndex: 0,
+        explanation: "لە ڕێگای یەک ئاڕاستە نابێت بە پێچەوانەی ئاڕاستەی هاتوچۆ بڕۆیت."
+      },
+      {
+        id: 5,
+        question: "پێش تێپەڕاندنی ئۆتۆمبێلێکی تر لە شەقامی دوو ساید، یەکەم کار چییە؟",
+        img: makeSignSvg("پشکنینی ئاوێنە", "MIRROR", "#0284c7", "#f8fafc"),
+        options: [
+          "سەیرکردنی ئاوێنەکان و خاڵی کوێر و لێدانی ئاماژە (مێگڵ)",
+          "کوژاندنەوەی گڵۆپەکان",
+          "ڕاکێشانی دەستەبرێک",
+          "لێخوڕین لەسەر شۆستە"
+        ],
+        correctIndex: 0,
+        explanation: "پێش هەر گۆڕانکارییەک لە ئاڕاستە یان تێپەڕاندن، ئاوێنەکان و خاڵی کوێر بپشکنە و ئاماژە بدە."
+      },
+      {
+        id: 6,
+        question: "مەودای سەلامەتی لە نێوان ئۆتۆمبێلەکەی تۆ و ئۆتۆمبێلی پێشەوە بۆ چییە؟",
+        img: makeSignSvg("مەودای سەلامەتی", "SAFE GAP", "#16a34a", "#ffffff"),
+        options: [
+          "بۆ ئەوەی کاتی پێویستت هەبێت بۆ وەستان ئەگەر لەپڕ بوەستێت",
+          "بۆ ئەوەی کەس نەتوانێت تێپەڕێت",
+          "بۆ کەمکردنەوەی بەکارهێنانی ئاماژە",
+          "هیچ سوودێکی نییە"
+        ],
+        correctIndex: 0,
+        explanation: "هێشتنەوەی مەودای سەلامەتی کاتی کاردانەوە و وەستان دەدات بۆ خۆپاراستن لە پێکدادان."
+      }
     ];
 
-    const ALL_QUESTIONS = window.KP_QUESTIONS;;
-const FREE_QUESTIONS = ALL_QUESTIONS.filter(q => q.free);
-const QUIZ_POOL = FREE_QUESTIONS.length ? FREE_QUESTIONS : ALL_QUESTIONS;
-
-let kpSupabase = null;
-    let kpSupabaseReady = false;
-    let kpVipRemote = { active: false, global_open: false, days_left: 0, expires_at: null };
-    let kpAdminAuthenticated = false;
-
-    async function initKpSupabase() {
-      try {
-        const cfg = window.KP_SUPABASE_CONFIG;
-        if (!window.supabase?.createClient || !cfg?.url || !cfg?.publishableKey) throw new Error("Supabase client/config missing");
-        kpSupabase = window.supabase.createClient(cfg.url, cfg.publishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-        let { data: { session } } = await kpSupabase.auth.getSession();
-        if (!session) { const { data, error } = await kpSupabase.auth.signInAnonymously(); if (error) throw error; session = data.session; }
-        kpSupabaseReady = !!session;
-        await refreshRemoteVipStatus();
-      } catch (e) { console.error("Supabase init", e); showToast("Supabase ئامادە نییە؛ SQL و Anonymous Sign-ins پشکنە."); }
-    }
-
-    async function refreshRemoteVipStatus() {
-      if (!kpSupabase || !kpSupabaseReady) return;
-      const { data, error } = await kpSupabase.rpc("kp_get_vip_status");
-      if (error) { console.error(error); return; }
-      kpVipRemote = data || kpVipRemote;
-      state.vipGlobalOpen = !!kpVipRemote.global_open;
-      state.vipAccess = kpVipRemote.expires_at ? { expiresAt: new Date(kpVipRemote.expires_at).getTime() } : null;
-      renderVipStatus();
-      if (typeof qIndex !== "undefined") renderQuestion();
-    }
-
-    async function ensureKpAdmin() {
-      if (!kpSupabase) { showToast("Supabase هێشتا ئامادە نییە."); return false; }
-      const email = prompt("ئیمەیڵی بەڕێوەبەر بنووسە:"); if (!email) return false;
-      const password = prompt("وشەی نهێنی بەڕێوەبەر بنووسە:"); if (!password) return false;
-      const { error: signInError } = await kpSupabase.auth.signInWithPassword({ email: email.trim(), password });
-      if (signInError) { showToast("چوونەژوورەوە سەرکەوتوو نەبوو."); return false; }
-      const { data, error } = await kpSupabase.rpc("kp_is_admin");
-      if (error || data !== true) { showToast("ئەم هەژمارە مۆڵەتی بەڕێوەبەری نییە."); return false; }
-      kpAdminAuthenticated = true; await refreshRemoteVipStatus(); return true;
-    }
-
-    const DEFAULT_STATE = {
-      lang: "ckb",
-      ownerPhoto: "",
-      whatsapp: "https://wa.me/390000000000",
-      facebook: "https://facebook.com",
-      videoUrl: "",
-      liveUrl: "",
-      ads: [
-        { title: "ڕیکلامی پەڕی ١ • پاتەنتا B", desc: "ڕاهێنانی خێرا و ڕوون بە کوردی و ئیتاڵی بۆ دەرچوون لە یەکەم هەوڵدا." },
-        { title: "ڕیکلامی پەڕی ٢ • تاقیکردنەوە", desc: "تاقیکردنەوەی ڕاهێنان بە فۆنتی گەورە و شیکردنەوەی ڕاستەوخۆی وەڵامەکان." },
-        { title: "ڕیکلامی پەڕی ٣ • تیڤی و ڕادیۆ", desc: "٥٠٠ کەناڵی تیڤی و ٤٠ وێستگەی ڕادیۆی کلاسیک بە بەشی جیاواز و ڕێکخراو." }
-      ],
-      customGallery: [
-        { title: "ڕێنمایی شۆفێری لە ئیتاڵیا", note: "تێبینی گرنگ بۆ فێرخوازانی پاتەنتا B" }
-      ],
-      vipCodes: [],
-      vipAccess: null,
-      vipGlobalOpen: false,
-      adminPassword: ""
+    const STORAGE_KEYS = {
+      vipActive: "kp_vip_active_v1",
+      vipCodes: "kp_vip_codes_v1",
+      adminPass: "kp_admin_pass_v1"
     };
 
-    let state = loadState();
-    // Retire the old hard-coded demo codes; only administrator-generated codes remain valid.
-    state.vipCodes = (state.vipCodes || []).filter((item) => item && typeof item === "object" && item.code);
-    let adSlideIndex = 0;
-    let qIndex = 0;
-    let qCorrect = 0;
-    let qAnswered = 0;
-    let activeGalleryTab = "signs";
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let adminUnlocked = false;
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
-      } catch {
-        return structuredClone(DEFAULT_STATE);
+    function getAdminPassword() {
+      return localStorage.getItem(STORAGE_KEYS.adminPass) || "admin123";
+    }
+
+    function getVipCodes() {
+      const saved = localStorage.getItem(STORAGE_KEYS.vipCodes);
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (_) {}
       }
+      const defaults = ["VIP2026", "KPATENTE-VIP"];
+      localStorage.setItem(STORAGE_KEYS.vipCodes, JSON.stringify(defaults));
+      return defaults;
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
+    function saveVipCodes(codes) {
+      localStorage.setItem(STORAGE_KEYS.vipCodes, JSON.stringify(codes));
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 2600);
+    function isVipActive() {
+      return localStorage.getItem(STORAGE_KEYS.vipActive) === "true";
     }
 
-    function renderLanguages() {
-      const grid = document.getElementById("langGrid");
-      grid.innerHTML = "";
-      LANGUAGES.forEach((l) => {
-        const btn = document.createElement("button");
-        btn.className = "lang-btn" + (state.lang === l.id ? " active" : "");
-        btn.textContent = l.name;
-        btn.onclick = () => {
-          state.lang = l.id;
-          document.documentElement.dir = l.dir;
-          document.documentElement.lang = l.id;
-          document.getElementById("activeLangBadge").textContent = `${l.name} (${l.dir.toUpperCase()})`;
-          saveState();
-          renderLanguages();
-          renderQuestion();
-          showToast(`زمان گۆڕدرا بۆ: ${l.name}`);
-        };
-        grid.appendChild(btn);
-      });
-      const current = LANGUAGES.find((x) => x.id === state.lang) || LANGUAGES[0];
-      document.documentElement.dir = current.dir;
-      document.documentElement.lang = current.id;
-      document.getElementById("activeLangBadge").textContent = `${current.name} (${current.dir.toUpperCase()})`;
-    }
-
-    function renderOwnerSection() {
-      const circle = document.getElementById("ownerCircle");
-      if (state.ownerPhoto) {
-        circle.innerHTML = `<img src="${state.ownerPhoto}" alt="Ismael Hamadameen" />`;
+    function updateVipBadge() {
+      const badge = document.getElementById("vipStatusBadge");
+      if (isVipActive()) {
+        badge.textContent = "هەژماری VIP چالاکە ★";
+        badge.classList.add("active");
       } else {
-        circle.textContent = "IH";
-      }
-
-      const socials = document.getElementById("ownerSocials");
-      socials.innerHTML = "";
-      if (state.whatsapp) {
-        const wa = document.createElement("a");
-        wa.href = state.whatsapp.startsWith("http") ? state.whatsapp : `https://wa.me/${state.whatsapp.replace(/\D/g, "")}`;
-        wa.target = "_blank";
-        wa.rel = "noopener noreferrer";
-        wa.className = "social-chip wa";
-        wa.textContent = "💬 WhatsApp";
-        socials.appendChild(wa);
-      }
-      if (state.facebook) {
-        const fb = document.createElement("a");
-        fb.href = state.facebook.startsWith("http") ? state.facebook : `https://${state.facebook}`;
-        fb.target = "_blank";
-        fb.rel = "noopener noreferrer";
-        fb.className = "social-chip fb";
-        fb.textContent = "📘 Facebook";
-        socials.appendChild(fb);
+        badge.textContent = "دۆخی ئاسایی (Free)";
+        badge.classList.remove("active");
       }
     }
 
-    function renderThreeColoredAds() {
-      const container = document.getElementById("threeColoredAds");
-      container.innerHTML = "";
-      const labels = ["پەڕی ١ • ڕیکلام", "پەڕی ٢ • ڕیکلام", "پەڕی ٣ • ڕیکلام"];
-      state.ads.slice(0, 3).forEach((ad, idx) => {
-        const card = document.createElement("div");
-        card.className = `ad-page-card ad-theme-${idx}` + (adSlideIndex === idx ? " highlight-slide" : "");
-        card.innerHTML = `
-          <span class="ad-tag">${labels[idx]}</span>
-          <div>
-            <div class="ad-title">${escapeHtml(ad.title || "")}</div>
-            <div class="ad-desc">${escapeHtml(ad.desc || "")}</div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-      document.getElementById("adSlideIndicator").textContent = `پەڕی ${adSlideIndex + 1} لە ٣ گەشاوەیە`;
+    function switchPage(pageId, btnEl) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        const matched = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
+        if (matched) matched.classList.add("active");
+      }
+
+      if (pageId === "galleryPage") renderGallery();
+      if (pageId === "adminPage") renderVipCodesList();
     }
-
-    setInterval(() => {
-      adSlideIndex = (adSlideIndex + 1) % 3;
-      renderThreeColoredAds();
-    }, 3200);
-
-    function renderMediaUnderAds() {
-      const vid = document.getElementById("homeVideoPlayer");
-      const live = document.getElementById("homeLivePlayer");
-      if (state.videoUrl) vid.src = state.videoUrl;
-      if (state.liveUrl) live.src = state.liveUrl;
-
-      const quickWrap = document.getElementById("quickLiveButtons");
-      quickWrap.innerHTML = "";
-      [
-        { name: "Kurdistan 24 Stream", url: "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8" },
-        { name: "Rudaw Stream", url: "https://live.rudaw.net/hls/rudaw-tv/master.m3u8" }
-      ].forEach((ch) => {
-        const b = document.createElement("button");
-        b.className = "btn";
-        b.style.padding = "6px 10px";
-        b.style.fontSize = "12px";
-        b.textContent = `▶ ${ch.name}`;
-        b.onclick = () => {
-          live.src = ch.url;
-          live.play().catch(() => {});
-          document.getElementById("homeLiveCaption").textContent = `پەخشی ڕاستەوخۆ: ${ch.name}`;
-        };
-        quickWrap.appendChild(b);
-      });
-    }
-
-    function getQuestionTextForLang(q, langId) {
-      // Badini is stored under the question field "ba"; the UI language ID is "kmr".
-      if ((langId === "kmr" || langId === "ba") && q.ba) return q.ba;
-      if (langId === "ar" && q.ar) return q.ar;
-      if (langId === "fa" && q.fa) return q.fa;
-      if (langId === "it" && q.it) return q.it;
-      // Turkish, English and German question translations are not present in this dataset.
-      // Show the preserved Italian source instead of incorrectly presenting Sorani as a translation.
-      if (["tr", "en", "de"].includes(langId)) return q.it || q.so || "";
-      return q.so || q.it || "";
-    }
-
-    function getActiveQuizPool() { return vipIsActive() ? ALL_QUESTIONS : QUIZ_POOL; }
 
     function renderQuestion() {
-      const pool = getActiveQuizPool();
-      if (qIndex >= pool.length) qIndex = 0;
-      const q = pool[qIndex % pool.length];
-      document.getElementById("quizCounterText").textContent = `پرسیاری ${(qIndex % pool.length) + 1} لە ${pool.length} (کۆی گشتی: ${ALL_QUESTIONS.length})`;
-      document.getElementById("quizScoreBadge").textContent = `خاڵ: ${qCorrect} / ${qAnswered}`;
-      document.getElementById("qCategoryTag").textContent = `بابەت: ${q.topic || "گشتی"} • #${q.qid || q.id}`;
-      document.getElementById("qMainText").textContent = getQuestionTextForLang(q, state.lang);
-      const qImage = document.getElementById("qImage");
-      if (q.img && q.img.startsWith("data:image/")) { qImage.src = q.img; qImage.style.display = "block"; }
-      else { qImage.removeAttribute("src"); qImage.style.display = "none"; }
-      document.getElementById("qItalianText").textContent = `IT: ${q.it}`;
-      const fb = document.getElementById("qFeedbackBox");
-      fb.style.display = "none";
-      fb.textContent = "";
+      const q = ALL_QUESTIONS[currentIndex];
+      answered = false;
+
+      document.getElementById("quizProgress").textContent =
+        `پرسیاری ${currentIndex + 1} لە ${ALL_QUESTIONS.length}`;
+      document.getElementById("scoreBadge").textContent = `خاڵ: ${score}`;
+      document.getElementById("questionText").textContent = q.question;
+
+      const imgEl = document.getElementById("questionImg");
+      imgEl.src = q.img;
+      imgEl.alt = q.question;
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.style.display = "none";
+      feedbackBox.textContent = "";
+
+      const optionsBox = document.getElementById("optionsBox");
+      optionsBox.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = optText;
+        btn.onclick = () => answerQuestion(idx, btn);
+        optionsBox.appendChild(btn);
+      });
     }
 
-    function answerQuestion(userAns) {
-      const pool = getActiveQuizPool();
-      const q = pool[qIndex % pool.length];
-      qAnswered += 1;
-      const isRight = userAns === q.ans;
-      if (isRight) qCorrect += 1;
+    function answerQuestion(selectedIdx, clickedBtn) {
+      if (answered) return;
+      answered = true;
 
-      const fb = document.getElementById("qFeedbackBox");
-      fb.style.display = "block";
-      fb.style.background = isRight ? "rgba(34, 197, 94, 0.16)" : "rgba(239, 68, 68, 0.16)";
-      fb.style.border = isRight ? "1px solid #22c55e" : "1px solid #ef4444";
-      fb.style.color = isRight ? "#86efac" : "#fca5a5";
-      const labelTxt = q.ans ? "VERO (ڕاستە)" : "FALSO (هەڵەیە)";
-      fb.textContent = isRight
-        ? `ئافەرین! وەڵامی دروست: ${labelTxt}`
-        : `هەڵەیە! وەڵامی دروست: ${labelTxt}`;
-      document.getElementById("quizScoreBadge").textContent = `خاڵ: ${qCorrect} / ${qAnswered}`;
+      const q = ALL_QUESTIONS[currentIndex];
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => (b.disabled = true));
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.style.display = "block";
+
+      if (selectedIdx === q.correctIndex) {
+        clickedBtn.classList.add("correct");
+        score++;
+        document.getElementById("scoreBadge").textContent = `خاڵ: ${score}`;
+        feedbackBox.innerHTML = `<strong style="color:#86efac;">وەڵامی ڕاست!</strong> ${q.explanation}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        if (allBtns[q.correctIndex]) {
+          allBtns[q.correctIndex].classList.add("correct");
+        }
+        feedbackBox.innerHTML = `<strong style="color:#fca5a5;">وەڵامی هەڵە.</strong> ${q.explanation}`;
+      }
     }
 
     function nextQuestion() {
-      const pool = getActiveQuizPool();
-      qIndex = (qIndex + 1) % pool.length;
-      renderQuestion();
-    }
-
-    function prevQuestion() {
-      qIndex = (qIndex - 1 + QUIZ_POOL.length) % QUIZ_POOL.length;
-      renderQuestion();
-    }
-
-    function randomQuestion() {
-      qIndex = Math.floor(Math.random() * QUIZ_POOL.length);
-      renderQuestion();
-    }
-
-    function resetQuizStats() {
-      qIndex = 0;
-      qCorrect = 0;
-      qAnswered = 0;
-      renderQuestion();
-      showToast("تاقیکردنەوە سفر کرایەوە");
-    }
-
-    // Speech reads only text that actually exists in the selected language.
-    function speakCurrentQuestion() {
-      const langObj = LANGUAGES.find((l) => l.id === state.lang) || LANGUAGES[0];
-      if (["tr", "en", "de"].includes(langObj.id)) {
-        showToast("وەرگێڕانی پرسیار بەم زمانە هێشتا لە داتابەیسدا نییە؛ تکایە زمانێکی پشتگیریکراو هەڵبژێرە.");
-        return;
-      }
-      if (!langObj.speech) {
-        showToast("دەنگ بۆ ئەم زمانە بەردەست نییە");
-        return;
-      }
-      if (!("speechSynthesis" in window)) {
-        showToast("سیستەمی دەنگ لەم وێبگەڕەدا بەردەست نییە");
-        return;
-      }
-      try {
-        window.speechSynthesis.cancel();
-        const curQ = QUIZ_POOL[qIndex % QUIZ_POOL.length];
-        const textToRead = getQuestionTextForLang(curQ, langObj.id);
-        const utter = new SpeechSynthesisUtterance(textToRead);
-        utter.lang = langObj.speech;
-        utter.rate = 0.92;
-        const voices = window.speechSynthesis.getVoices();
-        const matched = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(langObj.speech.split("-")[0].toLowerCase()));
-        if (matched) utter.voice = matched;
-        window.speechSynthesis.speak(utter);
-      } catch {
-        showToast("کێشەیەک لە خوێندنەوەی دەنگدا ڕوویدا");
-      }
-    }
-
-    // 500 Classic TV Channels & 40 Classic Radio Stations (Zero YouTube)
-    const TV_500 = Array.from({ length: 500 }, (_, i) => {
-      const num = i + 1;
-      const presets = [
-        { name: "Kurdistan 24 Classic", stream: "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8" },
-        { name: "Rudaw Classic", stream: "https://live.rudaw.net/hls/rudaw-tv/master.m3u8" },
-        { name: "TRT Kurdi Classic", stream: "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8" },
-        { name: "TRT 1 Classic", stream: "https://tv-trt1.medya.trt.com.tr/master.m3u8" }
-      ];
-      const p = presets[i % presets.length];
-      return {
-        id: `tv-${num}`,
-        title: num <= presets.length ? `${num}. ${p.name}` : `کەناڵی تیڤی #${num} (${p.name.split(" ")[0]})`,
-        stream: p.stream
-      };
-    });
-
-    const RADIO_40 = Array.from({ length: 40 }, (_, i) => {
-      const num = i + 1;
-      return {
-        id: `rad-${num}`,
-        title: `📻 ڕادیۆی کلاسیک #${num}`,
-        stream: "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service"
-      };
-    });
-
-    function renderTvChannels() {
-      const q = (document.getElementById("tvSearchInput")?.value || "").trim().toLowerCase();
-      const grid = document.getElementById("tvChannelsGrid");
-      grid.innerHTML = "";
-      const filtered = TV_500.filter((c) => c.title.toLowerCase().includes(q)).slice(0, 120);
-      filtered.forEach((ch) => {
-        const btn = document.createElement("button");
-        btn.className = "channel-pill";
-        btn.textContent = ch.title;
-        btn.onclick = () => {
-          document.querySelectorAll("#tvChannelsGrid .channel-pill").forEach((x) => x.classList.remove("active"));
-          btn.classList.add("active");
-          document.getElementById("activeTvLabel").textContent = ch.title;
-          const vid = document.getElementById("classicTvVideo");
-          vid.src = ch.stream;
-          vid.play().catch(() => {});
-        };
-        grid.appendChild(btn);
-      });
-    }
-
-    function renderRadioStations() {
-      const grid = document.getElementById("radioStationsGrid");
-      grid.innerHTML = "";
-      RADIO_40.forEach((st) => {
-        const btn = document.createElement("button");
-        btn.className = "channel-pill";
-        btn.textContent = st.title;
-        btn.onclick = () => {
-          document.querySelectorAll("#radioStationsGrid .channel-pill").forEach((x) => x.classList.remove("active"));
-          btn.classList.add("active");
-          document.getElementById("activeRadioLabel").textContent = st.title;
-          const aud = document.getElementById("classicRadioAudio");
-          aud.src = st.stream;
-          aud.play().catch(() => {});
-        };
-        grid.appendChild(btn);
-      });
-    }
-
-    function vipIsActive() {
-      if (kpSupabaseReady) return !!kpVipRemote.active;
-      if (state.vipGlobalOpen) return true;
-      return !!(state.vipAccess && state.vipAccess.expiresAt && Date.now() < state.vipAccess.expiresAt);
-    }
-    function vipDaysLeft() {
-      if (kpSupabaseReady) return Number(kpVipRemote.days_left || 0);
-      if (state.vipGlobalOpen) return null;
-      if (!state.vipAccess?.expiresAt) return 0;
-      return Math.max(0, Math.ceil((state.vipAccess.expiresAt - Date.now()) / 86400000));
-    }
-    function renderVipStatus() {
-      const active=vipIsActive(), days=vipDaysLeft();
-      const title=document.getElementById("homeVipStatus"), detail=document.getElementById("homeVipDetail"), pageStatus=document.getElementById("vipCurrentStatus");
-      if(title) title.textContent=active?"👑 VIP چالاکە":"👤 پلانی Free چالاکە";
-      if(detail) detail.textContent=active?(kpVipRemote.global_open?"هەموو بەشەکانی VIP لەلایەن بەڕێوەبەرەوە کراونەتەوە.":`ماوەی VIP: ${days} ڕۆژ`):"VIP چالاک نییە؛ دەتوانیت لە بەشی VIP کۆد داخڵ بکەیت.";
-      if(pageStatus) pageStatus.textContent=active?(kpVipRemote.global_open?"VIP بەبێ کۆد چالاکە.":`VIP چالاکە — ${days} ڕۆژی ماوە.`):"ئێستا پلانی Free بەکاردەهێنیت.";
-    }
-    function selectPlan(planName,days) {
-      const phone=String(state.whatsapp||"").replace(/\D/g,"");
-      if(!phone||phone==="390000000000"){showToast("تکایە ژمارەی ڕاستەقینەی واتسئەپ لە ژووری بەڕێوەبەر دابنێ.");return;}
-      const message=`سڵاو، دەمەوێت پلانی VIP ـی Kurdistan patente بکڕم.\nپلان: ${planName}\nماوە: ${days} ڕۆژ\nتکایە ڕێنماییم بکەن بۆ پارەدان و وەرگرتنی کۆدی چالاککردن.`;
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,"_blank","noopener");
-    }
-    async function activateVipCode() {
-      const code=(document.getElementById("vipCodeInput").value||"").trim().toUpperCase(), msg=document.getElementById("vipStatusMsg");
-      if(!code){msg.textContent="تکایە کۆدی VIP بنووسە.";return;}
-      if(!kpSupabaseReady||!kpSupabase){msg.textContent="پەیوەندی بە سێرڤەر نییە؛ تکایە دووبارە هەوڵ بدەرەوە.";return;}
-      const {data,error}=await kpSupabase.rpc("kp_redeem_vip_code",{p_code:code});
-      if(error){msg.textContent="❌ کۆدەکە هەڵەیە یان پێشتر بەکارهاتووە.";return;}
-      await refreshRemoteVipStatus(); msg.textContent=`✅ VIP بۆ ${data.days} ڕۆژ چالاک کرا. تا بەسەرچوونی ماوەکە جارێکی تر کۆد داوا ناکرێت.`; document.getElementById("vipCodeInput").value="";
-    }
-    async function openAdminRoom() {
-      if(!kpAdminAuthenticated && !(await ensureKpAdmin())) return;
-      openModal("adminModal"); await renderVipAdminCodes(); document.getElementById("vipGlobalOpen").checked=!!kpVipRemote.global_open;
-    }
-    async function generateVipCode() {
-      if(!kpAdminAuthenticated||!kpSupabase){showToast("تکایە وەک بەڕێوەبەر بچۆ ژوورەوە.");return;}
-      const days=Number(document.getElementById("vipCodeDays").value||30);
-      const {data:code,error}=await kpSupabase.rpc("kp_admin_create_vip_code",{p_days:days});
-      if(error||!code){showToast("دروستکردنی کۆد سەرکەوتوو نەبوو.");return;}
-      await renderVipAdminCodes(); const phone=String(state.whatsapp||"").replace(/\D/g,"");
-      const message=`کۆدی VIP ـی Kurdistan patente: ${code}\nماوە: ${days} ڕۆژ\nتکایە ئەم کۆدە لە بەشی VIP داخڵ بکە.`;
-      if(phone&&phone!=="390000000000") window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,"_blank","noopener");
-      showToast(`کۆدی ${code} لە سێرڤەر دروست کرا.`);
-    }
-    async function renderVipAdminCodes() {
-      const box=document.getElementById("vipAdminCodes");if(!box)return;box.innerHTML="";
-      if(!kpAdminAuthenticated||!kpSupabase){box.textContent="پێویستە بەڕێوەبەر بچێتە ژوورەوە.";return;}
-      const {data,error}=await kpSupabase.rpc("kp_admin_list_vip_codes");if(error){box.textContent="نەتوانرا کۆدەکان بخوێندرێنەوە.";return;}
-      (data||[]).forEach(obj=>{const row=document.createElement("div");row.className="vip-code-row";const label=document.createElement("span");label.innerHTML=`<code>${escapeHtml(obj.code)}</code> · ${obj.days} ڕۆژ · ${obj.used?"بەکارهاتووە":"ئامادەیە"}`;const copy=document.createElement("button");copy.className="btn";copy.textContent="کۆپی";copy.onclick=()=>{navigator.clipboard?.writeText(obj.code);showToast("کۆدەکە کۆپی کرا.");};row.append(label,copy);box.appendChild(row);});
-    }
-    async function toggleGlobalVip(enabled) {
-      if(!kpAdminAuthenticated||!kpSupabase){showToast("مۆڵەتی بەڕێوەبەر پێویستە.");return;}
-      const {error}=await kpSupabase.rpc("kp_admin_set_global_vip",{p_enabled:!!enabled});if(error){showToast("گۆڕینی دۆخی VIP سەرکەوتوو نەبوو.");return;}
-      await refreshRemoteVipStatus();showToast(enabled?"هەموو VIP ـەکان کراونەتەوە.":"VIP گەڕایەوە بۆ سیستەمی کۆد.");
-    }
-    async function changeAdminPassword() {
-      const next=document.getElementById("adminNewPassword").value;
-      if(!kpAdminAuthenticated||!kpSupabase){showToast("مۆڵەتی بەڕێوەبەر پێویستە.");return;}
-      if(next.length<8){showToast("وشەی نهێنی نوێ دەبێت لانیکەم ٨ پیت بێت.");return;}
-      const {error}=await kpSupabase.auth.updateUser({password:next});if(error){showToast("گۆڕینی وشەی نهێنی سەرکەوتوو نەبوو.");return;}
-      document.getElementById("adminNewPassword").value="";showToast("وشەی نهێنی هەژماری بەڕێوەبەر گۆڕدرا.");
-    }
-
-    function switchPage(pageId) {
-      document.querySelectorAll(".page-view").forEach((el) => (el.style.display = "none"));
-      const target = document.getElementById(`page-${pageId}`);
-      if (target) target.style.display = "block";
-      document.querySelectorAll(".nav-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.nav === pageId);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openModal(id) {
-      if (id === "adminModal") {
-        document.getElementById("adminWhatsappInput").value = state.whatsapp || "";
-        document.getElementById("adminFacebookInput").value = state.facebook || "";
-        document.getElementById("ad1Title").value = state.ads[0]?.title || "";
-        document.getElementById("ad1Desc").value = state.ads[0]?.desc || "";
-        document.getElementById("ad2Title").value = state.ads[1]?.title || "";
-        document.getElementById("ad2Desc").value = state.ads[1]?.desc || "";
-        document.getElementById("ad3Title").value = state.ads[2]?.title || "";
-        document.getElementById("ad3Desc").value = state.ads[2]?.desc || "";
-        document.getElementById("adminVideoUrl").value = state.videoUrl || "";
-        document.getElementById("adminLiveUrl").value = state.liveUrl || "";
-        renderVipAdminCodes();
-        const globalVip = document.getElementById("vipGlobalOpen"); if (globalVip) globalVip.checked = !!state.vipGlobalOpen;
-      }
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function openGalleryModal(tab) {
-      activeGalleryTab = tab || "signs";
-      renderGalleryTab(activeGalleryTab);
-      openModal("galleryModal");
-    }
-
-    function renderGalleryTab(tab) {
-      activeGalleryTab = tab;
-      document.getElementById("galleryModalTitle").textContent =
-        tab === "signs" ? "🚦 پەنجەرەی گالەری نیشانەکانی هاتوچۆ" : "📸 پەنجەرەی گالەری تایبەت";
-      const wrap = document.getElementById("galleryItemsContainer");
-      wrap.innerHTML = "";
-
-      if (tab === "signs") {
-        const signs = [
-          { code: "STOP", label: "وەستانی تەواو (Fermarsi e dare precedenza)" },
-          { code: "30", label: "خێرایی دیاریکراو ٣٠ كم/كاتژمێر" },
-          { code: "→", label: "ئاراستەی ناچاری بەرەو ڕاست" },
-          { code: "⚠️", label: "ئاگادارکردنەوەی مەترسی گشتی" }
-        ];
-        signs.forEach((s) => {
-          const card = document.createElement("div");
-          card.style.cssText = "background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center;";
-          card.innerHTML = `<div style="font-size:24px;font-weight:900;color:var(--gold);">${s.code}</div><div style="font-size:12.5px;margin-top:6px;">${s.label}</div>`;
-          wrap.appendChild(card);
-        });
+      if (currentIndex + 1 < ALL_QUESTIONS.length) {
+        currentIndex++;
+        renderQuestion();
       } else {
-        state.customGallery.forEach((item) => {
-          const card = document.createElement("div");
-          card.style.cssText = "background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:10px;";
-          const imgHtml = item.img ? `<img src="${item.img}" alt="" style="width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:8px;" />` : "";
-          card.innerHTML = `${imgHtml}<div style="font-weight:800;font-size:13px;">${escapeHtml(item.title || "وێنەی تایبەت")}</div><div style="font-size:12px;color:var(--muted);">${escapeHtml(item.note || "")}</div>`;
-          wrap.appendChild(card);
-        });
+        const feedbackBox = document.getElementById("feedbackBox");
+        feedbackBox.style.display = "block";
+        feedbackBox.innerHTML =
+          `<strong>تاقیکردنەوە تەواو بوو!</strong> کۆی خاڵەکانت: <strong>${score}</strong> لە <strong>${ALL_QUESTIONS.length}</strong>.`;
       }
     }
 
-    function handleOwnerPhotoUpload(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.ownerPhoto = reader.result;
-        saveState();
-        renderOwnerSection();
-        showToast("وێنەی بازنەی زەرد گۆڕدرا");
-      };
-      reader.readAsDataURL(file);
+    function restartQuiz() {
+      currentIndex = 0;
+      score = 0;
+      answered = false;
+      renderQuestion();
     }
 
-    function handleCustomGalleryUpload(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.customGallery.unshift({
-          title: file.name,
-          note: "زیادکراو لە ژووری بەڕێوەبەر",
-          img: reader.result
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = "";
+
+      ALL_QUESTIONS.forEach((q) => {
+        const item = document.createElement("div");
+        item.className = "gallery-item";
+        item.innerHTML = `
+          <img src="${q.img}" alt="${q.question}" />
+          <div style="font-weight:700; font-size:0.92rem; margin-bottom:6px;">${q.options[q.correctIndex]}</div>
+          <div class="muted" style="font-size:0.82rem;">${q.explanation}</div>
+        `;
+        grid.appendChild(item);
+      });
+    }
+
+    async function syncVipCodeToSupabase(code) {
+      const { url, anonKey } = window.KP_SUPABASE_CONFIG || {};
+      if (!url || !anonKey) return;
+      try {
+        await fetch(`${url}/rest/v1/vip_codes`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: anonKey,
+            Authorization: `Bearer ${anonKey}`,
+            Prefer: "resolution=ignore-duplicates"
+          },
+          body: JSON.stringify({ code })
         });
-        saveState();
-        showToast("وێنە بۆ گالەری تایبەت زیاد کرا");
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        console.warn("Supabase sync skipped:", err);
+      }
+    }
+
+    function activateVipCode() {
+      const input = document.getElementById("vipCodeInput");
+      const msg = document.getElementById("vipMessage");
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "تکایە کۆدی VIP بنووسە.";
+        return;
+      }
+
+      const validCodes = getVipCodes().map((c) => c.toUpperCase());
+      if (validCodes.includes(code)) {
+        localStorage.setItem(STORAGE_KEYS.vipActive, "true");
+        updateVipBadge();
+        msg.style.color = "#86efac";
+        msg.textContent = "پیرۆزە! هەژماری VIP بە سەرکەوتوویی چالاک کرا.";
+        input.value = "";
+      } else {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "کۆدەکە هەڵەیە یان بوونی نییە.";
+      }
+    }
+
+    function deactivateVip() {
+      localStorage.setItem(STORAGE_KEYS.vipActive, "false");
+      updateVipBadge();
+      const msg = document.getElementById("vipMessage");
+      msg.style.color = "#fcd34d";
+      msg.textContent = "دۆخی VIP ناچالاک کرا.";
+    }
+
+    function openAdminRoom() {
+      const passInput = document.getElementById("adminPassInput");
+      const msg = document.getElementById("adminLoginMsg");
+
+      if (passInput.value === getAdminPassword()) {
+        adminUnlocked = true;
+        msg.textContent = "";
+        passInput.value = "";
+        document.getElementById("adminLoginCard").style.display = "none";
+        document.getElementById("adminPanelCard").style.display = "block";
+        renderVipCodesList();
+      } else {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "وشەی نهێنی هەڵەیە.";
+      }
+    }
+
+    function lockAdminRoom() {
+      adminUnlocked = false;
+      document.getElementById("adminPanelCard").style.display = "none";
+      document.getElementById("adminLoginCard").style.display = "block";
     }
 
     function saveAdminSettings() {
-      state.whatsapp = document.getElementById("adminWhatsappInput").value.trim();
-      state.facebook = document.getElementById("adminFacebookInput").value.trim();
-      state.ads = [
-        { title: document.getElementById("ad1Title").value.trim() || state.ads[0].title, desc: document.getElementById("ad1Desc").value.trim() || state.ads[0].desc },
-        { title: document.getElementById("ad2Title").value.trim() || state.ads[1].title, desc: document.getElementById("ad2Desc").value.trim() || state.ads[1].desc },
-        { title: document.getElementById("ad3Title").value.trim() || state.ads[2].title, desc: document.getElementById("ad3Desc").value.trim() || state.ads[2].desc }
-      ];
-      state.videoUrl = document.getElementById("adminVideoUrl").value.trim();
-      state.liveUrl = document.getElementById("adminLiveUrl").value.trim();
-      saveState();
-      renderOwnerSection();
-      renderThreeColoredAds();
-      renderMediaUnderAds();
-      closeModal("adminModal");
-      showToast("هەموو ڕێکخستنەکان پاشەکەوت کران");
+      if (!adminUnlocked) return;
+      const newPassInput = document.getElementById("newAdminPassInput");
+      const msg = document.getElementById("adminMessage");
+      const nextPass = newPassInput.value.trim();
+
+      if (nextPass.length < 4) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "وشەی نهێنی دەبێت لانیکەم ٤ پیت یان ژمارە بێت.";
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.adminPass, nextPass);
+      newPassInput.value = "";
+      msg.style.color = "#86efac";
+      msg.textContent = "وشەی نهێنی بەڕێوەبەر پاشەکەوت کرا.";
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
+    function addVipCode() {
+      if (!adminUnlocked) return;
+      const input = document.getElementById("createVipInput");
+      const msg = document.getElementById("adminMessage");
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "تکایە کۆدێک بنووسە.";
+        return;
+      }
+
+      const codes = getVipCodes();
+      if (!codes.includes(code)) {
+        codes.push(code);
+        saveVipCodes(codes);
+        syncVipCodeToSupabase(code);
+      }
+
+      input.value = "";
+      msg.style.color = "#86efac";
+      msg.textContent = `کۆدی ${code} زیاد کرا.`;
+      renderVipCodesList();
     }
 
-    // Initial render
-    renderLanguages();
-    renderOwnerSection();
-    renderThreeColoredAds();
-    renderMediaUnderAds();
+    function deleteVipCode(codeToDelete) {
+      if (!adminUnlocked) return;
+      const updated = getVipCodes().filter((c) => c !== codeToDelete);
+      saveVipCodes(updated);
+      renderVipCodesList();
+    }
+
+    function renderVipCodesList() {
+      const listEl = document.getElementById("vipCodesList");
+      if (!listEl) return;
+      const codes = getVipCodes();
+      listEl.innerHTML = "";
+
+      if (codes.length === 0) {
+        listEl.innerHTML = `<div class="muted">هیچ کۆدێکی VIP تۆمار نەکراوە.</div>`;
+        return;
+      }
+
+      codes.forEach((code) => {
+        const row = document.createElement("div");
+        row.className = "code-item";
+        row.innerHTML = `
+          <strong>${code}</strong>
+          <button class="btn btn-danger" style="padding:6px 10px; font-size:0.8rem;" onclick="deleteVipCode('${code.replace(/'/g, "\\'")}')">سڕینەوە</button>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    // دەستپێکردنی بەرنامە
+    updateVipBadge();
     renderQuestion();
-    renderTvChannels();
-    renderRadioStations();
-    renderVipStatus();
-    initKpSupabase();
   </script>
 </body>
 </html>
