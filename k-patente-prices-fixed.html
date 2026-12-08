@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- iOS Safari Web App (Add to Home Screen) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="K.Patente" />
+  <meta name="application-name" content="K.Patente" />
+  <meta name="theme-color" content="#070b14" />
+
+  <!-- Dynamic Kurdistan Flag + K.Patente App Icon -->
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="faviconIcon" rel="icon" type="image/png" href="" />
+  <link id="webManifest" rel="manifest" href="" />
+
+  <title>K.Patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #172033;
+      --surface-3: #1e293b;
+      --gold: #f59e0b;
+      --gold-light: #fcd34d;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --glass: rgba(15, 23, 42, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(34, 197, 94, 0.11), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(239, 68, 68, 0.09), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 16px 14px 56px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .kurdistan-strip {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #dc2626 0%, #dc2626 33%, #ffffff 33%, #ffffff 66%, #16a34a 66%, #16a34a 100%);
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(23, 32, 51, 0.94), rgba(11, 17, 32, 0.97));
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-ring {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #dc2626, #f59e0b, #16a34a);
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 800;
+      font-size: 21px;
+      color: var(--gold-light);
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .creator-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold-light);
+      padding: 2px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .app-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 1px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      direction: ltr;
+      margin-left: 6px;
+    }
+
+    .social-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .social-wa {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+    }
+
+    .social-fb {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+    }
+
+    /* 3 Small Interactive Action Buttons + 1 "Turn All Off" Button */
+    .quick-toggles-bar {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .small-btns-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-3);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mini-btn:active { transform: scale(0.96); }
+
+    .mini-btn.active-1 {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .mini-btn.active-2 {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan);
+      color: #bae6fd;
+    }
+
+    .mini-btn.active-3 {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--green);
+      color: #bbf7d0;
+    }
+
+    .mini-btn.kill-all-btn {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .dot-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .panel {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .panel-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+    }
+
+    .plan-card {
+      position: relative;
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .plan-card.popular {
+      border: 2px solid var(--gold);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.14), var(--surface));
+    }
+
+    .discount-pill {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #ef4444, #f59e0b);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .plan-duration {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    .old-price {
+      font-size: 14px;
+      color: #94a3b8;
+      text-decoration: line-through;
+      margin-top: 4px;
+      direction: ltr;
+    }
+
+    .plan-price {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin: 2px 0 6px;
+      direction: ltr;
+    }
+
+    .save-note {
+      font-size: 12px;
+      color: #86efac;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .plan-features {
+      list-style: none;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .plan-features li { margin: 4px 0; }
+
+    button.action-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #070b14;
+    }
+
+    .btn-dark {
+      background: var(--surface-3);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .shine-card {
+      background: linear-gradient(155deg, rgba(23, 32, 51, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .shine-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .b-gold { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .b-cyan { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .b-green { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+
+    .shine-card h3 { font-size: 16px; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+    .shine-card p { font-size: 13px; color: var(--muted); }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .video-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .video-player-box {
+      aspect-ratio: 16 / 9;
+      background: #04070d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-placeholder {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .video-body { padding: 14px; }
+    .video-body h4 { font-size: 15px; color: #ffffff; margin-bottom: 4px; }
+    .video-body p { font-size: 13px; color: var(--muted); }
+
+    .safari-guide {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.14), rgba(15, 23, 42, 0.92), rgba(220, 38, 38, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .safari-guide img {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="kurdistan-strip"></div>
+
+    <header class="hero-card">
+      <div class="brand-left">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <img id="adminPhotoImg" alt="Ismael Hamadameen" />
+            <span>IH</span>
+          </div>
+        </div>
+        <div>
+          <div class="creator-badge">★ خاوەنی بیرۆکە وداهینان</div>
+          <h1 class="hero-title">Ismael Hamadameen</h1>
+          <p class="hero-subtitle">
+            <span class="app-pill">K.Patente</span>
+            پلاتفۆرمی فێربوونی مۆڵەتی شۆفێری ئیتاڵی (Patente B)
+          </p>
+        </div>
+      </div>
+
+      <div class="social-group">
+        <a id="waLink" class="social-btn social-wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="fbLink" class="social-btn social-fb" href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </header>
+
+    <div class="quick-toggles-bar">
+      <div class="small-btns-row">
+        <button id="btnToggle1" class="mini-btn active-1" onclick="toggleFeature(1)">
+          <span class="dot-led"></span>
+          <span>١. ٣ شتە جوانەکە</span>
+        </button>
+
+        <button id="btnToggle2" class="mini-btn active-2" onclick="toggleFeature(2)">
+          <span class="dot-led"></span>
+          <span>٢. ڤیدیۆی VIP</span>
+        </button>
+
+        <button id="btnToggle3" class="mini-btn active-3" onclick="toggleFeature(3)">
+          <span class="dot-led"></span>
+          <span>٣. داشکانی VIP</span>
+        </button>
+
+        <button class="mini-btn kill-all-btn" onclick="turnAllOff()">
+          <span>✕ کوژاندنەوەی هەموو</span>
+        </button>
+      </div>
+
+      <div id="liveSwitchSummary" style="font-size:12px; color:#86efac; font-weight:700;">
+        هەموو بەشەکان چالاکن
+      </div>
+    </div>
+
+    <!-- VIP Prices: 15, 25, 40, 75 Euro -->
+    <section id="sectionDiscountVip" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">نرخە نوێ و داشکێنراوەکانی VIP</h2>
+          <p class="panel-sub">١٥، ٢٥، ٤٠ و ٧٥ یۆرۆ — بە داشکان بۆ هەموو بەشەکانی VIP و ڤیدیۆکان</p>
+        </div>
+      </div>
+
+      <div id="vipPricingGrid" class="pricing-grid"></div>
+    </section>
+
+    <section id="sectionThreeThings" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">٣ شتی مۆدێرن و شاز بۆ K.Patente</h2>
+          <p class="panel-sub">دیزاین و تایبەتمەندی نوێ بۆ ئەزموونێکی نایاب لەسەر مۆبایل</p>
+        </div>
+      </div>
+
+      <div class="three-grid">
+        <div class="shine-card">
+          <span class="shine-badge b-gold">٠١ • مۆدێرن</span>
+          <h3>شێوازی Glassmorphism و ئاڵای کوردستان</h3>
+          <p>ڕواڵەتێکی شیک و تاریکی مۆدێرن لەگەڵ ڕەنگەکانی ئاڵای کوردستان و ئایکۆنی <strong>K.Patente</strong> بۆ سەر شاشەی مۆبایل.</p>
+        </div>
+
+        <div class="shine-card">
+          <span class="shine-badge b-cyan">٠٢ • خێرا و سووک</span>
+          <h3>دۆخی ئەدمین بێ کۆد و خێرا لە Safari</h3>
+          <p>بەبێ قورسکردنی مۆبایل کار دەکات؛ ئەدمین ڕاستەوخۆ دەستی بە هەموو بەشەکان دەگات و بەکارهێنەری VIP بە کۆد دەچێتە ژوورەوە.</p>
+        </div>
+
+        <div class="shine-card">
+          <span class="shine-badge b-green">٠٣ • فێرکاری ڤیدیۆیی</span>
+          <h3>گەلەری ڤیدیۆی کرداری لە ناو VIP</h3>
+          <p>وانە ڤیدیۆییەکانی پێشینە، ڕۆتۆندا و خێرایی بە شێوەیەکی ڕێکخراو و ئاسان لە ناو بەشی VIP بۆ خوێندکاران ئامادەن.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sectionVipVideos" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">بەشی ڤیدیۆیی VIP</h2>
+          <p class="panel-sub">ڤیدیۆ فێرکارییەکانی Patente B تایبەت بە بەشی VIP</p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-player-box">
+            <div class="video-placeholder">ڤیدیۆی ١: پێشینە (Precedenza)<br/>لینکی ڤیدیۆ لێرە دادەنرێت</div>
+          </div>
+          <div class="video-body">
+            <h4>وانەی ١: هێماکانی پێشینە</h4>
+            <p>ڕوونکردنەوەی کرداری بۆ چوارڕێیانە و پێشینەی هاتوچۆ.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-player-box">
+            <div class="video-placeholder">ڤیدیۆی ٢: گۆڕەپان (Rotatoria)<br/>لینکی ڤیدیۆ لێرە دادەنرێت</div>
+          </div>
+          <div class="video-body">
+            <h4>وانەی ٢: چوونە ناو ڕۆتۆندا</h4>
+            <p>یاساکانی ئاماژەدان و هەڵبژاردنی ڕێڕەوی دروست.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel safari-guide">
+      <img id="appIconPreview" alt="K.Patente Kurdistan Flag Icon" />
+      <div>
+        <h2 class="panel-title" style="font-size:16px;">ئەپ لەسەر شاشەی مۆبایل: K.Patente</h2>
+        <p class="panel-sub">لە <strong>Safari</strong> دەیكەیتە <strong>Add to Home Screen</strong>؛ بە ئاڵای کوردستان و ناوی <strong>K.Patente</strong> دەردەکەوێت.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const VIP_PRICE_TIERS = [
+      { id: "1m", label: "بەشداری ١ مانگ", oldEur: 25, eur: 15, popular: false },
+      { id: "2m", label: "بەشداری ٢ مانگ", oldEur: 40, eur: 25, popular: false },
+      { id: "3m", label: "بەشداری ٣ مانگ", oldEur: 60, eur: 40, popular: true  },
+      { id: "1y", label: "بەشداری ١ ساڵ",  oldEur: 90, eur: 75, popular: false }
+    ];
+
+    function renderVipPrices() {
+      const grid = document.getElementById("vipPricingGrid");
+      grid.innerHTML = "";
+
+      VIP_PRICE_TIERS.forEach(tier => {
+        const saved = tier.oldEur - tier.eur;
+        const pct = Math.round((saved / tier.oldEur) * 100);
+        const card = document.createElement("div");
+        card.className = "plan-card" + (tier.popular ? " popular" : "");
+
+        card.innerHTML = `
+          <div class="discount-pill">داشکان ${pct}%${tier.popular ? " • پڕفرۆش" : ""}</div>
+          <div class="plan-duration">${tier.label}</div>
+          <div class="old-price">€${tier.oldEur}</div>
+          <div class="plan-price">€${tier.eur}</div>
+          <div class="save-note">پاشەکەوتکردنی €${saved}</div>
+          <ul class="plan-features">
+            <li>✓ هەموو پرسیارەکانی VIP</li>
+            <li>✓ بەشی ڤیدیۆیی VIP</li>
+          </ul>
+          <button class="action-btn ${tier.popular ? "btn-gold" : "btn-dark"}" onclick="selectVipTier('${tier.label}', ${tier.eur})">
+            داواکردنی VIP (€${tier.eur})
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function selectVipTier(label, eur) {
+      alert(label + " — نرخی نوێ: €" + eur);
+    }
+
+    const STATE_KEY = "kpatente_3btns_kill_v4";
+    const defaultSwitches = {
+      f1_threeThings: true,
+      f2_vipVideos: true,
+      f3_vipDiscount: true
+    };
+
+    let switches = loadSwitches();
+
+    function loadSwitches() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        return raw ? { ...defaultSwitches, ...JSON.parse(raw) } : { ...defaultSwitches };
+      } catch (e) {
+        return { ...defaultSwitches };
+      }
+    }
+
+    function saveSwitches() {
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(switches)); } catch (e) {}
+    }
+
+    function toggleFeature(num) {
+      if (num === 1) switches.f1_threeThings = !switches.f1_threeThings;
+      if (num === 2) switches.f2_vipVideos = !switches.f2_vipVideos;
+      if (num === 3) switches.f3_vipDiscount = !switches.f3_vipDiscount;
+      saveSwitches();
+      applySwitches();
+    }
+
+    function turnAllOff() {
+      switches.f1_threeThings = false;
+      switches.f2_vipVideos = false;
+      switches.f3_vipDiscount = false;
+      saveSwitches();
+      applySwitches();
+    }
+
+    function applySwitches() {
+      document.getElementById("sectionThreeThings").classList.toggle("hidden", !switches.f1_threeThings);
+      document.getElementById("sectionVipVideos").classList.toggle("hidden", !switches.f2_vipVideos);
+      document.getElementById("sectionDiscountVip").classList.toggle("hidden", !switches.f3_vipDiscount);
+
+      document.getElementById("btnToggle1").classList.toggle("active-1", switches.f1_threeThings);
+      document.getElementById("btnToggle2").classList.toggle("active-2", switches.f2_vipVideos);
+      document.getElementById("btnToggle3").classList.toggle("active-3", switches.f3_vipDiscount);
+
+      const count = [switches.f1_threeThings, switches.f2_vipVideos, switches.f3_vipDiscount].filter(Boolean).length;
+      const summary = document.getElementById("liveSwitchSummary");
+      if (count === 0) {
+        summary.textContent = "هەموو بەشەکان کوژێنرانەوە";
+        summary.style.color = "#fca5a5";
+      } else if (count === 3) {
+        summary.textContent = "هەموو بەشەکان (٣ لە ٣) چالاکن";
+        summary.style.color = "#86efac";
+      } else {
+        summary.textContent = count + " لە ٣ بەش چالاکە";
+        summary.style.color = "#fcd34d";
+      }
+    }
+
+    function buildKurdistanAppIcon() {
+      const canvas = document.createElement("canvas");
+      const size = 512;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      const h = size / 3;
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(0, 0, size, h);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, h, size, h);
+      ctx.fillStyle = "#16a34a";
+      ctx.fillRect(0, h * 2, size, h);
+
+      const cx = size / 2;
+      const cy = size * 0.45;
+      const rays = 21;
+      ctx.beginPath();
+      for (let i = 0; i < rays * 2; i++) {
+        const r = i % 2 === 0 ? 90 : 46;
+        const a = (i * Math.PI) / rays - Math.PI / 2;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "#f59e0b";
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(7, 11, 20, 0.88)";
+      ctx.beginPath();
+      ctx.roundRect(28, size - 114, size - 56, 94, 22);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 60px -apple-system, BlinkMacSystemFont, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("K.Patente", cx, size - 67);
+
+      const url = canvas.toDataURL("image/png");
+      document.getElementById("appleTouchIcon").href = url;
+      document.getElementById("faviconIcon").href = url;
+      document.getElementById("appIconPreview").src = url;
+
+      const manifest = {
+        name: "K.Patente",
+        short_name: "K.Patente",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#070b14",
+        theme_color: "#070b14",
+        icons: [{ src: url, sizes: "512x512", type: "image/png" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("webManifest").href = URL.createObjectURL(blob);
+    }
+
+    renderVipPrices();
+    buildKurdistanAppIcon();
+    applySwitches();
+  </script>
+</body>
+</html>
