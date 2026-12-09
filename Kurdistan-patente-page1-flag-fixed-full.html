@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Patente — پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --border: rgba(148, 163, 184, 0.22);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #070d19 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 104px;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* ١. سەرەتا و ئاڵای کوردستان + چوارچێوەی گڵۆپی سەری ساڵ */
+    .kurdistan-frame-wrapper {
+      position: relative;
+      border-radius: 20px;
+      padding: 13px;
+      margin-bottom: 18px;
+      background: #090f1d;
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      overflow: visible;
+    }
+
+    .fairy-lights-border {
+      position: absolute;
+      inset: 3px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .fairy-bulb {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      animation: twinkleBulb 1.5s infinite alternate ease-in-out;
+    }
+
+    .fairy-bulb.b-red {
+      background: #ff3b3b;
+      box-shadow: 0 0 8px #ff3b3b, 0 0 16px #ef4444;
+    }
+
+    .fairy-bulb.b-gold {
+      background: #fde047;
+      box-shadow: 0 0 8px #fde047, 0 0 16px #f59e0b;
+      animation-delay: 0.4s;
+    }
+
+    .fairy-bulb.b-green {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80, 0 0 16px #16a34a;
+      animation-delay: 0.8s;
+    }
+
+    .fairy-bulb.b-white {
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff, 0 0 16px #38bdf8;
+      animation-delay: 1.1s;
+    }
+
+    @keyframes twinkleBulb {
+      0% {
+        opacity: 0.25;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+      100% {
+        opacity: 0.35;
+        transform: scale(0.88);
+      }
+    }
+
+    .kurdistan-header {
+      position: relative;
+      z-index: 2;
+      border-radius: 14px;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+    }
+
+    .kurdistan-flag-canvas {
+      position: relative;
+      width: 100%;
+      height: auto;
+      min-height: 205px;
+      background: #111827;
+      padding: 0;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .kurdistan-flag-canvas img {
+      width: 100%;
+      height: 225px;
+      object-fit: contain;
+      object-position: center center;
+      background: #287be7;
+      animation: flagSoftFloat 5s ease-in-out infinite;
+      transform-origin: center center;
+      display: block;
+      border-radius: 14px 14px 0 0;
+    }
+
+
+    @keyframes flagSoftFloat {
+      0%, 100% { transform: perspective(900px) rotateY(0deg) skewY(0deg); }
+      50% { transform: perspective(900px) rotateY(-1.2deg) skewY(0.25deg); }
+    }
+
+    /* بازنەی بچووکی زمانەکان لە لای چەپی سەرەوە (بۆ هەموو ٥ پەڕەکە) */
+    .lang-circle-wrapper {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 50;
+      direction: ltr;
+    }
+
+    .lang-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #facc15;
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease;
+    }
+
+    .lang-circle-btn:active {
+      transform: scale(0.94);
+    }
+
+    .lang-dropdown {
+      display: none;
+      position: absolute;
+      top: 50px;
+      left: 0;
+      min-width: 190px;
+      background: #0f172a;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      border-radius: 12px;
+      padding: 6px;
+      z-index: 9999;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.75);
+    }
+
+    .lang-dropdown.open {
+      display: grid;
+      gap: 4px;
+    }
+
+    .lang-option {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lang-option span.code-tag {
+      font-size: 0.74rem;
+      color: #facc15;
+      font-weight: 800;
+    }
+
+    .lang-option:hover,
+    .lang-option.active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+    }
+
+    /* شریتی نووسینە بچووک و درێژەکە ڕاستەوخۆ لە بن پەڕە سەوزەکەی ئاڵاکە */
+    .kurdistan-bottom-caption {
+      background: linear-gradient(180deg, #1b6b32 0%, #0d2818 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 0 0 14px 14px;
+      padding: 8px 14px;
+      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 12px;
+    }
+
+    .kurdistan-bottom-caption h1 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .kurdistan-bottom-caption span.sep {
+      color: #facc15;
+      font-size: 0.85rem;
+    }
+
+    .kurdistan-bottom-caption p {
+      font-size: 0.78rem;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .live-clock-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(9, 15, 29, 0.72);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f8fafc;
+      direction: ltr;
+      margin-top: 2px;
+    }
+
+    .live-clock-bar .clock-time {
+      color: #fde047;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
+    .live-clock-bar .clock-sep {
+      color: #38bdf8;
+    }
+
+    .live-clock-bar .clock-date {
+      color: #e2e8f0;
+    }
+
+    /* ڕۆژژمێری ئیتالیا — زیادکراوە بەبێ گۆڕینی دیزاینی بەشەکانی تر */
+    .it-calendar-card { margin-top: 18px; }
+    .it-calendar-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .it-calendar-head h3 { color:#f8fafc; font-size:1.05rem; }
+    .it-calendar-controls { display:flex; align-items:center; gap:10px; }
+    .it-calendar-controls strong { color:#fde047; min-width:145px; text-align:center; }
+    .it-calendar-weekdays,.it-calendar-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+    .it-calendar-weekdays { margin-bottom:7px; color:#94a3b8; font-size:.78rem; font-weight:800; text-align:center; }
+    .it-calendar-day { min-height:40px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:rgba(9,15,29,.55); border:1px solid rgba(148,163,184,.13); color:#e2e8f0; font-size:.88rem; }
+    .it-calendar-day.empty { background:transparent; border-color:transparent; }
+    .it-calendar-day.today { outline:2px solid #38bdf8; outline-offset:1px; }
+    .it-calendar-day.holiday { background:#facc15; border-color:#facc15; color:#111827; font-weight:900; }
+    .it-calendar-legend { display:flex; align-items:center; gap:8px; margin-top:12px; color:#cbd5e1; font-size:.82rem; }
+    .it-holiday-key { width:12px; height:12px; border-radius:4px; background:#facc15; display:inline-block; }
+    .it-calendar-holidays { display:grid; gap:6px; margin-top:10px; }
+    .it-calendar-holiday-row { display:flex; justify-content:space-between; gap:10px; padding:7px 10px; border-radius:8px; background:rgba(250,204,21,.10); color:#fde68a; font-size:.82rem; }
+    @media(max-width:480px) { .it-calendar-day { min-height:35px; font-size:.8rem; } .it-calendar-weekdays { font-size:.7rem; } .it-calendar-controls strong { min-width:125px; } }
+
+
+    /* شریتی پێنج بەشەکە لە بنەوەی شاشەکە (جێگیر و لەبەردەستی پەنجە بۆ مۆبایل - Touch Tab Bar) */
+    .bottom-five-strip {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: rgba(9, 15, 29, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-five-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .strip-tab-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      color: #cbd5e1;
+      padding: 7px 4px;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+      touch-action: manipulation;
+    }
+
+    .strip-tab-btn:active {
+      transform: scale(0.95);
+    }
+
+    .strip-tab-btn.active {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border-color: #fde047;
+      color: #041221;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+    }
+
+    .strip-tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 900;
+      background: rgba(15, 23, 42, 0.75);
+      color: #facc15;
+    }
+
+    .strip-tab-btn.active .strip-tab-num {
+      background: #041221;
+      color: #fde047;
+    }
+
+    .strip-tab-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadePageIn 0.22s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadePageIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    /* پەڕەی یەکەم: پڕۆفایل + واتسئاپ + فەیسبووک + پێشنیار و ڕەخنە */
+    .profile-card {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      align-items: start;
+      background: linear-gradient(145deg, #1e293b, #172033);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .profile-square-photo {
+      width: 112px;
+      height: 112px;
+      border-radius: 14px;
+      border: 2px solid var(--primary);
+      background: #0f172a;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .profile-square-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-info h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .profile-role {
+      font-size: 0.88rem;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+    }
+
+    .btn-fb {
+      background: #1d4ed8;
+    }
+
+    .feedback-box-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .feedback-box-form input {
+      flex: 1;
+      min-width: 210px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* شاشەی ڕێکلام (ڤیدیۆ + پەخشی ڕاستەوخۆ + Full Screen) */
+    .ad-screen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .ad-video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .ad-video-stage video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    .ad-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* دوو پەنجەرە / دوو پەڕەی ڕەنگاوڕەنگ بۆ ڕێکلام */
+    .colorful-ads-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .color-ad-tile {
+      border: none;
+      border-radius: var(--radius);
+      padding: 20px 14px;
+      color: #fff;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+      transition: transform 0.16s ease;
+    }
+
+    .color-ad-tile:active {
+      transform: scale(0.97);
+    }
+
+    .tile-rainbow-1 {
+      background: linear-gradient(135deg, #ec4899 0%, #f59e0b 50%, #10b981 100%);
+    }
+
+    .tile-rainbow-2 {
+      background: linear-gradient(135deg, #6366f1 0%, #06b6d4 50%, #eab308 100%);
+    }
+
+    .color-ad-tile h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .color-ad-tile p {
+      font-size: 0.84rem;
+      opacity: 0.95;
+    }
+
+    /* دوو پەنجەرەی گالێری (هەر یەکەیان ٥٠ وێنە) */
+    .gallery-windows-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .gallery-window-btn {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: var(--radius);
+      padding: 22px 14px;
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .gallery-window-btn:active {
+      transform: scale(0.97);
+    }
+
+    .gallery-window-btn h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+
+    /* ناوەوەی گالێری ٥٠ وێنەیی */
+    .slots-50-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .photo-slot {
+      aspect-ratio: 1 / 1;
+      background: #0b1120;
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 4px;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* دوگمە گشتییەکان و پەڕەی دووەم (تاقیکردنەوە) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #061322;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* پەڕەی دووەم: بەشەکانی تاقیکردنەوە */
+    .quiz-topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    .topic-chip {
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #cbd5e1;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .topic-chip.active {
+      background: var(--primary);
+      color: #041221;
+      border-color: var(--primary);
+    }
+
+    .quiz-score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .italian-official-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid #22c55e;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-top: 10px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .italian-official-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #4ade80;
+      margin-bottom: 4px;
+    }
+
+    .italian-official-question {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .translated-question-text {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #fde68a;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 13px 14px;
+      margin-top: 9px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .option-it-line {
+      direction: ltr;
+      text-align: left;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    .option-tr-line {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    .option-btn.correct {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--green);
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: var(--red);
+    }
+
+    .explain-box {
+      margin-top: 14px;
+      display: none;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .explain-box.visible {
+      display: block;
+    }
+
+    .explain-it {
+      direction: ltr;
+      text-align: left;
+      color: #86efac;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .explain-tr {
+      margin-top: 6px;
+      color: #7dd3fc;
+      font-size: 0.9rem;
+    }
+
+    /* دیزاینی تایبەت بۆ پەڕەی ٣ و ٤ (پەڕەی ڕێکلامی ١ و ٢) */
+    .sponsor-slot-box {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px dashed rgba(250, 204, 21, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 620px) {
+      .profile-card {
+        grid-template-columns: 1fr;
+      }
+      .colorful-ads-grid,
+      .gallery-windows-grid {
+        grid-template-columns: 1fr;
+      }
+      .kurdistan-bottom-caption span.sep {
+        display: none;
+      }
+      .strip-tab-label {
+        font-size: 0.68rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- سەرەتا و ئاڵای کوردستان + چوارچێوەی گڵۆپی سەری ساڵ + بازنەی زمانەکان -->
+    <div class="kurdistan-frame-wrapper">
+      <div id="fairyLightsContainer" class="fairy-lights-border"></div>
+
+      <header class="kurdistan-header">
+        <div class="kurdistan-flag-canvas">
+          <img src="data:image/jpeg;base64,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" alt="ئاڵای کوردستان" />
+
+          <!-- بازنەی بچووکی زمانەکان لە لای چەپ (هەموو ٥ بەشەکە بەم زمانە دەبەسترێنەوە) -->
+          <div class="lang-circle-wrapper">
+            <button id="langCircleBtn" class="lang-circle-btn" onclick="toggleLangMenu()" title="Change Language">
+              KU
+            </button>
+            <div id="langDropdown" class="lang-dropdown">
+              <button class="lang-option active" onclick="setLanguage('ku', 'KU', this)">
+                <span>کوردی سۆرانی</span><span class="code-tag">KU</span>
+              </button>
+              <button class="lang-option" onclick="setLanguage('kmr', 'BD', this)">
+                <span>کوردی بادینی</span><span class="code-tag">BD</span>
+              </button>
+              <button class="lang-option" onclick="setLanguage('it', 'IT', this)">
+                <span>Italiano</span><span class="code-tag">IT</span>
+              </button>
+              <button class="lang-option" onclick="setLanguage('en', 'EN', this)">
+                <span>English</span><span class="code-tag">EN</span>
+              </button>
+              <button class="lang-option" onclick="setLanguage('de', 'DE', this)">
+                <span>Deutsch</span><span class="code-tag">DE</span>
+              </button>
+              <button class="lang-option" onclick="setLanguage('tr', 'TR', this)">
+                <span>Türkçe</span><span class="code-tag">TR</span>
+              </button>
+              <button class="lang-option" onclick="setLanguage('ar', 'AR', this)">
+                <span>العربية</span><span class="code-tag">AR</span>
+              </button>
+              <button class="lang-option" onclick="setLanguage('fa', 'FA', this)">
+                <span>فارسی</span><span class="code-tag">FA</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kurdistan-bottom-caption">
+          <h1 id="appMainTitle">پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری (K-Patente)</h1>
+          <span class="sep">•</span>
+          <p id="appSubTitle">تاقیکردنەوەی فەرمی شۆفێری به زمانەکانی کوردی و ئیتاڵی</p>
+          <div class="live-clock-bar" aria-label="کات و ڕۆژمێر">
+            <span id="liveTimeDisplay" class="clock-time">--:--:--</span>
+            <span class="clock-sep">|</span>
+            <span id="liveDateDisplay" class="clock-date">----/--/--</span>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- ==================== بەشی ١: پەڕەی یەکەم (سەرەکی) ==================== -->
+    <main id="page1" class="page-view active">
+      <!-- ڕۆژژمێری فەرمی ئیتالیا؛ بە هەمان دیزاینی کارتی ئێستا -->
+      <section class="card it-calendar-card" aria-label="ڕۆژژمێری ئیتالیا">
+        <div class="it-calendar-head">
+          <h3>🇮🇹 ڕۆژژمێری ئیتالیا</h3>
+          <div class="it-calendar-controls">
+            <button type="button" class="btn btn-ghost" onclick="changeItalyCalendarMonth(-1)" aria-label="مانگی پێشوو">‹</button>
+            <strong id="itCalendarMonthLabel"></strong>
+            <button type="button" class="btn btn-ghost" onclick="changeItalyCalendarMonth(1)" aria-label="مانگی داهاتوو">›</button>
+          </div>
+        </div>
+        <div class="it-calendar-weekdays" aria-hidden="true">
+          <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
+        </div>
+        <div id="itCalendarDays" class="it-calendar-days"></div>
+        <div class="it-calendar-legend"><span class="it-holiday-key"></span><span>پشووی فەرمی ئیتالیا</span></div>
+        <div id="itCalendarHolidayList" class="it-calendar-holidays" aria-live="polite"></div>
+      </section>
+
+      <section class="card profile-card">
+        <div>
+          <label id="ownerPhotoLabel" class="profile-square-photo" title="کلیک بکە بۆ گۆڕینی وێنەی پڕۆفایل">
+            <img id="ownerPhotoImg" alt="Ismael Hamadameen" />
+            <input type="file" accept="image/*" style="display:none;" onchange="uploadOwnerPhoto(event)" />
+          </label>
+          <div id="profilePhotoCaption" style="font-size:0.75rem; color:#94a3b8; text-align:center; margin-top:4px;">وێنەی پڕۆفایل</div>
+        </div>
+
+        <div class="profile-info">
+          <h2>Ismael Hamadameen</h2>
+          <div id="profileRoleText" class="profile-role">خاوەنی بیرۆکە و داهێنان • اسماعيل حمدامين رسول</div>
+
+          <div class="social-row">
+            <a id="waLinkBtn" class="social-btn btn-wa" href="https://wa.me/393347160243" target="_blank" rel="noopener">
+              واتسئاپ (+39 334 716 0243)
+            </a>
+            <a id="fbLinkBtn" class="social-btn btn-fb" href="https://www.facebook.com/share/1EBLgF5vwR/?mibextid=wwXIfr" target="_blank" rel="noopener">
+              فەیسبووک
+            </a>
+          </div>
+
+          <div id="feedbackPromptLabel" style="font-size:0.86rem; color:#cbd5e1; font-weight:600;">
+            پێشنیار و ڕەخنەکانت بنووسە (ڕاستەوخۆ دێتە سەر واتسئاپی من):
+          </div>
+          <form class="feedback-box-form" onsubmit="sendFeedbackToWhatsApp(event)">
+            <input id="suggestionInput" type="text" placeholder="پێشنیار یان ڕەخنەکەت لێرە بنووسە..." required />
+            <button id="sendWaBtn" type="submit" class="btn btn-primary">ناردن بۆ واتسئاپ</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="ad-screen-header">
+          <h3 id="adScreenTitle" style="font-size:1.05rem;">شاشەی ڕێکلام و پەخشی ڕاستەوخۆ</h3>
+          <span id="liveBadgeText" class="live-badge">● پەخشی ڕاستەوخۆ / ڤیدیۆ</span>
+        </div>
+
+        <div id="adVideoStage" class="ad-video-stage">
+          <video id="mainAdVideo" controls playsinline></video>
+        </div>
+
+        <div class="ad-controls">
+          <input id="adStreamUrlInput" type="url" placeholder="لینکی ڤیدیۆ یان پەخشی ڕاستەوخۆ دابنێ..." style="flex:1; min-width:200px; background:#0b1120; color:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 12px;" />
+          <button id="playAdBtn" class="btn btn-primary" onclick="loadAdMedia()">کارپێکردن</button>
+          <button id="fullScreenBtn" class="btn btn-ghost" onclick="toggleAdFullScreen()">فوڵ سکرین (Full Screen)</button>
+        </div>
+      </section>
+
+      <section class="colorful-ads-grid">
+        <button class="color-ad-tile tile-rainbow-1" onclick="activatePart(3)">
+          <h3 id="adTile1Title">پەڕەی ڕێکلامی یەکەم</h3>
+          <p id="adTile1Desc">کردنەوەی بەشی ٣ (ڕێکلام و ئۆفەرەکان)</p>
+        </button>
+
+        <button class="color-ad-tile tile-rainbow-2" onclick="activatePart(4)">
+          <h3 id="adTile2Title">پەڕەی ڕێکلامی دووەم</h3>
+          <p id="adTile2Desc">کردنەوەی بەشی ٤ (سپۆنسەر و ڕێکلامەکان)</p>
+        </button>
+      </section>
+
+      <section class="gallery-windows-grid">
+        <button class="gallery-window-btn" onclick="openGalleryPart(1)">
+          <h3 id="galleryWin1Title">گالێری ١</h3>
+        </button>
+
+        <button class="gallery-window-btn" onclick="openGalleryPart(2)">
+          <h3 id="galleryWin2Title">گالێری ٢</h3>
+        </button>
+      </section>
+
+
+    </main>
+
+    <!-- ==================== بەشی ٢: پەڕەی دووەم (تاقیکردنەوەی شۆفێری) ==================== -->
+    <section id="page2" class="page-view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 id="quizPageHeading" style="font-size:1.15rem; color:#7dd3fc;">بەشی ٢ — تاقیکردنەوەی فەرمی شۆفێری</h2>
+          <span id="quizStepText" style="font-weight:800; color:#fde68a;">پرسیاری ١ لە ٥</span>
+        </div>
+
+        <!-- هەڵبژاردنی بەشەکانی پرسیار -->
+        <div class="quiz-topic-chips">
+          <button id="chipAll" class="topic-chip active" onclick="filterQuizCategory('all', this)">هەموو پرسیارەکان</button>
+          <button id="chipSigns" class="topic-chip" onclick="filterQuizCategory('signs', this)">هێما و تابلۆکان</button>
+          <button id="chipSafety" class="topic-chip" onclick="filterQuizCategory('safety', this)">سەلامەتی و مەودا</button>
+          <button id="chipRules" class="topic-chip" onclick="filterQuizCategory('rules', this)">یاسای هاتوچۆ</button>
+        </div>
+
+        <!-- شریتی نمرە و ئەنجامی تاقیکردنەوە -->
+        <div class="quiz-score-bar">
+          <span id="scoreCorrectLabel" style="color:#4ade80;">وەڵامی ڕاست: ٠</span>
+          <span id="scoreWrongLabel" style="color:#f87171;">وەڵامی هەڵە: ٠</span>
+          <button id="resetQuizBtn" class="btn btn-ghost" style="padding:5px 10px; font-size:0.8rem;" onclick="resetQuizStats()">سفرکردنەوە</button>
+        </div>
+
+        <!-- دەقی فەرمی ئیتالی پرسیارەکە (هەمیشە بە ئیتالی دەمێنێتەوە) -->
+        <div class="italian-official-box">
+          <div class="italian-official-tag">🇮🇹 Domanda Ufficiale (Italiano)</div>
+          <div id="quizItalianQuestionText" class="italian-official-question"></div>
+        </div>
+
+        <!-- وەرگێڕانی پرسیارەکە بە زمانی هەڵبژێردراو لە پەڕەی یەکەم -->
+        <p id="quizTranslatedQuestionText" class="translated-question-text"></p>
+
+        <!-- هەڵبژاردنەکان: دەقە ئیتالییەکە وەک خۆی + وەرگێڕان -->
+        <div id="quizOptionsContainer"></div>
+
+        <!-- ڕوونکردنەوەی وەڵام بە ئیتالی + وەرگێڕان -->
+        <div id="quizExplainBox" class="explain-box">
+          <div id="quizItalianExplain" class="explain-it"></div>
+          <div id="quizTranslatedExplain" class="explain-tr"></div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="prevQuestionBtn" class="btn btn-ghost" onclick="prevQuizQuestion()">پرسیاری پێشوو</button>
+          <button id="nextQuestionBtn" class="btn btn-primary" onclick="nextQuizQuestion()">پرسیاری دواتر</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== بەشی ٣: پەڕەی سێیەم (ڕێکلامی یەکەم) ==================== -->
+    <section id="page3" class="page-view">
+      <div class="card" style="background: linear-gradient(135deg, #831843, #1e293b);">
+        <h2 id="adPage1Heading">بەشی ٣ — پەڕەی ڕێکلامی یەکەم</h2>
+        <p id="adPage1Body" style="margin-top:8px; color:#fbcfe8;">لێرەدا ڕێکلام و لینکە ڕاستەوخۆکانی سپۆنسەری یەکەم دەردەکەون.</p>
+        <div class="sponsor-slot-box">
+          <h3 id="sponsor1BoxTitle" style="font-size:1rem; color:#fde047;">شوێنی بانەر و ئۆفەری سپۆنسەری ١</h3>
+          <p id="sponsor1BoxDesc" style="font-size:0.88rem; color:#e2e8f0; margin-top:4px;">دەتوانیت وێنە، ژمارەی تەلەفۆن، یان لینکی ڕێکلامەکانت لێرە دابنێیت.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== بەشی ٤: پەڕەی چوارەم (ڕێکلامی دووەم) ==================== -->
+    <section id="page4" class="page-view">
+      <div class="card" style="background: linear-gradient(135deg, #1e3a8a, #1e293b);">
+        <h2 id="adPage2Heading">بەشی ٤ — پەڕەی ڕێکلامی دووەم</h2>
+        <p id="adPage2Body" style="margin-top:8px; color:#bfdbfe;">لێرەدا ڕێکلام و لینکە ڕاستەوخۆکانی سپۆنسەری دووەم دەردەکەون.</p>
+        <div class="sponsor-slot-box">
+          <h3 id="sponsor2BoxTitle" style="font-size:1rem; color:#fde047;">شوێنی بانەر و ئۆفەری سپۆنسەری ٢</h3>
+          <p id="sponsor2BoxDesc" style="font-size:0.88rem; color:#e2e8f0; margin-top:4px;">دەتوانیت وێنە، ژمارەی تەلەفۆن، یان لینکی ڕێکلامەکانت لێرە دابنێیت.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== بەشی ٥: پەڕەی پێنجەم (گالێری ١ و ٢ — هەر یەکەیان ٥٠ وێنە) ==================== -->
+    <section id="page5" class="page-view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h2 id="galleryHeaderTitle">بەشی ٥ — گالێری ١ (جێگەی ٥٠ وێنە)</h2>
+          <div style="display:flex; gap:8px;">
+            <button id="switchGal1Btn" class="btn btn-primary" onclick="openGalleryPart(1)">گالێری ١</button>
+            <button id="switchGal2Btn" class="btn btn-ghost" onclick="openGalleryPart(2)">گالێری ٢</button>
+          </div>
+        </div>
+        <p id="gallerySubHint" style="color:#94a3b8; font-size:0.88rem; margin-top:6px;">کلیک لە هەر چوارگۆشەیەک بکە بۆ دانانی وێنە (تا ٥٠ وێنە).</p>
+        <div id="gallerySlotsContainer" class="slots-50-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- شریتی پێنج بەشەکە لە بنەوەی شاشەکە (Touch Tab Bar) -->
+  <nav class="bottom-five-strip" aria-label="پێنج بەشەکان">
+    <div class="bottom-five-inner">
+      <button id="tabBtn1" class="strip-tab-btn active" onclick="activatePart(1)">
+        <span class="strip-tab-num">١</span>
+        <span id="tabLabel1" class="strip-tab-label">سەرەکی</span>
+      </button>
+
+      <button id="tabBtn2" class="strip-tab-btn" onclick="activatePart(2)">
+        <span class="strip-tab-num">٢</span>
+        <span id="tabLabel2" class="strip-tab-label">تاقیکردنەوە</span>
+      </button>
+
+      <button id="tabBtn3" class="strip-tab-btn" onclick="activatePart(3)">
+        <span class="strip-tab-num">٣</span>
+        <span id="tabLabel3" class="strip-tab-label">ڕێکلامی ١</span>
+      </button>
+
+      <button id="tabBtn4" class="strip-tab-btn" onclick="activatePart(4)">
+        <span class="strip-tab-num">٤</span>
+        <span id="tabLabel4" class="strip-tab-label">ڕێکلامی ٢</span>
+      </button>
+
+      <button id="tabBtn5" class="strip-tab-btn" onclick="activatePart(5)">
+        <span class="strip-tab-num">٥</span>
+        <span id="tabLabel5" class="strip-tab-label">گالێری</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // فەرهەنگی یەکگرتووی هەر ٥ بەشەکە (بەستراوەتەوە بە بازنەی زمانەکانی پەڕەی یەکەم)
+    const I18N = {
+      ku: {
+        dir: "rtl",
+        mainTitle: "پرۆژەی کوردستان بۆ مۆڵەتی شۆفیری (K-Patente)",
+        subTitle: "تاقیکردنەوەی فەرمی شۆفێری به زمانەکانی کوردی و ئیتاڵی",
+        tab1: "سەرەکی",
+        tab2: "تاقیکردنەوە",
+        tab3: "ڕێکلامی ١",
+        tab4: "ڕێکلامی ٢",
+        tab5: "گالێری",
+        profilePhoto: "وێنەی پڕۆفایل",
+        profilePhotoTitle: "کلیک بکە بۆ گۆڕینی وێنەی پڕۆفایل",
+        profileRole: "خاوەنی بیرۆکە و داهێنان • اسماعيل حمدامين رسول",
+        waBtn: "واتسئاپ (+39 334 716 0243)",
+        fbBtn: "فەیسبووک",
+        feedbackLabel: "پێشنیار و ڕەخنەکانت بنووسە (ڕاستەوخۆ دێتە سەر واتسئاپی من):",
+        feedbackPlaceholder: "پێشنیار یان ڕەخنەکەت لێرە بنووسە...",
+        sendWaBtn: "ناردن بۆ واتسئاپ",
+        waGreeting: "سڵاو کاک اسماعیل، پێشنیار/ڕەخنەم بۆ ئەپی K-Patente:",
+        adScreenTitle: "شاشەی ڕێکلام و پەخشی ڕاستەوخۆ",
+        liveBadge: "● پەخشی ڕاستەوخۆ / ڤیدیۆ",
+        adUrlPlaceholder: "لینکی ڤیدیۆ یان پەخشی ڕاستەوخۆ دابنێ...",
+        playBtn: "کارپێکردن",
+        fullScreenBtn: "فوڵ سکرین (Full Screen)",
+        adTile1Title: "پەڕەی ڕێکلامی یەکەم",
+        adTile1Desc: "کردنەوەی بەشی ٣ (ڕێکلام و ئۆفەرەکان)",
+        adTile2Title: "پەڕەی ڕێکلامی دووەم",
+        adTile2Desc: "کردنەوەی بەشی ٤ (سپۆنسەر و ڕێکلامەکان)",
+        galleryWin1: "گالێری ١",
+        galleryWin2: "گالێری ٢",
+        quizPageHeading: "بەشی ٢ — تاقیکردنەوەی فەرمی شۆفێری",
+        chipAll: "هەموو پرسیارەکان",
+        chipSigns: "هێما و تابلۆکان",
+        chipSafety: "سەلامەتی و مەودا",
+        chipRules: "یاسای هاتوچۆ",
+        scoreCorrectFmt: (n) => `وەڵامی ڕاست: ${n}`,
+        scoreWrongFmt: (n) => `وەڵامی هەڵە: ${n}`,
+        resetBtn: "سفرکردنەوە",
+        prevQuestion: "پرسیاری پێشوو",
+        nextQuestion: "پرسیاری دواتر",
+        quizStepFmt: (c, t) => `پرسیاری ${c} لە ${t}`,
+        adPage1Heading: "بەشی ٣ — پەڕەی ڕێکلامی یەکەم",
+        adPage1Body: "لێرەدا ڕێکلام و لینکە ڕاستەوخۆکانی سپۆنسەری یەکەم دەردەکەون.",
+        sponsor1BoxTitle: "شوێنی بانەر و ئۆفەری سپۆنسەری ١",
+        sponsor1BoxDesc: "دەتوانیت وێنە، ژمارەی تەلەفۆن، یان لینکی ڕێکلامەکانت لێرە دابنێیت.",
+        adPage2Heading: "بەشی ٤ — پەڕەی ڕێکلامی دووەم",
+        adPage2Body: "لێرەدا ڕێکلام و لینکە ڕاستەوخۆکانی سپۆنسەری دووەم دەردەکەون.",
+        sponsor2BoxTitle: "شوێنی بانەر و ئۆفەری سپۆنسەری ٢",
+        sponsor2BoxDesc: "دەتوانیت وێنە، ژمارەی تەلەفۆن، یان لینکی ڕێکلامەکانت لێرە دابنێیت.",
+        galleryHeaderFmt: (n) => `بەشی ٥ — گالێری ${n} (جێگەی ٥٠ وێنە)`,
+        gallerySubHint: "کلیک لە هەر چوارگۆشەیەک بکە بۆ دانانی وێنە (تا ٥٠ وێنە).",
+        slotAddFmt: (i) => `+ وێنەی ${i}`
+      },
+      kmr: {
+        dir: "rtl",
+        mainTitle: "پڕۆژەی کوردستان بۆ مۆڵەتی شۆفێری (K-Patente)",
+        subTitle: "تاقیکردنەوەی فەرمی یا شۆفێریێ ب زمانێ کوردی و ئیتالی",
+        tab1: "سەرەکی",
+        tab2: "تاقیکردنەوە",
+        tab3: "ڕێکلاما ١",
+        tab4: "ڕێکلاما ٢",
+        tab5: "گالێری",
+        profilePhoto: "وێنێ پڕۆفایلی",
+        profilePhotoTitle: "کلیک بکە بۆ گۆڕینا وێنێ پڕۆفایلی",
+        profileRole: "خودانێ بیرۆکە و داهێنانێ • اسماعيل حمدامين رسول",
+        waBtn: "واتسئاپ (+39 334 716 0243)",
+        fbBtn: "فەیسبووک",
+        feedbackLabel: "پێشنیار و ڕەخنەیێن خۆ بنڤیسە (ڕاستەوخۆ دهێتە سەر واتسئاپێ من):",
+        feedbackPlaceholder: "پێشنیار یان ڕەخنا خۆ ل ڤێرێ بنڤیسە...",
+        sendWaBtn: "هنارتن بۆ واتسئاپ",
+        waGreeting: "سلاڤ کاک اسماعیل، پێشنیار/ڕەخنا من بۆ ئەپێ K-Patente:",
+        adScreenTitle: "شاشا ڕێکلام و پەخشێ ڕاستەوخۆ",
+        liveBadge: "● پەخشێ ڕاستەوخۆ / ڤیدیۆ",
+        adUrlPlaceholder: "لینکێ ڤیدیۆ یان پەخشێ ڕاستەوخۆ دانە...",
+        playBtn: "کارپێکرن",
+        fullScreenBtn: "فوڵ سکرین (Full Screen)",
+        adTile1Title: "پەڕا ڕێکلاما ئێکێ",
+        adTile1Desc: "ڤەکرنا بەشێ ٣ (ڕێکلام و ئۆفەران)",
+        adTile2Title: "پەڕا ڕێکلاما دووێ",
+        adTile2Desc: "ڤەکرنا بەشێ ٤ (سپۆنسەر و ڕێکلامان)",
+        galleryWin1: "گالێری ١",
+        galleryWin2: "گالێری ٢",
+        quizPageHeading: "بەشێ ٢ — تاقیکردنەوا فەرمی یا شۆفێریێ",
+        chipAll: "هەمی پرسیار",
+        chipSigns: "هێما و تابلۆ",
+        chipSafety: "سەلامەتی و دووراتی",
+        chipRules: "یاسا هاتنوچوونێ",
+        scoreCorrectFmt: (n) => `بەرسڤا راست: ${n}`,
+        scoreWrongFmt: (n) => `بەرسڤا خەلەت: ${n}`,
+        resetBtn: "سفرکرن",
+        prevQuestion: "پرسیارا بەرێ",
+        nextQuestion: "پرسیارا داهاتی",
+        quizStepFmt: (c, t) => `پرسیارا ${c} ژ ${t}`,
+        adPage1Heading: "بەشێ ٣ — پەڕا ڕێکلاما ئێکێ",
+        adPage1Body: "ل ڤێرێ ڕێکلام و لینکێن ڕاستەوخۆ یێن سپۆنسەرێ ئێکێ دێ دەرکەڤن.",
+        sponsor1BoxTitle: "جهێ بانەر و ئۆفەرێ سپۆنسەرێ ١",
+        sponsor1BoxDesc: "دشێی وێنە، ژمارا تەلەفۆنێ، یان لینکێ ڕێکلامێن خۆ ل ڤێرێ دانێی.",
+        adPage2Heading: "بەشێ ٤ — پەڕا ڕێکلاما دووێ",
+        adPage2Body: "ل ڤێرێ ڕێکلام و لینکێن ڕاستەوخۆ یێن سپۆنسەرێ دووێ دێ دەرکەڤن.",
+        sponsor2BoxTitle: "جهێ بانەر و ئۆفەرێ سپۆنسەرێ ٢",
+        sponsor2BoxDesc: "دشێی وێنە، ژمارا تەلەفۆنێ، یان لینکێ ڕێکلامێن خۆ ل ڤێرێ دانێی.",
+        galleryHeaderFmt: (n) => `بەشێ ٥ — گالێری ${n} (جهێ ٥٠ وێنەیان)`,
+        gallerySubHint: "کلیک ل هەر چوارگۆشەیەکێ بکە بۆ دانانا وێنەی (تا ٥٠ وێنە).",
+        slotAddFmt: (i) => `+ وێنێ ${i}`
+      },
+      it: {
+        dir: "ltr",
+        mainTitle: "Progetto Kurdistan Patente (K-Patente)",
+        subTitle: "Quiz ufficiali della patente in Curdo e Italiano",
+        tab1: "Home",
+        tab2: "Quiz",
+        tab3: "Pubblicità 1",
+        tab4: "Pubblicità 2",
+        tab5: "Galleria",
+        profilePhoto: "Foto Profilo",
+        profilePhotoTitle: "Clicca per cambiare la foto profilo",
+        profileRole: "Ideatore e Creatore • Ismael Hamadameen Rasul",
+        waBtn: "WhatsApp (+39 334 716 0243)",
+        fbBtn: "Facebook",
+        feedbackLabel: "Scrivi i tuoi suggerimenti o critiche (arriveranno direttamente sul mio WhatsApp):",
+        feedbackPlaceholder: "Scrivi qui il tuo suggerimento o commento...",
+        sendWaBtn: "Invia su WhatsApp",
+        waGreeting: "Ciao Ismael, ecco il mio suggerimento per l'app K-Patente:",
+        adScreenTitle: "Schermo Pubblicità e Diretta Live",
+        liveBadge: "● Diretta Live / Video",
+        adUrlPlaceholder: "Inserisci il link del video o della diretta...",
+        playBtn: "Avvia",
+        fullScreenBtn: "Schermo Intero (Full Screen)",
+        adTile1Title: "Prima Pagina Pubblicità",
+        adTile1Desc: "Apri Sezione 3 (Promozioni e offerte)",
+        adTile2Title: "Seconda Pagina Pubblicità",
+        adTile2Desc: "Apri Sezione 4 (Sponsor e partner)",
+        galleryWin1: "Galleria 1",
+        galleryWin2: "Galleria 2",
+        quizPageHeading: "Sezione 2 — Quiz Ufficiali della Patente",
+        chipAll: "Tutte le domande",
+        chipSigns: "Segnali stradali",
+        chipSafety: "Sicurezza e distanza",
+        chipRules: "Norme di circolazione",
+        scoreCorrectFmt: (n) => `Risposte esatte: ${n}`,
+        scoreWrongFmt: (n) => `Errori: ${n}`,
+        resetBtn: "Azzera",
+        prevQuestion: "Precedente",
+        nextQuestion: "Prossima Domanda",
+        quizStepFmt: (c, t) => `Domanda ${c} di ${t}`,
+        adPage1Heading: "Sezione 3 — Prima Pagina Pubblicità",
+        adPage1Body: "Qui vengono visualizzati gli annunci e i link diretti del primo sponsor.",
+        sponsor1BoxTitle: "Spazio Banner e Offerte Sponsor 1",
+        sponsor1BoxDesc: "Puoi inserire qui immagini, contatti telefonici o link promozionali.",
+        adPage2Heading: "Sezione 4 — Seconda Pagina Pubblicità",
+        adPage2Body: "Qui vengono visualizzati gli annunci e i link diretti del secondo sponsor.",
+        sponsor2BoxTitle: "Spazio Banner e Offerte Sponsor 2",
+        sponsor2BoxDesc: "Puoi inserire qui immagini, contatti telefonici o link promozionali.",
+        galleryHeaderFmt: (n) => `Sezione 5 — Galleria ${n} (50 Foto)`,
+        gallerySubHint: "Clicca su un riquadro per caricare una foto (fino a 50 foto).",
+        slotAddFmt: (i) => `+ Foto ${i}`
+      },
+      en: {
+        dir: "ltr",
+        mainTitle: "Kurdistan Driving License Project (K-Patente)",
+        subTitle: "Official driving license tests in Kurdish and Italian",
+        tab1: "Home",
+        tab2: "Quiz",
+        tab3: "Ads 1",
+        tab4: "Ads 2",
+        tab5: "Gallery",
+        profilePhoto: "Profile Photo",
+        profilePhotoTitle: "Click to change profile photo",
+        profileRole: "Founder & Creator • Ismael Hamadameen Rasul",
+        waBtn: "WhatsApp (+39 334 716 0243)",
+        fbBtn: "Facebook",
+        feedbackLabel: "Write your suggestions or feedback (sent directly to my WhatsApp):",
+        feedbackPlaceholder: "Write your suggestion or feedback here...",
+        sendWaBtn: "Send to WhatsApp",
+        waGreeting: "Hello Ismael, here is my feedback for K-Patente:",
+        adScreenTitle: "Advertising & Live Stream Screen",
+        liveBadge: "● Live Stream / Video",
+        adUrlPlaceholder: "Paste video or live stream URL...",
+        playBtn: "Play",
+        fullScreenBtn: "Full Screen",
+        adTile1Title: "Advertising Page 1",
+        adTile1Desc: "Open Section 3 (Ads and special offers)",
+        adTile2Title: "Advertising Page 2",
+        adTile2Desc: "Open Section 4 (Sponsors and ads)",
+        galleryWin1: "Gallery 1",
+        galleryWin2: "Gallery 2",
+        quizPageHeading: "Section 2 — Official Driving License Quiz",
+        chipAll: "All Questions",
+        chipSigns: "Road Signs",
+        chipSafety: "Safety & Distance",
+        chipRules: "Traffic Rules",
+        scoreCorrectFmt: (n) => `Correct: ${n}`,
+        scoreWrongFmt: (n) => `Wrong: ${n}`,
+        resetBtn: "Reset",
+        prevQuestion: "Previous",
+        nextQuestion: "Next Question",
+        quizStepFmt: (c, t) => `Question ${c} of ${t}`,
+        adPage1Heading: "Section 3 — Advertising Page 1",
+        adPage1Body: "Advertisements and direct links for the first sponsor appear here.",
+        sponsor1BoxTitle: "Sponsor 1 Banner & Offer Slot",
+        sponsor1BoxDesc: "Place promotional images, phone contacts, or links here.",
+        adPage2Heading: "Section 4 — Advertising Page 2",
+        adPage2Body: "Advertisements and direct links for the second sponsor appear here.",
+        sponsor2BoxTitle: "Sponsor 2 Banner & Offer Slot",
+        sponsor2BoxDesc: "Place promotional images, phone contacts, or links here.",
+        galleryHeaderFmt: (n) => `Section 5 — Gallery ${n} (50 Photo Slots)`,
+        gallerySubHint: "Click any box to upload a photo (up to 50 photos).",
+        slotAddFmt: (i) => `+ Photo ${i}`
+      },
+      de: {
+        dir: "ltr",
+        mainTitle: "Kurdistan Führerschein-Projekt (K-Patente)",
+        subTitle: "Offizielle Führerscheinprüfungen auf Kurdisch und Italienisch",
+        tab1: "Start",
+        tab2: "Quiz",
+        tab3: "Werbung 1",
+        tab4: "Werbung 2",
+        tab5: "Galerie",
+        profilePhoto: "Profilbild",
+        profilePhotoTitle: "Klicken, um das Profilbild zu ändern",
+        profileRole: "Gründer & Entwickler • Ismael Hamadameen Rasul",
+        waBtn: "WhatsApp (+39 334 716 0243)",
+        fbBtn: "Facebook",
+        feedbackLabel: "Schreibe deine Vorschläge oder Kritik (geht direkt an mein WhatsApp):",
+        feedbackPlaceholder: "Vorschlag oder Feedback hier eingeben...",
+        sendWaBtn: "An WhatsApp senden",
+        waGreeting: "Hallo Ismael, mein Feedback zur K-Patente App:",
+        adScreenTitle: "Werbe- und Livestream-Bildschirm",
+        liveBadge: "● Livestream / Video",
+        adUrlPlaceholder: "Video- oder Livestream-Link einfügen...",
+        playBtn: "Abspielen",
+        fullScreenBtn: "Vollbild (Full Screen)",
+        adTile1Title: "Werbeseite 1",
+        adTile1Desc: "Bereich 3 öffnen (Werbung & Angebote)",
+        adTile2Title: "Werbeseite 2",
+        adTile2Desc: "Bereich 4 öffnen (Sponsoren & Partner)",
+        galleryWin1: "Galerie 1",
+        galleryWin2: "Galerie 2",
+        quizPageHeading: "Bereich 2 — Offizielles Führerschein-Quiz",
+        chipAll: "Alle Fragen",
+        chipSigns: "Verkehrszeichen",
+        chipSafety: "Sicherheit & Abstand",
+        chipRules: "Verkehrsregeln",
+        scoreCorrectFmt: (n) => `Richtig: ${n}`,
+        scoreWrongFmt: (n) => `Falsch: ${n}`,
+        resetBtn: "Zurücksetzen",
+        prevQuestion: "Zurück",
+        nextQuestion: "Nächste Frage",
+        quizStepFmt: (c, t) => `Frage ${c} von ${t}`,
+        adPage1Heading: "Bereich 3 — Werbeseite 1",
+        adPage1Body: "Hier erscheinen die Werbeanzeigen und direkten Links des ersten Sponsors.",
+        sponsor1BoxTitle: "Banner- und Angebotsplatz Sponsor 1",
+        sponsor1BoxDesc: "Hier können Werbebilder, Kontakte oder Links eingefügt werden.",
+        adPage2Heading: "Bereich 4 — Werbeseite 2",
+        adPage2Body: "Hier erscheinen die Werbeanzeigen und direkten Links des zweiten Sponsors.",
+        sponsor2BoxTitle: "Banner- und Angebotsplatz Sponsor 2",
+        sponsor2BoxDesc: "Hier können Werbebilder, Kontakte oder Links eingefügt werden.",
+        galleryHeaderFmt: (n) => `Bereich 5 — Galerie ${n} (50 Fotos)`,
+        gallerySubHint: "Klicke auf ein Feld, um ein Foto hochzuladen (bis zu 50 Fotos).",
+        slotAddFmt: (i) => `+ Foto ${i}`
+      },
+      tr: {
+        dir: "ltr",
+        mainTitle: "Kürdistan Ehliyet Projesi (K-Patente)",
+        subTitle: "Kürtçe ve İtalyanca resmi sürücü belgesi sınavları",
+        tab1: "Ana Sayfa",
+        tab2: "Sınav",
+        tab3: "Reklam 1",
+        tab4: "Reklam 2",
+        tab5: "Galeri",
+        profilePhoto: "Profil Fotoğrafı",
+        profilePhotoTitle: "Profil fotoğrafını değiştirmek için tıklayın",
+        profileRole: "Fikir Sahibi ve Kurucu • Ismael Hamadameen Rasul",
+        waBtn: "WhatsApp (+39 334 716 0243)",
+        fbBtn: "Facebook",
+        feedbackLabel: "Öneri ve eleştirilerinizi yazın (doğrudan WhatsApp'ıma gelir):",
+        feedbackPlaceholder: "Öneri veya eleştirinizi buraya yazın...",
+        sendWaBtn: "WhatsApp'a Gönder",
+        waGreeting: "Merhaba Ismael, K-Patente uygulaması için önerim:",
+        adScreenTitle: "Reklam ve Canlı Yayın Ekranı",
+        liveBadge: "● Canlı Yayın / Video",
+        adUrlPlaceholder: "Video veya canlı yayın bağlantısını yapıştırın...",
+        playBtn: "Oynat",
+        fullScreenBtn: "Tam Ekran (Full Screen)",
+        adTile1Title: "Birinci Reklam Sayfası",
+        adTile1Desc: "Bölüm 3'ü aç (Reklam ve kampanyalar)",
+        adTile2Title: "İkinci Reklam Sayfası",
+        adTile2Desc: "Bölüm 4'ü aç (Sponsorlar ve ortaklar)",
+        galleryWin1: "Galeri 1",
+        galleryWin2: "Galeri 2",
+        quizPageHeading: "Bölüm 2 — Resmi Ehliyet Sınavı",
+        chipAll: "Tüm Sorular",
+        chipSigns: "Trafik İşaretleri",
+        chipSafety: "Güvenlik ve Mesafe",
+        chipRules: "Trafik Kuralları",
+        scoreCorrectFmt: (n) => `Doğru: ${n}`,
+        scoreWrongFmt: (n) => `Yanlış: ${n}`,
+        resetBtn: "Sıfırla",
+        prevQuestion: "Önceki",
+        nextQuestion: "Sonraki Soru",
+        quizStepFmt: (c, t) => `Soru ${c} / ${t}`,
+        adPage1Heading: "Bölüm 3 — Birinci Reklam Sayfası",
+        adPage1Body: "Birinci sponsorun reklamları ve doğrudan bağlantıları burada görünür.",
+        sponsor1BoxTitle: "Sponsor 1 Afiş ve Teklif Alanı",
+        sponsor1BoxDesc: "Buraya tanıtım görselleri, iletişim bilgileri veya bağlantılar ekleyebilirsiniz.",
+        adPage2Heading: "Bölüm 4 — İkinci Reklam Sayfası",
+        adPage2Body: "İkinci sponsorun reklamları ve doğrudan bağlantıları burada görünür.",
+        sponsor2BoxTitle: "Sponsor 2 Afiş ve Teklif Alanı",
+        sponsor2BoxDesc: "Buraya tanıtım görselleri, iletişim bilgileri veya bağlantılar ekleyebilirsiniz.",
+        galleryHeaderFmt: (n) => `Bölüm 5 — Galeri ${n} (50 Fotoğraf)`,
+        gallerySubHint: "Fotoğraf yüklemek için herhangi bir kutuya tıklayın (50 fotoğrafa kadar).",
+        slotAddFmt: (i) => `+ Fotoğraf ${i}`
+      },
+      ar: {
+        dir: "rtl",
+        mainTitle: "مشروع كوردستان لرخصة القيادة (K-Patente)",
+        subTitle: "اختبارات القيادة الرسمية باللغة الكردية والإيطالية",
+        tab1: "الرئيسية",
+        tab2: "الاختبار",
+        tab3: "إعلانات ١",
+        tab4: "إعلانات ٢",
+        tab5: "المعرض",
+        profilePhoto: "صورة الملف الشخصي",
+        profilePhotoTitle: "انقر لتغيير صورة الملف الشخصي",
+        profileRole: "صاحب الفكرة والمؤسس • اسماعيل حمدامين رسول",
+        waBtn: "واتساب (+39 334 716 0243)",
+        fbBtn: "فيسبوك",
+        feedbackLabel: "اكتب اقتراحاتك وملاحظاتك (تصل مباشرة إلى واتساب الخاص بي):",
+        feedbackPlaceholder: "اكتب اقتراحك أو ملاحظتك هنا...",
+        sendWaBtn: "إرسال إلى واتساب",
+        waGreeting: "مرحباً أخ إسماعيل، اقتراحي لتطبيق K-Patente:",
+        adScreenTitle: "شاشة الإعلانات والبث المباشر",
+        liveBadge: "● بث مباشر / فيديو",
+        adUrlPlaceholder: "ضع رابط الفيديو أو البث المباشر...",
+        playBtn: "تشغيل",
+        fullScreenBtn: "ملء الشاشة (Full Screen)",
+        adTile1Title: "صفحة الإعلانات الأولى",
+        adTile1Desc: "فتح القسم ٣ (الإعلانات والعروض)",
+        adTile2Title: "صفحة الإعلانات الثانية",
+        adTile2Desc: "فتح القسم ٤ (الرعاة والإعلانات)",
+        galleryWin1: "المعرض ١",
+        galleryWin2: "المعرض ٢",
+        quizPageHeading: "القسم ٢ — اختبار القيادة الرسمي",
+        chipAll: "جميع الأسئلة",
+        chipSigns: "الإشارات واللوحات",
+        chipSafety: "السلامة والمسافة",
+        chipRules: "قواعد المرور",
+        scoreCorrectFmt: (n) => `إجابات صحيحة: ${n}`,
+        scoreWrongFmt: (n) => `إجابات خاطئة: ${n}`,
+        resetBtn: "إعادة ضبط",
+        prevQuestion: "السابق",
+        nextQuestion: "السؤال التالي",
+        quizStepFmt: (c, t) => `السؤال ${c} من ${t}`,
+        adPage1Heading: "القسم ٣ — صفحة الإعلانات الأولى",
+        adPage1Body: "تظهر هنا إعلانات والروابط المباشرة للراعي الأول.",
+        sponsor1BoxTitle: "مساحة إعلان وعروض الراعي الأول",
+        sponsor1BoxDesc: "يمكنك وضع صور إعلانية أو أرقام هواتف أو روابط مباشرة هنا.",
+        adPage2Heading: "القسم ٤ — صفحة الإعلانات الثانية",
+        adPage2Body: "تظهر هنا إعلانات والروابط المباشرة للراعي الثاني.",
+        sponsor2BoxTitle: "مساحة إعلان وعروض الراعي الثاني",
+        sponsor2BoxDesc: "يمكنك وضع صور إعلانية أو أرقام هواتف أو روابط مباشرة هنا.",
+        galleryHeaderFmt: (n) => `القسم ٥ — المعرض ${n} (٥٠ صورة)`,
+        gallerySubHint: "انقر على أي مربع لرفع صورة (حتى ٥٠ صورة).",
+        slotAddFmt: (i) => `+ صورة ${i}`
+      },
+      fa: {
+        dir: "rtl",
+        mainTitle: "پروژه کردستان برای گواهینامه رانندگی (K-Patente)",
+        subTitle: "آزمون‌های رسمی رانندگی به زبان کردی و ایتالیایی",
+        tab1: "اصلی",
+        tab2: "آزمون",
+        tab3: "تبلیغات ۱",
+        tab4: "تبلیغات ۲",
+        tab5: "گالری",
+        profilePhoto: "عکس پروفایل",
+        profilePhotoTitle: "برای تغییر عکس پروفایل کلیک کنید",
+        profileRole: "صاحب ایده و بنیان‌گذار • اسماعيل حمدامين رسول",
+        waBtn: "واتساپ (+39 334 716 0243)",
+        fbBtn: "فیسبوک",
+        feedbackLabel: "پیشنهادها و انتقادهای خود را بنویسید (مستقیماً به واتساپ من ارسال می‌شود):",
+        feedbackPlaceholder: "پیشنهاد یا انتقاد خود را اینجا بنویسید...",
+        sendWaBtn: "ارسال به واتساپ",
+        waGreeting: "سلام آقای اسماعیل، پیشنهاد من برای اپلیکیشن K-Patente:",
+        adScreenTitle: "صفحه نمایش تبلیغات و پخش زنده",
+        liveBadge: "● پخش زنده / ویدیو",
+        adUrlPlaceholder: "لینک ویدیو یا پخش زنده را وارد کنید...",
+        playBtn: "پخش",
+        fullScreenBtn: "تمام صفحه (Full Screen)",
+        adTile1Title: "صفحه تبلیغات اول",
+        adTile1Desc: "باز کردن بخش ۳ (تبلیغات و پیشنهادها)",
+        adTile2Title: "صفحه تبلیغات دوم",
+        adTile2Desc: "باز کردن بخش ۴ (حامیان و تبلیغات)",
+        galleryWin1: "گالری ۱",
+        galleryWin2: "گالری ۲",
+        quizPageHeading: "بخش ۲ — آزمون رسمی رانندگی",
+        chipAll: "همه سؤالات",
+        chipSigns: "تابلوها و علائم",
+        chipSafety: "ایمنی و فاصله",
+        chipRules: "قوانین راهنمایی",
+        scoreCorrectFmt: (n) => `پاسخ درست: ${n}`,
+        scoreWrongFmt: (n) => `پاسخ نادرست: ${n}`,
+        resetBtn: "بازنشانی",
+        prevQuestion: "قبلی",
+        nextQuestion: "سؤال بعدی",
+        quizStepFmt: (c, t) => `سؤال ${c} از ${t}`,
+        adPage1Heading: "بخش ۳ — صفحه تبلیغات اول",
+        adPage1Body: "در اینجا تبلیغات و لینک‌های مستقیم حامی اول نمایش داده می‌شود.",
+        sponsor1BoxTitle: "جایگاه بنر و پیشنهاد حامی اول",
+        sponsor1BoxDesc: "می‌توانید تصاویر تبلیغاتی، شماره تماس یا لینک‌های خود را اینجا قرار دهید.",
+        adPage2Heading: "بخش ۴ — صفحه تبلیغات دوم",
+        adPage2Body: "در اینجا تبلیغات و لینک‌های مستقیم حامی دوم نمایش داده می‌شود.",
+        sponsor2BoxTitle: "جایگاه بنر و پیشنهاد حامی دوم",
+        sponsor2BoxDesc: "می‌توانید تصاویر تبلیغاتی، شماره تماس یا لینک‌های خود را اینجا قرار دهید.",
+        galleryHeaderFmt: (n) => `بخش ۵ — گالری ${n} (۵۰ عکس)`,
+        gallerySubHint: "روی هر کادر کلیک کنید تا عکس بارگذاری شود (تا ۵۰ عکس).",
+        slotAddFmt: (i) => `+ عکس ${i}`
+      }
+    };
+
+    let currentLang = "ku";
+    let activePart = 1;
+    let activeGalleryNum = 1;
+
+    // دروستکردنی گڵۆپە ڕەنگاوڕەنگەکانی سەری ساڵ لە دەوری چوارچێوەی ئاڵاکە
+    (function buildHolidayFrameLights() {
+      const box = document.getElementById("fairyLightsContainer");
+      if (!box) return;
+      const colors = ["b-red", "b-gold", "b-green", "b-white"];
+      let idx = 0;
+
+      for (let i = 1; i <= 24; i++) {
+        const pct = (i / 25) * 100;
+        const topBulb = document.createElement("span");
+        topBulb.className = `fairy-bulb ${colors[idx % colors.length]}`;
+        topBulb.style.top = "1px";
+        topBulb.style.left = pct + "%";
+        topBulb.style.animationDelay = (idx * 0.14) + "s";
+        box.appendChild(topBulb);
+        idx++;
+
+        const botBulb = document.createElement("span");
+        botBulb.className = `fairy-bulb ${colors[idx % colors.length]}`;
+        botBulb.style.bottom = "1px";
+        botBulb.style.left = pct + "%";
+        botBulb.style.animationDelay = (idx * 0.14) + "s";
+        box.appendChild(botBulb);
+        idx++;
+      }
+
+      for (let j = 1; j <= 6; j++) {
+        const pctY = (j / 7) * 100;
+        const leftBulb = document.createElement("span");
+        leftBulb.className = `fairy-bulb ${colors[idx % colors.length]}`;
+        leftBulb.style.left = "1px";
+        leftBulb.style.top = pctY + "%";
+        leftBulb.style.animationDelay = (idx * 0.16) + "s";
+        box.appendChild(leftBulb);
+        idx++;
+
+        const rightBulb = document.createElement("span");
+        rightBulb.className = `fairy-bulb ${colors[idx % colors.length]}`;
+        rightBulb.style.right = "1px";
+        rightBulb.style.top = pctY + "%";
+        rightBulb.style.animationDelay = (idx * 0.16) + "s";
+        box.appendChild(rightBulb);
+        idx++;
+      }
+    })();
+
+    // هاتوچۆی تەچ (Touch) لە نێوان هەر ٥ بەشەکە لە ڕێگەی شریتی بنەوە
+    function activatePart(partNum) {
+      activePart = partNum;
+      for (let i = 1; i <= 5; i++) {
+        const pageEl = document.getElementById(`page${i}`);
+        const tabEl = document.getElementById(`tabBtn${i}`);
+        if (pageEl) pageEl.classList.toggle("active", i === partNum);
+        if (tabEl) tabEl.classList.toggle("active", i === partNum);
+      }
+      if (partNum === 5) {
+        renderGallerySlots(activeGalleryNum);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // بازنەی زمانەکان لە لای چەپ — هەموو ٥ بەشەکە پێکەوە دەگۆڕێت
+    function toggleLangMenu() {
+      document.getElementById("langDropdown").classList.toggle("open");
+    }
+
+    function setLanguage(langCode, shortLabel, btnEl) {
+      currentLang = I18N[langCode] ? langCode : "ku";
+      const t = I18N[currentLang];
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("langCircleBtn").textContent = shortLabel;
+      document.querySelectorAll(".lang-option").forEach((el) => el.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("langDropdown").classList.remove("open");
+
+      // سەرەتا و شریتی ژێر ئاڵا
+      document.getElementById("appMainTitle").textContent = t.mainTitle;
+      document.getElementById("appSubTitle").textContent = t.subTitle;
+
+      // شریتی پێنج بەشەکە لە بنەوە
+      document.getElementById("tabLabel1").textContent = t.tab1;
+      document.getElementById("tabLabel2").textContent = t.tab2;
+      document.getElementById("tabLabel3").textContent = t.tab3;
+      document.getElementById("tabLabel4").textContent = t.tab4;
+      document.getElementById("tabLabel5").textContent = t.tab5;
+
+      // بەشی ١: پەڕەی یەکەم
+      document.getElementById("ownerPhotoLabel").title = t.profilePhotoTitle;
+      document.getElementById("profilePhotoCaption").textContent = t.profilePhoto;
+      document.getElementById("profileRoleText").textContent = t.profileRole;
+      document.getElementById("waLinkBtn").textContent = t.waBtn;
+      document.getElementById("fbLinkBtn").textContent = t.fbBtn;
+      document.getElementById("feedbackPromptLabel").textContent = t.feedbackLabel;
+      document.getElementById("suggestionInput").placeholder = t.feedbackPlaceholder;
+      document.getElementById("sendWaBtn").textContent = t.sendWaBtn;
+
+      document.getElementById("adScreenTitle").textContent = t.adScreenTitle;
+      document.getElementById("liveBadgeText").textContent = t.liveBadge;
+      document.getElementById("adStreamUrlInput").placeholder = t.adUrlPlaceholder;
+      document.getElementById("playAdBtn").textContent = t.playBtn;
+      document.getElementById("fullScreenBtn").textContent = t.fullScreenBtn;
+      document.getElementById("adTile1Title").textContent = t.adTile1Title;
+      document.getElementById("adTile1Desc").textContent = t.adTile1Desc;
+      document.getElementById("adTile2Title").textContent = t.adTile2Title;
+      document.getElementById("adTile2Desc").textContent = t.adTile2Desc;
+      document.getElementById("galleryWin1Title").textContent = t.galleryWin1;
+      document.getElementById("galleryWin2Title").textContent = t.galleryWin2;
+
+      // بەشی ٢: پەڕەی دووەم (تاقیکردنەوەی شۆفێری)
+      document.getElementById("quizPageHeading").textContent = t.quizPageHeading;
+      document.getElementById("chipAll").textContent = t.chipAll;
+      document.getElementById("chipSigns").textContent = t.chipSigns;
+      document.getElementById("chipSafety").textContent = t.chipSafety;
+      document.getElementById("chipRules").textContent = t.chipRules;
+      document.getElementById("resetQuizBtn").textContent = t.resetBtn;
+      document.getElementById("prevQuestionBtn").textContent = t.prevQuestion;
+      document.getElementById("nextQuestionBtn").textContent = t.nextQuestion;
+      updateScoreDisplay();
+      renderSampleQuiz();
+
+      // بەشی ٣ و ٤: پەڕەی ڕێکلامی ١ و ٢
+      document.getElementById("adPage1Heading").textContent = t.adPage1Heading;
+      document.getElementById("adPage1Body").textContent = t.adPage1Body;
+      document.getElementById("sponsor1BoxTitle").textContent = t.sponsor1BoxTitle;
+      document.getElementById("sponsor1BoxDesc").textContent = t.sponsor1BoxDesc;
+
+      document.getElementById("adPage2Heading").textContent = t.adPage2Heading;
+      document.getElementById("adPage2Body").textContent = t.adPage2Body;
+      document.getElementById("sponsor2BoxTitle").textContent = t.sponsor2BoxTitle;
+      document.getElementById("sponsor2BoxDesc").textContent = t.sponsor2BoxDesc;
+
+      // بەشی ٥: گالێری ٥٠ وێنەیی
+      document.getElementById("switchGal1Btn").textContent = t.galleryWin1;
+      document.getElementById("switchGal2Btn").textContent = t.galleryWin2;
+      document.getElementById("galleryHeaderTitle").textContent = t.galleryHeaderFmt(activeGalleryNum);
+      document.getElementById("gallerySubHint").textContent = t.gallerySubHint;
+      renderGallerySlots(activeGalleryNum);
+      try { localStorage.setItem("kp_selected_lang", currentLang); } catch (_) {}
+      updateLiveClockAndCalendar();
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.querySelector(".lang-circle-wrapper");
+      if (wrap && !wrap.contains(e.target)) {
+        document.getElementById("langDropdown").classList.remove("open");
+      }
+    });
+
+    // وێنەی پڕۆفایل (چوارگۆشە)
+    const defaultAvatarSvg =
+      "data:image/svg+xml;charset=utf-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+          <rect width="200" height="200" fill="#0f172a"/>
+          <circle cx="100" cy="76" r="34" fill="#38bdf8"/>
+          <path d="M40 175c8-36 36-52 60-52s52 16 60 52" fill="#38bdf8"/>
+        </svg>`
+      );
+
+    const savedOwnerPhoto = localStorage.getItem("kp_owner_photo_v1");
+    document.getElementById("ownerPhotoImg").src = savedOwnerPhoto || defaultAvatarSvg;
+
+    function uploadOwnerPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("ownerPhotoImg").src = reader.result;
+        try {
+          localStorage.setItem("kp_owner_photo_v1", reader.result);
+        } catch (_) {}
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ناردنی پێشنیار و ڕەخنە ڕاستەوخۆ بۆ واتسئاپ (+393347160243)
+    function sendFeedbackToWhatsApp(event) {
+      event.preventDefault();
+      const input = document.getElementById("suggestionInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const phone = "393347160243";
+      const greeting = I18N[currentLang].waGreeting;
+      const message = encodeURIComponent(greeting + "\n" + text);
+      window.open(`https://wa.me/${phone}?text=${message}`, "_blank", "noopener");
+      input.value = "";
+    }
+
+    // شاشەی ڕێکلام و Full Screen
+    function loadAdMedia() {
+      const url = document.getElementById("adStreamUrlInput").value.trim();
+      if (!url) return;
+      const videoEl = document.getElementById("mainAdVideo");
+      videoEl.src = url;
+      videoEl.play().catch(() => {});
+    }
+
+    function toggleAdFullScreen() {
+      const stage = document.getElementById("adVideoStage");
+      if (!document.fullscreenElement) {
+        if (stage.requestFullscreen) {
+          stage.requestFullscreen();
+        } else if (stage.webkitRequestFullscreen) {
+          stage.webkitRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // بەشی ٥: گالێری ١ و ٢ (هەر یەکەیان ٥٠ وێنە)
+    function openGalleryPart(galleryNum) {
+      activeGalleryNum = galleryNum;
+      const b1 = document.getElementById("switchGal1Btn");
+      const b2 = document.getElementById("switchGal2Btn");
+      if (b1 && b2) {
+        b1.className = galleryNum === 1 ? "btn btn-primary" : "btn btn-ghost";
+        b2.className = galleryNum === 2 ? "btn btn-primary" : "btn btn-ghost";
+      }
+      const t = I18N[currentLang];
+      document.getElementById("galleryHeaderTitle").textContent = t.galleryHeaderFmt(galleryNum);
+      document.getElementById("gallerySubHint").textContent = t.gallerySubHint;
+      renderGallerySlots(galleryNum);
+      activatePart(5);
+    }
+
+    function renderGallerySlots(galleryNum) {
+      const container = document.getElementById("gallerySlotsContainer");
+      container.innerHTML = "";
+      const t = I18N[currentLang];
+      const storageKey = `kp_gallery_50_${galleryNum}`;
+      let savedPhotos = {};
+      try {
+        savedPhotos = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      } catch (_) {}
+
+      for (let i = 1; i <= 50; i++) {
+        const slot = document.createElement("label");
+        slot.className = "photo-slot";
+
+        if (savedPhotos[i]) {
+          const img = document.createElement("img");
+          img.src = savedPhotos[i];
+          img.alt = t.slotAddFmt(i);
+          slot.appendChild(img);
+        } else {
+          slot.textContent = t.slotAddFmt(i);
+        }
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+        fileInput.style.display = "none";
+        fileInput.onchange = (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            savedPhotos[i] = reader.result;
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(savedPhotos));
+            } catch (_) {}
+            renderGallerySlots(galleryNum);
+          };
+          reader.readAsDataURL(file);
+        };
+
+        slot.appendChild(fileInput);
+        container.appendChild(slot);
+      }
+    }
+
+    // بەشی ٢: پرسیارەکانی تاقیکردنەوە (دەقە ئیتالییەکان وەک خۆیان دەمێننەوە + وەرگێڕانی هەڵبژێردراو)
+    const QUIZ_BANK = [
+      {
+        cat: "signs",
+        it: {
+          q: "In presenza del segnale di FERMARSI E DARE PRECEDENZA (STOP), il conducente deve arrestare sempre il veicolo prima della striscia trasversale di arresto.",
+          options: [
+            "Vero — Arrestarsi completamente prima della striscia di arresto",
+            "Falso — Basta rallentare senza fermarsi se la strada è libera",
+            "Falso — Fermarsi solo in presenza di vigili"
+          ],
+          exp: "Il segnale di STOP obbliga ad arrestare sempre il veicolo in corrispondenza della striscia trasversale di arresto e a dare la precedenza."
+        },
+        translations: {
+          ku: {
+            q: "لە کاتی بینینی هێمای وەستان و پێدانی پێشینە (STOP)، شۆفێر پێویستە هەمیشە پێش هێڵی وەستان ئۆتۆمبێلەکەی بوەستێنێت.",
+            options: [
+              "ڕاستە — وەستانی تەواو پێش هێڵی وەستان",
+              "هەڵەیە — تەنها خێرایی کەم بکەیتەوە بەبێ وەستان ئەگەر شەقام چۆڵ بێت",
+              "هەڵەیە — تەنها لە کاتی بوونی پۆلیسی هاتوچۆدا بوەستیت"
+            ],
+            exp: "هێمای STOP شۆفێر ناچار دەکات هەمیشە لە ئاست هێڵی وەستاندا ئۆتۆمبێلەکەی بوەستێنێت و پێشینە بدات."
+          },
+          kmr: {
+            q: "ل دەمێ دیتنا هێمایا راوەستان و دانا پێشینەیێ (STOP)، شۆفێر پێدڤیە هەردەم بەری هێلا راوەستانێ ترۆمبێلا خۆ راوەستینیت.",
+            options: [
+              "راستە — راوەستانا تەمام بەری هێلا راوەستانێ",
+              "خەلەتە — بتنێ لەزاتیێ کێم بکەی بێ راوەستان ئەگەر جادە یا ڤالا بیت",
+              "خەلەتە — بتنێ ل دەمێ هەبوونا پۆلیسێن هاتنوچوونێ راوەستی"
+            ],
+            exp: "هێمایا STOP شۆفێری نەچار دکەت هەردەم ل نک هێلا راوەستانێ ترۆمبێلێ راوەستینیت و پێشینەیێ بدەت."
+          },
+          it: null,
+          en: {
+            q: "In the presence of the STOP sign, the driver must always bring the vehicle to a complete stop before the transverse stop line.",
+            options: [
+              "True — Come to a complete stop before the stop line",
+              "False — Simply slow down without stopping if the road is clear",
+              "False — Stop only when traffic police are present"
+            ],
+            exp: "The STOP sign requires drivers to always stop completely at the stop line and yield right of way."
+          },
+          de: {
+            q: "Beim Verkehrszeichen HALT. VORFAHRT GEWÄHREN (STOP) muss der Fahrer das Fahrzeug immer vor der Haltlinie vollständig anhalten.",
+            options: [
+              "Richtig — Vor der Haltlinie vollständig anhalten",
+              "Falsch — Bei freier Straße genügt es, langsamer zu fahren",
+              "Falsch — Nur anhalten, wenn Verkehrspolizei anwesend ist"
+            ],
+            exp: "Das STOP-Schild verpflichtet zum vollständigen Anhalten an der Haltlinie und zum Gewähren der Vorfahrt."
+          },
+          tr: {
+            q: "DUR (STOP) levhası görüldüğünde sürücü aracını her zaman yatay durma çizgisinden önce tamamen durdurmalıdır.",
+            options: [
+              "Doğru — Durma çizgisinden önce tamamen durmak",
+              "Yanlış — Yol boşsa durmadan sadece yavaşlamak yeterlidir",
+              "Yanlış — Sadece trafik polisi varsa durmak"
+            ],
+            exp: "STOP levhası sürücüyü durma çizgisinde tamamen durmaya ve geçiş hakkı vermeye zorunlu kılar."
+          },
+          ar: {
+            q: "عند وجود إشارة قف وأعطِ الأولوية (STOP)، يجب على السائق دائماً إيقاف المركبة بالكامل قبل خط التوقف العرضي.",
+            options: [
+              "صحيح — التوقف التام قبل خط التوقف",
+              "خطأ — يكفي تخفيف السرعة دون توقف إذا كان الطريق خالياً",
+              "خطأ — التوقف فقط عند وجود شرطة المرور"
+            ],
+            exp: "تلزم إشارة STOP السائق بإيقاف المركبة دائماً عند خط التوقف وإعطاء الأولوية."
+          },
+          fa: {
+            q: "در صورت وجود تابلوی ایست و دادن حق تقدم (STOP)، راننده باید همیشه وسیله نقلیه را قبل از خط ایست متوقف کند.",
+            options: [
+              "درست — توقف کامل قبل از خط ایست",
+              "نادرست — اگر جاده خلوت باشد کاهش سرعت بدون توقف کافی است",
+              "نادرست — فقط در حضور پلیس راهنمایی و رانندگی توقف کنید"
+            ],
+            exp: "تابلوی STOP راننده را موظف می‌کند همیشه در محل خط ایست کاملاً متوقف شود و حق تقدم را رعایت کند."
+          }
+        }
+      },
+      {
+        cat: "safety",
+        it: {
+          q: "La distanza di sicurezza deve essere sempre mantenuta per evitare tamponamenti in caso di frenata improvvisa del veicolo che precede.",
+          options: [
+            "Vero — Serve a evitare collisioni in caso di arresto improvviso",
+            "Falso — È obbligatoria solo durante la guida notturna",
+            "Falso — Non è necessaria nei centri abitati"
+          ],
+          exp: "Mantenere la distanza di sicurezza garantisce lo spazio necessario per arrestare il veicolo in tempo senza urtare quello davanti."
+        },
+        translations: {
+          ku: {
+            q: "پێویستە هەمیشە مەودای سەلامەتی بپارێزرێت بۆ خۆپاراستن لە پێکدادان لە کاتی برێکگرتنی لەناکاوی ئۆتۆمبێلی پێشەوە.",
+            options: [
+              "ڕاستە — بۆ خۆپاراستن لە پێکدادان لە کاتی وەستانی لەناکاودا",
+              "هەڵەیە — تەنها لە کاتی شۆفێری شەوانەدا پێویستە",
+              "هەڵەیە — لە ناو شارەکاندا پێویست نییە"
+            ],
+            exp: "پاراستنی مەودای سەلامەتی بۆشایی پێویست دابین دەکات بۆ وەستان لە کاتی خۆیدا بەبێ پێکدادان."
+          },
+          kmr: {
+            q: "پێدڤیە هەردەم دووراتیا سەلامەتیێ بهێتە پاراستن بۆ خۆپاراستن ژ لێکدانێ ل دەمێ برێکگرتنا ژ نشکەکێ ڤە یا ترۆمبێلا پێشیێ.",
+            options: [
+              "راستە — بۆ خۆپاراستن ژ لێکدانێ ل دەمێ راوەستانا ژ نشکەکێ ڤە",
+              "خەلەتە — بتنێ ل دەمێ شۆفێریا شەڤێ پێدڤیە",
+              "خەلەتە — د ناڤ باژێڕان دا پێدڤی نینە"
+            ],
+            exp: "پاراستنا دووراتیا سەلامەتیێ جهێ پێدڤی ددەتە شۆفێری دا ل دەمێ خۆ ترۆمبێلێ راوەستینیت."
+          },
+          it: null,
+          en: {
+            q: "A safe following distance must always be maintained to avoid rear-end collisions if the vehicle ahead brakes suddenly.",
+            options: [
+              "True — Prevents collisions during sudden braking",
+              "False — Mandatory only when driving at night",
+              "False — Not required inside built-up areas"
+            ],
+            exp: "Keeping a safe distance provides enough space to stop in time without hitting the vehicle in front."
+          },
+          de: {
+            q: "Der Sicherheitsabstand muss stets eingehalten werden, um Auffahrunfälle bei plötzlichem Bremsen des vorausfahrenden Fahrzeugs zu vermeiden.",
+            options: [
+              "Richtig — Verhindert Zusammenstöße bei plötzlichem Anhalten",
+              "Falsch — Nur bei Nachtfahrten vorgeschrieben",
+              "Falsch — Innerorts nicht erforderlich"
+            ],
+            exp: "Der Sicherheitsabstand gewährleistet ausreichend Bremsweg, um rechtzeitig anzuhalten."
+          },
+          tr: {
+            q: "Öndeki aracın ani fren yapması durumunda arkadan çarpmayı önlemek için takip mesafesi her zaman korunmalıdır.",
+            options: [
+              "Doğru — Ani duruşlarda çarpışmayı önler",
+              "Yanlış — Sadece gece sürüşlerinde zorunludur",
+              "Yanlış — Yerleşim yerlerinde gerekli değildir"
+            ],
+            exp: "Takip mesafesini korumak, öndeki araca çarpmadan zamanında durmak için gerekli alanı sağlar."
+          },
+          ar: {
+            q: "يجب الحفاظ دائماً على مسافة الأمان لتجنب الاصطدام الخلفي في حال فرملة المركبة الأمامية بشكل مفاجئ.",
+            options: [
+              "صحيح — تمنع التصادم عند التوقف المفاجئ",
+              "خطأ — إلزامية فقط أثناء القيادة الليلية",
+              "خطأ — غير ضرورية داخل المناطق السكنية"
+            ],
+            exp: "يضمن الحفاظ على مسافة الأمان توفير المساحة الكافية لإيقاف المركبة في الوقت المناسب."
+          },
+          fa: {
+            q: "فاصله ایمنی باید همیشه حفظ شود تا در صورت ترمز ناگهانی خودروی جلویی از برخورد جلوگیری شود.",
+            options: [
+              "درست — برای جلوگیری از تصادف هنگام توقف ناگهانی",
+              "نادرست — فقط در رانندگی شبانه الزامی است",
+              "نادرست — در مناطق مسکونی نیازی نیست"
+            ],
+            exp: "حفظ فاصله ایمنی فضای کافی برای توقف به موقع بدون برخورد با خودروی جلویی را فراهم می‌کند."
+          }
+        }
+      },
+      {
+        cat: "rules",
+        it: {
+          q: "Prima di effettuare un cambio di corsia, il conducente deve controllare gli specchietti retrovisori e azionare l'indicatore di direzione.",
+          options: [
+            "Vero — Controllare gli specchietti e attivare la freccia",
+            "Falso — Suonare ripetutamente il clacson prima di spostarsi",
+            "Falso — Spegnere i proiettori anabbaglianti"
+          ],
+          exp: "Prima di cambiare corsia è obbligatorio accertarsi che la manovra non crei pericolo e segnalare in anticipo con gli indicatori di direzione."
+        },
+        translations: {
+          ku: {
+            q: "پێش گۆڕینی ساید لە شەقامدا، پێویستە شۆفێر سەیری ئاوێنەکان بکات و ئاماژەی پێچکردنەوە (ئیشارەت) لێبدات.",
+            options: [
+              "ڕاستە — سەیرکردنی ئاوێنەکان و لێدانی ئاماژە",
+              "هەڵەیە — لێدانی بۆڕی بە بەردەوامی پێش جووڵان",
+              "هەڵەیە — کوژاندنەوەی گڵۆپی پێشەوە"
+            ],
+            exp: "پێش گۆڕینی ساید پێویستە دڵنیا بیت کە هیچ مەترسییەک نییە و پێشوەختە بە ئیشارەت شۆفێرانی تر ئاگادار بکەیتەوە."
+          },
+          kmr: {
+            q: "بەری گوهۆڕینا سایدی ل جادێ، پێدڤیە شۆفێر بەرێ خۆ بدەتە خودیکان و ئاماژەیا زڤڕینێ (ئیشارەت) لێبدەت.",
+            options: [
+              "راستە — سەحکرنا خودیکان و لێدانا ئاماژەیێ",
+              "خەلەتە — لێدانا هۆڕنێ ب بەردەوامی بەری لڤینێ",
+              "خەلەتە — ڤەمراندنا گڵۆپێن پێشیێ"
+            ],
+            exp: "بەری گوهۆڕینا سایدی پێدڤیە پشتراست بی کو چ مەترسی نینە و ب ئیشارەتێ شۆفێرێن دی ئاگەهدار بکەی."
+          },
+          it: null,
+          en: {
+            q: "Before changing lanes, the driver must check the rear-view mirrors and activate the turn indicator.",
+            options: [
+              "True — Check mirrors and use the turn signal",
+              "False — Sound the horn repeatedly before moving",
+              "False — Turn off the low-beam headlights"
+            ],
+            exp: "Before changing lanes, drivers must ensure it is safe and signal their intention in advance using the indicator."
+          },
+          de: {
+            q: "Vor einem Fahrstreifenwechsel muss der Fahrer die Rückspiegel kontrollieren und den Fahrtrichtungsanzeiger (Blinker) betätigen.",
+            options: [
+              "Richtig — Rückspiegel prüfen und Blinker setzen",
+              "Falsch — Vor dem Spurwechsel wiederholt hupen",
+              "Falsch — Das Abblendlicht ausschalten"
+            ],
+            exp: "Vor dem Spurwechsel muss sichergestellt werden, dass keine Gefährdung entsteht, und der Wechsel rechtzeitig per Blinker angezeigt werden."
+          },
+          tr: {
+            q: "Şerit değiştirmeden önce sürücü dikiz aynalarını kontrol etmeli ve dönüş sinyalini yakmalıdır.",
+            options: [
+              "Doğru — Aynaları kontrol etmek ve sinyal vermek",
+              "Yanlış — Hareket etmeden önce sürekli korna çalmak",
+              "Yanlış — Kısa farları kapatmak"
+            ],
+            exp: "Şerit değiştirmeden önce tehlike olmadığından emin olmak ve önceden sinyal vermek zorunludur."
+          },
+          ar: {
+            q: "قبل تغيير المسار على الطريق، يجب على السائق مراقبة المرايا العاكسة وتشغيل إشارة الانعطاف.",
+            options: [
+              "صحيح — مراقبة المرايا وتشغيل الإشارة",
+              "خطأ — إطلاق البوق بشكل متكرر قبل التحرك",
+              "خطأ — إطفاء المصابيح الأمامية"
+            ],
+            exp: "قبل تغيير المسار يجب التأكد من عدم وجود خطر وتنبيه السائقين الآخرين مسبقاً باستخدام الإشارة."
+          },
+          fa: {
+            q: "پیش از تغییر لاین در جاده، راننده باید آینه‌های عقب را بررسی کرده و راهنما بزند.",
+            options: [
+              "درست — بررسی آینه‌ها و زدن راهنما",
+              "نادرست — بوق زدن مداوم پیش از حرکت",
+              "نادرست — خاموش کردن چراغ‌های جلو"
+            ],
+            exp: "پیش از تغییر مسیر باید از نبود خطر مطمئن شد و از قبل با چراغ راهنما به دیگران اطلاع داد."
+          }
+        }
+      },
+      {
+        cat: "signs",
+        it: {
+          q: "Il segnale di DIVIETO DI ACCESSO vieta di entrare in una strada in cui la circolazione è consentita solo in senso opposto (senso unico).",
+          options: [
+            "Vero — Vieta l'ingresso in una strada a senso unico opposto",
+            "Falso — Consente l'accesso ai motocicli e alle biciclette",
+            "Falso — Indica una strada chiusa per lavori in corso"
+          ],
+          exp: "Il segnale di divieto di accesso (disco rosso con barra bianca orizzontale) vieta l'ingresso a tutti i veicoli perché si tratta di senso unico inverso."
+        },
+        translations: {
+          ku: {
+            q: "هێمای قەدەغەبوونی چوونەژوورەوە (Divieto di Accesso) ڕێگری دەکات لە چوونە ناو شەقامێک کە هاتوچۆ تێیدا تەنها بە ئاراستەی پێچەوانەیە.",
+            options: [
+              "ڕاستە — قەدەغەکردنی چوونە ناو شەقامێکی یەکسایدی پێچەوانە",
+              "هەڵەیە — ڕێگە بە ماتۆڕسکیل و پاسکیل دەدات بچنە ژوورەوە",
+              "هەڵەیە — ئاماژەیە بۆ داخستنی شەقام بەهۆی کارکردنەوە"
+            ],
+            exp: "هێمای قەدەغەبوونی چوونەژوورەوە (بازنەی سوور بە هێڵێکی سپی ئاسۆیی) چوونەژوورەوە لە هەموو ئۆتۆمبێلێک قەدەغە دەکات."
+          },
+          kmr: {
+            q: "هێمایا قەدەغەبوونا چوونەژوور (Divieto di Accesso) ڕێگریێ دکەت ژ چوونا ناڤ جادەیەکێ کو هاتنوچوون تێدا بتنێ ب ئاراستێ بەروڤاژی یە.",
+            options: [
+              "راستە — قەدەغەکرنا چوونا ناڤ جادەیا ئێکساید یا بەروڤاژی",
+              "خەلەتە — ڕێکێ ددەتە ماتۆڕسکیل و پاسکیلان بچنە ژوور",
+              "خەلەتە — ئاماژەیە بۆ گرتنا جادێ ژبەر کارکرنێ"
+            ],
+            exp: "هێمایا قەدەغەبوونا چوونەژوور چوونا هەمی ترۆمبێلان قەدەغە دکەت چنکو ئاراستێ هاتنوچوونێ بەروڤاژی یە."
+          },
+          it: null,
+          en: {
+            q: "The NO ENTRY sign prohibits entering a road where traffic is permitted only in the opposite direction (one-way street).",
+            options: [
+              "True — Prohibits entry into an opposing one-way street",
+              "False — Allows entry for motorcycles and bicycles",
+              "False — Indicates a road closed due to roadworks"
+            ],
+            exp: "The No Entry sign (red circle with a horizontal white bar) prohibits all vehicles from entering."
+          },
+          de: {
+            q: "Das Zeichen VERBOT DER EINFAHRT untersagt das Einfahren in eine Straße, in der der Verkehr nur in entgegengesetzter Richtung erlaubt ist.",
+            options: [
+              "Richtig — Untersagt die Einfahrt in eine Einbahnstraße entgegen der Fahrtrichtung",
+              "Falsch — Erlaubt die Einfahrt für Motorräder und Fahrräder",
+              "Falsch — Zeigt eine wegen Bauarbeiten gesperrte Straße an"
+            ],
+            exp: "Das Verbot der Einfahrt (roter Kreis mit weißem Querbalken) verbietet allen Fahrzeugen die Einfahrt."
+          },
+          tr: {
+            q: "GİRİŞİ OLMAYAN YOL levhası, trafiğin yalnızca ters yönde serbest olduğu tek yönlü bir yola girilmesini yasaklar.",
+            options: [
+              "Doğru — Ters yöndeki tek yönlü yola girişi yasaklar",
+              "Yanlış — Motosiklet ve bisikletlerin girişine izin verir",
+              "Yanlış — Yol çalışması nedeniyle kapalı yolu gösterir"
+            ],
+            exp: "Girişi olmayan yol levhası tüm araçların o yönden girişini kesin olarak yasaklar."
+          },
+          ar: {
+            q: "تمنع إشارة ممنوع الدخول (Divieto di Accesso) الدخول إلى طريق يُسمح فيه بالسير في الاتجاه المعاكس فقط.",
+            options: [
+              "صحيح — تمنع الدخول إلى شارع ذي اتجاه واحد معاكس",
+              "خطأ — تسمح بدخول الدراجات النارية والهوائية",
+              "خطأ — تشير إلى طريق مغلق بسبب أعمال الصيانة"
+            ],
+            exp: "إشارة ممنوع الدخول (قرص أحمر بداخله خط أبيض أفقي) تمنع دخول جميع المركبات."
+          },
+          fa: {
+            q: "تابلوی ورود ممنوع (Divieto di Accesso) ورود به خیابانی که تردد در آن فقط در جهت مخالف مجاز است را ممنوع می‌کند.",
+            options: [
+              "درست — ممنوعیت ورود به خیابان یک‌طرفه مخالف",
+              "نادرست — ورود موتورسیکلت و دوچرخه مجاز است",
+              "نادرست — نشان‌دهنده بسته بودن جاده به دلیل تعمیرات است"
+            ],
+            exp: "تابلوی ورود ممنوع (دایره قرمز با خط سفید افقی) ورود همه وسایل نقلیه را ممنوع می‌سازد."
+          }
+        }
+      },
+      {
+        cat: "safety",
+        it: {
+          q: "L'uso delle cinture di sicurezza è obbligatorio per il conducente e per tutti i passeggeri, sia sui sedili anteriori che su quelli posteriori.",
+          options: [
+            "Vero — È obbligatorio per tutti gli occupanti del veicolo",
+            "Falso — È obbligatorio solo per chi siede davanti",
+            "Falso — È facoltativo quando si viaggia a velocità inferiore a 50 km/h"
+          ],
+          exp: "Le cinture di sicurezza devono essere sempre allacciate da tutti i passeggeri, anche nei tragitti brevi e nei centri abitati."
+        },
+        translations: {
+          ku: {
+            q: "بەستنی پشتێنی سەلامەتی ناچارییە بۆ شۆفێر و هەموو سەرنشینەکان، چ لە کوشنەکانی پێشەوە و چ لە کوشنەکانی دواوە.",
+            options: [
+              "ڕاستە — ناچارییە بۆ هەموو سەرنشینەکانی ناو ئۆتۆمبێل",
+              "هەڵەیە — تەنها بۆ ئەوانەی لە پێشەوە دادەنیشن ناچارییە",
+              "هەڵەیە — ئارەزوومەندانەیە کاتێک خێرایی لە ٥٠ کم/کاتژمێر کەمتر بێت"
+            ],
+            exp: "پێویستە هەمیشە هەموو سەرنشینەکان پشتێنی سەلامەتی ببەستن، تەنانەت لە گەشتە کورتەکان و ناو شارەکانیشدا."
+          },
+          kmr: {
+            q: "گرێدانا قایشا سەلامەتیێ نەچاری یە بۆ شۆفێری و هەمی سەرنشینان، چ ل کورسیێن پێشیێ و چ ل یێن پشتێ.",
+            options: [
+              "راستە — نەچاری یە بۆ هەمی سەرنشینێن ناڤ ترۆمبێلێ",
+              "خەلەتە — بتنێ بۆ یێن ل پێشیێ دروینن نەچاری یە",
+              "خەلەتە — ئارەزوومەندانەیە دەمێ لەزاتی ژ ٥٠ کم/دەمژمێر کێمتر بیت"
+            ],
+            exp: "پێدڤیە هەردەم هەمی سەرنشین قایشا سەلامەتیێ گرێدەن، خۆ د ناڤ باژێڕان ژی دا."
+          },
+          it: null,
+          en: {
+            q: "The use of seat belts is mandatory for the driver and all passengers, both in the front and rear seats.",
+            options: [
+              "True — Mandatory for all vehicle occupants",
+              "False — Mandatory only for front-seat occupants",
+              "False — Optional when driving below 50 km/h"
+            ],
+            exp: "Seat belts must always be fastened by all occupants, even on short trips and in urban areas."
+          },
+          de: {
+            q: "Das Anlegen des Sicherheitsgurts ist für den Fahrer und alle Mitfahrer sowohl auf den Vorder- als auch auf den Rücksitzen Pflicht.",
+            options: [
+              "Richtig — Pflicht für alle Fahrzeuginsassen",
+              "Falsch — Nur für Personen auf den Vordersitzen Pflicht",
+              "Falsch — Freiwillig bei Geschwindigkeiten unter 50 km/h"
+            ],
+            exp: "Sicherheitsgurte müssen immer von allen Insassen angelegt werden, auch auf kurzen Strecken innerorts."
+          },
+          tr: {
+            q: "Emniyet kemeri kullanımı hem ön hem de arka koltuklardaki sürücü ve tüm yolcular için zorunludur.",
+            options: [
+              "Doğru — Araçtaki herkes için zorunludur",
+              "Yanlış — Sadece ön koltukta oturanlar için zorunludur",
+              "Yanlış — 50 km/s altındaki hızlarda isteğe bağlıdır"
+            ],
+            exp: "Emniyet kemeri kısa mesafelerde ve şehir içinde bile tüm yolcular tarafından takılmalıdır."
+          },
+          ar: {
+            q: "استخدام حزام الأمان إلزامي للسائق ولجميع الركاب، سواء في المقاعد الأمامية أو الخلفية.",
+            options: [
+              "صحيح — إلزامي لجميع ركاب المركبة",
+              "خطأ — إلزامي فقط لمن يجلس في الأمام",
+              "خطأ — اختياري عند القيادة بسرعة أقل من ٥٠ كم/ساعة"
+            ],
+            exp: "يجب ربط أحزمة الأمان دائماً من قبل جميع الركاب، حتى في الرحلات القصيرة وداخل المدن."
+          },
+          fa: {
+            q: "بستن کمربند ایمنی برای راننده و تمامی سرنشینان، چه در صندلی‌های جلو و چه در صندلی‌های عقب، الزامی است.",
+            options: [
+              "درست — برای همه سرنشینان خودرو الزامی است",
+              "نادرست — فقط برای سرنشینان جلو الزامی است",
+              "نادرست — در سرعت کمتر از ۵۰ کیلومتر در ساعت اختیاری است"
+            ],
+            exp: "کمربند ایمنی باید همیشه توسط همه سرنشینان بسته شود، حتی در مسیرهای کوتاه و داخل شهر."
+          }
+        }
+      }
+    ];
+
+    let activeCategory = "all";
+    let filteredQuiz = [...QUIZ_BANK];
+    let qIdx = 0;
+    let answeredMap = {};
+    let correctCount = 0;
+    let wrongCount = 0;
+
+    function filterQuizCategory(cat, chipEl) {
+      activeCategory = cat;
+      document.querySelectorAll(".topic-chip").forEach((c) => c.classList.remove("active"));
+      if (chipEl) chipEl.classList.add("active");
+
+      filteredQuiz =
+        cat === "all" ? [...QUIZ_BANK] : QUIZ_BANK.filter((item) => item.cat === cat);
+      qIdx = 0;
+      renderSampleQuiz();
+    }
+
+    function updateScoreDisplay() {
+      const t = I18N[currentLang];
+      document.getElementById("scoreCorrectLabel").textContent = t.scoreCorrectFmt(correctCount);
+      document.getElementById("scoreWrongLabel").textContent = t.scoreWrongFmt(wrongCount);
+    }
+
+    function resetQuizStats() {
+      answeredMap = {};
+      correctCount = 0;
+      wrongCount = 0;
+      qIdx = 0;
+      updateScoreDisplay();
+      renderSampleQuiz();
+    }
+
+    function renderSampleQuiz() {
+      if (!filteredQuiz.length) return;
+      const item = filteredQuiz[qIdx];
+      const globalIdx = QUIZ_BANK.indexOf(item);
+      const t = I18N[currentLang];
+      const tr = item.translations[currentLang];
+      const prevSelected = answeredMap[globalIdx];
+
+      document.getElementById("quizStepText").textContent = t.quizStepFmt(qIdx + 1, filteredQuiz.length);
+
+      // ١. دەقی فەرمی ئیتالی هەمیشە بە ئیتالی دەمێنێتەوە
+      document.getElementById("quizItalianQuestionText").textContent = item.it.q;
+
+      // ٢. وەرگێڕانی پرسیارەکە بە زمانی هەڵبژێردراو لە پەڕەی یەکەم
+      const trQEl = document.getElementById("quizTranslatedQuestionText");
+      if (tr) {
+        trQEl.style.display = "block";
+        trQEl.textContent = tr.q;
+      } else {
+        trQEl.style.display = "none";
+        trQEl.textContent = "";
+      }
+
+      // ٣. هەڵبژاردنەکان: هەمیشە دەقە ئیتالییەکەی تێدایە + وەرگێڕانەکەی
+      const box = document.getElementById("quizOptionsContainer");
+      box.innerHTML = "";
+      item.it.options.forEach((itOpt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+
+        const itSpan = document.createElement("span");
+        itSpan.className = "option-it-line";
+        itSpan.textContent = itOpt;
+        btn.appendChild(itSpan);
+
+        if (tr && tr.options[idx]) {
+          const trSpan = document.createElement("span");
+          trSpan.className = "option-tr-line";
+          trSpan.textContent = tr.options[idx];
+          btn.appendChild(trSpan);
+        }
+
+        if (prevSelected !== undefined) {
+          btn.disabled = true;
+          if (idx === 0) btn.classList.add("correct");
+          if (idx === prevSelected && idx !== 0) btn.classList.add("wrong");
+        }
+
+        btn.onclick = () => {
+          if (answeredMap[globalIdx] !== undefined) return;
+          answeredMap[globalIdx] = idx;
+          if (idx === 0) {
+            correctCount++;
+          } else {
+            wrongCount++;
+          }
+          updateScoreDisplay();
+
+          document.querySelectorAll("#quizOptionsContainer .option-btn").forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === 0) b.classList.add("correct");
+          });
+          if (idx !== 0) {
+            btn.classList.add("wrong");
+          }
+          showQuizExplanation(item, tr);
+        };
+        box.appendChild(btn);
+      });
+
+      const explainBox = document.getElementById("quizExplainBox");
+      if (prevSelected !== undefined) {
+        showQuizExplanation(item, tr);
+      } else {
+        explainBox.classList.remove("visible");
+      }
+    }
+
+    function showQuizExplanation(item, tr) {
+      const explainBox = document.getElementById("quizExplainBox");
+      explainBox.classList.add("visible");
+      document.getElementById("quizItalianExplain").textContent = "🇮🇹 " + item.it.exp;
+      const trExpEl = document.getElementById("quizTranslatedExplain");
+      if (tr && tr.exp) {
+        trExpEl.style.display = "block";
+        trExpEl.textContent = tr.exp;
+      } else {
+        trExpEl.style.display = "none";
+        trExpEl.textContent = "";
+      }
+    }
+
+    function nextQuizQuestion() {
+      qIdx = (qIdx + 1) % filteredQuiz.length;
+      renderSampleQuiz();
+    }
+
+    function prevQuizQuestion() {
+      qIdx = (qIdx - 1 + filteredQuiz.length) % filteredQuiz.length;
+      renderSampleQuiz();
+    }
+
+
+    // کات و ڕۆژمێری ڕاستەوخۆ (بە پێی زمانی هەڵبژێردراو)
+    const LOCALE_MAP = {
+      ku: "ckb-IQ",
+      kmr: "ku-TR",
+      it: "it-IT",
+      en: "en-GB",
+      de: "de-DE",
+      tr: "tr-TR",
+      ar: "ar-IQ",
+      fa: "fa-IR"
+    };
+
+    function updateLiveClockAndCalendar() {
+      const now = new Date();
+      const timeEl = document.getElementById("liveTimeDisplay");
+      const dateEl = document.getElementById("liveDateDisplay");
+      if (timeEl) {
+        const parts = new Intl.DateTimeFormat("it-IT", {
+          timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+        }).formatToParts(now);
+        const part = type => parts.find(item => item.type === type)?.value || "00";
+        timeEl.textContent = `${part("hour")}:${part("minute")}:${part("second")}`;
+      }
+      if (dateEl) {
+        const loc = "it-IT";
+        try {
+          dateEl.textContent = now.toLocaleDateString(loc, {
+            weekday: "short",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            timeZone: "Europe/Rome"
+          });
+        } catch (_) {
+          const y = now.getFullYear();
+          const m = String(now.getMonth() + 1).padStart(2, "0");
+          const d = String(now.getDate()).padStart(2, "0");
+          dateEl.textContent = `${y}/${m}/${d}`;
+        }
+      }
+    }
+
+
+
+    // ڕۆژژمێری پشووی فەرمی ئیتالیا (پشووی نیشتمانی؛ بێ پشووی تایبەتی شارەکان)
+    let italyCalendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    const italyMonthNames = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
+    function getEasterSunday(year) {
+      const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+      const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(year, month - 1, day);
+    }
+    function getItalyNationalHolidays(year) {
+      const easterMonday = getEasterSunday(year);
+      easterMonday.setDate(easterMonday.getDate() + 1);
+      const rows = [
+        ["01-01", "Capodanno"], ["01-06", "Epifania"],
+        ["04-25", "Festa della Liberazione"], ["05-01", "Festa del Lavoro"],
+        ["06-02", "Festa della Repubblica"], ["08-15", "Ferragosto"],
+        ["11-01", "Tutti i Santi"], ["12-08", "Immacolata Concezione"],
+        ["12-25", "Natale"], ["12-26", "Santo Stefano"]
+      ];
+      const map = {};
+      rows.forEach(([md, name]) => { map[`${year}-${md}`] = name; });
+      const em = String(easterMonday.getMonth()+1).padStart(2,"0");
+      const ed = String(easterMonday.getDate()).padStart(2,"0");
+      map[`${year}-${em}-${ed}`] = "Lunedì dell'Angelo (Pasquetta)";
+      return map;
+    }
+    function renderItalyCalendar() {
+      const label = document.getElementById("itCalendarMonthLabel");
+      const grid = document.getElementById("itCalendarDays");
+      const holidayList = document.getElementById("itCalendarHolidayList");
+      if (!label || !grid || !holidayList) return;
+      const year = italyCalendarCursor.getFullYear();
+      const month = italyCalendarCursor.getMonth();
+      label.textContent = `${italyMonthNames[month]} ${year}`;
+      grid.innerHTML = "";
+      const holidays = getItalyNationalHolidays(year);
+      const firstDay = new Date(year, month, 1);
+      const offset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      for (let i=0; i<offset; i++) {
+        const blank = document.createElement("span"); blank.className = "it-calendar-day empty"; grid.appendChild(blank);
+      }
+      const today = new Date();
+      const monthHolidays = [];
+      for (let day=1; day<=daysInMonth; day++) {
+        const key = `${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+        const holiday = holidays[key];
+        const cell = document.createElement("span");
+        cell.className = "it-calendar-day" + (holiday ? " holiday" : "") +
+          (year===today.getFullYear() && month===today.getMonth() && day===today.getDate() ? " today" : "");
+        cell.textContent = day;
+        if (holiday) { cell.title = holiday; cell.setAttribute("aria-label", `${day}: ${holiday}`); monthHolidays.push({day, name:holiday}); }
+        grid.appendChild(cell);
+      }
+      holidayList.innerHTML = monthHolidays.length
+        ? monthHolidays.map(h => `<div class="it-calendar-holiday-row"><span>${String(h.day).padStart(2,"0")}/${String(month+1).padStart(2,"0")}</span><strong>${h.name}</strong></div>`).join("")
+        : '<div style="color:#94a3b8;font-size:.82rem;">Nessuna festività nazionale in questo mese</div>';
+    }
+    function changeItalyCalendarMonth(delta) {
+      italyCalendarCursor = new Date(italyCalendarCursor.getFullYear(), italyCalendarCursor.getMonth()+delta, 1);
+      renderItalyCalendar();
+    }
+
+    // دەستپێکردن بە زمانی بنەڕەتی (کوردی سۆرانی)
+    setLanguage("ku", "KU", document.querySelector(".lang-option.active"));
+    updateLiveClockAndCalendar();
+    setInterval(updateLiveClockAndCalendar, 1000);
+    renderItalyCalendar();
+  </script>
+</body>
+</html>
